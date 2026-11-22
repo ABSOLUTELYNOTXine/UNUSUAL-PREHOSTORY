@@ -9,6 +9,7 @@ import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
 import com.barlinc.unusual_prehistory.entity.mob.cenozoic.Nihohae;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Hynerpeton;
+import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Arthropleura;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Lorrainosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Cryptoclidus;
 import com.barlinc.unusual_prehistory.entity.mob.ambient.Ampyx;
@@ -139,6 +140,7 @@ public class ModEvents {
         event.put(UP2Entities.NIHOHAE.get(), Nihohae.createAttributes().build());
         event.put(UP2Entities.HESPERORNIS.get(), Hesperornis.createAttributes().build());
         event.put(UP2Entities.HYNERPETON.get(), Hynerpeton.createAttributes().build());
+        event.put(UP2Entities.ARTHROPLEURA.get(), Arthropleura.createAttributes().build());
         event.put(UP2Entities.LORRAINOSAURUS.get(), Lorrainosaurus.createAttributes().build());
         event.put(UP2Entities.CRYPTOCLIDUS.get(), Cryptoclidus.createAttributes().build());
         event.put(UP2Entities.AMPYX.get(), Ampyx.createAttributes().build());
