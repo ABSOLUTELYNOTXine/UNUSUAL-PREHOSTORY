@@ -1,3 +1,5 @@
+> **Historical base-class comparison — verify against live source.** This audit began against the imported UP2 1.4.3 Forge base and includes statements about what had or had not yet been ported at that time. Those progress claims are stale. Do not assume the current PrehistoricMob, PrehistoricAquaticMob, PrehistoricAmphibiousMob, controllers or goals still match the snapshot described below. Inspect current main and the pinned donor before changing shared base behavior. Current continuation rules are in AI_START_HERE.md.
+
 # UP3 core mob base API audit
 
 ## Compared source files
