@@ -21,7 +21,9 @@ The required Cryptoclidus source/build/resource gates are passed. Its client/ser
 
 ## 2. Austroraptor (build verified; runtime acceptance pending)
 
-The complete donor-backed feature is source-integrated and passed exact-HEAD build #27, run `45043892836`, on commit `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe` using GitHub-hosted `windows-2022`. The private test Release contains the JAR and audit reports: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45043892836-attempt-1).
+The complete donor-backed feature passed exact-HEAD build #27, run `45043892836`, on commit `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe` using GitHub-hosted `windows-2022`. The private test Release contains that earlier JAR and audit reports: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45043892836-attempt-1).
+
+After the user reported residual 360-degree yaw turns during wandering and pursuit, `main` gained a local `AustroraptorMoveControl` that limits yaw changes to 30 degrees per tick and requires large waypoint reversals to remain stable for three ticks. This does not change shared movement code or other species. The follow-up source is newer than build #27; an exact-HEAD Windows build and in-world validation are still required. The #27 JAR does not include this fix.
 
 Remaining work is runtime-only: dedicated-server startup, client model-layer bake and visible rendering, then the species behavior matrix in `UP3_RUNTIME_AUDIT_TASKS.md`. Do not mark these complete from CI evidence alone.
 
