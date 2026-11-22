@@ -98,7 +98,11 @@ public class ArthropleuraPartRenderer extends EntityRenderer<ArthropleuraPart> {
         }
         this.setupRotations(entity, poseStack, scale);
 
-        this.model.setBodyRotation(bodyRotationX, bodyRotationY);
+        if (this.model == this.tailModel) {
+            this.tailModel.setBodyRotation(bodyRotationX, bodyRotationY);
+        } else {
+            this.bodyModel.setBodyRotation(bodyRotationX, bodyRotationY);
+        }
 
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         poseStack.translate(0.0D, -1.501F, 0.0D);
@@ -116,7 +120,7 @@ public class ArthropleuraPartRenderer extends EntityRenderer<ArthropleuraPart> {
         if (rendertype != null) {
             VertexConsumer vertexconsumer = bufferSource.getBuffer(rendertype);
             int i = getOverlayCoords(entity, 0.0F);
-            this.model.renderToBuffer(poseStack, vertexconsumer, packedLight, i, -1);
+            this.model.renderToBuffer(poseStack, vertexconsumer, packedLight, i, 1.0F, 1.0F, 1.0F, 1.0F);
         }
 
         if (entity.isVehicle() && back != null) {
@@ -173,7 +177,7 @@ public class ArthropleuraPartRenderer extends EntityRenderer<ArthropleuraPart> {
     @Override
     public @NotNull ResourceLocation getTextureLocation(@NotNull ArthropleuraPart entity) {
         if (entity.getHeadEntity() instanceof Arthropleura arthropleura) {
-            Arthropleura.ArthropleuraVariant variant = Arthropleura.ArthropleuraVariant.byId(arthropleura.getVariant().getId());
+            Arthropleura.ArthropleuraVariant variant = Arthropleura.ArthropleuraVariant.byId(arthropleura.getArthropleuraVariant().getId());
             return UnusualPrehistory2.modPrefix("textures/entity/mob/arthropleura/" + variant.name().toLowerCase(Locale.ROOT) + ".png");
         } else {
             return TEXTURE;

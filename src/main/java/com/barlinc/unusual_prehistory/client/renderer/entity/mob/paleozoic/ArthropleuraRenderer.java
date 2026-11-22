@@ -24,7 +24,7 @@ public class ArthropleuraRenderer extends MobRenderer<Arthropleura, Arthropleura
 
     @Override
     public @NotNull ResourceLocation getTextureLocation(@NotNull Arthropleura entity) {
-        Arthropleura.ArthropleuraVariant variant = Arthropleura.ArthropleuraVariant.byId(entity.getVariant().getId());
+        Arthropleura.ArthropleuraVariant variant = Arthropleura.ArthropleuraVariant.byId(entity.getArthropleuraVariant().getId());
         return UnusualPrehistory2.modPrefix("textures/entity/mob/arthropleura/" + variant.name().toLowerCase(Locale.ROOT) + ".png");
     }
 

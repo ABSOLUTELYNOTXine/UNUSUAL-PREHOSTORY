@@ -48,7 +48,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-public class Arthropleura extends PrehistoricMob implements ItemSteerable, VariantHolder<Arthropleura.ArthropleuraVariant> {
+public class Arthropleura extends PrehistoricMob implements ItemSteerable {
 
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Arthropleura.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BOOST_TIME = SynchedEntityData.defineId(Arthropleura.class, EntityDataSerializers.INT);
@@ -68,7 +68,7 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable, Varia
     }
 
     @Override
-    protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
         return 0.375F;
     }
 
@@ -166,7 +166,6 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable, Varia
         super.travel(travelVector);
     }
 
-    @Override
     protected void travelRidden(Player player, Vec3 travelVector) {
     }
 
@@ -250,9 +249,9 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable, Varia
 
     public static void yeetPassengers(Entity passenger) {
         if (passenger instanceof LivingEntity living) {
-            double x = (passenger.getRandom().nextDouble() - 0.5D) * 0.5D;
-            double y = 0.25D + passenger.getRandom().nextDouble() * 0.25D;
-            double z = (passenger.getRandom().nextDouble() - 0.5D) * 0.5D;
+            double x = (passenger.level().getRandom().nextDouble() - 0.5D) * 0.5D;
+            double y = 0.25D + passenger.level().getRandom().nextDouble() * 0.25D;
+            double z = (passenger.level().getRandom().nextDouble() - 0.5D) * 0.5D;
             living.setDeltaMovement(living.getDeltaMovement().add(x, y, z));
             living.hasImpulse = true;
         }
@@ -373,23 +372,21 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable, Varia
 
     @Override
     public void addAdditionalSaveData(CompoundTag compoundTag) {
-        compoundTag.putInt("Variant", this.getVariant().getId());
+        compoundTag.putInt("Variant", this.getArthropleuraVariant().getId());
         compoundTag.putInt("Segments", this.getSegments());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compoundTag) {
-        this.setVariant(ArthropleuraVariant.byId(compoundTag.getInt("Variant")));
+        this.setArthropleuraVariant(ArthropleuraVariant.byId(compoundTag.getInt("Variant")));
         this.setSegments(compoundTag.getInt("Segments"));
     }
 
-    @Override
-    public ArthropleuraVariant getVariant() {
+    public ArthropleuraVariant getArthropleuraVariant() {
         return ArthropleuraVariant.byId(this.entityData.get(VARIANT));
     }
 
-    @Override
-    public void setVariant(ArthropleuraVariant variant) {
+    public void setArthropleuraVariant(ArthropleuraVariant variant) {
         this.entityData.set(VARIANT, Mth.clamp(variant.getId(), 0, ArthropleuraVariant.values().length));
     }
 
@@ -450,11 +447,11 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable, Varia
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnData) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag compoundTag) {
         int segmentAmount = 3 + level.getRandom().nextInt(5);
-        this.setVariant(ArthropleuraVariant.byId(level.getRandom().nextInt(ArthropleuraVariant.values().length)));
+        this.setArthropleuraVariant(ArthropleuraVariant.byId(level.getRandom().nextInt(ArthropleuraVariant.values().length)));
         ArthropleuraPart.createArthropleuraSegments(this, segmentAmount);
-        return super.finalizeSpawn(level, difficulty, spawnType, spawnData);
+        return super.finalizeSpawn(level, difficulty, spawnType, spawnData, compoundTag);
     }
 
     // Goals

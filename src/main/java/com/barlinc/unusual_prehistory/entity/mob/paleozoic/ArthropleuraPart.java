@@ -158,7 +158,7 @@ public class ArthropleuraPart extends Entity {
 
     @Override
     public @NotNull EntityDimensions getDimensions(@NotNull Pose pose) {
-        float scale = this.getHeadEntity() instanceof Arthropleura arthropleura ? arthropleura.getAgeScale() : 1.0F;
+        float scale = this.getHeadEntity() instanceof Arthropleura arthropleura ? arthropleura.getScale() : 1.0F;
         return super.getDimensions(pose).scale(scale);
     }
 
@@ -215,7 +215,7 @@ public class ArthropleuraPart extends Entity {
     }
 
     private void tickPartPosition(Entity head, Entity front, Entity back) {
-        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getAgeScale() : 1.0F;
+        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getScale() : 1.0F;
         float offset = 1.35F * scale;
 
         double headSpeed = head.getDeltaMovement().horizontalDistance();
@@ -372,7 +372,7 @@ public class ArthropleuraPart extends Entity {
             }
             current.setIndex(i);
             Entity front = prev == null ? arthropleura : prev;
-            float scale = arthropleura.getAgeScale();
+            float scale = arthropleura.getScale();
             float offset = 0.9F * scale;
             Vec3 pos = front.position().add(new Vec3(0.0F, 0.0F, -offset).xRot(-(float) Math.toRadians(front.getXRot())).yRot(-(float) Math.toRadians(front.getYRot())));
             current.setPos(pos);
@@ -415,7 +415,6 @@ public class ArthropleuraPart extends Entity {
 
     @Override
     protected void defineSynchedData() {
-        super.defineSynchedData();
         this.entityData.define(HEAD_ENTITY_UUID, Optional.empty());
         this.entityData.define(HEAD_ENTITY_ID, -1);
         this.entityData.define(FRONT_ENTITY_UUID, Optional.empty());
@@ -513,7 +512,7 @@ public class ArthropleuraPart extends Entity {
     }
 
     @Override
-    public void lerpTo(double x, double y, double z, float yr, float xr, int steps) {
+    public void lerpTo(double x, double y, double z, float yr, float xr, int steps, boolean teleport) {
         this.lx = x;
         this.ly = y;
         this.lz = z;
