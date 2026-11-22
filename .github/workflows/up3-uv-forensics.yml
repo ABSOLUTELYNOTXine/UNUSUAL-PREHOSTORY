@@ -88,9 +88,13 @@ jobs:
             curl --fail --location --retry 3 "$url" --output "build/uv-forensics/vanilla/$version-client.jar"
           done
           javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c 'fee$a' > build/uv-forensics/vanilla/1.20.1-ModelPart-Cube.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c 'fee$b' > build/uv-forensics/vanilla/1.20.1-ModelPart-Polygon.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c 'fee$c' > build/uv-forensics/vanilla/1.20.1-ModelPart-Vertex.javap.txt
           javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c feh > build/uv-forensics/vanilla/1.20.1-CubeDefinition.javap.txt
           javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c fej > build/uv-forensics/vanilla/1.20.1-CubeListBuilder.javap.txt
           javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c 'fyk$a' > build/uv-forensics/vanilla/1.21.1-ModelPart-Cube.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c 'fyk$b' > build/uv-forensics/vanilla/1.21.1-ModelPart-Polygon.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c 'fyk$c' > build/uv-forensics/vanilla/1.21.1-ModelPart-Vertex.javap.txt
           javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c fyn > build/uv-forensics/vanilla/1.21.1-CubeDefinition.javap.txt
           javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c fyp > build/uv-forensics/vanilla/1.21.1-CubeListBuilder.javap.txt
           rm build/uv-forensics/vanilla/*-client.jar
