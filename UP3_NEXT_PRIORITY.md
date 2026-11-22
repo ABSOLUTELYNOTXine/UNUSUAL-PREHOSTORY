@@ -9,7 +9,7 @@ This file contains the current requested order only. It supersedes all older pri
 
 ## 1. Finish Cryptoclidus
 
-The Cryptoclidus source, Forge compile corrections, corrected body/glow atlas pair and build #19 JAR are verified on source commit `7496723cba28ee2d437b7bf59e49e0ac5be26518`. Source commit `6827c16822962bce65088b3d61bd817dc87d39ba` adds the final pre-package glow-layer wiring check and post-package byte-for-byte PNG checks; run #21 is the first CI acceptance run for those additions.
+The Cryptoclidus source, Forge compile corrections, corrected body/glow atlas pair and build #19 JAR are verified on source commit `7496723cba28ee2d437b7bf59e49e0ac5be26518`. Build #21 (run `45033353207`) then passed the glow-layer wiring check and post-package byte-for-byte PNG checks on `6827c16822962bce65088b3d61bd817dc87d39ba` using GitHub-hosted `windows-2022`.
 
 Verified by build #19, run `45030104648`, on GitHub-hosted `windows-2022`: the complete target `createBodyLayer()` matches both pinned model references; the model layer and both atlases are 128 x 128; the model has 38 cuboids and 140 non-degenerate UV faces; renderer body path, PNG hashes, model-layer registration, resource ownership and UV bounds passed. DataGen outputs, strict resources, broad UV audit, Java 17 Forge build, AP compatibility compile, JAR integrity/checksums and Release publication also passed. Run #21 adds mandatory proof that declared glow layers are wired into renderers and every manifest PNG is preserved inside the built JAR.
 
@@ -17,18 +17,18 @@ The DataGen Gradle daemon exited after logs confirmed all providers and HashCach
 
 **Remaining Cryptoclidus QA is runtime-only:** dedicated-server startup, Forge client startup/model bake, visible body/glow alignment, animations and the in-world interaction matrix remain unchecked. See `UP3_RUNTIME_AUDIT_TASKS.md`. A successful source/build gate does not establish in-game appearance.
 
-The required source/build/resource gates are now passed. Austroraptor is therefore the next coding priority; keep the Cryptoclidus runtime checklist open until those client/server tests have actual evidence.
+The required Cryptoclidus source/build/resource gates are passed. Its client/server runtime checklist remains open. Austroraptor is now the active source-integration task; its exact-HEAD Forge build and runtime checks are pending.
 
-## 2. Austroraptor
+## 2. Austroraptor (active source integration)
 
-Start only after Cryptoclidus passes its required source/build/resource gates. Port the complete donor-backed feature, not merely the entity class:
+The port is now in progress. Source files, model/animation/renderer, helper throwable egg, registries, item/recipe/tag/resource wiring and the texture-pair manifest have been added. The new source has not yet passed an exact-HEAD build. Complete the donor-backed feature, not merely the entity class:
 - Entity behavior, AI, target filters, attributes, dimensions, breeding/variants and spawn behavior.
 - Required supporting/helper entity, including austroraptor_egg, as a dependency of the species rather than a separate species count.
 - Every donor-backed egg, item, fossil, recipe, tag, advancement, loot/drop, sound, translation, Paleopedia and creative-tab link.
 - Model, animations, renderer, texture, layer registration and client assets.
 - Record every donor-absent feature explicitly. Do not invent one.
 
-Read the complete donor entity, dependencies and resource closure first. Keep all 1.20.1 Forge adaptations explicit.
+Keep the pinned donor read-only. See `UP3_AUSTRORAPTOR_PORT_AUDIT.md` for copied behavior, Forge 1.20.1 API adaptations, resource paths and donor-absent features. The donor's fish-goal `findWater()` always returns null when the animal is on land; preserve and document this donor behavior rather than silently inventing a new search algorithm.
 
 ## 3. Remaining 22 unported UP2 2.0.0 species
 

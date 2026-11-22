@@ -10,12 +10,13 @@ This file replaces the earlier long status history. Its counts and states are cu
 
 ## Source-integration inventory
 
-Ten of the 34 new UP2 2.0.0 donor species have source integrations in the target:
+Eleven of the 34 new UP2 2.0.0 donor species have source integrations in the target:
 
 | Species | Source state | Important caveat |
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
+| Austroraptor | Source-integrated; exact-HEAD build pending | Entity, AI, model/animations, renderer, held-item layer, egg helper, item/fossil, recipe/tags, sounds and donor assets integrated; runtime and strict build gates pending |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated | Body/glow atlas corrected from the pinned independent UP2 2.0.0 source; strict model/renderer/atlas gate pending new CI run; client visual acceptance remains open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
@@ -27,11 +28,11 @@ Ten of the 34 new UP2 2.0.0 donor species have source integrations in the target
 
 This is a **source-integrated count**, not a verified, released or runtime-accepted count. Do not relabel it as 10/34 verified.
 
-The 23 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austroraptor is first after Cryptoclidus; the other 22 follow. arthropleura_part and austroraptor_egg are supporting entities, not species. Dire Wolf and Grug are intentionally removed and must not be restored.
+The 22 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austroraptor has moved into source integration and is no longer counted among the remaining species. arthropleura_part and austroraptor_egg are supporting entities, not species. Dire Wolf and Grug are intentionally removed and must not be restored.
 
 ## Current exact build state
 
-**Latest downloadable test build: SUCCESS (#19), tested on exact current `main` HEAD.**
+**Latest downloadable test build: SUCCESS (#19); strict texture/package additions also passed in build #21. Austroraptor source changes are newer and pending an exact-HEAD build.**
 
 - Run: `45030104648` (#19)
 - Tested source HEAD: `7496723cba28ee2d437b7bf59e49e0ac5be26518`
@@ -43,7 +44,7 @@ The 23 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 - Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45030104648-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
 - `-all.jar`, `DISTRIBUTABLE_SHA256SUMS.txt`, `MODEL_TEXTURE_PAIR_AUDIT.json`, `UV_AUDIT.csv`, `UV_AUDIT.json` and `UP3_UV_MAPPING_RULES.md` are also attached to that Release.
 
-This proves the checked source/resource pairing and packaging on the exact commit. It does not prove dedicated-server startup, client model bake or correct visual appearance in Minecraft. Those remain separate runtime acceptance gates.
+Build #21 (run `45033353207`) additionally passed the strict renderer-layer wiring and packaged-texture byte checks on source commit `6827c16822962bce65088b3d61bd817dc87d39ba`. It predates Austroraptor. This proves the checked source/resource pairing and packaging on those commits. It does not prove dedicated-server startup, client model bake or correct visual appearance in Minecraft. Those remain separate runtime acceptance gates.
 
 ## Cryptoclidus
 

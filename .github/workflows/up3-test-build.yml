@@ -18,6 +18,12 @@ on:
       - tools/verify_model_texture_pairs.py
       - tools/verify_packaged_model_textures.py
       - tools/model_texture_pair_manifest.json
+      - tools/restore_austroraptor_assets.py
+      - tools/tests/test_restore_austroraptor_assets.py
+      - UP3_AUSTRORAPTOR_PORT_AUDIT.md
+      - AI_START_HERE.md
+      - UP3_NEXT_PRIORITY.md
+      - UP3_PORT_STATUS.md
       - tools/tests/**
       - UP3_UV_MAPPING_RULES.md
       - UP3_CRYPTOCLIDUS_PORT_AUDIT.md
@@ -64,6 +70,10 @@ jobs:
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/registry/UP2ModelLayers.java
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/events/ClientModEvents.java
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity/mob
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/austroraptor.png
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/austroraptor_egg.png
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/gracile_fossil.png
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/sounds/entity/mob/austroraptor
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
@@ -95,6 +105,29 @@ jobs:
             echo "Pinned UP2 donor subtree mismatch: expected $expected, got $actual" >&2
             exit 1
           fi
+
+      - name: Restore exact Austroraptor donor assets and persist them on main
+        id: austroraptor_assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tools/tests -p 'test_restore_austroraptor_assets.py' -v
+          python tools/restore_austroraptor_assets.py \
+            --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \
+            --project-root .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            src/main/resources/assets/unusual_prehistory/textures/entity/mob/austroraptor/austroraptor.png \
+            src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/austroraptor.png \
+            src/main/resources/assets/unusual_prehistory/textures/item/austroraptor_egg.png \
+            src/main/resources/assets/unusual_prehistory/textures/item/gracile_fossil.png \
+            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/austroraptor
+          if ! git diff --cached --quiet; then
+            git commit -m "Add pinned Austroraptor donor assets [skip ci]"
+            git push origin HEAD:main
+          fi
+          echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Strict model, renderer, atlas and UV source-pair gate
         shell: bash
@@ -242,7 +275,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           JAR_PATHS: ${{ steps.jar.outputs.jar_paths }}
-          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_SHA: ${{ steps.austroraptor_assets.outputs.source_sha }}
         run: |
           set -euo pipefail
           tag="up3-test-${GITHUB_RUN_ID}-attempt-${GITHUB_RUN_ATTEMPT}"

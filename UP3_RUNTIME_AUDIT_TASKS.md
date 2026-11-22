@@ -80,3 +80,19 @@ The following species have source integrations but their complete in-world behav
 - [ ] Keep every donor-absent feature explicitly recorded; do not fabricate missing content.
 
 Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed donor/source comparisons to UP3_MIGRATION_LOG.md, but do not append an obsolete priority order or stale build status.
+
+## P1 — Austroraptor (new source integration; exact-HEAD build pending)
+
+- [ ] Exact-HEAD GitHub-hosted `windows-2022` DataGen, strict model/renderer/atlas/UV pair gate, resource checks, Forge compile and distributable JAR inspection.
+- [ ] Dedicated-server startup and common Mixin smoke with Austroraptor entity and throwable egg registrations.
+- [ ] Forge client startup, Austroraptor model-layer bake, 128x128 atlas lookup, held-item layer and item model registration.
+- [ ] Compare body/neck/head/jaw/crest/eyes/arms/wings/tail/legs texture regions against the source atlas; model geometry and UVs must remain donor-identical.
+- [ ] Verify walk/run/swim/fall/bite/fishing/preen/shake/eat/sleep animations, including baby scale and sheared overlay.
+- [ ] Verify piscivore food temptation, main-hand eating, healing, breeding and variant inheritance.
+- [ ] Verify bite wind-up, strike timing/range/damage, sound and attack cooldown.
+- [ ] Verify fishing cooldown, in-water fishing position, splash event/sound, vanilla fishing loot, hand placement for piscivore food and ground drops for other loot. Preserve the donor `findWater()` behavior: it returns null outside water.
+- [ ] Verify shearing with adult only, 4–8 feathers, saved sheared timer, hiss/idle sound switch and hated-player target filter.
+- [ ] Verify spawn egg and throwable egg, including baby spawn, item consumption, spawn criteria and the generic rare multi-baby behavior.
+- [ ] Verify Gracile Fossil classification, egg tag membership, transmogrification recipe (1 XP / 1200 ticks) and recipe-mapping tag.
+- [ ] Verify all donor Austroraptor audio resources and subtitles; the donor has no idle subtitle or step sound.
+- [ ] Verify Paleopedia icon and creative-tab item placement. Do not add a dedicated revival advancement or natural-spawn rule absent from the pinned donor.

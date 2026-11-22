@@ -3,6 +3,7 @@ package com.barlinc.unusual_prehistory.events;
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.mob.update_1.*;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Antarctopelta;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Austroraptor;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Aquilolamna;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
 import com.barlinc.unusual_prehistory.entity.mob.cenozoic.Nihohae;
@@ -133,6 +134,7 @@ public class ModEvents {
         event.put(UP2Entities.ZHANGSOLVA.get(), Zhangsolva.createAttributes().build());
 
         event.put(UP2Entities.ANTARCTOPELTA.get(), Antarctopelta.createAttributes().build());
+        event.put(UP2Entities.AUSTRORAPTOR.get(), Austroraptor.createAttributes().build());
         event.put(UP2Entities.AQUILOLAMNA.get(), Aquilolamna.createAttributes().build());
         event.put(UP2Entities.NIHOHAE.get(), Nihohae.createAttributes().build());
         event.put(UP2Entities.HESPERORNIS.get(), Hesperornis.createAttributes().build());

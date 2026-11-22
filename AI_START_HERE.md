@@ -35,9 +35,9 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order — do not reorder
 
-1. Finish the Cryptoclidus Forge 1.20.1 compile/resource/build gates.
-2. Port Austroraptor as a complete donor-backed species.
-3. Port the remaining 22 still-unported UP2 2.0.0 species listed in UP3_NEXT_PRIORITY.md.
+1. Keep Cryptoclidus client/server runtime acceptance open; its required source/build/resource gates have passed.
+2. Complete and verify the in-progress Austroraptor Forge 1.20.1 port.
+3. Port the remaining 22 UP2 2.0.0 species listed in UP3_NEXT_PRIORITY.md.
 4. Only after all remaining mobs are ported and checked, add archaeology loot-table entries only.
 5. AP integration is later and requires an explicit start decision.
 
@@ -59,10 +59,11 @@ Ten of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge tar
 - Nihohae
 - Saltopus
 - Setapedites
+- Austroraptor (source integration in progress; exact-HEAD build pending)
 
 **Source-integrated does not mean verified or runtime-accepted.** Cryptoclidus body/glow atlas correction is included in the verified build #19 JAR. A stricter gate for glow-layer wiring and packaged-JAR texture bytes was added in source commit `6827c16822962bce65088b3d61bd817dc87d39ba`; its first full validation is pending in Actions run #21. Client rendering and dedicated-server runtime acceptance remain open.
 
-The latest source-changing commit is `6827c16822962bce65088b3d61bd817dc87d39ba` (`Verify packaged texture pairs and glow-layer wiring`). The subsequent handoff-document update is documentation-only. Resolve the live `main` HEAD before further work.
+The latest previously verified source commit is `6827c16822962bce65088b3d61bd817dc87d39ba` (`Verify packaged texture pairs and glow-layer wiring`). Austroraptor source integration is now in progress; resolve live `main` and its exact-HEAD Actions result before treating it as build-verified.
 
 ### Current Cryptoclidus build state
 
@@ -74,7 +75,7 @@ The previous downloadable build, run 45015849915, tested pre-fix source HEAD a67
 
 The species was also compared against the pinned donor across AI/targets, controls/navigation, inherited amphibious behavior, model/UV, animations, renderer, sounds, entity/items/attributes, item tags, recipe, advancements and Paleopedia. Detailed results and donor absences are in `UP3_CRYPTOCLIDUS_PORT_AUDIT.md`.
 
-Full downloadable build #19, run `45030104648`, completed successfully on exact source commit `7496723cba28ee2d437b7bf59e49e0ac5be26518`, using GitHub-hosted `windows-2022`. It passed the strict source-pair gate, generated-resource verification, strict JSON/resource validation, broad UV audit, Java 17 Forge build, AP compatibility compile, JAR inspection, checksums and private Release publication. The `runData` Gradle daemon exited after all providers and HashCache completed; the workflow verified generated outputs on disk and continued. The Cryptoclidus body and glow assets were then confirmed byte-for-byte inside the JAR. Source commit `6827c16822962bce65088b3d61bd817dc87d39ba` adds mandatory renderer-layer wiring tests and a post-package check for every manifest PNG in each distributable JAR. Run #21 is the first CI run for those additions; do not mark the new checks passed until it completes. Client rendering and dedicated-server runtime acceptance remain open.
+Full downloadable build #19, run `45030104648`, completed successfully on exact source commit `7496723cba28ee2d437b7bf59e49e0ac5be26518`, using GitHub-hosted `windows-2022`. It passed the strict source-pair gate, generated-resource verification, strict JSON/resource validation, broad UV audit, Java 17 Forge build, AP compatibility compile, JAR inspection, checksums and private Release publication. The `runData` Gradle daemon exited after all providers and HashCache completed; the workflow verified generated outputs on disk and continued. The Cryptoclidus body and glow assets were then confirmed byte-for-byte inside the JAR. Source commit `6827c16822962bce65088b3d61bd817dc87d39ba` adds mandatory renderer-layer wiring tests and a post-package check for every manifest PNG in each distributable JAR. Build #21 (run `45033353207`) completed successfully on GitHub-hosted `windows-2022`; the strict renderer-layer wiring and post-package texture-byte checks passed. Its tested source commit was `6827c16822962bce65088b3d61bd817dc87d39ba`. The Austroraptor changes are newer and still require an exact-HEAD build. Client rendering and dedicated-server runtime acceptance remain open.
 
 Content clarification: the donor has a spawn egg, `cryptic_fossil` and `cryptoclidus_embryo`. The embryo is the revival item classified as an egg; there is no Cryptoclidus placed egg block or throwable egg entity. The four donor Mesozoic fossil archaeology rarity tables do not list `cryptic_fossil`; do not invent a drop weight. Archaeology loot-table work remains deferred to the final archaeology stage.
 

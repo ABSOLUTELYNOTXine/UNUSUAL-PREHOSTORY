@@ -1,0 +1,59 @@
+from __future__ import annotations
+
+import hashlib
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import restore_austroraptor_assets
+
+
+class RestoreAustroraptorAssetsTests(unittest.TestCase):
+    def test_restores_only_locked_bytes_and_is_repeatable(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            donor = root / "donor"
+            project = root / "project"
+            source_root = donor / "src/main/resources/assets/unusual_prehistory"
+            target_root = project / "src/main/resources/assets/unusual_prehistory"
+            relative = "textures/entity/mob/austroraptor/austroraptor.png"
+            payload = b"pinned-test-png-bytes"
+            source = source_root / relative
+            source.parent.mkdir(parents=True)
+            source.write_bytes(payload)
+
+            original = restore_austroraptor_assets.ASSETS
+            restore_austroraptor_assets.ASSETS = {
+                relative: [hashlib.sha256(payload).hexdigest(), len(payload)]
+            }
+            try:
+                first = restore_austroraptor_assets.restore_assets(donor, project)
+                self.assertEqual(target_root.joinpath(relative).read_bytes(), payload)
+                second = restore_austroraptor_assets.restore_assets(donor, project)
+                self.assertEqual(first, second)
+            finally:
+                restore_austroraptor_assets.ASSETS = original
+
+    def test_rejects_donor_hash_mismatch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            donor = root / "donor"
+            project = root / "project"
+            relative = "textures/entity/mob/austroraptor/austroraptor.png"
+            source = donor / "src/main/resources/assets/unusual_prehistory" / relative
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"not-the-locked-bytes")
+
+            original = restore_austroraptor_assets.ASSETS
+            restore_austroraptor_assets.ASSETS = {relative: ["0" * 64, 10]}
+            try:
+                with self.assertRaises(ValueError):
+                    restore_austroraptor_assets.restore_assets(donor, project)
+            finally:
+                restore_austroraptor_assets.ASSETS = original
+
+
+if __name__ == "__main__":
+    unittest.main()
