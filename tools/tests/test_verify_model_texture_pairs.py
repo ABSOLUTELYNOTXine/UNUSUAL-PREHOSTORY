@@ -62,28 +62,12 @@ import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.ForgeMod;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
+public class Arthropleura {
     public static void attributes() {
         builder.add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.55D);
     }
     public void move() {
         this.floatWhileRidden(travelVector);
-    }
-    @Override
-    protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return 0.375F;
-    }
-    @Override
-    protected boolean usesDonorFoodInteractionRules() {
-        return true;
-    }
-public class Arthropleura {
-    public void createBodyControl() {
-        this.moveControl = new ArthropleuraMoveControl(this, 4);
-        this.lookControl = new ArthropleuraLookControl(this, 6);
-    }
-    @Override
-    protected BodyRotationControl createBodyControl() {
-        return new ArthropleuraBodyRotationControl(this);
     }
     @Override
     protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
@@ -112,6 +96,10 @@ public class Arthropleura {
     @Override
     protected void clampRotation(LivingEntity livingEntity, float clampRange) {
         livingEntity.setYBodyRot(this.yBodyRot);
+    }
+    @Override
+    protected BodyRotationControl createBodyControl() {
+        return new ArthropleuraBodyRotationControl(this);
     }
     @Override
     protected void defineSynchedData() {
@@ -151,6 +139,7 @@ public class Arthropleura {
         self.assertNotIn("clampRotation", normalized)
         self.assertNotIn("createBodyControl", normalized)
         self.assertNotIn("ArthropleuraBodyRotationControl", normalized)
+        self.assertNotIn("BodyRotationControl", normalized)
 
     def test_arthropleura_donor_normalization_checks_source_files_only(self):
         source = "package com.barlinc.unusual_prehistory.entity.mob.paleozoic;\n"
