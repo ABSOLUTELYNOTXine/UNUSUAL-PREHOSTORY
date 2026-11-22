@@ -299,6 +299,8 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
         "com.barl_inc.unusual_prehistory.utils.SmoothAnimationState",
         "com.barl_inc.unusual_prehistory.entity.utils.SmoothAnimationState",
     )
+    source = source.replace("getArthropleuraVariant()", "getVariant()")
+    source = source.replace("setArthropleuraVariant(", "setVariant(")
 
     if relative_path.endswith("/Arthropleura.java"):
         source = source.replace("import net.minecraftforge.common.ForgeMod;" + newline, "")
@@ -314,9 +316,6 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
             "public class Arthropleura extends PrehistoricMob implements ItemSteerable {",
             "public class Arthropleura extends PrehistoricMob implements ItemSteerable, VariantHolder<Arthropleura.ArthropleuraVariant> {",
         )
-        source = source.replace("getArthropleuraVariant()", "getVariant()")
-        source = source.replace("setArthropleuraVariant(", "setVariant(")
-
         target_get_variant = "    public ArthropleuraVariant getVariant() {"
         donor_get_variant = "    @Override" + newline + "    public ArthropleuraVariant getVariant() {"
         if source.count(target_get_variant) == 1:
