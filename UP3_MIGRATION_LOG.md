@@ -1002,3 +1002,14 @@ The donor also contains five egg-texture files that have no matching egg registr
 The pinned donor has no Antarctopelta egg block/item/entity registration, no egg item registration, no corresponding egg blockstate/model/standalone item model, no egg loot table and no egg transmogrification recipe. The current target main likewise has no Antarctopelta egg item/block or these egg textures; it has only the generated spawn-egg item model. These donor textures are orphaned remnants, not missing live gameplay content. Do not port them as an egg feature and do not modify the read-only donor snapshot.
 
 The Java mob model/renderer/animation chain is not orphaned: it is the actual registered Antarctopelta client model. The spawn egg model is generated from the generic spawn-egg template.
+
+### Cryptoclidus Forge 1.20.1 port source pass (2026-11-22)
+
+Ported the UP2 2.0.0 Cryptoclidus entity and species-local behavior, 128x128 model, animation definitions, renderer and emissive glow layer. Added entity type and attribute registration, spawn egg, Cryptic Fossil, embryo, sound events, prey and recipe-mapping tags, Mesozoic mob/fossil/egg memberships, acquisition/revival advancements, transmogrification recipe and Paleopedia page. Copied nine custom OGG files and six PNG resources from the pinned donor. No biome spawn rule was added because the donor has none.
+
+Source compatibility findings:
+- Forge target UP2Model's animateSmooth(..., float) final argument is animation speed; donor's call supplied partial ticks. CryptoclidusModel now uses animateSmoothWithPartialTicks for the bite blend to preserve render-time interpolation semantics.
+- Donor's UP2MobUtils.travelInWater was adapted as a private species method because the target does not contain that helper. The target amphibious base already provides depth/surface pathfinding helpers, so shared navigation code was not modified.
+- Corrected the donor's dangling Paleopedia advancement reference from obtain_cryptoclidus_egg to the real obtain_cryptoclidus_embryo advancement.
+
+The initial source pass is not build-verified yet. The exact current HEAD must pass Java 17 / Forge 1.20.1 DataGen, strict resource validation, UV regression/model audit, AP compatibility build, JAR inspection and checksum generation. Client rendering, land/water/day-night transitions, target filters, attack timing, breeding, embryo revival, sounds and glow must still be tested in game.

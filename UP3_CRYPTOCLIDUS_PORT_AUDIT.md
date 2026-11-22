@@ -28,7 +28,7 @@ Do not replace species behavior with another plesiosaur's implementation. In par
 - Additional emissive layer: layers/CryptoclidusGlowLayer.java.
 - Textures: textures/entity/mob/cryptoclidus/cryptoclidus.png and cryptoclidus_glow.png.
 - Paleopedia icon/render/unknown-render textures.
-- Sounds: attack1, death1, hurt1, hurt2, idle1 through idle5. Audit all registrations and playback references, not only file presence.
+- Sounds: nine custom OGGs (attack1, death1, hurt1, hurt2, idle1 through idle5). The step event reuses the four vanilla frog step sounds at pitch 0.8; there is no dedicated Cryptoclidus step OGG.
 
 ### Acquisition and data resources
 
@@ -45,15 +45,26 @@ Do not replace species behavior with another plesiosaur's implementation. In par
 
 ## Port checklist
 
-- [ ] Read the complete Cryptoclidus donor Java class, model, animation definitions, renderer and glow layer.
-- [ ] Compare every referenced base class/helper and adapt only to Forge 1.20.1 equivalents.
-- [ ] Audit entity, spawn, item, model-layer, sound and client renderer registrations.
-- [ ] Port all entity behavior and preserve day/night/land/water logic, target filters, attack timing and breeding/variant inheritance.
-- [ ] Port spawn egg, Cryptic Fossil, embryo, recipe, recipe mapping and all tag/advancement/Paleopedia links.
-- [ ] Port all sounds, textures, model and animation data; run the model UV/atlas audit and inspect glow-layer behavior.
+- [x] Read the complete Cryptoclidus donor Java class, model, animation definitions, renderer and glow layer.
+- [x] Compare target base classes/helpers and keep compatibility changes species-local.
+- [x] Add entity, spawn egg, items, model-layer, sound and client renderer registrations, including entity attributes.
+- [x] Port donor entity behavior, day/night/land/water logic, target filters, attack timing and breeding/variant inheritance at source level.
+- [x] Add spawn egg, Cryptic Fossil, embryo, transmogrification recipe, recipe mapping, tags, advancements and corrected Paleopedia link.
+- [x] Copy donor sounds, textures, model and animation data and connect glow layer; UV/atlas audit and runtime inspection remain pending.
 - [ ] Run DataGen, strict resource validation, UV regression/model audit, Java compile and distributable JAR inspection.
 - [ ] Verify dedicated-server startup and Forge client launch.
 - [ ] In game, test land/water transitions by day and night, preferred depth, player and aquatic prey targeting, bite timing/damage, food temptation, breeding, embryo acquisition/revival, sounds and glow rendering.
 - [ ] Record source deviations and runtime findings before marking Cryptoclidus complete.
 
 Build success is not in-game acceptance. Do not alter the donor snapshot.
+
+## Ported source and resource status
+
+The donor-backed Java entity, model, animation definitions, renderer/glow layer, Paleopedia entry, registrations and DataGen entries are now on target main. The target includes the nine donor OGG files and six PNG resources. Entity attributes are registered through Forge's MOD-bus EntityAttributeCreationEvent; the donor has no biome/spawn placement rule for Cryptoclidus, so none was added.
+
+Target-only compatibility adjustments:
+- Donor model's bite call `animateSmooth(..., partialTicks)` was changed to target `animateSmoothWithPartialTicks(...)`. In the target UP2Model, the ordinary four-argument animateSmooth overload uses the fourth float as animation speed, not render partial ticks.
+- The donor UP2MobUtils water-travel helper was ported privately into Cryptoclidus because the target has no matching utility method. Depth/surface pathfinding methods are already present on the target PrehistoricAquaticMob base.
+- Paleopedia's dangling advancement ID `obtain_cryptoclidus_egg` was corrected to `obtain_cryptoclidus_embryo`, matching the registered obtain advancement.
+
+Remaining gates: exact-HEAD DataGen/build, generated resource validation, UV/atlas audit, distributable JAR inspection, dedicated-server and client launch, and in-game behavior/visual checks. Do not mark the species complete before all required gates are resolved.

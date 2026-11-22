@@ -38,3 +38,9 @@ Latest build request (2026-11-22, compile correction for Lorrainosaurus land pur
 - Publish a fresh private downloadable test Release only after all build steps pass.
 - Use only GitHub-hosted `windows-2022` with Bash steps; no Ubuntu, Linux, WSL2 or self-hosted runner.
 - Build success is not in-world acceptance. Keep Lorrainosaurus land pursuit and combat runtime tests pending.
+
+Latest build request (2026-11-22, Cryptoclidus initial Forge 1.20.1 port):
+- Compile and package the Cryptoclidus donor-backed entity, AI, amphibious movement, model/animations, glow renderer, attribute/entity registrations, items, tags, recipe, advancements, Paleopedia and donor sound/texture assets.
+- Run Java 17 Forge 1.20.1 DataGen, generated-resource validation, strict resource validation, UV regression tests and full model/texture audit, AP compatibility build, distributable JAR inspection and checksums.
+- Use only GitHub-hosted `windows-2022` with Bash steps. No Ubuntu, Linux, WSL2 or self-hosted runner.
+- Build success verifies compilation and packaging only. Cryptoclidus land/water/day-night behavior, hunting, attacks, breeding, embryo revival, sounds and glow require in-game validation.

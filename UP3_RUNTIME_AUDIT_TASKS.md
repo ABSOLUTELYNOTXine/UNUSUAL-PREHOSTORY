@@ -412,3 +412,18 @@ These are intentional species-level changes beyond strict donor parity. Build su
 - [ ] Complete the Lorrainosaurus land-pursuit client tests already listed above.
 
 **Build failure detail:** run `45012573652` reached `:compileJava`; the sole compiler error was `LorrainosaurusLandMoveControl.java:30`, where `Mth.wrapDegrees(...)` returned a `double` that was assigned to `float` without an explicit cast. This was a compile-time type mismatch, not a DataGen/resource/UV failure. The corrected line now uses `(float) Mth.wrapDegrees(...)`. No movement values, thresholds, path timing or AI behavior were changed by this compile-only correction.
+
+### Cryptoclidus source/asset runtime checklist (2026-11-22)
+
+- [ ] After exact-HEAD build, install the fresh Cryptoclidus test JAR and verify the mod reaches the title screen without missing registry/attribute/model/resource errors.
+- [ ] Spawn Cryptoclidus with the registered spawn egg; verify 20 health, movement, hitbox and correct baby/adult rendering.
+- [ ] In daylight, confirm player target acquisition and pursuit; confirm squid, glow squid, cod and tropical fish are valid targets.
+- [ ] At night, confirm player aggression is disabled and the land-gathering behavior is active.
+- [ ] Verify daytime water preference/depth and nighttime surface preference, including transition in and out of water.
+- [ ] Verify it is tempted by piscivore-tag food and can breed; confirm offspring inherit variants as intended.
+- [ ] Verify the attack sound plays at wind-up, the strike occurs on the donor tick, and damage/range behave as intended.
+- [ ] Verify Cryptic Fossil transmogrifies into one embryo with donor XP/time, embryo appears in egg tags, and transmogrifier revival creates Cryptoclidus.
+- [ ] Verify all idle/hurt/death/attack sounds and frog-derived step sound; no missing sound events.
+- [ ] Inspect the emissive glow layer at normal light and darkness; verify model, texture alignment and UVs against donor.
+- [ ] Verify Paleopedia icon/render/unknown render, acquisition advancement and recipe mapping unlock links.
+- [ ] Record runtime findings before marking Cryptoclidus complete. The build alone is not runtime acceptance.
