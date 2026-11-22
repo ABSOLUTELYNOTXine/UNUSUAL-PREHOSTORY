@@ -420,6 +420,99 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
     return reports
 
 
+def validate_arthropleura_content(project_root: Path, donor_root: Path) -> dict:
+    target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
+    donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
+
+    target_items = read_text(target_prefix / "registry/UP2Items.java")
+    donor_items = read_text(donor_prefix / "registry/UP2Items.java")
+    for source, label in ((target_items, "target"), (donor_items, "pinned donor")):
+        required = (
+            'ARTHROPLEURA_SPAWN_EGG = registerSpawnEggItem("arthropleura"',
+            'FORCIPULE_FOSSIL = registerFossilItem("forcipule")',
+            'BROWN_MUSHROOM_ON_A_STICK',
+        )
+        if any(token not in source for token in required):
+            raise AssertionError(f"Arthropleura {label} item registrations are incomplete.")
+    if 'registerItemNoLang("brown_mushroom_on_a_stick"' not in target_items or 'registerItemNoLang("brown_mushroom_on_a_stick"' not in donor_items:
+        raise AssertionError("Arthropleura Brown Mushroom on a Stick must preserve the donor no-lang registration.")
+
+    target_item_tags = read_text(target_prefix / "registry/tags/UP2ItemTags.java")
+    target_item_provider = read_text(target_prefix / "datagen/UP2ItemTagProvider.java")
+    donor_item_tags = read_text(donor_prefix / "tags/UP2ItemTags.java")
+    donor_item_provider = read_text(donor_prefix / "datagen/server/UP2ItemTagProvider.java")
+    for source, label in ((target_item_tags, "target"), (donor_item_tags, "pinned donor")):
+        for token in ("DIET_DETRITIVORE", "TEMPTS_ARTHROPLEURA", "ARTHROPLEURA_RECIPE_MAPPINGS"):
+            if token not in source:
+                raise AssertionError(f"Arthropleura {label} item tag {token} is missing.")
+    for source, label in ((target_item_provider, "target"), (donor_item_provider, "pinned donor")):
+        required = (
+            "DIET_DETRITIVORE",
+            "TEMPTS_ARTHROPLEURA",
+            "ARTHROPLEURA_RECIPE_MAPPINGS",
+            "PALEOZOIC_FOSSILS",
+            "FORCIPULE_FOSSIL.get()",
+            "BROWN_MUSHROOM_ON_A_STICK.get()",
+            "ARTHROPLEURA_SPAWN_EGG.get()",
+            "ItemTags.DIRT",
+            "Tags.Items.MUSHROOMS",
+        )
+        if any(token not in source for token in required):
+            raise AssertionError(f"Arthropleura {label} item tag data is incomplete.")
+
+    target_entity_tags = read_text(target_prefix / "registry/tags/UP2EntityTags.java")
+    target_entity_provider = read_text(target_prefix / "datagen/UP2EntityTagProvider.java")
+    donor_entity_tags = read_text(donor_prefix / "tags/UP2EntityTags.java")
+    donor_entity_provider = read_text(donor_prefix / "datagen/server/UP2EntityTagProvider.java")
+    for source, label in ((target_entity_tags, "target"), (donor_entity_tags, "pinned donor")):
+        for token in ("ARTHROPLEURA_CANT_CARRY", "ARTHROPLEURA_CAN_CARRY"):
+            if token not in source:
+                raise AssertionError(f"Arthropleura {label} entity tag {token} is missing.")
+    for source, label in ((target_entity_provider, "target"), (donor_entity_provider, "pinned donor")):
+        if "ARTHROPLEURA_CANT_CARRY" not in source or "ARTHROPLEURA.get()" not in source or "ARTHROPLEURA_PART.get()" not in source:
+            raise AssertionError(f"Arthropleura {label} carry-exclusion data is incomplete.")
+        if "PALEOZOIC_MOBS" not in source or "ARTHROPLEURA.get()" not in source:
+            raise AssertionError(f"Arthropleura {label} Paleozoic mob tag is missing.")
+
+    target_items_model = read_text(target_prefix / "datagen/UP2ItemModelProvider.java")
+    if "handheldRodItem(BROWN_MUSHROOM_ON_A_STICK)" not in target_items_model or "item(FORCIPULE_FOSSIL)" not in target_items_model:
+        raise AssertionError("Arthropleura item model generation is incomplete.")
+
+    target_tab = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/UnusualPrehistory2Tab.java")
+    for token in ("ARTHROPLEURA_SPAWN_EGG.get()", "FORCIPULE_FOSSIL.get()", "BROWN_MUSHROOM_ON_A_STICK.get()"):
+        if token not in target_tab:
+            raise AssertionError(f"Arthropleura creative-tab entry {token} is missing.")
+
+    target_sound_events = read_text(target_prefix / "registry/UP2SoundEvents.java")
+    target_sound_defs = read_text(target_prefix / "datagen/UP2SoundDefinitionsProvider.java")
+    for token in ("ARTHROPLEURA_HURT", "ARTHROPLEURA_DEATH", "ARTHROPLEURA_IDLE", "ARTHROPLEURA_STEP"):
+        if token not in target_sound_events or token not in target_sound_defs:
+            raise AssertionError(f"Arthropleura sound event {token} is missing.")
+    for sound_name in ("death1", "hurt1", "hurt2", "hurt3", "idle1", "idle2", "idle3", "idle4"):
+        if f"entity/mob/arthropleura/{sound_name}" not in target_sound_defs:
+            raise AssertionError(f"Arthropleura sound definition {sound_name} is missing.")
+
+    entry_path = project_root / "src/main/resources/assets/unusual_prehistory/patchouli_books/paleopedia/en_us/entries/mobs/arthropleura.json"
+    entry = json.loads(read_text(entry_path))
+    if not any(page.get("type") == "unusual_prehistory:nonrevivable_mob_entry_1" for page in entry.get("pages", [])):
+        raise AssertionError("Arthropleura Paleopedia entry must retain the donor's non-revivable presentation.")
+    if "unusual_prehistory:forcipule_fossil" not in read_text(entry_path) or "unusual_prehistory:brown_mushroom_on_a_stick" not in read_text(entry_path):
+        raise AssertionError("Arthropleura Paleopedia fossil/control features are missing.")
+
+    return {
+        "spawn_egg": True,
+        "forcipule_fossil": True,
+        "brown_mushroom_on_a_stick": True,
+        "diet_and_tempt_tags": True,
+        "carry_tags": True,
+        "paleozoic_entity_tag": True,
+        "item_models_and_creative_tab": True,
+        "sound_sets": 8,
+        "paleopedia": True,
+        "donor_egg_boundary": "spawn egg only; no dedicated throwable egg, embryo, egg block or revival recipe registered",
+    }
+
+
 def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict) -> dict:
     label = f"{entry['id']}/multipart"
     target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
@@ -436,6 +529,7 @@ def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict
     }, *entry["part_models"]]
 
     source_parity_reports = validate_arthropleura_source_parity(project_root, donor_root)
+    content_report = validate_arthropleura_content(project_root, donor_root)
 
     model_reports = []
     for model in models:
@@ -522,6 +616,7 @@ def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict
         "id": entry["id"],
         "multipart": True,
         "source_parity": source_parity_reports,
+        "content": content_report,
         "models": model_reports,
         "root_renderer": entry["root_renderer"],
         "part_renderer": entry["part_renderer"],

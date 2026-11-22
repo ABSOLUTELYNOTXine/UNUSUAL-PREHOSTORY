@@ -95,6 +95,11 @@ public class Arthropleura {
         self.assertNotIn("usesDonorFoodInteractionRules", normalized)
         self.assertNotIn("getEyeHeight", normalized)
 
+    def test_arthropleura_donor_normalization_checks_source_files_only(self):
+        source = "package com.barlinc.unusual_prehistory.entity.mob.paleozoic;\n"
+        normalized = pairs.normalize_arthropleura_target_source(source, "entity/mob/paleozoic/ArthropleuraPart.java")
+        self.assertEqual(normalized, "package com.barl_inc.unusual_prehistory.entity.mob.paleozoic;\n")
+
     def test_arthropleura_multipart_models_map_to_the_shared_renderers(self):
         self.assertEqual(pairs.verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraHeadModel.java"], "paleozoic/ArthropleuraRenderer.java")
         self.assertEqual(pairs.verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraBodyModel.java"], "paleozoic/ArthropleuraPartRenderer.java")
