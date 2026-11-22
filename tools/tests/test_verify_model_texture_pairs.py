@@ -72,8 +72,11 @@ public class Arthropleura {
     }
 
     @Override
-    protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
         return 0.375F;
+    }
+
+    protected void travelRidden(Player player, Vec3 travelVector) {
     }
 
     @Override
@@ -163,7 +166,6 @@ package com.barlinc.unusual_prehistory.entity.mob.paleozoic;
 public class ArthropleuraPart {
     @Override
     protected void defineSynchedData() {
-        super.defineSynchedData();
         this.entityData.define(HEAD_ENTITY_UUID, Optional.empty());
         this.entityData.define(HEAD_ENTITY_ID, -1);
         this.entityData.define(FRONT_ENTITY_UUID, Optional.empty());
@@ -203,7 +205,7 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
         entity_normalized = pairs.normalize_arthropleura_target_source(entity_target, "entity/mob/paleozoic/Arthropleura.java")
         self.assertIn("implements ItemSteerable, VariantHolder<Arthropleura.ArthropleuraVariant>", entity_normalized)
         self.assertIn("protected float getEyeHeight(Pose pose, EntityDimensions dimensions)", entity_normalized)
-        self.assertIn("@Override\\n    protected void travelRidden", entity_normalized)
+        self.assertIn("@Override" + chr(10) + "    protected void travelRidden", entity_normalized)
         self.assertIn("passenger.getRandom().nextDouble()", entity_normalized)
         self.assertIn("ArthropleuraVariant getVariant()", entity_normalized)
         self.assertIn("void setVariant(ArthropleuraVariant variant)", entity_normalized)
@@ -214,10 +216,12 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
 public class ArthropleuraBodyModel {
     private float rotationX;
     private float rotationY;
+
     public void setBodyRotation(float rotationX, float rotationY) {
         this.rotationX = rotationX;
         this.rotationY = rotationY;
     }
+
     public void setupAnim() {
         rotation_control.yRot += this.rotationY * ((float) Math.PI / 180F);
         rotation_control.xRot += this.rotationX * ((float) Math.PI / 180F);
@@ -230,12 +234,12 @@ public class ArthropleuraBodyModel {
         self.assertNotIn("rotationX;", model_normalized)
 
         renderer_target = """
-if (this.model == this.tailModel) {
-    this.tailModel.setBodyRotation(bodyRotationX, bodyRotationY);
-} else {
-    this.bodyModel.setBodyRotation(bodyRotationX, bodyRotationY);
-}
-this.model.renderToBuffer(poseStack, vertexconsumer, packedLight, i, 1.0F, 1.0F, 1.0F, 1.0F);
+        if (this.model == this.tailModel) {
+            this.tailModel.setBodyRotation(bodyRotationX, bodyRotationY);
+        } else {
+            this.bodyModel.setBodyRotation(bodyRotationX, bodyRotationY);
+        }
+        this.model.renderToBuffer(poseStack, vertexconsumer, packedLight, i, 1.0F, 1.0F, 1.0F, 1.0F);
 """
         renderer_normalized = pairs.normalize_arthropleura_target_source(renderer_target, "client/renderer/entity/mob/paleozoic/ArthropleuraPartRenderer.java")
         self.assertIn("this.model.setBodyRotation(bodyRotationX, bodyRotationY)", renderer_normalized)
