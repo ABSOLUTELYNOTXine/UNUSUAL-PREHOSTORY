@@ -93,6 +93,21 @@ jobs:
         shell: bash
         run: python3 tools/validate_resources.py --strict src/main/resources
 
+      - name: Audit exact ModelPart UV rectangles and atlas references
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv-uv
+          source .venv-uv/bin/activate
+          python -m pip install --disable-pip-version-check Pillow
+          python -m unittest discover -s tools/tests -p 'test_verify_model_uvs.py' -v
+          python tools/verify_model_uvs.py \
+            --models src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob \
+            --renderers src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob \
+            --assets src/main/resources/assets/unusual_prehistory \
+            --csv build/up3-verification/UV_AUDIT.csv \
+            --json build/up3-verification/UV_AUDIT.json
+
       - name: Build Forge mod
         shell: bash
         run: ./gradlew --no-daemon --console=plain --info --stacktrace -Dorg.gradle.internal.http.connectionTimeout=30000 -Dorg.gradle.internal.http.socketTimeout=120000 build -PverifyApCompatibility=true
@@ -131,6 +146,9 @@ jobs:
           path: |
             build/libs/*.jar
             build/libs/DISTRIBUTABLE_SHA256SUMS.txt
+            build/up3-verification/UV_AUDIT.csv
+            build/up3-verification/UV_AUDIT.json
+            UP3_UV_MAPPING_RULES.md
           if-no-files-found: error
           retention-days: 14
         continue-on-error: true
@@ -145,7 +163,7 @@ jobs:
           set -euo pipefail
           tag="up3-test-${GITHUB_RUN_ID}-attempt-${GITHUB_RUN_ATTEMPT}"
           mapfile -t jars <<< "$JAR_PATHS"
-          files=("${jars[@]}" "build/libs/DISTRIBUTABLE_SHA256SUMS.txt")
+          files=("${jars[@]}" "build/libs/DISTRIBUTABLE_SHA256SUMS.txt" "build/up3-verification/UV_AUDIT.csv" "build/up3-verification/UV_AUDIT.json" "UP3_UV_MAPPING_RULES.md")
           max_bytes=$((2 * 1024 * 1024 * 1024))
           for file in "${files[@]}"; do
             if [[ ! -f "$file" ]]; then
