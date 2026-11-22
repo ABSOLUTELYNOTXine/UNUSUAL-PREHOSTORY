@@ -34,7 +34,7 @@ public class SmoothAnimationState extends AnimationState {
         this.factor = Mth.clamp(this.factor, 0.0F, 1.0F);
         if (condition) {
             this.startIfStopped(tickCount);
-        } else {
+        } else if (this.factor < 0.001F) {
             this.stop();
         }
     }
