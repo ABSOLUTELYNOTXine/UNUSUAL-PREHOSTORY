@@ -31,11 +31,11 @@ The 23 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 ## Current exact build state
 
-<badge>Source baseline</badge>
+**Source baseline inspected:**
 
 The source tree inspected before documentation cleanup was main commit a67862b95a836c582b90e527d05491e246b7eaff. Documentation-only commits follow it; they do not change code, assets, resources, build scripts or workflows.
 
-<badge color="danger">Latest downloadable test build failed</badge>
+**Latest downloadable test build: FAILED**
 
 - Workflow: UP3 Forge downloadable test build
 - Run: 45015849915
