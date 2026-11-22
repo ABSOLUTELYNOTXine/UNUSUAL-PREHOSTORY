@@ -1,0 +1,55 @@
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import verify_model_texture_pairs as pairs
+
+
+class ModelTexturePairTests(unittest.TestCase):
+    def test_body_layer_whitespace_normalization(self):
+        a = "public static LayerDefinition createBodyLayer(){return LayerDefinition.create(mesh,128,128);}"
+        b = "public static LayerDefinition createBodyLayer() { return LayerDefinition.create(mesh, 128, 128); }"
+        self.assertEqual(pairs.create_body_layer(a), pairs.create_body_layer(b))
+
+    def test_body_layer_changed_uv_is_detected(self):
+        a = "public static LayerDefinition createBodyLayer(){CubeListBuilder.create().texOffs(0,0).addBox(0,0,0,1,1,1);return LayerDefinition.create(mesh,16,16);}"
+        b = "public static LayerDefinition createBodyLayer(){CubeListBuilder.create().texOffs(1,0).addBox(0,0,0,1,1,1);return LayerDefinition.create(mesh,16,16);}"
+        self.assertNotEqual(pairs.create_body_layer(a), pairs.create_body_layer(b))
+
+    def test_static_resource_literal_is_extracted(self):
+        source = 'UnusualPrehistory2.modPrefix("textures/entity/mob/example.png")'
+        self.assertEqual(pairs.resource_refs(source), ["textures/entity/mob/example.png"])
+
+    def test_future_model_without_manifest_entry_is_discovered(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic"
+            folder.mkdir(parents=True)
+            (folder / "FutureMobModel.java").write_text("class FutureMobModel {}", encoding="utf-8")
+            self.assertEqual(len(pairs.discovered_models(root, ["mesozoic"])), 1)
+
+    def test_out_of_bounds_uv_fails_gate(self):
+        source = """
+        public static LayerDefinition createBodyLayer() {
+            CubeListBuilder.create().texOffs(120, 120).addBox(0, 0, 0, 8, 8, 8);
+            return LayerDefinition.create(mesh, 128, 128);
+        }
+        """
+        with self.assertRaises(AssertionError):
+            pairs.validate_uv_bounds(source, (128, 128), "test")
+
+    def test_variant_renderer_cannot_silently_fall_back_to_wrong_static_texture(self):
+        good = "return entity.getVariantTexture();"
+        bad = "return TEXTURE;"
+        import re
+        pattern = r"return\s+entity\.getVariantTexture\s*\(\s*\)\s*;"
+        self.assertRegex(good, pattern)
+        self.assertNotRegex(bad, pattern)
+
+
+if __name__ == "__main__":
+    unittest.main()

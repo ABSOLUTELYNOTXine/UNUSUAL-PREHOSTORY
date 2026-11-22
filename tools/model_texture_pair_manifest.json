@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "description": "Pinned one-to-one model, renderer, model-layer and texture resource map. Every newly ported model in a tracked category must add an entry.",
+  "tracked_model_categories": [
+    "ambient",
+    "cenozoic",
+    "mesozoic",
+    "paleozoic"
+  ],
+  "donor_revision": {
+    "repository": "ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY",
+    "branch": "original-mods",
+    "commit": "aaa81c13796a0754745de3c67489fac787cb0e47",
+    "subtree_path": "Unusual-Prehistory-2-old-main",
+    "subtree_sha": "534107f09cf3b3ade3b0a29057ef3a5b63389e69"
+  },
+  "independent_reference": {
+    "repository": "YoussefMEGA/Unusual-Prehistory-2",
+    "commit": "bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a",
+    "mod_version": "2.0.0",
+    "minecraft_version": "1.21.1"
+  },
+  "species": [
+    {
+      "id": "ampyx",
+      "class": "Ampyx",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/ambient/AmpyxModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/ambient/AmpyxRenderer.java",
+      "layer_constant": "AMPYX",
+      "layer_name": "ampyx",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/ambient/ampyx.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/ambient/ampyx.png",
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/ambient/ampyx.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/ambient/ampyx.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/ambient/AmpyxRenderer.java"
+        }
+      ]
+    },
+    {
+      "id": "antarctopelta",
+      "class": "Antarctopelta",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/AntarctopeltaModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/AntarctopeltaRenderer.java",
+      "layer_constant": "ANTARCTOPELTA",
+      "layer_name": "antarctopelta",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/antarctopelta/antarctopelta.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/antarctopelta.png",
+      "renderer_path_override": {
+        "donor_resource": "textures/entity/mob/antarctopelta.png",
+        "reason": "Pinned donor renderer names a flat PNG absent from its resources; the exact donor atlas exists nested. Target renderer explicitly resolves that existing donor atlas."
+      },
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/antarctopelta/antarctopelta.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/antarctopelta/antarctopelta.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/AntarctopeltaRenderer.java"
+        }
+      ]
+    },
+    {
+      "id": "aquilolamna",
+      "class": "Aquilolamna",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/AquilolamnaModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/AquilolamnaRenderer.java",
+      "layer_constant": "AQUILOLAMNA",
+      "layer_name": "aquilolamna",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/aquilolamna/aquilolamna.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/aquilolamna.png",
+      "renderer_path_override": {
+        "donor_resource": "textures/entity/mob/aquilolamna.png",
+        "reason": "Pinned donor renderer names a flat PNG absent from its resources; the exact donor atlas exists nested. Target renderer explicitly resolves that existing donor atlas."
+      },
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/aquilolamna/aquilolamna.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/aquilolamna/aquilolamna.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/AquilolamnaRenderer.java"
+        }
+      ]
+    },
+    {
+      "id": "cryptoclidus",
+      "class": "Cryptoclidus",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/CryptoclidusModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/CryptoclidusRenderer.java",
+      "layer_constant": "CRYPTOCLIDUS",
+      "layer_name": "cryptoclidus",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/cryptoclidus/cryptoclidus.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/cryptoclidus/cryptoclidus.png",
+      "independent_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/update_6/CryptoclidusModel.java",
+      "independent_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/update_6/CryptoclidusRenderer.java",
+      "independent_renderer_mode": "static",
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/cryptoclidus/cryptoclidus.png",
+          "source": "independent",
+          "source_path": "textures/entity/mob/cryptoclidus/cryptoclidus.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/CryptoclidusRenderer.java"
+        },
+        {
+          "target_path": "textures/entity/mob/cryptoclidus/cryptoclidus_glow.png",
+          "source": "independent",
+          "source_path": "textures/entity/mob/cryptoclidus/cryptoclidus_glow.png",
+          "role": "glow",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/layers/CryptoclidusGlowLayer.java"
+        }
+      ]
+    },
+    {
+      "id": "hesperornis",
+      "class": "Hesperornis",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/HesperornisModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/HesperornisRenderer.java",
+      "layer_constant": "HESPERORNIS",
+      "layer_name": "hesperornis",
+      "target_renderer_mode": "variant",
+      "donor_renderer_mode": "variant",
+      "fallback": {
+        "owner": "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Hesperornis.java",
+        "source_owner": "src/main/java/com/barl_inc/unusual_prehistory/entity/mob/mesozoic/Hesperornis.java",
+        "literal": "textures/entity/mob/hesperornis/hesperornis_orange.png"
+      },
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/hesperornis/hesperornis_orange.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/hesperornis/hesperornis_orange.png",
+          "role": "fallback",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Hesperornis.java"
+        }
+      ]
+    },
+    {
+      "id": "hynerpeton",
+      "class": "Hynerpeton",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/paleozoic/HynerpetonModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/HynerpetonRenderer.java",
+      "layer_constant": "HYNERPETON",
+      "layer_name": "hynerpeton",
+      "target_renderer_mode": "variant",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/hynerpeton.png",
+      "renderer_path_override": {
+        "donor_resource": "textures/entity/mob/hynerpeton.png",
+        "reason": "The pinned donor renderer hard-codes a flat PNG absent from its resources. Forge uses the shared variant renderer; PrehistoricMob fallback resolves the nested path containing the exact donor atlas."
+      },
+      "fallback": {
+        "owner": "src/main/java/com/barlinc/unusual_prehistory/entity/mob/base/PrehistoricMob.java",
+        "entity_path": "hynerpeton",
+        "resolved": "textures/entity/mob/hynerpeton/hynerpeton.png"
+      },
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/hynerpeton/hynerpeton.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/hynerpeton/hynerpeton.png",
+          "role": "fallback"
+        }
+      ]
+    },
+    {
+      "id": "lorrainosaurus",
+      "class": "Lorrainosaurus",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/LorrainosaurusModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/LorrainosaurusRenderer.java",
+      "layer_constant": "LORRAINOSAURUS",
+      "layer_name": "lorrainosaurus",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/lorrainosaurus.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/lorrainosaurus.png",
+      "independent_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/update_6/LorrainosaurusModel.java",
+      "independent_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/update_6/LorrainosaurusRenderer.java",
+      "independent_renderer_mode": "static",
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/lorrainosaurus.png",
+          "source": "independent",
+          "source_path": "textures/entity/mob/lorrainosaurus.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/LorrainosaurusRenderer.java"
+        }
+      ]
+    },
+    {
+      "id": "nihohae",
+      "class": "Nihohae",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/cenozoic/NihohaeModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/cenozoic/NihohaeRenderer.java",
+      "layer_constant": "NIHOHAE",
+      "layer_name": "nihohae",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/nihohae/nihohae.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/nihohae/nihohae.png",
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/nihohae/nihohae.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/nihohae/nihohae.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/cenozoic/NihohaeRenderer.java"
+        }
+      ]
+    },
+    {
+      "id": "saltopus",
+      "class": "Saltopus",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/SaltopusModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/SaltopusRenderer.java",
+      "layer_constant": "SALTOPUS",
+      "layer_name": "saltopus",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/saltopus/saltopus.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/saltopus.png",
+      "renderer_path_override": {
+        "donor_resource": "textures/entity/mob/saltopus.png",
+        "reason": "The pinned donor renderer points to a flat PNG absent from its resources; the exact donor atlas exists nested. The Forge renderer explicitly uses that existing donor atlas."
+      },
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/saltopus/saltopus.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/saltopus/saltopus.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/SaltopusRenderer.java"
+        }
+      ]
+    },
+    {
+      "id": "setapedites",
+      "class": "Setapedites",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/ambient/SetapeditesModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/ambient/SetapeditesRenderer.java",
+      "layer_constant": "SETAPEDITES",
+      "layer_name": "setapedites",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/ambient/setapedites/pink.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/ambient/setapedites/pink.png",
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/ambient/setapedites/pink.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/ambient/setapedites/pink.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/ambient/SetapeditesRenderer.java"
+        }
+      ]
+    }
+  ]
+}

@@ -55,5 +55,18 @@
     "donor_snapshot_is_read_only": true,
     "new_up2_mobs_must_be_sourced_from": "original-mods/Unusual-Prehistory-2-old-main/",
     "external_1_20_1_branch_is_target_template_not_2_0_0_mob_source": true
+  },
+  "supplemental_visual_asset_reference": {
+    "repository": "YoussefMEGA/Unusual-Prehistory-2",
+    "commit": "bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a",
+    "minecraft": "1.21.1",
+    "version": "2.0.0",
+    "role": "pinned_visual_asset_reference_only_for_exact_model_and_renderer_pairs",
+    "scope": [
+      "Cryptoclidus body texture",
+      "Cryptoclidus glow texture",
+      "Lorrainosaurus body texture"
+    ],
+    "policy": "Use only when the complete createBodyLayer() and renderer resource path are verified to match. This reference does not replace the original-mods donor for entity behavior, AI, data or gameplay content."
   }
 }

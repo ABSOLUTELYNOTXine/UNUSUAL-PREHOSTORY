@@ -105,3 +105,30 @@ For the Lorrainosaurus main body box, `texOffs(0, 0).addBox(..., 27, 34, 38)`, t
 | EAST | `(65, 38, 38, 34)` |
 
 This example is covered by `tools/tests/test_verify_model_uvs.py`.
+
+
+## Strict source-pair gate for every transferred species
+
+The broad `tools/verify_model_uvs.py` sweep remains a diagnostic report, not the acceptance gate for a newly transferred species. Existing legacy renderers can expose multiple adult, baby, emissive or alternate atlases; blindly validating every related PNG against one model layer creates false cross-pair size and bounds findings. Do not make that legacy sweep globally fatal without first modeling those relationships.
+
+The required gate is `tools/verify_model_texture_pairs.py`, driven by `tools/model_texture_pair_manifest.json`. The manifest is an explicit inventory of every model under the tracked UP3 species categories (`ambient`, `cenozoic`, `mesozoic`, `paleozoic`). A new Java model in one of these folders without a manifest entry fails the downloadable build.
+
+For each entry the gate requires:
+
+1. Target and pinned donor `createBodyLayer()` to match after whitespace normalization, including cuboid declarations, `.texOffs`, `.mirror()`, hierarchy and atlas dimensions.
+2. The target and donor `ModelLayerLocation` identifiers and `ClientModEvents` registration to point to the named model's `createBodyLayer()`.
+3. Renderer generic types and `context.bakeLayer(...)` to match the named entity/model layer. Static renderers must resolve the exact manifest path; variant renderers must call `entity.getVariantTexture()` and have a mapped fallback atlas.
+4. Every runtime PNG to be byte-identical to its explicitly pinned source, a valid PNG, and the exact dimensions declared by `LayerDefinition.create(...)`.
+5. Every non-degenerate face rectangle produced by the vanilla 1.20.1 UV formula to stay inside the paired atlas. Alpha coverage is reported only as a diagnostic signal and is never treated as proof that an image island is semantically correct.
+6. Any renderer-path exception from the pinned source must be explicitly documented in the manifest. The gate verifies that the old referenced file is absent, the replacement file exists and matches the pinned source, and the target renderer points to the replacement.
+
+The build workflow checks out the pinned read-only donor snapshot and the separately pinned UP2 2.0.0 visual reference on GitHub-hosted `windows-2022`. It runs this strict gate before DataGen and packaging. The general UV CSV/JSON remains attached as supporting diagnostics, not a substitute for the exact source-pair gate.
+
+### Current audited exceptions and Cryptoclidus correction
+
+- The pinned donor renderer path is inconsistent with the actual nested PNG location for Antarctopelta, Aquilolamna and Saltopus. The target renderers use the nested path where the byte-identical donor atlas actually exists. These explicit exceptions are recorded and enforced in the manifest; a future change to the donor must trigger review rather than silently redirecting textures.
+- Hynerpeton uses the target's shared variant renderer and the generic `PrehistoricMob.fallbackVariantTexture()` path, which resolves to its nested PNG. The pinned donor renderer hard-codes an absent flat path, so that migration is recorded separately.
+- Cryptoclidus' old pinned-donor body and glow PNGs were not kept as the target atlas pair even though the Java model builder matched. Both textures are now taken from `YoussefMEGA/Unusual-Prehistory-2@bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a`, the independent UP2 2.0.0 reference. Its Cryptoclidus `createBodyLayer()` and renderer resource path match the target exactly, and its atlases are both 128x128. The model/UV declarations are unchanged; no hand-painted UV or synthetic pixel repair is used. The PNG blob IDs are `30f0c81a7c1d16bd2ed80adc379b4c0afda5bf7b` (body) and `8b98f6d6820b6f680e31586e0b3f5d375ee0dbcc` (glow).
+- Lorrainosaurus remains paired with its independent UP2 2.0.0 body atlas using the already user-confirmed flat renderer path.
+
+Passing the strict source-pair gate proves the exact model/renderer/resource relationship and source-byte parity. It still does not prove the rendered result in Minecraft; client model bake and in-world visual acceptance remain separate gates.

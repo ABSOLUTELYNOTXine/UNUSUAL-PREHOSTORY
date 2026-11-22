@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Strict source-pair gate for all transferred UP2 entity models and atlases."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+import verify_model_uvs
+
+
+def read_text(path: Path) -> str:
+    if not path.is_file():
+        raise AssertionError(f"Required file is missing: {path}")
+    return path.read_text(encoding="utf-8")
+
+
+def extract_method(source: str, signature: str) -> str:
+    match = re.search(signature, source, flags=re.MULTILINE)
+    if not match:
+        raise AssertionError(f"Method not found: {signature}")
+    opening = source.find("{", match.end())
+    if opening < 0:
+        raise AssertionError(f"Method has no body: {signature}")
+    depth = 0
+    quoted = escaped = False
+    for index in range(opening, len(source)):
+        char = source[index]
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+            continue
+        if char == '"':
+            quoted = True
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return re.sub(r"\s+", "", source[match.start():index + 1])
+    raise AssertionError(f"Unclosed method: {signature}")
+
+
+def create_body_layer(source: str) -> str:
+    return extract_method(source, r"public\s+static\s+LayerDefinition\s+createBodyLayer\s*\(\s*\)")
+
+
+def resource_refs(source: str) -> list[str]:
+    values = re.findall(r'\bmodPrefix\s*\(\s*"([^"]+)"', source)
+    values += re.findall(
+        r'new\s+ResourceLocation\s*\(\s*"unusual_prehistory"\s*,\s*"([^"]+)"',
+        source,
+    )
+    return list(dict.fromkeys(value for value in values if value.startswith("textures/")))
+
+
+def validate_renderer(source: str, entry: dict, label: str, mode_key: str) -> list[str]:
+    cls = re.escape(entry["class"])
+    if not re.search(rf"\bMobRenderer\s*<\s*{cls}\s*,\s*{cls}Model\s*>", source):
+        raise AssertionError(f"{label}: MobRenderer model type does not match {entry['class']}Model.")
+    constant = re.escape(entry["layer_constant"])
+    if not re.search(rf"context\.bakeLayer\s*\(\s*UP2ModelLayers\.{constant}\s*\)", source):
+        raise AssertionError(f"{label}: renderer does not bake UP2ModelLayers.{entry['layer_constant']}.")
+
+    refs = resource_refs(source)
+    mode = entry[mode_key]
+    if mode == "static":
+        expected = entry["target_resource"] if mode_key != "donor_renderer_mode" else entry["donor_renderer_resource"]
+        if refs != [expected]:
+            raise AssertionError(f"{label}: expected renderer path [{expected}], found {refs}.")
+    elif mode == "variant":
+        if not re.search(r"return\s+entity\.getVariantTexture\s*\(\s*\)\s*;", source):
+            raise AssertionError(f"{label}: variant renderer must return entity.getVariantTexture().")
+        if refs:
+            raise AssertionError(f"{label}: variant renderer unexpectedly contains static paths {refs}.")
+    else:
+        raise AssertionError(f"{label}: unknown renderer mode {mode!r}.")
+    return refs
+
+
+def validate_layer(layers: str, events: str, entry: dict, label: str) -> None:
+    constant = re.escape(entry["layer_constant"])
+    match = re.search(rf"\b{constant}\s*=\s*mainLayer\s*\(\s*\"([^\"]+)\"\s*\)", layers)
+    if not match or match.group(1) != entry["layer_name"]:
+        raise AssertionError(f"{label}: ModelLayerLocation ID mismatch.")
+    model_class = re.escape(entry["class"])
+    if not re.search(
+        rf"registerLayerDefinition\s*\(\s*UP2ModelLayers\.{constant}\s*,"
+        rf"\s*{model_class}Model::createBodyLayer\s*\)",
+        events,
+    ):
+        raise AssertionError(f"{label}: model-layer registration is missing or points to another model.")
+
+
+def validate_fallback(project_root: Path, entry: dict, label: str) -> None:
+    fallback = entry.get("fallback")
+    if not fallback:
+        return
+    source = read_text(project_root / fallback["owner"])
+    method = extract_method(source, r"public\s+ResourceLocation\s+fallbackVariantTexture\s*\(\s*\)")
+    if fallback.get("literal"):
+        if fallback["literal"] not in resource_refs(method):
+            raise AssertionError(f"{label}: fallback texture path does not match {fallback['literal']}.")
+        return
+    expected = fallback.get("resolved")
+    if not expected or "textures/entity/mob/" not in method or '".png"' not in method:
+        raise AssertionError(f"{label}: computed fallback path is not recognized.")
+    if method.count("getPath()") < 2:
+        raise AssertionError(f"{label}: fallback no longer derives a per-entity folder and filename.")
+    entities = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2Entities.java")
+    if not re.search(rf'registerLivingEntity\s*\(\s*"{re.escape(fallback["entity_path"])}"\s*,', entities):
+        raise AssertionError(f"{label}: entity registration path does not match computed fallback.")
+    resolved_expected = (
+        f"textures/entity/mob/{fallback['entity_path']}/{fallback['entity_path']}.png"
+    )
+    if expected != resolved_expected:
+        raise AssertionError(f"{label}: manifest computed fallback path is inconsistent.")
+
+
+def validate_asset(project_root: Path, donor_root: Path, independent_root: Path, asset: dict, atlas_size: tuple[int, int], label: str) -> dict:
+    target_rel, source_rel = Path(asset["target_path"]), Path(asset["source_path"])
+    for rel in (target_rel, source_rel):
+        if rel.is_absolute() or ".." in rel.parts or not str(rel).startswith("textures/"):
+            raise AssertionError(f"{label}: invalid asset path {rel}.")
+
+    target = project_root / "src/main/resources/assets/unusual_prehistory" / target_rel
+    if asset["source"] == "donor":
+        source_root = donor_root / "src/main/resources/assets/unusual_prehistory"
+    elif asset["source"] == "independent":
+        source_root = independent_root / "src/main/resources/assets/unusual_prehistory"
+    else:
+        raise AssertionError(f"{label}: unsupported asset source {asset['source']!r}.")
+    source = source_root / source_rel
+    if not target.is_file():
+        raise AssertionError(f"{label}: target PNG missing: {target}.")
+    if not source.is_file():
+        raise AssertionError(f"{label}: pinned source PNG missing: {source}.")
+
+    target_bytes, source_bytes = target.read_bytes(), source.read_bytes()
+    target_sha = hashlib.sha256(target_bytes).hexdigest()
+    source_sha = hashlib.sha256(source_bytes).hexdigest()
+    if target_bytes != source_bytes:
+        raise AssertionError(
+            f"{label}: target PNG differs from declared source (target={target_sha}, source={source_sha})."
+        )
+    try:
+        with Image.open(target) as image:
+            image.verify()
+        with Image.open(target) as image:
+            dimensions, image_format = image.size, image.format
+    except Exception as exc:
+        raise AssertionError(f"{label}: invalid PNG {target}: {exc}") from exc
+    if image_format != "PNG":
+        raise AssertionError(f"{label}: asset is {image_format}, not PNG.")
+    if dimensions != atlas_size:
+        raise AssertionError(f"{label}: atlas dimensions {dimensions} do not match model {atlas_size}.")
+
+    owner = asset.get("resource_owner")
+    if owner:
+        owner_refs = resource_refs(read_text(project_root / owner))
+        if asset["target_path"] not in owner_refs:
+            raise AssertionError(f"{label}: resource owner {owner} does not reference {asset['target_path']}; found {owner_refs}.")
+
+    return {
+        "role": asset.get("role", "body"),
+        "target_path": target_rel.as_posix(),
+        "source": asset["source"],
+        "source_path": source_rel.as_posix(),
+        "sha256": target_sha,
+        "dimensions": list(dimensions),
+    }
+
+
+def validate_uv_bounds(source: str, atlas_size: tuple[int, int], label: str) -> tuple[int, int]:
+    boxes = verify_model_uvs.extract_boxes(source)
+    if not boxes:
+        raise AssertionError(f"{label}: no addBox() calls could be parsed.")
+    width, height = atlas_size
+    visible = 0
+    for box_index, box in enumerate(boxes, 1):
+        for face, (u, v, face_width, face_height, area) in verify_model_uvs.face_uv_rectangles(box).items():
+            if area <= 1e-8 or face_width <= 0 or face_height <= 0:
+                continue
+            visible += 1
+            if u < 0 or v < 0 or u + face_width > width or v + face_height > height:
+                raise AssertionError(
+                    f"{label}: UV outside atlas at box={box_index}, face={face}: "
+                    f"({u},{v},{face_width},{face_height}) in {width}x{height}."
+                )
+    return len(boxes), visible
+
+
+def discovered_models(root: Path, categories: list[str]) -> set[str]:
+    base = root / "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob"
+    found: set[str] = set()
+    for category in categories:
+        folder = base / category
+        if folder.is_dir():
+            found.update(path.relative_to(root).as_posix() for path in folder.rglob("*Model.java"))
+    return found
+
+
+def verify(project_root: Path, donor_root: Path, independent_root: Path, manifest_path: Path) -> dict:
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("schema") != 1:
+        raise AssertionError("Unsupported manifest schema.")
+    entries = manifest.get("species", [])
+    if not entries:
+        raise AssertionError("No transferred species are registered in model texture manifest.")
+
+    found = discovered_models(project_root, manifest["tracked_model_categories"])
+    declared = {entry["target_model"] for entry in entries}
+    if found != declared:
+        raise AssertionError(
+            "A tracked model is absent from or unregistered in the texture manifest. "
+            f"Unregistered={sorted(found-declared)}; stale={sorted(declared-found)}."
+        )
+
+    target_layers = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2ModelLayers.java")
+    target_events = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java")
+    donor_layers = read_text(donor_root / "src/main/java/com/barl_inc/unusual_prehistory/registry/UP2ModelLayers.java")
+    donor_events = read_text(donor_root / "src/main/java/com/barl_inc/unusual_prehistory/events/ClientModEvents.java")
+
+    props = read_text(independent_root / "gradle.properties")
+    if not re.search(r"(?m)^mod_version\s*=\s*2\.0\.0\s*$", props):
+        raise AssertionError("Independent asset source is not UP2 2.0.0.")
+    if not re.search(r"(?m)^minecraft_version\s*=\s*1\.21\.1\s*$", props):
+        raise AssertionError("Independent asset source is not for Minecraft 1.21.1.")
+
+    reports = []
+    for entry in entries:
+        label = f"{entry['id']}/{entry['class']}"
+        target_model = read_text(project_root / entry["target_model"])
+        target_renderer = read_text(project_root / entry["target_renderer"])
+        relative_model = Path(entry["target_model"]).relative_to("src/main/java/com/barlinc/unusual_prehistory")
+        relative_renderer = Path(entry["target_renderer"]).relative_to("src/main/java/com/barlinc/unusual_prehistory")
+        donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
+        donor_model = read_text(donor_prefix / relative_model)
+        donor_renderer = read_text(donor_prefix / relative_renderer)
+
+        target_builder = create_body_layer(target_model)
+        if target_builder != create_body_layer(donor_model):
+            raise AssertionError(f"{label}: createBodyLayer() differs from pinned UP2 donor.")
+        independent_model_source = None
+        if entry.get("independent_model"):
+            independent_model_source = read_text(independent_root / entry["independent_model"])
+            if target_builder != create_body_layer(independent_model_source):
+                raise AssertionError(f"{label}: createBodyLayer() differs from independently pinned UP2 2.0.0 model.")
+
+        atlas_size = verify_model_uvs.texture_size(target_model)
+        if not atlas_size or verify_model_uvs.texture_size(donor_model) != atlas_size:
+            raise AssertionError(f"{label}: target and pinned donor LayerDefinition dimensions differ.")
+        if independent_model_source and verify_model_uvs.texture_size(independent_model_source) != atlas_size:
+            raise AssertionError(f"{label}: independent reference LayerDefinition dimensions differ.")
+
+        validate_layer(target_layers, target_events, entry, f"{label}/target")
+        validate_layer(donor_layers, donor_events, entry, f"{label}/donor")
+
+        target_refs = validate_renderer(target_renderer, entry, f"{label}/target", "target_renderer_mode")
+        donor_refs = validate_renderer(donor_renderer, entry, f"{label}/donor", "donor_renderer_mode")
+
+        if entry["target_renderer_mode"] == "static":
+            if target_refs != [entry["target_resource"]]:
+                raise AssertionError(f"{label}: target renderer/manifest ResourceLocation mismatch.")
+        else:
+            if not entry.get("fallback"):
+                raise AssertionError(f"{label}: variant renderer has no declared fallback texture.")
+            validate_fallback(project_root, entry, label)
+
+        if entry.get("renderer_path_override"):
+            override = entry["renderer_path_override"]
+            if not override.get("reason"):
+                raise AssertionError(f"{label}: renderer path override has no reason.")
+            orphan = donor_root / "src/main/resources/assets/unusual_prehistory" / override["donor_resource"]
+            if orphan.exists():
+                raise AssertionError(f"{label}: donor path override is no longer justified; source path now exists.")
+        elif entry["donor_renderer_mode"] == "static" and entry["donor_renderer_resource"] != entry.get("target_resource"):
+            raise AssertionError(f"{label}: donor/target renderer paths differ without a documented override.")
+
+        if entry.get("independent_renderer"):
+            independent_renderer = read_text(independent_root / entry["independent_renderer"])
+            validate_renderer(independent_renderer, entry, f"{label}/independent", "independent_renderer_mode")
+
+        fallback = entry.get("fallback")
+        if fallback and fallback.get("source_owner") and fallback.get("literal"):
+            source_owner = read_text(donor_root / fallback["source_owner"])
+            source_method = extract_method(source_owner, r"public\s+ResourceLocation\s+fallbackVariantTexture\s*\(\s*\)")
+            if fallback["literal"] not in resource_refs(source_method):
+                raise AssertionError(f"{label}: donor fallback texture path differs from the manifest.")
+
+        boxes, visible = validate_uv_bounds(target_model, atlas_size, label)
+        assets = [
+            validate_asset(project_root, donor_root, independent_root, asset, atlas_size, f"{label}/{asset.get('role','body')}")
+            for asset in entry["assets"]
+        ]
+        if not assets:
+            raise AssertionError(f"{label}: no texture assets registered.")
+        if entry["target_renderer_mode"] == "static":
+            resource_asset = next((a for a in assets if a["target_path"] == entry["target_resource"]), None)
+            if not resource_asset:
+                raise AssertionError(f"{label}: static renderer resource has no matching texture asset.")
+        if entry["target_renderer_mode"] == "variant":
+            fallback = entry["fallback"]
+            fallback_path = fallback.get("literal") or fallback.get("resolved")
+            if not fallback_path or not any(asset["target_path"] == fallback_path for asset in assets):
+                raise AssertionError(f"{label}: computed fallback texture has no matching pinned PNG.")
+        reports.append({
+            "id": entry["id"],
+            "model": entry["target_model"],
+            "renderer": entry["target_renderer"],
+            "layer_size": list(atlas_size),
+            "boxes": boxes,
+            "visible_faces": visible,
+            "target_renderer_refs": target_refs,
+            "donor_renderer_refs": donor_refs,
+            "assets": assets,
+            "renderer_path_override": entry.get("renderer_path_override"),
+            "matches_pinned_donor_createBodyLayer": True,
+            "matches_independent_createBodyLayer": bool(independent_model_source),
+        })
+
+    return {
+        "schema": 1,
+        "acceptance": "PASS",
+        "tracked_model_count": len(found),
+        "verified_pair_count": len(reports),
+        "species": reports,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--project-root", type=Path, default=Path("."))
+    parser.add_argument("--donor-root", type=Path, required=True)
+    parser.add_argument("--independent-root", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, default=Path("tools/model_texture_pair_manifest.json"))
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+
+    root = args.project_root.resolve()
+    report = verify(root, args.donor_root.resolve(), args.independent_root.resolve(), (root / args.manifest).resolve())
+    rendered = json.dumps(report, indent=2)
+    if args.report:
+        output = (root / args.report).resolve()
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(rendered, encoding="utf-8")
+    print(rendered)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

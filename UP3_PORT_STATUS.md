@@ -17,7 +17,7 @@ Ten of the 34 new UP2 2.0.0 donor species have source integrations in the target
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
-| Cryptoclidus | Integrated | Current build failed at compileJava; see below |
+| Cryptoclidus | Integrated | Body/glow atlas corrected from the pinned independent UP2 2.0.0 source; strict model/renderer/atlas gate pending new CI run; client visual acceptance remains open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
 | Hynerpeton | Integrated | Raft egg, bucket and reduced water speed are source-integrated; runtime QA remains |
 | Lorrainosaurus | Integrated | Texture client-confirmed; land pursuit/swimming/combat checks remain |
@@ -31,16 +31,15 @@ The 23 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 ## Current exact build state
 
-**Latest downloadable test build: IN PROGRESS**
+**Latest downloadable test build: SUCCESS (#17), but it predates the corrected Cryptoclidus atlas pair and strict model/texture gate.**
 
-- Workflow: UP3 Forge downloadable test build
-- Run: `45022664146` (#16)
-- Tested source HEAD: `1d7f162c05596a771d2de353573a45d1628b75fa`
+- Run: `45023962694` (#17)
+- Tested source HEAD: `7f92de13cda0269a6a3563248f9400d5e2c31dfc`
 - Runner: GitHub-hosted `windows-2022`
-- Last observed step: Forge `runData` and generated-resource verification
-- No fresh JAR or Release asset has been verified yet.
+- Result: Java 17 Forge build, DataGen, generated-resource checks, broad UV diagnostics, AP compatibility compile, JAR inspection, checksums and private Release publication succeeded.
+- The build did not establish in-game rendering correctness and packaged the previous Cryptoclidus body/glow atlas pair.
+- The next source commit adds the independently pinned Cryptoclidus body/glow pair and a strict per-species model/renderer/atlas gate. The updated workflow automatically runs on those source/tool/workflow changes; its exact run and artifact must be checked before accepting the new source state.
 
-The previous run `45015849915` failed at compileJava on pre-fix source SHA `a67862b95a836c582b90e527d05491e246b7eaff`. The three source causes are now corrected: `SmoothAnimationState` import, donor `PathType` replaced with Forge `BlockPathTypes`, and missing `UP2ColorUtils` replaced with the target RGBA render overload. See `UP3_CRYPTOCLIDUS_PORT_AUDIT.md`.
 
 ## Cryptoclidus
 

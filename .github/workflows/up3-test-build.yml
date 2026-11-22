@@ -9,6 +9,20 @@ on:
       - UP3_TEST_BUILD.flag
       - .github/workflows/up3-test-build.yml
       - src/main/java/com/barlinc/unusual_prehistory/utils/SmoothAnimationState.java
+      - src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/**
+      - src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/**
+      - src/main/java/com/barlinc/unusual_prehistory/entity/mob/**
+      - src/main/java/com/barlinc/unusual_prehistory/registry/UP2ModelLayers.java
+      - src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java
+      - src/main/resources/assets/unusual_prehistory/textures/entity/mob/**
+      - tools/verify_model_texture_pairs.py
+      - tools/model_texture_pair_manifest.json
+      - tools/tests/**
+      - UP3_UV_MAPPING_RULES.md
+      - UP3_CRYPTOCLIDUS_PORT_AUDIT.md
+      - UP3_PORT_STATUS.md
+      - UP3_RUNTIME_AUDIT_TASKS.md
+      - UP3_REFERENCE_LOCK.json
 
 permissions:
   contents: write
@@ -35,6 +49,64 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Check out pinned UP2 2.0.0 donor snapshot
+        uses: actions/checkout@v7
+        with:
+          repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
+          ref: aaa81c13796a0754745de3c67489fac787cb0e47
+          path: up3-pinned-donor
+          sparse-checkout: |
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/models/entity/mob
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/renderer/entity/mob
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/entity/mob
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/registry/UP2ModelLayers.java
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/events/ClientModEvents.java
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity/mob
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Check out pinned independent UP2 2.0.0 visual references
+        uses: actions/checkout@v7
+        with:
+          repository: YoussefMEGA/Unusual-Prehistory-2
+          ref: bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a
+          path: up2-independent-reference
+          sparse-checkout: |
+            gradle.properties
+            src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/update_6/CryptoclidusModel.java
+            src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/update_6/LorrainosaurusModel.java
+            src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/update_6/CryptoclidusRenderer.java
+            src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/update_6/LorrainosaurusRenderer.java
+            src/main/resources/assets/unusual_prehistory/textures/entity/mob/cryptoclidus/cryptoclidus.png
+            src/main/resources/assets/unusual_prehistory/textures/entity/mob/cryptoclidus/cryptoclidus_glow.png
+            src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus.png
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Verify pinned UP2 donor subtree identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(git -C up3-pinned-donor rev-parse 'HEAD:Unusual-Prehistory-2-old-main')"
+          expected='534107f09cf3b3ade3b0a29057ef3a5b63389e69'
+          if [[ "$actual" != "$expected" ]]; then
+            echo "Pinned UP2 donor subtree mismatch: expected $expected, got $actual" >&2
+            exit 1
+          fi
+
+      - name: Strict model, renderer, atlas and UV source-pair gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/up3-verification
+          python -m pip install --disable-pip-version-check Pillow
+          python -m unittest discover -s tools/tests -p 'test_verify_model_texture_pairs.py' -v
+          python tools/verify_model_texture_pairs.py \
+            --project-root . \
+            --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \
+            --independent-root up2-independent-reference \
+            --report build/up3-verification/MODEL_TEXTURE_PAIR_AUDIT.json
 
       - name: Check out pinned AP compatibility sources
         uses: actions/checkout@v7
@@ -154,6 +226,7 @@ jobs:
             build/libs/DISTRIBUTABLE_SHA256SUMS.txt
             build/up3-verification/UV_AUDIT.csv
             build/up3-verification/UV_AUDIT.json
+            build/up3-verification/MODEL_TEXTURE_PAIR_AUDIT.json
             UP3_UV_MAPPING_RULES.md
           if-no-files-found: error
           retention-days: 14
@@ -169,7 +242,7 @@ jobs:
           set -euo pipefail
           tag="up3-test-${GITHUB_RUN_ID}-attempt-${GITHUB_RUN_ATTEMPT}"
           mapfile -t jars <<< "$JAR_PATHS"
-          files=("${jars[@]}" "build/libs/DISTRIBUTABLE_SHA256SUMS.txt" "build/up3-verification/UV_AUDIT.csv" "build/up3-verification/UV_AUDIT.json" "UP3_UV_MAPPING_RULES.md")
+          files=("${jars[@]}" "build/libs/DISTRIBUTABLE_SHA256SUMS.txt" "build/up3-verification/UV_AUDIT.csv" "build/up3-verification/UV_AUDIT.json" "build/up3-verification/MODEL_TEXTURE_PAIR_AUDIT.json" "UP3_UV_MAPPING_RULES.md")
           max_bytes=$((2 * 1024 * 1024 * 1024))
           for file in "${files[@]}"; do
             if [[ ! -f "$file" ]]; then
@@ -186,7 +259,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$SOURCE_SHA" \
             --title "UP3 Forge 1.20.1 test build #${GITHUB_RUN_NUMBER}" \
-            --notes "Private Minecraft 1.20.1 Forge test build. Source commit: ${SOURCE_SHA}. Passed Java 17 Gradle build and distributable JAR integrity checks. This is a test build; in-game client validation remains pending." \
+            --notes "Private Minecraft 1.20.1 Forge test build. Source commit: ${SOURCE_SHA}. Passed the strict transferred-species model/renderer/atlas source-pair gate, Java 17 Gradle build and distributable JAR integrity checks. This is a test build; in-game client validation remains pending." \
             --prerelease
           release_json="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,assets)"
           expected="${#files[@]}"

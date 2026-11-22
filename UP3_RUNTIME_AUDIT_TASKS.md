@@ -23,8 +23,8 @@ Passing one gate never implies another has passed. Never mark a test complete wi
 
 - [x] Fix the five compiler errors from run 45015849915: correct `SmoothAnimationState` package, Forge `BlockPathTypes`, and target RGBA glow render overload (source commits `becd958d5d81b7b1a5cb5a4e984d9b13b82a1d8a`, `e75f3f812fd1a8e147c2b5aeefcd6c9435a3d692`).
 - [x] Compare entity and inherited amphibious base, controls, goals, navigation, model/UV, animations, renderer, resources, registrations and content links against the pinned donor; no further Cryptoclidus-specific NeoForge-only behavior code was identified.
-- [ ] Verify run `45022664146` on source HEAD `1d7f162c05596a771d2de353573a45d1628b75fa` completes DataGen, generated-resource verification, strict JSON/model/sound checks, UV audit, AP compatibility compile, JAR inspection and checksums. At last check `runData` was still in progress.
-- [ ] Verify that a fresh direct-download JAR Release asset was published. No fresh JAR exists from run 45015849915.
+- [x] Build #17 (`45023962694`, source HEAD `7f92de13cda0269a6a3563248f9400d5e2c31dfc`) completed the Java 17 Forge build, DataGen, generated-resource checks, broad UV diagnostics, AP compatibility compile, JAR inspection and checksums. It predates the corrected Cryptoclidus atlases and the strict per-species pair gate.
+- [ ] Verify the next exact-HEAD build after the Cryptoclidus atlas correction and strict model/renderer/atlas gate, including its direct-download JAR and checksum assets.
 - [ ] Dedicated-server startup and common Mixin smoke.
 - [ ] Forge client launch, Cryptoclidus model-layer bake, no missing registry/attribute/model/resource errors.
 - [ ] Spawn egg: adult/baby dimensions, health, hitbox and render.
@@ -37,7 +37,7 @@ Passing one gate never implies another has passed. Never mark a test complete wi
 
 Donor boundary: Cryptoclidus has a spawn egg and `cryptoclidus_embryo` revival item, but no placed egg block or throwable egg entity. The four donor Mesozoic fossil archaeology rarity tables omit `cryptic_fossil`; do not invent a drop or weight during this species pass. Archaeology loot-table integration remains deferred.
 - [ ] All custom idle/hurt/death/attack sounds and frog-derived step sounds.
-- [ ] Emissive glow layer and texture alignment under bright and dark lighting.
+- [ ] Emissive glow layer and corrected body/glow texture alignment under bright and dark lighting.
 - [ ] Paleopedia entry, icon/render textures, obtain/revive advancement and recipe-mapping unlock chain.
 
 ## P1 — Lorrainosaurus

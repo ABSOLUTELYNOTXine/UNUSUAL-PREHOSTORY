@@ -7,7 +7,7 @@ Pinned donor source: `original-mods/Unusual-Prehistory-2-old-main/` (read-only),
 
 ## Current status
 
-**Source integration and the three known compile-source corrections are present. The exact updated HEAD has not yet passed CI. Runtime acceptance has not started.**
+**Source integration and Forge compile corrections are present. Build #17 passed compile, DataGen, resource validation and JAR packaging, but it used the previous Cryptoclidus body/glow atlases. The corrected texture pair and strict source-pair gate are now being added; client runtime acceptance remains open.**
 
 The two correction commits are `becd958d5d81b7b1a5cb5a4e984d9b13b82a1d8a` (entity imports/path type) and `e75f3f812fd1a8e147c2b5aeefcd6c9435a3d692` (glow render call). They are narrow Forge 1.20.1 adaptations; no donor gameplay constants or goal logic were intentionally changed.
 
@@ -39,7 +39,7 @@ The fixes directly address the five unresolved-symbol diagnostics from run `4501
 - Renderer model layer, texture resource path and render scale remain donor-derived. The glow pass uses the same emissive texture and `RenderType.eyes`; only the target's RGBA render signature differs.
 - All nine custom OGG files (attack1, death1, hurt1, hurt2, idle1-idle5) are present and their Git blob IDs match the pinned donor assets. There is no dedicated step OGG.
 - The step sound event uses vanilla frog step1-step4 at pitch `0.8`; the entity plays it on land at volume `0.25`. Water suppresses step sounds.
-- The body texture, glow texture, Paleopedia icon/render/unknown-render images, embryo sprite and Cryptic Fossil sprite are present under the expected target paths and match the donor asset blobs.
+- The Paleopedia icon/render/unknown-render images, embryo sprite and Cryptic Fossil sprite remain donor-backed. The body and glow atlases are now replaced from the independently pinned UP2 2.0.0 source because the old pinned-donor PNG pair was inconsistent with the same-model UV layout.
 
 ## Fossil, embryo and egg content
 
@@ -66,3 +66,14 @@ The pinned donor has no Cryptoclidus biome spawn placement rule. Do not invent o
 5. Run the full in-world matrix in `UP3_RUNTIME_AUDIT_TASKS.md`: adult/baby, land/water/day/night, player and prey targeting, pathing, piscivore feeding, breeding/variant inheritance, attack timing/damage, sounds, Transmogrifier, advancement unlock chain and Paleopedia.
 
 Do not mark Cryptoclidus complete after source integration or compilation alone.
+
+
+## Body/glow atlas correction and reusable gate (2026-11-22)
+
+The target `CryptoclidusModel.createBodyLayer()` was compared with both the pinned `original-mods` donor and the independent UP2 2.0.0 source at `YoussefMEGA/Unusual-Prehistory-2@bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a`. The complete model-layer method, hierarchy, UV offsets, mirror flags, cuboid dimensions and 128x128 atlas declaration match. The independent renderer also uses the target resource path.
+
+The old target body/glow PNGs matched the older pinned donor files, so copying the same old donor files again could not fix the problem. The target body and glow PNGs are therefore replaced with the independent UP2 2.0.0 assets at the same resource paths. Their Git blob IDs are `30f0c81a7c1d16bd2ed80adc379b4c0afda5bf7b` and `8b98f6d6820b6f680e31586e0b3f5d375ee0dbcc`, respectively. No model Java code, geometry, UV coordinates, animation or renderer scale is changed.
+
+The new `tools/model_texture_pair_manifest.json` and `tools/verify_model_texture_pairs.py` gate every currently transferred model against the pinned donor, renderer, layer registration and exact atlas source. It separately records approved renderer-path migrations and checks that each target atlas is the exact declared source file and has the model's dimensions. Future model additions in tracked species folders fail the build until their model/renderer/atlas relationship is added to the manifest.
+
+The strict gate and corrected PNGs are scheduled for the next exact-HEAD Windows-hosted build. A successful build will prove source/resource pairing and packaging only. The in-game client visual test and glow-layer alignment remain open.
