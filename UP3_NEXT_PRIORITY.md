@@ -9,19 +9,15 @@ This file contains the current requested order only. It supersedes all older pri
 
 ## 1. Finish Cryptoclidus
 
-The species source and content package are already integrated. Do not restart the port or add another parallel implementation.
+The Cryptoclidus source, Forge compile corrections, generated resources, strict model/renderer/atlas gate and downloadable test build are complete on current `main` HEAD `7496723cba28ee2d437b7bf59e49e0ac5be26518`.
 
-Immediate work:
-- Fix the five compiler diagnostics from test-build run 45015849915.
-- SmoothAnimationState belongs to the target package com.barlinc.unusual_prehistory.utils.
-- Use the Forge 1.20.1 pathfinding type BlockPathTypes, not donor PathType.
-- UP2ColorUtils does not exist in the target; replace the glow-layer color call with the correct existing target-side equivalent.
-- Reinspect the full Cryptoclidus source for any additional 1.21.1-only assumptions, including attribute/API mappings, before rerunning CI.
-- Run the exact-current-HEAD downloadable test build, generated-resource checks, strict resource validation, UV/model audit, AP compatibility compilation, JAR inspection and checksum generation.
-- Confirm the build uses GitHub-hosted windows-2022 only.
-- Then separately test dedicated-server startup, client launch/model bake and every item in UP3_RUNTIME_AUDIT_TASKS.md.
+Verified by build #19, run `45030104648`, on GitHub-hosted `windows-2022`: the complete target `createBodyLayer()` matches both the pinned UP2 2.0.0 donor and independently pinned UP2 2.0.0 visual source; the model layer and both atlases are 128 x 128; the model has 38 cuboids and 140 non-degenerate UV faces; the renderer body path resolves correctly; exact PNG bytes, layer registration, resource ownership and UV bounds passed the strict gate. DataGen outputs, strict resources, broad UV audit, Java 17 Forge build, AP compatibility compile, JAR integrity/checksums and private Release publication also passed.
 
-Run 45015849915 failed at compileJava on source HEAD a67862b95a836c582b90e527d05491e246b7eaff. No fresh JAR was published. The failure is not a passed build, and no runtime test has been accepted.
+The DataGen Gradle daemon exited after logs confirmed all providers and HashCache completed. The workflow verified generated resources on disk and continued successfully.
+
+**Remaining Cryptoclidus QA is runtime-only:** dedicated-server startup, Forge client startup/model bake, visible body/glow alignment, animations and the in-world interaction matrix remain unchecked. See `UP3_RUNTIME_AUDIT_TASKS.md`. A successful source/build gate does not establish in-game appearance.
+
+The required source/build/resource gates are now passed. Austroraptor is therefore the next coding priority; keep the Cryptoclidus runtime checklist open until those client/server tests have actual evidence.
 
 ## 2. Austroraptor
 

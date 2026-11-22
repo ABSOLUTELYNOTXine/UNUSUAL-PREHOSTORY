@@ -31,23 +31,36 @@ The 23 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 ## Current exact build state
 
-**Latest downloadable test build: SUCCESS (#17), but it predates the corrected Cryptoclidus atlas pair and strict model/texture gate.**
+**Latest downloadable test build: SUCCESS (#19), tested on exact current `main` HEAD.**
 
-- Run: `45023962694` (#17)
-- Tested source HEAD: `7f92de13cda0269a6a3563248f9400d5e2c31dfc`
+- Run: `45030104648` (#19)
+- Tested source HEAD: `7496723cba28ee2d437b7bf59e49e0ac5be26518`
 - Runner: GitHub-hosted `windows-2022`
-- Result: Java 17 Forge build, DataGen, generated-resource checks, broad UV diagnostics, AP compatibility compile, JAR inspection, checksums and private Release publication succeeded.
-- The build did not establish in-game rendering correctness and packaged the previous Cryptoclidus body/glow atlas pair.
-- The next source commit adds the independently pinned Cryptoclidus body/glow pair and a strict per-species model/renderer/atlas gate. The updated workflow automatically runs on those source/tool/workflow changes; its exact run and artifact must be checked before accepting the new source state.
+- Result: strict model/renderer/atlas/UV source-pair gate and unit tests, DataGen output verification, strict target JSON/model/sound-reference validation, broad UV audit, Java 17 Forge build, AP compatibility compile, distributable JAR inspection, SHA-256 checksums and private Release publication all succeeded.
+- DataGen caveat: Gradle's daemon disappeared after logs confirmed all providers and HashCache completed. The workflow then verified generated outputs on disk successfully and proceeded through every remaining gate. This is recorded rather than hiding the daemon termination.
+- Standalone UV audit #8 also passed on the same source HEAD: run `45030104640`.
+- Exact private Release: [UP3 Forge 1.20.1 test build #19](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45030104648-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45030104648-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- `-all.jar`, `DISTRIBUTABLE_SHA256SUMS.txt`, `MODEL_TEXTURE_PAIR_AUDIT.json`, `UV_AUDIT.csv`, `UV_AUDIT.json` and `UP3_UV_MAPPING_RULES.md` are also attached to that Release.
 
+This proves the checked source/resource pairing and packaging on the exact commit. It does not prove dedicated-server startup, client model bake or correct visual appearance in Minecraft. Those remain separate runtime acceptance gates.
 
 ## Cryptoclidus
 
-Entity behavior, model/animation, renderer/glow layer, registrations, attributes, spawn egg, Cryptic Fossil, embryo, tags, recipe, advancements, Paleopedia, language entries and donor audio/visual assets are source-integrated. Corrected source has been pushed and is being tested in run `45022664146`; verify the run and exact Release assets before accepting the build.
+Entity behavior, model/animation, renderer/glow layer, registrations, attributes, spawn egg, Cryptic Fossil, embryo, tags, recipe, advancements, Paleopedia, language entries and donor audio/visual assets are source-integrated.
+
+**Texture pair and static verification now pass.** The body and glow PNGs come from the independently pinned UP2 2.0.0 reference because the older pinned-donor atlas pair was inconsistent with the unchanged model UV layout. On exact current HEAD, build #19's strict gate confirmed:
+- Target `createBodyLayer()` matches both the pinned donor and independent UP2 2.0.0 model.
+- Atlas/model layer dimensions: `128 x 128`.
+- Geometry: 38 cuboids and 140 non-degenerate UV faces, all in bounds.
+- Renderer body path: `textures/entity/mob/cryptoclidus/cryptoclidus.png`.
+- Body atlas SHA-256: `8914f46ec428782f1f39ce91f3dd13ef22f62e0e5a84e120c0da620c1c5a65b3`.
+- Glow atlas SHA-256: `cc14fc80ac0fb17a9055975a4c003ecaffdea5a1297edccd050a288083522215`.
+- The gate checks PNG bytes against the declared pinned source, PNG validity, dimensions, renderer/resource ownership, model-layer registration and UV bounds. It passed in run `45030104648`.
+
+The exact-current-HEAD test JAR is available from the [private build #19 Release](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45030104648-attempt-1). The body/glow pair is packaged in that JAR. **Client rendering is not yet confirmed:** model-layer bake, body texture appearance, emissive glow alignment and the in-world test matrix remain outstanding. Dedicated-server smoke also remains outstanding.
 
 The donor has a spawn egg and `cryptoclidus_embryo` revival item, not a placed egg block or throwable egg entity. Its four Mesozoic fossil archaeology rarity tables omit `cryptic_fossil`; do not invent an archaeology loot weight during this species pass.
-
-Dedicated-server, client model-bake, visual and in-world behavior acceptance remain separate. Detailed inventory: UP3_CRYPTOCLIDUS_PORT_AUDIT.md.
 
 ## Lorrainosaurus
 
