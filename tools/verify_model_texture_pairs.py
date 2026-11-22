@@ -300,6 +300,14 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     )
     source = source.replace("getArthropleuraVariant()", "getVariant()")
     source = source.replace("setArthropleuraVariant(", "setVariant(")
+    source = source.replace(
+        "    public ArthropleuraVariant getVariant() {",
+        "    @Override\\n    public ArthropleuraVariant getVariant() {",
+    )
+    source = source.replace(
+        "    public void setVariant(ArthropleuraVariant variant) {",
+        "    @Override\\n    public void setVariant(ArthropleuraVariant variant) {",
+    )
 
     if relative_path.endswith("/Arthropleura.java"):
         source = source.replace("import net.minecraftforge.common.ForgeMod;\n", "")

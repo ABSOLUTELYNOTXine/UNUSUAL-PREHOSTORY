@@ -71,9 +71,6 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
         this.floatWhileRidden(travelVector);
     }
 
-    protected void travelRidden(Player player, Vec3 travelVector) {
-    }
-
     public void yeet(Entity passenger) {
         double x = passenger.level().getRandom().nextDouble();
     }
@@ -192,6 +189,10 @@ public class ArthropleuraPart {
         this.entityData.define(BACK_ENTITY_UUID, Optional.empty());
         this.entityData.define(BACK_ENTITY_ID, -1);
         this.entityData.define(INDEX, 0);
+    }
+
+    @Override
+    public void lerpTo(double x, double y, double z, float yr, float xr, int steps, boolean teleport) {
     }
 }
 """
