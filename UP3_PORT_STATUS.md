@@ -1,5 +1,7 @@
 # UP3 Forge 1.20.1 port status
 
+> Older dated entries below are historical records from the predecessor repository and branch. The current active target is `main`; the read-only donor is on `original-mods`.
+
 ## Target and pinned source baselines
 
 - Working branch: `main` (post-migration active implementation branch)
@@ -436,7 +438,7 @@ The active entity-period provider now includes Antarctopelta and Aquilolamna in 
 The latest code HEAD for this batch is `c066eabef9cc16d39404d8969bf891ccee703114`.
 
 - Full UP3 verification run `44837031173` passed: ForgeGradle runData, generated-output verification, strict target JSON/model/sound validation, Forge 1.20.1 build, JAR archive verification and source/reference resource audit.
-- Verified private Release: [`up3-verified-44837031173-attempt-1`](https://github.com/Xinees/up2-recap/releases/tag/up3-verified-44837031173-attempt-1 (historical release from the predecessor repository; not a build of the migrated repository)) (normal and `-all` JARs plus SHA256 and resource audit files).
+- Verified private Release: [`up3-verified-44837031173-attempt-1`](https://github.com/Xinees/up2-recap/releases/tag/up3-verified-44837031173-attempt-1) (historical release from the predecessor repository; it does not verify a build of the migrated repository).
 - Separate normal Forge workflow `44837031175` has passed compilation and JAR existence checks. Its dedicated-server startup/common-Mixin smoke test was still running at the time of this document update; do not mark that step passed until its completed conclusion is available.
 - Client-side Transmogrifier render/GUI and Aquilolamna swim appearance/path-following tests remain user-world checks. CI static validation is not visual/runtime proof.
 
@@ -509,6 +511,6 @@ All three build workflows now use Gradle `--info --stacktrace --console=plain` w
 
 - Active repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`, branch `main` (use the live branch ref for the current commit SHA).
 - Read-only donor/reference branch: `original-mods`, branch commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; UP2 2.0.0 source subtree `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
-- The current main tree has 556 Java source files and 2,309 non-Java files under `src/main/resources`; there is no leftover `up2-recap-main/` nested project copy and no accidental root-level `main/java/` source tree.
+- The current main tree has 556 Java source files and 2,187 non-Java files under `src/main/resources`; there is no leftover `up2-recap-main/` nested project copy and no accidental root-level `main/java/` source tree.
 - The three active build workflows target the self-hosted Runner with labels `self-hosted, linux, x64`. The Runner environment is WSL2 on Windows 10, Java 17; those Linux labels describe the runner host, not the mod's target platform.
 - New-repository test-build run [#1](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/44971451128) was cancelled. Run [#2](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/44971520953) remains queued at `f9cad5581035d065e578359f4b0243732febe907` with no steps executed. No successful build on the migrated repository is recorded yet.
