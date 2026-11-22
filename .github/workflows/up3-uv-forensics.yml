@@ -21,11 +21,6 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out read-only UP2 2.0.0 source snapshot
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
         uses: actions/checkout@v4
         with:
           repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
@@ -37,6 +32,11 @@ jobs:
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/renderer/entity/mob
           sparse-checkout-cone-mode: false
           persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Copy source atlases and create immutable SHA inventory
         shell: bash
         run: |

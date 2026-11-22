@@ -22,12 +22,12 @@ jobs:
 
     steps:
       - name: Check out source
+        uses: actions/checkout@v7
+
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-        uses: actions/checkout@v7
 
       - name: Check out pinned AP compatibility sources
         uses: actions/checkout@v7
