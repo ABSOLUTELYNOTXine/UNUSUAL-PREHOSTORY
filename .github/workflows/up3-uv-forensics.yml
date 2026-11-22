@@ -1,4 +1,4 @@
-name: UP3 donor-source texture inventory
+name: UP3 donor-source and vanilla UV forensics
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   extract-donor-source-atlases:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out read-only UP2 2.0.0 source snapshot
         uses: actions/checkout@v4
@@ -61,13 +61,45 @@ jobs:
                   print(line)
           print(f"Copied {len(files)} PNGs from original-mods.")
           PY
-      - name: Upload UP2 source model and texture reference files
+      - name: Download exact vanilla client jars and inspect ModelPart UV bytecode
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/uv-forensics/vanilla
+          python3 - <<'PY'
+          import json
+          import urllib.request
+          from pathlib import Path
+
+          base = "https://piston-meta.mojang.com"
+          manifest = json.load(urllib.request.urlopen(base + "/mc/game/version_manifest_v2.json"))
+          wanted = {"1.20.1", "1.21.1"}
+          versions = {entry["id"]: entry["url"] for entry in manifest["versions"] if entry["id"] in wanted}
+          if set(versions) != wanted:
+              raise SystemExit(f"Could not resolve exact Minecraft versions: {versions}")
+          for version, metadata_url in versions.items():
+              metadata = json.load(urllib.request.urlopen(metadata_url))
+              url = metadata["downloads"]["client"]["url"]
+              Path(f"build/uv-forensics/vanilla/{version}.url.txt").write_text(url + "\n")
+              print(f"{version}: {url}")
+          PY
+          for version in 1.20.1 1.21.1; do
+            url="$(cat "build/uv-forensics/vanilla/$version.url.txt")"
+            curl --fail --location --retry 3 "$url" --output "build/uv-forensics/vanilla/$version-client.jar"
+          done
+          javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c 'fee$a' > build/uv-forensics/vanilla/1.20.1-ModelPart-Cube.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c feh > build/uv-forensics/vanilla/1.20.1-CubeDefinition.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c fej > build/uv-forensics/vanilla/1.20.1-CubeListBuilder.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c 'fyk$a' > build/uv-forensics/vanilla/1.21.1-ModelPart-Cube.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c fyn > build/uv-forensics/vanilla/1.21.1-CubeDefinition.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c fyp > build/uv-forensics/vanilla/1.21.1-CubeListBuilder.javap.txt
+          rm build/uv-forensics/vanilla/*-client.jar
+      - name: Upload donor source references and vanilla UV bytecode
         uses: actions/upload-artifact@v4
         with:
-          name: UP3-UP2-source-entity-textures
+          name: UP3-UP2-source-and-vanilla-UV-forensics
           path: |
-            build/uv-forensics/donor-source/
-            build/uv-forensics/DONOR_SOURCE_PNG_INVENTORY.tsv
+            build/uv-forensics/
             donor-source/Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/models/entity/mob/
             donor-source/Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/renderer/entity/mob/
           if-no-files-found: error
