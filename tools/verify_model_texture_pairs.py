@@ -283,7 +283,7 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     source = source.replace("com.barlinc.unusual_prehistory.", "com.barl_inc.unusual_prehistory.")
     source = source.replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
     source = source.replace(
-        "import net.minecraft.world.entity.ai.control.BodyRotationControl;\\n",
+        "import net.minecraft.world.entity.ai.control.BodyRotationControl;" + chr(10),
         "",
     )
     source = source.replace(

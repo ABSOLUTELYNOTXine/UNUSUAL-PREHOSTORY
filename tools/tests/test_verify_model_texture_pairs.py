@@ -61,7 +61,7 @@ import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
 import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.ForgeMod;
-public class Arthropleura {
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
     public static void attributes() {
         builder.add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.55D);
     }
@@ -76,12 +76,62 @@ public class Arthropleura {
     protected boolean usesDonorFoodInteractionRules() {
         return true;
     }
+public class Arthropleura {
+    public void createBodyControl() {
+        this.moveControl = new ArthropleuraMoveControl(this, 4);
+        this.lookControl = new ArthropleuraLookControl(this, 6);
+    }
+    @Override
+    protected BodyRotationControl createBodyControl() {
+        return new ArthropleuraBodyRotationControl(this);
+    }
+    @Override
+    protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return 0.375F;
+    }
+    @Override
+    protected boolean usesDonorFoodInteractionRules() {
+        return true;
+    }
+    @Override
+    protected boolean usesDonorSittingSleepDamageRules() {
+        return true;
+    }
+    @Override
+    protected boolean shouldAutoEatFromMainHand() {
+        return false;
+    }
+    @Override
+    public float getWalkAnimationSpeed() {
+        return this.isBaby() ? 5.0F : 10.0F;
+    }
+    @Override
+    public Vec3 getEepyParticleVec() {
+        return new Vec3(0.0D, 0.25D, this.getBbWidth()).yRot(-this.yBodyRot * ((float) Math.PI / 180F));
+    }
+    @Override
+    protected void clampRotation(LivingEntity livingEntity, float clampRange) {
+        livingEntity.setYBodyRot(this.yBodyRot);
+    }
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(VARIANT, 0);
         this.entityData.define(BOOST_TIME, 0);
         this.entityData.define(SEGMENTS, 0);
+    }
+    private static class ArthropleuraBodyRotationControl extends BodyRotationControl {
+        private final Arthropleura arthropleura;
+        public ArthropleuraBodyRotationControl(Arthropleura arthropleura) {
+            super(arthropleura);
+            this.arthropleura = arthropleura;
+        }
+        @Override
+        public void clientTick() {
+            if (!this.arthropleura.refuseToLook()) {
+                super.clientTick();
+            }
+        }
     }
 }
 """
