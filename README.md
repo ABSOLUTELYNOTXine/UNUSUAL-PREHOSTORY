@@ -1,17 +1,22 @@
-# Unusual Prehistory: UP3 Forge 1.20.1
+# Unusual Prehistory 3 — Forge 1.20.1
 
-This is the active UP3 implementation project targeting **Minecraft 1.20.1, Forge 47.x and Java 17**.
+Private UP3 implementation project targeting Minecraft 1.20.1, Forge 47.x and Java 17.
 
-- `main`: active Forge implementation branch.
-- `original-mods`: read-only source snapshots, including the UP2 2.0.0 donor and Average Prehistory reference.
-- `UP3_HANDOFF.md`: current engineering handoff and continuation rules.
-- `UP3_MIGRATION_LOG.md`: source-level port history and donor mappings.
-- `UP3_NEXT_PRIORITY.md`: ordered next feature work.
+## For AI contributors
+
+**Start with [AI_START_HERE.md](AI_START_HERE.md).** It is the single current source of truth for repository identity, branch rules, pinned donor, migration order, build state and runner policy. Older migration and runtime journals are historical records, not live instructions.
+
+## Repository layout
+
+- main — active Forge 1.20.1 implementation.
+- original-mods — read-only UP2 2.0.0 and Average Prehistory source snapshots.
+- UP3_NEXT_PRIORITY.md — current migration order.
+- UP3_PORT_STATUS.md — current implementation/build status.
+- UP3_RUNTIME_AUDIT_TASKS.md — outstanding runtime checks.
+- UP3_REFERENCE_LOCK.json — pinned target/donor source identities.
 
 ## CI runner policy
 
-**This project does not use Ubuntu runners, Linux runners, or self-hosted runners. Do not configure or dispatch a workflow on any of them.**
+GitHub Actions must use GitHub-hosted windows-2022 runners only. Bash steps use shell: bash. Do not use Ubuntu, Linux, WSL2, self-hosted runners or local runner infrastructure.
 
-All GitHub Actions jobs use the GitHub-hosted **`windows-2022`** runner. Shell scripts run through **Bash** (Git for Windows); Windows-specific process control uses PowerShell where required.
-
-The normal fresh downloadable Java 17 / Forge 1.20.1 test build is triggered by updating `UP3_TEST_BUILD.flag` on `main`, or by manually dispatching `UP3 Forge downloadable test build`. Its workflow is `.github/workflows/up3-test-build.yml`.
+The normal downloadable Java 17 / Forge 1.20.1 test build is .github/workflows/up3-test-build.yml. Do not trigger or alter build flags unless a build is deliberately requested.
