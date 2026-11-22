@@ -16,7 +16,7 @@ Eleven of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Build verified (#27) | Exact-HEAD Java 17 Forge build, DataGen, strict model/UV/resource gates, JAR integrity and private Release passed; dedicated-server/client/in-world runtime acceptance remains open |
+| Austroraptor | Build #27 passed; follow-up yaw fix pending build | Build #27 verified the earlier source; `main` now has a species-local heading stabilizer for the reported full-turn swings. The newer source has not yet passed an exact-HEAD build or in-world acceptance |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated | Body/glow atlas corrected from the pinned independent UP2 2.0.0 source; strict model/renderer/atlas gate pending new CI run; client visual acceptance remains open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
