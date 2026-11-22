@@ -22,6 +22,7 @@ final class AustroraptorMoveControl extends PrehistoricMoveControl {
     @Override
     public void tick() {
         if (this.operation != Operation.MOVE_TO) {
+            this.acceptedTargetAngle = Float.NaN;
             this.clearPendingHeading();
         }
         super.tick();
@@ -68,8 +69,5 @@ final class AustroraptorMoveControl extends PrehistoricMoveControl {
     private void clearPendingHeading() {
         this.pendingTargetAngle = Float.NaN;
         this.pendingTargetTicks = 0;
-        if (this.operation != Operation.MOVE_TO) {
-            this.acceptedTargetAngle = Float.NaN;
-        }
     }
 }
