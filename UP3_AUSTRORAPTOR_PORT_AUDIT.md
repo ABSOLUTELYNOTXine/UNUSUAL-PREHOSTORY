@@ -21,7 +21,8 @@ The donor renderer asks for `textures/entity/mob/austroraptor.png`, but the pinn
 - Shearing with the donor loot table (4–8 feathers), scream and hiss/idle/hurt/death/attack sound sets.
 - Variant registry integration and offspring variant inheritance.
 - Spawn egg, Gracile Fossil, throwable Austroraptor Egg through the existing generic `ThrowableEgg`/`ThrowableEggItem` mechanism.
-- Mesozoic fossil/egg tags, recipe-mapping tag and donor transmogrification recipe (Gracile Fossil -> one Austroraptor Egg, 1 XP, 1200 ticks).
+- Mesozoic mob, fossil and egg tags, plus the Austroraptor recipe-mapping tag and donor transmogrification recipe (Gracile Fossil -> one Austroraptor Egg, 1 XP, 1200 ticks).
+- Creative-tab entries for the Austroraptor spawn egg, Gracile Fossil and throwable Austroraptor Egg.
 - Donor body atlas, Paleopedia icon, egg/fossil item icons and all 13 Austroraptor OGG resources.
 - The binary resources are byte-pinned in `tools/restore_austroraptor_assets.py`. The Windows-hosted build restores the exact files from the pinned donor checkout, checks every file size and SHA-256, commits the resulting binaries into `main` with `[skip ci]` before verification, and uses that post-asset commit SHA for the test Release. No PNG is repainted and no OGG is transcoded.
 
@@ -41,14 +42,15 @@ The donor does not define a dedicated `revive_austroraptor` advancement; none wa
 - The pinned donor `ModEvents` registers Austroraptor attributes only; it has no Austroraptor spawn-placement registration. The donor biome-modifier bootstrap is empty. No natural-spawn rule was invented.
 - The donor fish goal's `findWater()` scans candidate positions but never tests or returns a water position; it always returns `null`. Consequently, the donor goal only starts fishing when Austroraptor is already in water. The port preserves this exact donor behavior rather than implementing a new land-to-water search.
 - No dedicated Austroraptor revival advancement was found in the pinned donor advancement provider. None was invented.
-- No dedicated step sound or extra loot/drop behavior beyond the shearing loot table was found.
+- No dedicated step sound or extra loot/drop behavior beyond the shearing loot table was found. The donor does define the idle subtitle `Austroraptor chirps`; the Forge language provider now supplies it explicitly.
 
 ## Verification state
 
 Source integration is not equivalent to compile or runtime acceptance.
 
-- Standalone UV audit #11 (run `45039831290`) passed on source commit `f8c649368429cae642f73f69dd949d9814ad96a8`.
-- Downloadable build #23 (run `45039831283`) did not reach the strict model/renderer/atlas/UV gate, DataGen, resource validation or Forge compilation. The asset restore tests passed, but the lock entry for `sounds/entity/mob/austroraptor/idle4.ogg` had a 39-character Git blob ID. The pinned donor's exact blob ID is `5ad22aac89d40375e5130590ce291d0ecca07486` (10,535 bytes); the lock omitted the `c` after `...0590`.
-- The lock typo is corrected. The restore utility now rejects malformed Git blob IDs before donor file processing, and its unit tests validate all locked IDs as 40 lowercase hexadecimal characters.
+- Standalone UV audit #12 (run `45042302926`) passed on source commit `b5e8fed7ab7c1a6d0e77b3ba023443ada8329fa6`.
+- Build #24 (run `45042302941`) passed asset restoration, donor-tree identity and the strict model/renderer/atlas/UV source-pair gate; DataGen was still running when this audit was updated. The workflow also restored and persisted the exact 17 donor resources in commit `ee50fa5d326583cbcb434becd367955326bacefd`.
+- Follow-up source review found and corrected additional parity omissions: creative-tab entries for the spawn egg, Gracile Fossil and throwable egg; Austroraptor membership in `mesozoic_mobs`; and the missing donor idle subtitle. The generated-resource verifier now asserts the Austroraptor recipe/unlock, tags, six sounds and all donor English keys.
+- The 39-character `idle4.ogg` lock typo is corrected. The restore utility rejects malformed Git blob IDs, and its unit tests validate all 17 asset entries as 40 lowercase hexadecimal characters.
 
-The exact-HEAD Windows-hosted Forge build must now pass asset restoration, strict model/renderer/atlas/UV and packaged-JAR texture gates, DataGen, resource validation, Java compilation, AP compatibility compilation, JAR integrity and Release publication. Dedicated-server startup, client model bake, visual inspection and the in-world behavior matrix remain separate pending runtime gates. All GitHub Actions jobs must use GitHub-hosted `windows-2022` only.
+The current exact-HEAD Windows-hosted build must still pass asset restoration, strict model/renderer/atlas/UV and packaged-JAR texture gates, DataGen, generated-resource validation, Java compilation, AP compatibility compilation, JAR integrity and Release publication. Dedicated-server startup, client model bake, visual inspection and the in-world behavior matrix remain separate pending runtime gates. All GitHub Actions jobs must use GitHub-hosted `windows-2022` only.

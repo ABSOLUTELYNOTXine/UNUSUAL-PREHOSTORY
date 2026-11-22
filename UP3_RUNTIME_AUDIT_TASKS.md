@@ -94,5 +94,5 @@ Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed dono
 - [ ] Verify shearing with adult only, 4–8 feathers, saved sheared timer, hiss/idle sound switch and hated-player target filter.
 - [ ] Verify spawn egg and throwable egg, including baby spawn, item consumption, spawn criteria and the generic rare multi-baby behavior.
 - [ ] Verify Gracile Fossil classification, egg tag membership, transmogrification recipe (1 XP / 1200 ticks) and recipe-mapping tag.
-- [ ] Verify all donor Austroraptor audio resources and subtitles; the donor has no idle subtitle or step sound.
+- [ ] Verify all donor Austroraptor audio resources and subtitles, including the idle subtitle ("Austroraptor chirps"); the donor has no dedicated step sound.
 - [ ] Verify Paleopedia icon and creative-tab item placement. Do not add a dedicated revival advancement or natural-spawn rule absent from the pinned donor.
