@@ -71,7 +71,7 @@ ASSETS = {
         9836
     ],
     "sounds/entity/mob/austroraptor/idle4.ogg": [
-        "5ad22aac89d40375e5130590e291d0ecca07486",
+        "5ad22aac89d40375e5130590ce291d0ecca07486",
         10535
     ],
     "sounds/entity/mob/austroraptor/scream1.ogg": [
@@ -95,6 +95,12 @@ def restore_assets(donor_root: Path, project_root: Path) -> list[dict]:
     results = []
 
     for relative_path, (expected_blob_sha, expected_size) in sorted(ASSETS.items()):
+        if len(expected_blob_sha) != 40 or any(character not in "0123456789abcdef" for character in expected_blob_sha):
+            raise ValueError(
+                f"Invalid pinned Git blob SHA-1 in asset lock: {relative_path} "
+                f"({expected_blob_sha!r})"
+            )
+
         source = donor_assets / relative_path
         target = target_assets / relative_path
         if not source.is_file():

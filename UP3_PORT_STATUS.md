@@ -88,6 +88,10 @@ GitHub Actions must run on GitHub-hosted windows-2022 only. Use Bash with shell:
 
 A build verifies only the code/resource steps that actually ran. Dedicated-server smoke, client model bake, visual inspection and in-world behavior are separate acceptance gates. When a fresh build publishes successfully, report the direct JAR Release asset link, not merely the Actions page.
 
-### Austroraptor build #22 note
+### Austroraptor build #22 and #23 notes
 
-Build #22 (run `45039551968`) stopped in the asset-restoration preflight before the strict source gate, DataGen or Forge compilation. File sizes matched, but the script compared the donor's Git blob SHA-1 with a calculated SHA-256. The lock/verifier mismatch is corrected in the follow-up commit: source bytes are checked using Git's blob-object hash, and normal SHA-256 values are still included in the restoration report. This failure is not a Forge compile result; a new exact-HEAD build is required.
+Build #22 (run `45039551968`, source `7eff16a52eae7867aeb2e4e1f844f5eeb5d8390a`) stopped in asset-restoration preflight because the script compared a Git blob SHA-1 against a calculated SHA-256. The algorithm was corrected in commit `f8c649368429cae642f73f69dd949d9814ad96a8`: the restore script now computes the Git blob object ID and also reports normal SHA-256 values.
+
+Build #23 (run `45039831283`, source `f8c649368429cae642f73f69dd949d9814ad96a8`) passed both restore-script unit tests but stopped on the pinned `idle4.ogg` lock entry. The entry contained a 39-character value (`5ad22aac89d40375e5130590e291d0ecca07486`); the pinned donor tree confirms the correct 40-character Git blob ID is `5ad22aac89d40375e5130590ce291d0ecca07486` and the file size is 10,535 bytes. The donor file itself is correct; this was a one-character transcription error in the lock. The fix validates lock ID shape and adds a regression test covering every asset entry.
+
+Standalone UV audit #11 (run `45039831290`) passed on that same pre-fix source commit. Build #23 failed before the strict model/renderer/atlas gate, DataGen, JSON/resource checks or Forge compilation. Therefore Austroraptor is still not build-verified. A fresh exact-HEAD Windows-hosted build is required after the lock correction.

@@ -45,4 +45,10 @@ The donor does not define a dedicated `revive_austroraptor` advancement; none wa
 
 ## Verification state
 
-Source integration is not equivalent to compile or runtime acceptance. The exact-HEAD Windows-hosted Forge build, DataGen, strict model/renderer/atlas/UV gate, packaged-JAR texture-byte gate, dedicated-server startup, client model bake, visual inspection and in-world behavior matrix remain to be run for this Austroraptor source commit. GitHub Actions must use GitHub-hosted `windows-2022` only.
+Source integration is not equivalent to compile or runtime acceptance.
+
+- Standalone UV audit #11 (run `45039831290`) passed on source commit `f8c649368429cae642f73f69dd949d9814ad96a8`.
+- Downloadable build #23 (run `45039831283`) did not reach the strict model/renderer/atlas/UV gate, DataGen, resource validation or Forge compilation. The asset restore tests passed, but the lock entry for `sounds/entity/mob/austroraptor/idle4.ogg` had a 39-character Git blob ID. The pinned donor's exact blob ID is `5ad22aac89d40375e5130590ce291d0ecca07486` (10,535 bytes); the lock omitted the `c` after `...0590`.
+- The lock typo is corrected. The restore utility now rejects malformed Git blob IDs before donor file processing, and its unit tests validate all locked IDs as 40 lowercase hexadecimal characters.
+
+The exact-HEAD Windows-hosted Forge build must now pass asset restoration, strict model/renderer/atlas/UV and packaged-JAR texture gates, DataGen, resource validation, Java compilation, AP compatibility compilation, JAR integrity and Release publication. Dedicated-server startup, client model bake, visual inspection and the in-world behavior matrix remain separate pending runtime gates. All GitHub Actions jobs must use GitHub-hosted `windows-2022` only.

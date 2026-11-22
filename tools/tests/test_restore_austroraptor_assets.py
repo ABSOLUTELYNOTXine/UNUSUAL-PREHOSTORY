@@ -10,6 +10,12 @@ import restore_austroraptor_assets
 
 
 class RestoreAustroraptorAssetsTests(unittest.TestCase):
+    def test_all_locked_git_blob_ids_are_full_sha1_values(self):
+        for relative_path, (blob_sha, size) in restore_austroraptor_assets.ASSETS.items():
+            with self.subTest(relative_path=relative_path):
+                self.assertRegex(blob_sha, r"^[0-9a-f]{40}$")
+                self.assertGreater(size, 0)
+
     def test_restores_only_locked_bytes_and_is_repeatable(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
