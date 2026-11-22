@@ -58,7 +58,7 @@ public class UP2Items {
     public static final RegistryObject<Item> HYNERPETON_SPAWN_EGG = registerSpawnEggItem("hynerpeton", UP2Entities.HYNERPETON, 0x292623, 0xefa32b);
     public static final RegistryObject<Item> ARTHROPLEURA_SPAWN_EGG = registerSpawnEggItem("arthropleura", UP2Entities.ARTHROPLEURA, 0x854885, 0xf8dc3d);
     public static final RegistryObject<Item> FORCIPULE_FOSSIL = registerFossilItem("forcipule");
-    public static final RegistryObject<Item> BROWN_MUSHROOM_ON_A_STICK = registerItem("brown_mushroom_on_a_stick", () -> new BrownMushroomOnAStickItem(new Item.Properties().durability(100), 1));
+    public static final RegistryObject<Item> BROWN_MUSHROOM_ON_A_STICK = registerItemNoLang("brown_mushroom_on_a_stick", () -> new BrownMushroomOnAStickItem(new Item.Properties().durability(100), 1));
 
     public static final RegistryObject<Item> AMPYX_SPAWN_EGG = registerSpawnEggItem("ampyx", UP2Entities.AMPYX, 0x5c33d7, 0xf479f9);
     public static final RegistryObject<Item> SETAPEDITES_SPAWN_EGG = registerSpawnEggItem("setapedites", UP2Entities.SETAPEDITES, 0xd97ff2, 0xb12797);

@@ -279,6 +279,147 @@ def validate_named_layer(layers: str, events: str, constant: str, layer_id: str,
         raise AssertionError(f"{label}: model-layer registration is missing or points to another model.")
 
 
+def normalize_arthropleura_target_source(source: str, relative_path: str) -> str:
+    source = source.replace("com.barlinc.unusual_prehistory.", "com.barl_inc.unusual_prehistory.")
+    source = source.replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
+    source = source.replace(
+        "com.barl_inc.unusual_prehistory.registry.tags.UP2ItemTags",
+        "com.barl_inc.unusual_prehistory.tags.UP2ItemTags",
+    )
+    source = source.replace(
+        "com.barl_inc.unusual_prehistory.registry.tags.UP2EntityTags",
+        "com.barl_inc.unusual_prehistory.tags.UP2EntityTags",
+    )
+    source = source.replace(
+        "com.barl_inc.unusual_prehistory.utils.SmoothAnimationState",
+        "com.barl_inc.unusual_prehistory.entity.utils.SmoothAnimationState",
+    )
+
+    if relative_path.endswith("/Arthropleura.java"):
+        source = source.replace("import net.minecraftforge.common.ForgeMod;\n", "")
+        source = source.replace(
+            ".add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.55D)",
+            ".add(Attributes.STEP_HEIGHT, 1.15D)",
+        )
+        source = source.replace(
+            "this.floatWhileRidden(travelVector);",
+            "this.floatWhileRidden(this, travelVector);",
+        )
+        eye_height = """    @Override
+    protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return 0.375F;
+    }
+
+"""
+        food_rules = """    @Override
+    protected boolean usesDonorFoodInteractionRules() {
+        return true;
+    }
+
+"""
+        if source.count(eye_height) != 1 or source.count(food_rules) != 1:
+            raise AssertionError("Arthropleura: expected Forge eye-height and donor-food compatibility hooks changed.")
+        source = source.replace(eye_height, "")
+        source = source.replace(food_rules, "")
+        target_synced = """    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(VARIANT, 0);
+        this.entityData.define(BOOST_TIME, 0);
+        this.entityData.define(SEGMENTS, 0);
+    }"""
+        donor_synced = """    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(VARIANT, 0);
+        builder.define(BOOST_TIME, 0);
+        builder.define(SEGMENTS, 0);
+    }"""
+        if source.count(target_synced) != 1:
+            raise AssertionError("Arthropleura: 1.20.1 synced-data compatibility block changed.")
+        source = source.replace(target_synced, donor_synced)
+
+    if relative_path.endswith("/ArthropleuraPart.java"):
+        target_synced = """    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(HEAD_ENTITY_UUID, Optional.empty());
+        this.entityData.define(HEAD_ENTITY_ID, -1);
+        this.entityData.define(FRONT_ENTITY_UUID, Optional.empty());
+        this.entityData.define(FRONT_ENTITY_ID, -1);
+        this.entityData.define(BACK_ENTITY_UUID, Optional.empty());
+        this.entityData.define(BACK_ENTITY_ID, -1);
+        this.entityData.define(INDEX, 0);
+    }"""
+        donor_synced = """    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(HEAD_ENTITY_UUID, Optional.empty());
+        builder.define(HEAD_ENTITY_ID, -1);
+        builder.define(FRONT_ENTITY_UUID, Optional.empty());
+        builder.define(FRONT_ENTITY_ID, -1);
+        builder.define(BACK_ENTITY_UUID, Optional.empty());
+        builder.define(BACK_ENTITY_ID, -1);
+        builder.define(INDEX, 0);
+    }"""
+        if source.count(target_synced) != 1:
+            raise AssertionError("ArthropleuraPart: 1.20.1 synced-data compatibility block changed.")
+        source = source.replace(target_synced, donor_synced)
+
+    return source
+
+
+def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) -> list[dict]:
+    relative_paths = [
+        "entity/mob/paleozoic/Arthropleura.java",
+        "entity/mob/paleozoic/ArthropleuraPart.java",
+        "client/models/entity/mob/paleozoic/ArthropleuraHeadModel.java",
+        "client/models/entity/mob/paleozoic/ArthropleuraBodyModel.java",
+        "client/models/entity/mob/paleozoic/ArthropleuraTailModel.java",
+        "client/animations/entity/mob/paleozoic/ArthropleuraAnimations.java",
+        "client/renderer/entity/mob/paleozoic/ArthropleuraRenderer.java",
+        "client/renderer/entity/mob/paleozoic/ArthropleuraPartRenderer.java",
+        "client/renderer/entity/mob/paleozoic/layers/ArthropleuraRiderLayer.java",
+    ]
+    target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
+    donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
+    reports = []
+    for relative in relative_paths:
+        target_source = read_text(target_prefix / relative)
+        donor_source = read_text(donor_prefix / relative)
+        normalized = normalize_arthropleura_target_source(target_source, relative)
+        if normalized != donor_source:
+            target_lines = normalized.splitlines()
+            donor_lines = donor_source.splitlines()
+            first = next(
+                (index for index, pair in enumerate(zip(target_lines, donor_lines), 1) if pair[0] != pair[1]),
+                min(len(target_lines), len(donor_lines)) + 1,
+            )
+            raise AssertionError(
+                f"Arthropleura donor parity failed for {relative} at normalized line {first} "
+                f"(target lines={len(target_lines)}, donor lines={len(donor_lines)})."
+            )
+        reports.append({"source": relative, "matches_pinned_donor_after_1_20_1_api_normalization": True})
+
+    target_stick = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/items/BrownMushroomOnAStickItem.java")
+    donor_stick = read_text(donor_prefix / "items/BrownMushroomOnAStickItem.java")
+    for source, label in ((target_stick, "target"), (donor_stick, "donor")):
+        required = (
+            "player.getVehicle()",
+            "arthropleura.getRidingPlayer() == player",
+            "arthropleura.boost()",
+            "Items.FISHING_ROD",
+            "arthropleura.getEatingSound()",
+        )
+        if any(token not in source for token in required):
+            raise AssertionError(f"Arthropleura {label} Brown Mushroom on a Stick lost rider-boost behavior.")
+    if "registerItemNoLang(\"brown_mushroom_on_a_stick\"" not in read_text(
+        project_root / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2Items.java"
+    ):
+        raise AssertionError("Arthropleura Brown Mushroom on a Stick must retain the donor's no-lang registration.")
+
+    return reports
+
+
 def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict) -> dict:
     label = f"{entry['id']}/multipart"
     target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
@@ -293,6 +434,8 @@ def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict
         "layer_constant": entry["root_layer_constant"],
         "layer_id": entry["root_layer_id"],
     }, *entry["part_models"]]
+
+    source_parity_reports = validate_arthropleura_source_parity(project_root, donor_root)
 
     model_reports = []
     for model in models:
@@ -376,6 +519,7 @@ def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict
     return {
         "id": entry["id"],
         "multipart": True,
+        "source_parity": source_parity_reports,
         "models": model_reports,
         "root_renderer": entry["root_renderer"],
         "part_renderer": entry["part_renderer"],

@@ -55,6 +55,46 @@ class ModelTexturePairTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             pairs.validate_named_layer(layers, events, "ARTHROPLEURA_HEAD", "arthropleura", "ArthropleuraHeadModel", "test/head")
 
+    def test_arthropleura_source_normalization_removes_only_known_target_api_adaptations(self):
+        target = """
+import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
+import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.ForgeMod;
+public class Arthropleura {
+    public static void attributes() {
+        builder.add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.55D);
+    }
+    public void move() {
+        this.floatWhileRidden(travelVector);
+    }
+    @Override
+    protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return 0.375F;
+    }
+    @Override
+    protected boolean usesDonorFoodInteractionRules() {
+        return true;
+    }
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(VARIANT, 0);
+        this.entityData.define(BOOST_TIME, 0);
+        this.entityData.define(SEGMENTS, 0);
+    }
+}
+"""
+        normalized = pairs.normalize_arthropleura_target_source(target, "entity/mob/paleozoic/Arthropleura.java")
+        self.assertIn("net.neoforged.api.distmarker.Dist", normalized)
+        self.assertIn("UP2ItemTags", normalized)
+        self.assertIn("SmoothAnimationState", normalized)
+        self.assertIn("Attributes.STEP_HEIGHT, 1.15D", normalized)
+        self.assertIn("floatWhileRidden(this, travelVector)", normalized)
+        self.assertIn("defineSynchedData(SynchedEntityData.Builder builder)", normalized)
+        self.assertNotIn("usesDonorFoodInteractionRules", normalized)
+        self.assertNotIn("getEyeHeight", normalized)
+
     def test_arthropleura_multipart_models_map_to_the_shared_renderers(self):
         self.assertEqual(pairs.verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraHeadModel.java"], "paleozoic/ArthropleuraRenderer.java")
         self.assertEqual(pairs.verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraBodyModel.java"], "paleozoic/ArthropleuraPartRenderer.java")
