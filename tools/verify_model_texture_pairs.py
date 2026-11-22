@@ -504,18 +504,30 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     private float rotationY;
 
 """
-        rotation_setter = """    public void setBodyRotation(float rotationX, float rotationY) {
+        rotation_setters = (
+            """    public void setBodyRotation(float rotationX, float rotationY) {
         this.rotationX = rotationX;
         this.rotationY = rotationY;
     }
 
-"""
+""",
+            """\tpublic void setBodyRotation(float rotationX, float rotationY) {
+        this.rotationX = rotationX;
+        this.rotationY = rotationY;
+    }
+
+""",
+        )
         target_look = """        rotation_control.yRot += this.rotationY * ((float) Math.PI / 180F);
         rotation_control.xRot += this.rotationX * ((float) Math.PI / 180F);"""
         donor_look = "        this.look(rotation_control, rotationY, rotationX, 1.0F, 1.0F);"
-        if source.count(rotation_fields) == 1 and source.count(rotation_setter) == 1 and source.count(target_look) == 1:
+        setter_count = sum(source.count(setter) for setter in rotation_setters)
+        if source.count(rotation_fields) == 1 and setter_count == 1 and source.count(target_look) == 1:
             source = source.replace(rotation_fields, "", 1)
-            source = source.replace(rotation_setter, "", 1)
+            for setter in rotation_setters:
+                if source.count(setter) == 1:
+                    source = source.replace(setter, "", 1)
+                    break
             source = source.replace(target_look, donor_look, 1)
         elif source.count(donor_look) != 1:
             raise AssertionError("Arthropleura part-model Forge rotation adapters changed.")
