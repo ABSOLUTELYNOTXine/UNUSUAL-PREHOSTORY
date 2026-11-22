@@ -38,7 +38,7 @@ The donor does not define a dedicated `revive_austroraptor` advancement; none wa
 - `PathType.WATER` became target `BlockPathTypes.WATER`.
 - Synched-data registration uses the target 1.20.1 no-argument `defineSynchedData()` API.
 - The donor base's `EAT_TICKS` and `eatAnimationState` were species-localized because the target 1.4.3 `PrehistoricMob` does not expose those donor 2.0.0 base fields. The timer is synchronized and ticked on the entity.
-- The donor idle-goal constructor is not available in the target shared helper. An Austroraptor-local goal preserves its chance, cooldown, condition, movement stop and combat/Eepy cancellation semantics rather than changing a shared goal used by other species.
+- The donor idle-goal constructor is not available in the target shared helper. An Austroraptor-local goal preserves the donor's chance, cooldown, predicate, movement stop, combat and Eepy cancellation rules. The target-only shared helper has extra water/dancing rules, so they are deliberately not inherited by Austroraptor.
 - The target 1.20.1 loot manager uses `ServerLevel.getLootData().getLootTable(...)`; this replaces the donor 1.21.1 reloadable-registry lookup.
 
 ## Explicit donor absences / limitations

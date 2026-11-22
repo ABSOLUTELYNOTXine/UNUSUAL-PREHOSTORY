@@ -424,8 +424,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
                     && this.mob.getRandom().nextFloat() < this.chance
                     && this.mob.isAlive()
                     && this.mob.getIdleState() == 0
-                    && !this.mob.isEepy()
-                    && !this.mob.isDancing();
+                    && !this.mob.isEepy();
         }
 
         @Override
@@ -446,8 +445,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
                     && this.timer > 0
                     && this.mob.getIdleState() == this.idleState
                     && this.mob.isAlive()
-                    && !this.mob.isEepy()
-                    && !this.mob.isDancing();
+                    && !this.mob.isEepy();
         }
 
         @Override
