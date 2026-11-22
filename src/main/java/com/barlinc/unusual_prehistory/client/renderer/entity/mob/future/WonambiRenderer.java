@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class WonambiRenderer extends MobRenderer<Wonambi, WonambiModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/wonambi.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/wonambi.png");
 
     public WonambiRenderer(EntityRendererProvider.Context context) {
         super(context, new WonambiModel(context.bakeLayer(UP2ModelLayers.WONAMBI)), 0.1F);
