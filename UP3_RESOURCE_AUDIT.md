@@ -235,3 +235,22 @@ Static atlas inspection is not enough to accept it. Bake the client model and ve
 The final implementation keeps the model's original donor UV offsets and geometry unchanged. Transparent destinations in the target 256×256 RGBA body PNG were filled from existing painted atlas regions. The final target PNG blob is `631f129cc9ab4fed6fc873049140150b68d55381`; pinned donor PNG blob remains `4fce3416b10e5876398208bf6a022cb5bb253c18`.
 
 Per-face alpha audit reports 100% non-transparent pixels for every face of the upper/lower jaw boxes, upper/lower snout strips, lower-jaw connector/base, throat, tail body/fin and both front/rear flipper pairs. Zero-width tooth planes have intentional individual tooth gaps; their copied pixels remain separated. Do not replace the repaired target PNG with the donor PNG, and do not apply the superseded UV remap experiment.
+
+### UV mapping audit correction (2026-11-22; supersedes alpha-only acceptance above)
+
+The exact `ModelPart.Cube` face mapping is documented in [UP3_UV_MAPPING_RULES.md](UP3_UV_MAPPING_RULES.md) and implemented by `tools/verify_model_uvs.py`. The earlier exploratory formula mislabeled the `UP` and `DOWN` rectangles. The corrected vanilla mapping is:
+
+- `DOWN`: `(u + d, v, w, d)`
+- `UP`: `(u + d + w, v, w, d)`
+- `NORTH`: `(u + d, v + d, w, h)`
+- `SOUTH`: `(u + 2*d + w, v + d, w, h)`
+- `WEST`: `(u, v + d, d, h)`
+- `EAST`: `(u + d + w, v + d, d, h)`
+
+Mirroring reverses polygon vertex order but does not move a face's UV rectangle. Zero-area faces on planar cuboids are excluded from visible-face checks.
+
+The previous target PNG pixel-copy operation is **not accepted as a semantic UV fix**. Its reported alpha coverage only established that sampled pixels were non-transparent; it did not prove that the upper/lower jaw, tail surfaces or flippers sampled the intended painted regions. The target Lorrainosaurus PNG remains the patched blob `631f129cc9ab4fed6fc873049140150b68d55381` at this point. Its visual acceptance is open. Do not infer correct mapping from this patch's opaque pixels.
+
+The nine active new-species models (Antarctopelta, Aquilolamna, Hesperornis, Lorrainosaurus, Hynerpeton, Nihohae, Ampyx, Setapedites and Saltopus) were compared against their pinned UP2 2.0.0 donor source. Their `.texOffs` / `.addBox` UV and geometry sequences match. No global coordinate translation introduced by the Forge port was found.
+
+A deterministic audit and regression tests now run in the UP3 downloadable test-build workflow. That audit checks model-layer dimensions, renderer texture paths, face rectangles, non-degenerate faces and atlas bounds. Alpha is retained as a diagnostic only; it is not a correctness oracle. The final Lorrainosaurus mouth/tail correction still requires selecting the intended atlas islands and confirming them in a Forge client render.
