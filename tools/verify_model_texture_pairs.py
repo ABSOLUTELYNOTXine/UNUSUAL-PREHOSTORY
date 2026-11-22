@@ -266,12 +266,12 @@ def discovered_models(root: Path, categories: list[str]) -> set[str]:
     return found
 
 
-def validate_named_layer(layers: str, events: str, entity_id: str, constant: str, layer_name: str, model_class: str, label: str) -> None:
+def validate_named_layer(layers: str, events: str, constant: str, layer_id: str, model_class: str, label: str) -> None:
     if not re.search(
-        rf"\b{re.escape(constant)}\s*=\s*registerLayer\s*\(\s*\"{re.escape(entity_id)}\"\s*,\s*\"{re.escape(layer_name)}\"\s*\)",
+        rf"\b{re.escape(constant)}\s*=\s*mainLayer\s*\(\s*\"{re.escape(layer_id)}\"\s*\)",
         layers,
     ):
-        raise AssertionError(f"{label}: named ModelLayerLocation is missing or incorrect.")
+        raise AssertionError(f"{label}: donor-equivalent ModelLayerLocation is missing or incorrect.")
     if not re.search(
         rf"registerLayerDefinition\s*\(\s*UP2ModelLayers\.{re.escape(constant)}\s*,\s*{re.escape(model_class)}::createBodyLayer\s*\)",
         events,
@@ -305,8 +305,8 @@ def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict
         if not atlas_size or verify_model_uvs.texture_size(donor_source) != atlas_size:
             raise AssertionError(f"{label}/{model['class']}: target and donor LayerDefinition dimensions differ.")
         boxes, visible = validate_uv_bounds(target_source, atlas_size, f"{label}/{model['class']}")
-        validate_named_layer(target_layers, target_events, entry["id"], model["layer_constant"], model["layer_name"], model["class"] + "Model", f"{label}/{model['class']}/target")
-        validate_named_layer(donor_layers, donor_events, entry["id"], model["layer_constant"], model["layer_name"], model["class"] + "Model", f"{label}/{model['class']}/donor")
+        validate_named_layer(target_layers, target_events, model["layer_constant"], model["layer_id"], model["class"] + "Model", f"{label}/{model['class']}/target")
+        validate_named_layer(donor_layers, donor_events, model["layer_constant"], model["layer_id"], model["class"] + "Model", f"{label}/{model['class']}/donor")
         model_reports.append({
             "model": model["target_model"],
             "layer_size": list(atlas_size),
@@ -327,6 +327,18 @@ def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict
             raise AssertionError(f"{label}/{label_suffix}: rider layer is not attached.")
         if "textures/entity/mob/arthropleura/" not in renderer or "variant.name().toLowerCase(Locale.ROOT)" not in renderer:
             raise AssertionError(f"{label}/{label_suffix}: root renderer no longer resolves variant textures.")
+
+    for layer_constant in ("ARTHROPLEURA_BODY", "ARTHROPLEURA_TAIL"):
+        if not re.search(rf"context\.bakeLayer\s*\(\s*UP2ModelLayers\.{layer_constant}\s*\)", part_renderer):
+            raise AssertionError(f"{label}/target part: multipart model layer {layer_constant} is not baked.")
+        if not re.search(rf"context\.bakeLayer\s*\(\s*UP2ModelLayers\.{layer_constant}\s*\)", donor_part_renderer):
+            raise AssertionError(f"{label}/donor part: multipart model layer {layer_constant} is not baked.")
+
+    target_rider = read_text(target_prefix / "client/renderer/entity/mob/paleozoic/layers/ArthropleuraRiderLayer.java")
+    donor_rider = read_text(donor_prefix / "client/renderer/entity/mob/paleozoic/layers/ArthropleuraRiderLayer.java")
+    for rider_source, rider_label in ((target_rider, "target"), (donor_rider, "donor")):
+        if not re.search(r"class\s+ArthropleuraRiderLayer\s+extends\s+RiderLayer\s*<\s*Arthropleura\s*,\s*ArthropleuraHeadModel\s*>", rider_source):
+            raise AssertionError(f"{label}/{rider_label}: rider layer does not use the correct root entity/model pair.")
 
     for renderer, label_suffix in ((part_renderer, "target part"), (donor_part_renderer, "donor part")):
         if not re.search(r"EntityRenderer\s*<\s*ArthropleuraPart\s*>", renderer):

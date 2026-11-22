@@ -48,12 +48,12 @@ class ModelTexturePairTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             pairs.validate_uv_bounds(source, (128, 128), "test")
 
-    def test_multipart_model_layer_validation_checks_id_and_factory(self):
-        layers = 'public static final ModelLayerLocation ARTHROPLEURA_HEAD = registerLayer("arthropleura", "head");'
+    def test_multipart_model_layer_validation_uses_donor_layer_ids(self):
+        layers = 'public static final ModelLayerLocation ARTHROPLEURA_HEAD = mainLayer("arthropleura_head");'
         events = 'event.registerLayerDefinition(UP2ModelLayers.ARTHROPLEURA_HEAD, ArthropleuraHeadModel::createBodyLayer);'
-        pairs.validate_named_layer(layers, events, "arthropleura", "ARTHROPLEURA_HEAD", "head", "ArthropleuraHeadModel", "test/head")
+        pairs.validate_named_layer(layers, events, "ARTHROPLEURA_HEAD", "arthropleura_head", "ArthropleuraHeadModel", "test/head")
         with self.assertRaises(AssertionError):
-            pairs.validate_named_layer(layers, events, "arthropleura", "ARTHROPLEURA_HEAD", "body", "ArthropleuraHeadModel", "test/head")
+            pairs.validate_named_layer(layers, events, "ARTHROPLEURA_HEAD", "arthropleura", "ArthropleuraHeadModel", "test/head")
 
     def test_arthropleura_multipart_models_map_to_the_shared_renderers(self):
         self.assertEqual(pairs.verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraHeadModel.java"], "paleozoic/ArthropleuraRenderer.java")

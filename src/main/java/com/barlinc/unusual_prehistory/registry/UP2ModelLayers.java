@@ -98,9 +98,9 @@ public class UP2ModelLayers {
         return new ModelLayerLocation(UnusualPrehistory2.modPrefix(id), name);
     }
 
-    public static final ModelLayerLocation ARTHROPLEURA_HEAD = registerLayer("arthropleura", "head");
-    public static final ModelLayerLocation ARTHROPLEURA_BODY = registerLayer("arthropleura", "body");
-    public static final ModelLayerLocation ARTHROPLEURA_TAIL = registerLayer("arthropleura", "tail");
+    public static final ModelLayerLocation ARTHROPLEURA_HEAD = mainLayer("arthropleura_head");
+    public static final ModelLayerLocation ARTHROPLEURA_BODY = mainLayer("arthropleura_body");
+    public static final ModelLayerLocation ARTHROPLEURA_TAIL = mainLayer("arthropleura_tail");
 
     private static ModelLayerLocation mainLayer(String id) {
         return registerLayer(id, "main");
