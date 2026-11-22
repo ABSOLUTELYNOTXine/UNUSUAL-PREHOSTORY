@@ -25,6 +25,13 @@ The developer is the original project developer and is doing private development
 - Keep commits small and attributable to one subsystem or one verified migration step.
 - Never report a baseline or port as complete unless the complete source tree, build, and relevant runtime behavior have been verified.
 
+## CI and build runner policy
+
+- Use GitHub-hosted Actions runners only. Do not use self-hosted runners for this project.
+- The normal fresh downloadable Java 17 / Forge 1.20.1 test build is triggered through `UP3_TEST_BUILD.flag` or manual dispatch of `UP3 Forge downloadable test build`.
+- That workflow is `.github/workflows/up3-test-build.yml` and must use the pinned `ubuntu-24.04` image.
+- Do not trigger `up3-build.yml` by editing `UP3_BUILD.flag`; it is a separate legacy verified-build workflow and is manual-dispatch only. `forge-1.20.1-build.yml` is also manual-dispatch only. All manually dispatched builds must use GitHub-hosted `ubuntu-24.04`.
+
 ## Authoritative source baselines
 
 There are **two different UP2 source snapshots with opposite roles**. They must never be interchanged.
