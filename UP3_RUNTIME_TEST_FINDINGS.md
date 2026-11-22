@@ -1,3 +1,5 @@
+> **Archived user-log observations.** This file contains dated runtime reports and fixes from earlier builds. A finding may already have been fixed, superseded or retested. It is not the current task list and its old "still pending" statements are not current evidence. Use UP3_RUNTIME_AUDIT_TASKS.md for outstanding tests and UP3_PORT_STATUS.md for current acceptance state. Reproduce any old issue against the live main build before changing code.
+
 # UP3 user runtime test findings
 
 Date: 2026-11-20
