@@ -94,6 +94,14 @@ public class Arthropleura {
         self.assertIn("defineSynchedData(SynchedEntityData.Builder builder)", normalized)
         self.assertNotIn("usesDonorFoodInteractionRules", normalized)
         self.assertNotIn("getEyeHeight", normalized)
+        self.assertNotIn("usesDonorSittingSleepDamageRules", normalized)
+        self.assertNotIn("shouldAutoEatFromMainHand", normalized)
+        self.assertNotIn("getWalkAnimationSpeed", normalized)
+        self.assertNotIn("getEepyParticleVec", normalized)
+        self.assertNotIn("clampRotation", normalized)
+        self.assertNotIn("isPushable", normalized)
+        self.assertNotIn("createBodyControl", normalized)
+        self.assertNotIn("ArthropleuraBodyRotationControl", normalized)
 
     def test_arthropleura_donor_normalization_checks_source_files_only(self):
         source = "package com.barlinc.unusual_prehistory.entity.mob.paleozoic;\n"

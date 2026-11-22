@@ -283,6 +283,10 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     source = source.replace("com.barlinc.unusual_prehistory.", "com.barl_inc.unusual_prehistory.")
     source = source.replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
     source = source.replace(
+        "import net.minecraft.world.entity.ai.control.BodyRotationControl;\\n",
+        "",
+    )
+    source = source.replace(
         "com.barl_inc.unusual_prehistory.registry.tags.UP2ItemTags",
         "com.barl_inc.unusual_prehistory.tags.UP2ItemTags",
     )
@@ -321,6 +325,73 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
             raise AssertionError("Arthropleura: expected Forge eye-height and donor-food compatibility hooks changed.")
         source = source.replace(eye_height, "")
         source = source.replace(food_rules, "")
+        compatibility_blocks = (
+            """    @Override
+    protected boolean usesDonorSittingSleepDamageRules() {
+        return true;
+    }
+
+""",
+            """    @Override
+    protected boolean shouldAutoEatFromMainHand() {
+        return false;
+    }
+
+""",
+            """    @Override
+    public float getWalkAnimationSpeed() {
+        return this.isBaby() ? 5.0F : 10.0F;
+    }
+
+""",
+            """    @Override
+    public Vec3 getEepyParticleVec() {
+        return new Vec3(0.0D, 0.25D, this.getBbWidth()).yRot(-this.yBodyRot * ((float) Math.PI / 180F));
+    }
+
+""",
+            """    @Override
+    protected void clampRotation(LivingEntity livingEntity, float clampRange) {
+        livingEntity.setYBodyRot(this.yBodyRot);
+    }
+
+""",
+            """    @Override
+    public boolean isPushable() {
+        return true;
+    }
+
+""",
+            """    @Override
+    protected BodyRotationControl createBodyControl() {
+        return new ArthropleuraBodyRotationControl(this);
+    }
+
+""",
+            """    private static class ArthropleuraBodyRotationControl extends BodyRotationControl {
+
+        private final Arthropleura arthropleura;
+
+        public ArthropleuraBodyRotationControl(Arthropleura arthropleura) {
+            super(arthropleura);
+            this.arthropleura = arthropleura;
+        }
+
+        @Override
+        public void clientTick() {
+            if (!this.arthropleura.refuseToLook()) {
+                super.clientTick();
+            }
+        }
+    }
+
+""",
+        )
+        if any(source.count(block) != 1 for block in compatibility_blocks):
+            raise AssertionError("Arthropleura donor-base compatibility hook changed or is missing.")
+        for block in compatibility_blocks:
+            source = source.replace(block, "")
+
         target_synced = """    @Override
     protected void defineSynchedData() {
         super.defineSynchedData();

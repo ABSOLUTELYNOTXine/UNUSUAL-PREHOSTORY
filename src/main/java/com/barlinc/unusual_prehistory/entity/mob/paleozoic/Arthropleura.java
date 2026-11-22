@@ -27,6 +27,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraftforge.common.ForgeMod;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -59,6 +60,11 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable, Varia
         super(type, level);
         this.moveControl = new ArthropleuraMoveControl(this, 4);
         this.lookControl = new ArthropleuraLookControl(this, 6);
+    }
+
+    @Override
+    protected BodyRotationControl createBodyControl() {
+        return new ArthropleuraBodyRotationControl(this);
     }
 
     @Override
@@ -105,6 +111,36 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable, Varia
 
     @Override
     protected boolean usesDonorFoodInteractionRules() {
+        return true;
+    }
+
+    @Override
+    protected boolean usesDonorSittingSleepDamageRules() {
+        return true;
+    }
+
+    @Override
+    protected boolean shouldAutoEatFromMainHand() {
+        return false;
+    }
+
+    @Override
+    public float getWalkAnimationSpeed() {
+        return this.isBaby() ? 5.0F : 10.0F;
+    }
+
+    @Override
+    public Vec3 getEepyParticleVec() {
+        return new Vec3(0.0D, 0.25D, this.getBbWidth()).yRot(-this.yBodyRot * ((float) Math.PI / 180F));
+    }
+
+    @Override
+    protected void clampRotation(LivingEntity livingEntity, float clampRange) {
+        livingEntity.setYBodyRot(this.yBodyRot);
+    }
+
+    @Override
+    public boolean isPushable() {
         return true;
     }
 
@@ -547,6 +583,23 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable, Varia
                 return 0.17F * factor;
             } else {
                 return 0.17F;
+            }
+        }
+    }
+
+    private static class ArthropleuraBodyRotationControl extends BodyRotationControl {
+
+        private final Arthropleura arthropleura;
+
+        public ArthropleuraBodyRotationControl(Arthropleura arthropleura) {
+            super(arthropleura);
+            this.arthropleura = arthropleura;
+        }
+
+        @Override
+        public void clientTick() {
+            if (!this.arthropleura.refuseToLook()) {
+                super.clientTick();
             }
         }
     }
