@@ -928,7 +928,7 @@ Exact-HEAD build and client model bake still need verification. In-world checks 
 
 ## Repository migration and latest verification state (2026-11-22)
 
-The active implementation repository is now `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`, branch `main`, HEAD `9cf8b7fcb320044b6d17360ef6e0a043e0839f6f`. The donor snapshot is read-only on `original-mods` at branch commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; the UP2 2.0.0 source subtree is still `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
+The active implementation repository is now `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`, branch `main`. Use the live branch ref for the current commit SHA. The donor snapshot is read-only on `original-mods` at branch commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; the UP2 2.0.0 source subtree is still `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
 
 The current target `src/main/java/com/barlinc/unusual_prehistory/utils/SmoothAnimationState.java` uses the donor-equivalent fade-out stop threshold (`factor < 0.001F`). The accidental root-level duplicate `main/java/com/barlinc/unusual_prehistory/utils/SmoothAnimationState.java` was deleted; no such duplicate remains in the current tree.
 
