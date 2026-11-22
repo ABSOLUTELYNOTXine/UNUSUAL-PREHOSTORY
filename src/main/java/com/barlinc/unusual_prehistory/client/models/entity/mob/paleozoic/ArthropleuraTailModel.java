@@ -14,6 +14,9 @@ import org.jetbrains.annotations.NotNull;
 @SuppressWarnings("FieldCanBeLocal, unused")
 public class ArthropleuraTailModel extends UP2Model<ArthropleuraPart> {
 
+    private float rotationX;
+    private float rotationY;
+
     private final ModelPart root;
     private final ModelPart rotation_control;
     private final ModelPart segment;
@@ -86,13 +89,19 @@ public class ArthropleuraTailModel extends UP2Model<ArthropleuraPart> {
 	}
 
 	@Override
-	public void setupAnim(@NotNull ArthropleuraPart entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+	    public void setBodyRotation(float rotationX, float rotationY) {
+        this.rotationX = rotationX;
+        this.rotationY = rotationY;
+    }
+
+public void setupAnim(@NotNull ArthropleuraPart entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		this.root().getAllParts().forEach(ModelPart::resetPose);
         float partialTicks = ageInTicks - entity.tickCount;
 
         this.animateWalk(ArthropleuraAnimations.TAIL_WALK, limbSwing, limbSwingAmount, 2, 4);
         this.animateIdleSmooth(entity.idleAnimationState, ArthropleuraAnimations.TAIL_IDLE, ageInTicks, partialTicks, limbSwingAmount, 4);
-        this.look(rotation_control, rotationY, rotationX, 1.0F, 1.0F);
+        rotation_control.yRot += this.rotationY * ((float) Math.PI / 180F);
+        rotation_control.xRot += this.rotationX * ((float) Math.PI / 180F);
 	}
 
 	@Override
