@@ -83,6 +83,7 @@ jobs:
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/animations/entity/mob
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/renderer/entity/mob
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/entity/mob
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/entity/utils/SaddlelessItemBasedSteering.java
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/registry/UP2ModelLayers.java
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/events/ClientModEvents.java
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/registry/UP2Entities.java
