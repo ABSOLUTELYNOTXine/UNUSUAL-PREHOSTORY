@@ -381,3 +381,25 @@ These checks are still runtime gates; source/static validation is not a substitu
 **Correction:** the call now explicitly supplies `1.5F`, selecting the target's existing partial-tick overload `(ageInTicks, partialTicks, limbSwingAmount, animationScaleFactor)`. This restores the donor's intended factor calculation. No entity travel, physics, navigation, hitbox, renderer, geometry, UV, or animation-key data is changed by this fix. The earlier constant-Y-key edit remains in place, but was not sufficient to fix the overload error.
 
 This is a source-level root-cause correction. Build success will verify compilation and packaging only; client/in-world visual acceptance remains pending.
+
+
+### Lorrainosaurus terrestrial pursuit quality pass (2026-11-22)
+
+- [x] Compare the target attack goal, land move control, amphibious navigation and inherited attack goal with the pinned 2.0.0 donor.
+- [x] Stop reissuing the moving entity target path every tick; refresh after 8 ticks, an approximately 2-block target displacement, or when the current path is nearly complete.
+- [x] Keep navigation active until the target is visible; only begin a bite/grab wind-up when line of sight is available.
+- [x] Tighten the attack-start thresholds: grab multiplier 1.3 to 1.0; bite multiplier 1.6 to 1.3.
+- [x] Add a Lorrainosaurus-only land move controller with a 30-degree per-tick turn cap and progressive speed reduction while facing away from the path. Other prehistoric mobs retain the shared controller.
+- [x] When a land grab succeeds, select the nearest water candidate among the existing 10 random samples instead of using the first random water block.
+- [ ] Build the exact resulting HEAD and inspect the Forge 1.20.1 JAR.
+- [ ] In game, chase a stationary player on flat ground and confirm the creature closes the gap before beginning the grab.
+- [ ] In game, chase a sprinting player in open ground and across corners/obstacles; confirm no repeated in-place path oscillation or prolonged sideways movement.
+- [ ] In game, let the player circle around the Lorrainosaurus; confirm it turns toward the new route without spinning in place.
+- [ ] Verify bite attacks still connect against targets that cannot be grabbed, and grab attacks still hold/release valid targets.
+- [ ] Confirm a successful land grab still carries its target toward nearby water, now favoring the closest sampled water position.
+
+**Source findings and rationale:** the donor and target land PrehistoricMoveControl, SmoothAmphibiousNavigation, base AttackGoal, and Lorrainosaurus goal structure are functionally aligned. The copied goal called navigation.moveTo(target, 1.5D) on every AI tick, repeatedly handing a moving target back to path creation. The goal also stopped navigation to start bite/grab using only center-distance thresholds; line of sight was checked later at the strike/grab frame, which could leave the animal stationary during a wind-up that had no clear target. For the 2.6-wide Lorrainosaurus and a 0.6-wide player, the old grab threshold was about 3.47 blocks center-to-center and the old bite threshold about 4.23 blocks. The new multipliers reduce both thresholds by roughly 0.76 blocks and require line of sight before stopping to attack.
+
+The new land controller slows the animal while its yaw is misaligned with the next path node, then restores speed as it faces the route. This is specific to Lorrainosaurus; the shared prehistoric movement controller is unchanged. The land-grab retreat behavior is retained: after a successful grab, Lorrainosaurus intentionally tries to carry the target toward water. Only the choice among the existing 10 random nearby water samples changes, selecting the closest candidate to reduce abrupt, arbitrary reversals.
+
+These are intentional species-level changes beyond strict donor parity. Build success validates source, resources and packaging only; client/world movement and combat acceptance remain pending.

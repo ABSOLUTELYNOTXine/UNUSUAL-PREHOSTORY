@@ -954,3 +954,19 @@ A target/donor helper comparison found a concrete overload mismatch:
 - The call now passes `1.5F` explicitly. That selects the existing target partial-tick overload and restores the donor's intended default scale and parameter meanings.
 
 Only the `SWIM_IDLE` helper call changes. Existing animation keyframes (including the constant `body_main` Y values), model geometry, texture/UV data, renderer, movement controllers, travel and hitbox are untouched. Exact-HEAD build and in-client stationary/slow-swim/fast-swim checks remain required; this source correction is not yet runtime-accepted.
+
+
+### Lorrainosaurus terrestrial pursuit quality pass (2026-11-22)
+
+A user-side runtime report describes intermittent in-place turning, visible sideways crawling, stopping farther from the player than expected, and abrupt turnarounds during land pursuit.
+
+Source comparison established that target PrehistoricMoveControl, SmoothAmphibiousNavigation, AttackGoal and LorrainosaurusAttackGoal substantially match the pinned UP2 2.0.0 donor. The pursuit issues therefore are not explained by a simple Forge port mismatch; this species receives a deliberate pursuit-quality improvement.
+
+Changes on the Forge target:
+- Replaced per-tick re-issuing of navigation.moveTo(target, 1.5D) with a bounded refresh: every 8 ticks, earlier if the target moves at least 2 blocks, or when the current path is nearly complete. This avoids continuously handing a moving player to path creation while still tracking the player.
+- Added a line-of-sight gate before entering a bite/grab state. Previously the goal could stop navigation based only on center distance, while the later bite/grab frame separately required line of sight.
+- Tightened attack-start multipliers from grab 1.3 to 1.0 and bite 1.6 to 1.3. With the registered 2.6-wide entity and a 0.6-wide player, the old stop thresholds were approximately 3.47 and 4.23 blocks center-to-center; the new thresholds are approximately 2.71 and 3.47 blocks.
+- Added LorrainosaurusLandMoveControl, selected only while on land. It caps yaw correction at 30 degrees per tick and reduces forward speed as the current heading diverges from the path direction, avoiding full-speed sideways drift during sharp turns. The common PrehistoricMoveControl remains unchanged for all other species.
+- Preserved the donor behavior of carrying a successfully grabbed land target toward water. The 10-sample local-water search now chooses the closest water candidate instead of the first random hit; it may still intentionally turn away from a grabbed target to reach water.
+
+The exact-HEAD Forge build, JAR verification and in-world pursuit/attack tests remain required. Do not mark the behavior as accepted until the stationary/sprinting/cornering cases and successful bite/grab behavior are checked in a Forge client.

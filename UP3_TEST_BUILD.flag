@@ -22,3 +22,12 @@ Latest build request (2026-11-22, Lorrainosaurus render-overload correction; sup
 - Run only on GitHub-hosted `windows-2022`, with Bash steps. Do not use Ubuntu, Linux, WSL2 or self-hosted runners.
 - Publish the normal private downloadable test Release and checksums.
 - Build success proves compilation and packaging only. Lorrainosaurus in-client render and in-world swimming verification remain manual gates.
+
+
+Latest build request (2026-11-22, Lorrainosaurus land-pursuit correction; supersedes the previous swim-model request):
+- Compile and package the Lorrainosaurus pursuit changes in LorrainosaurusAttackGoal.java, Lorrainosaurus.java and new LorrainosaurusLandMoveControl.java.
+- Include the updated runtime audit and migration notes in the repository.
+- Preserve other species shared path navigation and move-control behavior.
+- Run only on GitHub-hosted windows-2022, with Bash steps. Do not use Ubuntu, Linux, WSL2 or self-hosted runners.
+- Publish the normal private test Release and checksums.
+- Build success proves compilation and packaging only. Land pursuit, bite/grab and movement-turning behavior require in-game verification.

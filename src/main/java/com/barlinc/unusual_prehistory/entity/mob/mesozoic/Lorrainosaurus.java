@@ -5,7 +5,7 @@ import com.barlinc.unusual_prehistory.utils.LivingEntityAccessor;
 import com.barlinc.unusual_prehistory.entity.ai.control.LorrainosaurusBodyRotationControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.LorrainosaurusSwimmingLookControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricLookControl;
-import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricMoveControl;
+import com.barlinc.unusual_prehistory.entity.ai.control.LorrainosaurusLandMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricSwimmingMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.goals.*;
 import com.barlinc.unusual_prehistory.entity.ai.goals.update_6.LorrainosaurusAttackGoal;
@@ -131,7 +131,7 @@ public class Lorrainosaurus extends PrehistoricAmphibiousMob implements Grabbing
 
     protected void switchNavigator(boolean onLand) {
         if (onLand) {
-            this.moveControl = new PrehistoricMoveControl(this);
+            this.moveControl = new LorrainosaurusLandMoveControl(this);
             this.lookControl = new PrehistoricLookControl(this);
             this.isLandNavigator = true;
         } else {

@@ -16,8 +16,13 @@ import org.jetbrains.annotations.Nullable;
 
 public class LorrainosaurusAttackGoal extends AttackGoal {
 
+    private static final int PATH_RECALCULATION_INTERVAL = 8;
+    private static final double TARGET_REPATH_DISTANCE_SQR = 4.0D;
+
     private final Lorrainosaurus lorrainosaurus;
     private Vec3 wantedPos = null;
+    private BlockPos lastPathTarget;
+    private int pathRecalculationDelay;
 
     public LorrainosaurusAttackGoal(Lorrainosaurus lorrainosaurus) {
         super(lorrainosaurus);
@@ -27,41 +32,79 @@ public class LorrainosaurusAttackGoal extends AttackGoal {
     @Override
     public void start() {
         super.start();
+        this.wantedPos = null;
+        this.lastPathTarget = null;
+        this.pathRecalculationDelay = 0;
         this.lorrainosaurus.setGrabTime(150 + lorrainosaurus.getRandom().nextInt(50));
     }
 
     @Override
+    public void stop() {
+        super.stop();
+        this.wantedPos = null;
+        this.lastPathTarget = null;
+        this.pathRecalculationDelay = 0;
+        this.timer = 0;
+    }
+
+    @Override
     public void tick() {
-        LivingEntity target = lorrainosaurus.getTarget();
-        if (target != null) {
-            double distance = lorrainosaurus.distanceToSqr(target);
-            int attackState = lorrainosaurus.getAttackState();
+        LivingEntity target = this.lorrainosaurus.getTarget();
+        if (target == null) {
+            return;
+        }
 
-            if (wantedPos != null) {
-                this.lorrainosaurus.getNavigation().moveTo(wantedPos.x, wantedPos.y, wantedPos.z, 1.5D);
-            } else {
-                this.lorrainosaurus.lookAt(target, 30F, 30F);
-                this.lorrainosaurus.getLookControl().setLookAt(target, 30F, 30F);
+        double distance = this.lorrainosaurus.distanceToSqr(target);
+        int attackState = this.lorrainosaurus.getAttackState();
+
+        if (this.wantedPos != null) {
+            this.lorrainosaurus.getNavigation().moveTo(this.wantedPos.x, this.wantedPos.y, this.wantedPos.z, 1.5D);
+        } else {
+            this.lorrainosaurus.getLookControl().setLookAt(target, 30.0F, 30.0F);
+        }
+
+        if (attackState == 1) {
+            this.tickBite();
+        } else if (attackState == 2) {
+            this.tickGrab();
+        } else {
+            boolean canGrabTarget = this.canGrab(target);
+            boolean hasLineOfSight = this.lorrainosaurus.hasLineOfSight(target);
+
+            if (hasLineOfSight && canGrabTarget && distance <= this.getAttackReachSqr(target, 1.0D)) {
+                this.lorrainosaurus.getNavigation().stop();
+                this.lorrainosaurus.setAttackState(2);
+                this.lastPathTarget = null;
+                this.pathRecalculationDelay = 0;
+            } else if (hasLineOfSight && !canGrabTarget && this.lorrainosaurus.biteCooldown == 0 && distance <= this.getAttackReachSqr(target, 1.3D)) {
+                this.lorrainosaurus.getNavigation().stop();
+                this.lorrainosaurus.setAttackState(1);
+                this.lastPathTarget = null;
+                this.pathRecalculationDelay = 0;
+            } else if (this.wantedPos == null) {
+                this.updatePathToTarget(target);
             }
 
-            if (attackState == 1) {
-                this.tickBite();
-            } else if (attackState == 2) {
-                this.tickGrab();
-            } else {
-                if (distance <= this.getAttackReachSqr(target, 1.6D) && lorrainosaurus.biteCooldown == 0 && !this.canGrab(target)) {
-                    this.lorrainosaurus.setAttackState(1);
-                } else if (distance <= this.getAttackReachSqr(target, 1.3D) && this.canGrab(target)) {
-                    this.lorrainosaurus.setAttackState(2);
-                } else {
-                    this.lorrainosaurus.getNavigation().moveTo(target, 1.5D);
-                }
-                if (!target.isInWaterOrBubble() && lorrainosaurus.horizontalCollision && lorrainosaurus.isInWaterOrBubble() && lorrainosaurus.tickCount % 2 == 0) {
-                    float rot = lorrainosaurus.getYRot() * ((float) Math.PI / 180F);
-                    this.lorrainosaurus.getNavigation().stop();
-                    this.lorrainosaurus.setDeltaMovement(lorrainosaurus.getDeltaMovement().add(-Mth.sin(rot) * 0.4F, 0.2D, Mth.cos(rot) * 0.4F));
-                }
+            if (!target.isInWaterOrBubble() && this.lorrainosaurus.horizontalCollision && this.lorrainosaurus.isInWaterOrBubble() && this.lorrainosaurus.tickCount % 2 == 0) {
+                float rot = this.lorrainosaurus.getYRot() * ((float) Math.PI / 180.0F);
+                this.lorrainosaurus.getNavigation().stop();
+                this.lorrainosaurus.setDeltaMovement(this.lorrainosaurus.getDeltaMovement().add(-Mth.sin(rot) * 0.4F, 0.2D, Mth.cos(rot) * 0.4F));
             }
+        }
+    }
+
+    private void updatePathToTarget(LivingEntity target) {
+        BlockPos targetPos = target.blockPosition();
+        if (this.pathRecalculationDelay > 0) {
+            this.pathRecalculationDelay--;
+        }
+
+        boolean targetMoved = this.lastPathTarget == null || this.lastPathTarget.distSqr(targetPos) >= TARGET_REPATH_DISTANCE_SQR;
+        boolean pathNearlyFinished = this.lorrainosaurus.getNavigation().isDone() && this.pathRecalculationDelay <= 2;
+        if (targetMoved || pathNearlyFinished || this.pathRecalculationDelay <= 0) {
+            boolean pathStarted = this.lorrainosaurus.getNavigation().moveTo(target, 1.5D);
+            this.lastPathTarget = targetPos;
+            this.pathRecalculationDelay = pathStarted ? PATH_RECALCULATION_INTERVAL : 4;
         }
     }
 
@@ -118,6 +161,8 @@ public class LorrainosaurusAttackGoal extends AttackGoal {
             this.lorrainosaurus.setAttackState(0);
             this.lorrainosaurus.setPose(Pose.STANDING);
             this.lorrainosaurus.getNavigation().stop();
+            this.lastPathTarget = null;
+            this.pathRecalculationDelay = 0;
             this.lorrainosaurus.grabCooldown = 150 + lorrainosaurus.getRandom().nextInt(100);
             this.lorrainosaurus.biteCooldown = 10;
             if (lorrainosaurus.getHeldMobId() != -1) {
@@ -132,13 +177,18 @@ public class LorrainosaurusAttackGoal extends AttackGoal {
         if (lorrainosaurus.isInWaterOrBubble()) {
             vec3 = BehaviorUtils.getRandomSwimmablePos(lorrainosaurus, 30, 15);
         } else {
-            BlockPos blockPos = lorrainosaurus.blockPosition();
+            BlockPos blockPos = this.lorrainosaurus.blockPosition();
             BlockPos.MutableBlockPos mutablePos = blockPos.mutable();
+            double nearestWaterDistanceSqr = Double.MAX_VALUE;
             for (int i = 0; i < 10; i++) {
-                mutablePos.set(blockPos.getX() + lorrainosaurus.getRandom().nextInt(20) - 10, blockPos.getY() + lorrainosaurus.getRandom().nextInt(20) - 10, blockPos.getZ() + lorrainosaurus.getRandom().nextInt(20) - 10);
-                if (lorrainosaurus.level().getFluidState(mutablePos).is(FluidTags.WATER)) {
-                    vec3 = Vec3.atCenterOf(mutablePos);
-                    break;
+                mutablePos.set(blockPos.getX() + this.lorrainosaurus.getRandom().nextInt(20) - 10, blockPos.getY() + this.lorrainosaurus.getRandom().nextInt(20) - 10, blockPos.getZ() + this.lorrainosaurus.getRandom().nextInt(20) - 10);
+                if (this.lorrainosaurus.level().getFluidState(mutablePos).is(FluidTags.WATER)) {
+                    Vec3 candidate = Vec3.atCenterOf(mutablePos);
+                    double distanceSqr = this.lorrainosaurus.distanceToSqr(candidate);
+                    if (distanceSqr < nearestWaterDistanceSqr) {
+                        nearestWaterDistanceSqr = distanceSqr;
+                        vec3 = candidate;
+                    }
                 }
             }
             return vec3;
