@@ -15,6 +15,7 @@ import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
 import com.barlinc.unusual_prehistory.registry.tags.UP2EntityTags;
 import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -53,6 +54,7 @@ public class Cryptoclidus extends PrehistoricAmphibiousMob {
 
     public Cryptoclidus(EntityType<? extends PrehistoricAmphibiousMob> entityType, Level level) {
         super(entityType, level);
+        this.setMaxUpStep(1.1F);
         this.switchNavigator(true);
     }
 
@@ -60,8 +62,7 @@ public class Cryptoclidus extends PrehistoricAmphibiousMob {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 20.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.15F)
-                .add(Attributes.ATTACK_DAMAGE, 6.0F)
-                .add(Attributes.STEP_HEIGHT, 1.1D);
+                .add(Attributes.ATTACK_DAMAGE, 6.0F);
     }
 
     @Override
@@ -120,6 +121,11 @@ public class Cryptoclidus extends PrehistoricAmphibiousMob {
             return this.level().isDay() ? this.getDepthPathfindingFavor(pos, level) : this.getSurfacePathfindingFavor(pos, level);
         }
         return level.getBlockState(pos).is(BlockTags.SAND) ? 10.0F : super.getWalkTargetValue(pos, level);
+    }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return 1.1F;
     }
 
     @Override
@@ -212,8 +218,8 @@ public class Cryptoclidus extends PrehistoricAmphibiousMob {
 
     @Nullable
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
-        SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData, @Nullable CompoundTag compoundTag) {
+        SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData, compoundTag);
         this.pickVariantForSpawn(level);
         return data;
     }
