@@ -507,7 +507,7 @@ All three build workflows now use Gradle `--info --stacktrace --console=plain` w
 
 ## Repository migration and current CI status (2026-11-22)
 
-- Active repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`, branch `main`, HEAD `9cf8b7fcb320044b6d17360ef6e0a043e0839f6f`.
+- Active repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`, branch `main` (use the live branch ref for the current commit SHA).
 - Read-only donor/reference branch: `original-mods`, branch commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; UP2 2.0.0 source subtree `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
 - The current main tree has 556 Java source files and 2,309 non-Java files under `src/main/resources`; there is no leftover `up2-recap-main/` nested project copy and no accidental root-level `main/java/` source tree.
 - The three active build workflows target the self-hosted Runner with labels `self-hosted, linux, x64`. The Runner environment is WSL2 on Windows 10, Java 17; those Linux labels describe the runner host, not the mod's target platform.
