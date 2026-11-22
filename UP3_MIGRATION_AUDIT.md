@@ -2,6 +2,8 @@
 
 This is a source-structure audit for the UP3 1.20.1 Forge port. Counts below were collected from the two pinned Git trees, not guessed from package names.
 
+**Repository migration (2026-11-22):** the implementation now lives on `main` in `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`. The UP2 2.0.0 donor is preserved read-only on `original-mods`; its source subtree hash remains `534107f09cf3b3ade3b0a29057ef3a5b63389e69`. References to the former `Xinees/up2-recap` location below are historical provenance, not the current source location.
+
 ## Pinned inputs and their roles
 
 **Target/template: UP2 1.4.3 Forge**
@@ -10,20 +12,21 @@ This is a source-structure audit for the UP3 1.20.1 Forge port. Counts below wer
 - Commit: `650280961b9d1c294bb5a2c1d210d977e0be5d09`
 - Tree: `53b7cda1b43325a9b06721b03d9e9fa4c339494e`
 - Minecraft 1.20.1, Forge 47.2.0, Java 17, ForgeGradle 5.1.x, MixinGradle 0.7.x.
-- Role: the **Forge 1.20.1 target/template**. The active `up3/forge-1.20.1` branch is built on this platform.
+- Role: the **Forge 1.20.1 target/template**. The active `main` branch is built on this platform.
 
 **Donor source: UP2 2.0.0 NeoForge mobs and content**
-- Repository: `Xinees/up2-recap`
-- Branch: `main`
-- Exact directory: [`Unusual-Prehistory-2-old-main/`](https://github.com/Xinees/up2-recap/tree/main/Unusual-Prehistory-2-old-main)
-- Main snapshot commit: `1130eda9daf841486721cdb4c955009e5c3dadb9`
-- Directory tree: `534107f09cf3b3ade3b0a29057ef3a5b63389e69`
+- Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`
+- Branch: `original-mods` (read-only)
+- Exact directory: [`Unusual-Prehistory-2-old-main/`](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main)
+- Current mirror branch commit: `34c67daacb9e93ccbd1aaceec12a53b13e608fda`
+- Source directory tree: `534107f09cf3b3ade3b0a29057ef3a5b63389e69`
+- Original source import commit in the former repository: `1130eda9daf841486721cdb4c955009e5c3dadb9` (historical provenance)
 - Minecraft 1.21.1, NeoForge 21.1.235, Java 21, ModDevGradle 2.0.107, mod version 2.0.0.
 - Role: the **read-only donor/source of truth for the 2.0.0 mob implementations, their mechanics and supporting content/resources**.
 
 The donor directory's own `gradle.properties` identifies it as Minecraft 1.21.1 / NeoForge 21.1.235 / Java 21 / UP2 2.0.0. Its `UP2Entities.java` is the 2.0.0 entity registry to audit when establishing the complete mob migration list.
 
-**Do not conflate these inputs:** the external `Unusual-Prehistory-2-old/tree/1.20.1` repository branch is the old Forge target template; it is **not** the donor for new 2.0.0 mobs. New UP2 2.0.0 mob code must be read from `Xinees/up2-recap/main/Unusual-Prehistory-2-old-main/`, then deliberately adapted to Forge 1.20.1. Do not modify the donor snapshot or copy its NeoForge build/API setup directly.
+**Do not conflate these inputs:** the external `Unusual-Prehistory-2-old/tree/1.20.1` repository branch is the old Forge target template; it is **not** the donor for new 2.0.0 mobs. New UP2 2.0.0 mob code must be read from `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/original-mods/Unusual-Prehistory-2-old-main/`, then deliberately adapted to Forge 1.20.1. Do not modify the donor snapshot or copy its NeoForge build/API setup directly.
 
 ## Tree statistics
 ## Tree statistics
@@ -157,7 +160,7 @@ This warning existed during a successful compile. It is **not** proof of a runti
 
 ## Port status caveat
 
-This document is an inventory and implementation map, not a claim that 2.0.0 has been ported. The current `up3/forge-1.20.1` branch is based on the 1.4.3 Forge template and contains selected Forge 1.20.1 infrastructure adaptations from the 2.0.0 donor. It does **not** yet represent complete 2.0.0 mob/content parity.
+This document is an inventory and implementation map, not a claim that 2.0.0 has been ported. The current `main` branch is based on the 1.4.3 Forge template and contains selected Forge 1.20.1 infrastructure adaptations from the 2.0.0 donor. It does **not** yet represent complete 2.0.0 mob/content parity.
 
 
 ## First implemented 2.0.0 subsystem: shared entity navigation
