@@ -1,0 +1,116 @@
+name: UP3 Lorrainosaurus original-atlas comparison
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - UV_DIAGNOSTIC.flag
+      - .github/workflows/up3-lorrain-reference.yml
+
+permissions:
+  contents: read
+
+jobs:
+  compare-original-atlases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out active Forge implementation
+        uses: actions/checkout@v4
+      - name: Check out pinned UP2 donor snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: original-mods
+          path: donor-source
+          sparse-checkout: |
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus
+          sparse-checkout-cone-mode: false
+      - name: Download independent UP2 2.0.0 source-copy atlas
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/lorrain-reference
+          curl --fail --location --retry 3 \
+            'https://raw.githubusercontent.com/YoussefMEGA/Unusual-Prehistory-2/bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a/src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus.png' \
+            --output build/lorrain-reference/lorrainosaurus-independent-reference.png
+          sha256sum build/lorrain-reference/lorrainosaurus-independent-reference.png > build/lorrain-reference/SHA256.txt
+      - name: Compare exact active model UV rectangles against three atlases
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          from PIL import Image
+
+          from tools.verify_model_uvs import extract_boxes, face_uv_rectangles, texture_size
+
+          model_path = Path("src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/LorrainosaurusModel.java")
+          model_source = model_path.read_text(encoding="utf-8")
+          boxes = extract_boxes(model_source)
+          atlas_sources = {
+              "pinned_original_mods": Path("donor-source/Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus/lorrainosaurus.png"),
+              "independent_up2_source_copy": Path("build/lorrain-reference/lorrainosaurus-independent-reference.png"),
+              "current_forge_target": Path("src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus/lorrainosaurus.png"),
+          }
+          report = {
+              "model_sha256": hashlib.sha256(model_path.read_bytes()).hexdigest(),
+              "layer_size": texture_size(model_source),
+              "model_box_count": len(boxes),
+              "atlases": {},
+              "visible_faces": [],
+          }
+          for label, path in atlas_sources.items():
+              data = path.read_bytes()
+              image = Image.open(path).convert("RGBA")
+              report["atlases"][label] = {
+                  "path": str(path),
+                  "sha256": hashlib.sha256(data).hexdigest(),
+                  "size": list(image.size),
+              }
+          for box_index, box in enumerate(boxes, 1):
+              for face, (x, y, width, height, area) in face_uv_rectangles(box).items():
+                  if area <= 0 or width <= 0 or height <= 0:
+                      continue
+                  row = {
+                      "box": box_index,
+                      "face": face,
+                      "uv": [x, y, width, height],
+                      "geometric_area": area,
+                      "alpha_coverage": {},
+                      "rgb_signature": {},
+                  }
+                  for label, path in atlas_sources.items():
+                      image = Image.open(path).convert("RGBA")
+                      if x < 0 or y < 0 or x + width > image.width or y + height > image.height:
+                          row["alpha_coverage"][label] = None
+                          continue
+                      crop = image.crop((int(x), int(y), int(x + width), int(y + height)))
+                      pixels = list(crop.getdata())
+                      row["alpha_coverage"][label] = round(sum(px[3] > 0 for px in pixels) / len(pixels), 4)
+                      opaque = [px for px in pixels if px[3] > 0]
+                      row["rgb_signature"][label] = {
+                          "unique_rgba": len(set(pixels)),
+                          "opaque_unique_rgba": len(set(opaque)),
+                      }
+                  report["visible_faces"].append(row)
+          output = Path("build/lorrain-reference/ATLAS_COMPARISON.json")
+          output.write_text(json.dumps(report, indent=2), encoding="utf-8")
+          for label, values in report["atlases"].items():
+              print(label, values)
+          for row in report["visible_faces"]:
+              cover = row["alpha_coverage"]
+              if any(value is None or value < 1 for value in cover.values()):
+                  print("PARTIAL_OR_EMPTY", row["box"], row["face"], row["uv"], cover)
+          PY
+      - name: Upload reference image and face comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: UP3-LORRAIN-ATLAS-COMPARISON-${{ github.run_number }}
+          path: |
+            build/lorrain-reference/
+          if-no-files-found: error
+          retention-days: 14
