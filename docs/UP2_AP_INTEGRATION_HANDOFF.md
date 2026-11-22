@@ -1,18 +1,21 @@
 # UP2 + Average Prehistory integration handoff
 
-Last verified: 2026-11-20
+Last reviewed: 2026-11-22 (repository metadata migration; this is not a new build result)
 
 ## Repository and target
 
-- Repository: `Xinees/up2-recap` (private).
-- Active implementation branch: `up3/forge-1.20.1`.
-- Do not use `main` as the active Forge implementation branch: it stores read-only source snapshots, not the active Forge port. The UP2 2.0.0 mob/content donor is `Unusual-Prehistory-2-old-main/` ([source directory](https://github.com/Xinees/up2-recap/tree/main/Unusual-Prehistory-2-old-main)); the AP source snapshot is `Average-Prehistory-main/`. The active Forge 1.20.1 implementation is on `up3/forge-1.20.1`.
+- Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY` (private).
+- Active implementation branch: `main`.
+- The `original-mods` branch is read-only and contains `Unusual-Prehistory-2-old-main/` (UP2 2.0.0 donor) and `Average-Prehistory-main/` (AP reference). Use the UP2 donor source at [`original-mods/Unusual-Prehistory-2-old-main/`](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main). Do not edit the donor snapshots.
+- The Forge 1.20.1 implementation is on `main`; do not follow older instructions in this file that identify `main` as the active branch.
 - Target: one combined mod for Minecraft 1.20.1, Forge 47.2.0, Java 17.
 - Build properties: `mod_id=unusual_prehistory`, `mod_version=1.4.3`, Parchment `2023.09.03-1.20.1`.
 - Build system: ForgeGradle 5.1.x, Sponge Mixin Gradle 0.7.x, Mixin AP 0.8.5, Gradle wrapper 7.5.1.
 - Current source/API compatibility work is tracked in this document. CI status is recorded separately from source review; no branch is considered ready from source inspection alone.
 
 ## Upstream version constraints
+
+The local build runner is hosted by the developer's Windows 10 machine through WSL2 at `~/actions-runner` and is started with `./run.sh`. Java 17 is used. The project itself targets Forge 1.20.1; Linux is only the self-hosted Runner environment.
 
 ### Unusual Prehistory 2
 
@@ -189,10 +192,11 @@ This is source-reviewed only. Water route traversal and transitions between wate
 
 ## Build and CI
 
-A branch-specific workflow exists at `.github/workflows/forge-1.20.1-build.yml`. It:
+The manual Forge workflow at `.github/workflows/forge-1.20.1-build.yml`:
 
 The proxy uses `unsafeRunForDist` intentionally: Forge 1.20.1's `safeRunForDist` validates the nested suppliers in development and was observed eagerly resolving client-only types on a dedicated server. The nested suppliers remain required to ensure only the selected side's proxy constructor is invoked.
-- Runs on push and pull request to `up3/forge-1.20.1`, and supports manual dispatch.
+- Runs only through manual dispatch; its job is guarded to the `main` branch and this repository.
+- Runs on the self-hosted runner with labels `self-hosted, linux, x64` (WSL2 on Windows 10); these labels describe the runner host only.
 - Uses Temurin Java 17.
 - Checks out AP 1.0.0 Java sources at pinned commit `bb1bc81dec178482fb407e9bdb73a574118cc1b5` into a separate reference directory, without fetching AP textures or music.
 - Removes two obsolete wildcard imports from AP `ClientEvents` and `ModEvents` in that temporary reference checkout.
@@ -382,8 +386,9 @@ This is source-reviewed only. Water route traversal and transitions between wate
 
 ## Build and CI
 
-A branch-specific workflow exists at `.github/workflows/forge-1.20.1-build.yml`. It:
-- Runs on push and pull request to `up3/forge-1.20.1`, and supports manual dispatch.
+The manual Forge workflow at `.github/workflows/forge-1.20.1-build.yml`:
+- Runs only through manual dispatch; its job is guarded to the `main` branch and this repository.
+- Runs on the self-hosted runner with labels `self-hosted, linux, x64` (WSL2 on Windows 10); these labels describe the runner host only.
 - Uses Temurin Java 17.
 - Checks out AP 1.0.0 Java sources at pinned commit `bb1bc81dec178482fb407e9bdb73a574118cc1b5` into a separate reference directory, without fetching AP textures or music.
 - Removes two obsolete wildcard imports from AP `ClientEvents` and `ModEvents` in that temporary reference checkout.
