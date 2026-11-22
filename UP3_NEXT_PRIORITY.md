@@ -7,56 +7,53 @@ Behavior donor: pinned UP2 2.0.0 source subtree in original-mods/Unusual-Prehist
 
 This file contains the current requested order only. It supersedes all older priority lists and "next task" statements in historical documents.
 
-## 1. Finish Cryptoclidus
+## 1. Austroraptor movement fix — runtime-confirmed
 
-The Cryptoclidus source, Forge compile corrections, corrected body/glow atlas pair and build #19 JAR are verified on source commit `7496723cba28ee2d437b7bf59e49e0ac5be26518`. Build #21 (run `45033353207`) then passed the glow-layer wiring check and post-package byte-for-byte PNG checks on `6827c16822962bce65088b3d61bd817dc87d39ba` using GitHub-hosted `windows-2022`.
+Exact-HEAD Build #41 (run `45066376570`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `1410516431b7a6319f8223b2e6dd30693fd06717`. It passed the donor identity/assets, strict model/renderer/atlas/UV, DataGen/generated-resource, strict resource, Forge build, packaged JAR, checksum and private Release gates.
 
-Verified by build #19, run `45030104648`, on GitHub-hosted `windows-2022`: the complete target `createBodyLayer()` matches both pinned model references; the model layer and both atlases are 128 x 128; the model has 38 cuboids and 140 non-degenerate UV faces; renderer body path, PNG hashes, model-layer registration, resource ownership and UV bounds passed. DataGen outputs, strict resources, broad UV audit, Java 17 Forge build, AP compatibility compile, JAR integrity/checksums and Release publication also passed. Run #21 adds mandatory proof that declared glow layers are wired into renderers and every manifest PNG is preserved inside the built JAR.
+- Private test Release: [UP3 Forge 1.20.1 test build #41](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45066376570-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45066376570-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- SHA-256: `b688703807de1475ae5cda7337cc9b2e0699079879a9a55a64153a6622ca029e`.
 
-The DataGen Gradle daemon exited after logs confirmed all providers and HashCache completed. The workflow verified generated resources on disk and continued successfully.
+The user tested Build #41 in game and confirmed that ordinary wandering now works without in-place spinning and player pursuit remains smooth. This accepts the reported movement/rotation issue. Dedicated-server startup, client model bake/rendering, animation and the rest of the Austroraptor behavior matrix remain separate open QA gates in `UP3_RUNTIME_AUDIT_TASKS.md`.
 
-**Remaining Cryptoclidus QA is runtime-only:** dedicated-server startup, Forge client startup/model bake, visible body/glow alignment, animations and the in-world interaction matrix remain unchecked. See `UP3_RUNTIME_AUDIT_TASKS.md`. A successful source/build gate does not establish in-game appearance.
+## 2. Arthropleura — next species port
 
-The required Cryptoclidus source/build/resource gates are passed. Its client/server runtime checklist remains open. Austroraptor's exact-HEAD source/build/resource/package gates now also pass; complete its runtime checklist before treating the species as fully accepted.
+Arthropleura is the next species selected by the developer. Begin from the pinned, read-only UP2 2.0.0 donor snapshot at `original-mods/Unusual-Prehistory-2-old-main/`, adapting only what is required for Forge 1.20.1.
 
-## 2. Austroraptor (pursuit steering retained; wandering-specific fix pending build #41)
+The port includes the full Arthropleura feature, including `arthropleura_part`, its multipart helper entity. Do not treat that helper as a standalone species or omit its behavior. Inspect the complete donor implementation and all dependencies before editing: entity lifecycle, multipart behavior and synchronization, AI/goals/targets, controls/navigation, attack/damage behavior, attributes/dimensions, model/UV, animations, renderer, sounds, assets, registrations, spawn/acquisition and every item/data link actually present in the donor. Preserve donor mechanics; keep API adaptations species-local unless a shared change is proven safe. Record donor absences instead of inventing replacement content.
 
-Exact-HEAD build #40 (run `45061498187`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `3d320eb65db2eeca76a4c2e2cf4607155e288ca5`. Its private test JAR is [here](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45061498187-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar); the [Release page](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45061498187-attempt-1) contains the other distributables and audit outputs.
+The official UP2 1.4.3 Forge 1.20.1 source remains the target framework/template only. Never edit the read-only donor subtree.
 
-The user has already confirmed that the 1.25-block look-ahead makes player pursuit smooth. Build #40 additionally compiled and packaged the guard that avoids steering toward stale MoveControl coordinates after navigation ends, but the ordinary-wandering behavior still needs user-side confirmation.
-
-The latest source isolates the remaining difference: when a path is active and no combat target exists, Austroraptor now uses the donor's normal waypoint steering through `super.rotateBody()`. The 1.25-block look-ahead is retained for active target pursuit only. Completed/null navigation without a target still does not rotate toward stale wanted coordinates. This follows donor behavior for random wandering while preserving the chase behavior the user already accepted.
-
-This change requires exact-HEAD build #41 on GitHub-hosted `windows-2022`. Retest repeated wander route completion/restart, short paths and corners/obstacles, then stationary and sprinting-player pursuit as a regression. Build #40 is not a test of this newest source change, and neither CI result alone establishes runtime acceptance.
+Cryptoclidus remains source-integrated with its required source/build/resource gates passed, but its client/server runtime acceptance is still open. Keep that backlog in `UP3_RUNTIME_AUDIT_TASKS.md`; do not restart the Cryptoclidus port or silently mark its runtime QA complete.
 
 ## 3. Remaining 22 unported UP2 2.0.0 species
 
-After Austroraptor, the remaining donor-backed species are:
+Arthropleura is the selected first task in this remaining set. After it, the other 21 donor-backed species are:
 
 1. Ammonite
-2. Arthropleura
-3. Brontoscorpio
-4. Cameroceras
-5. Concavenator
-6. Cotylorhynchus
-7. Gastric Brooding Frog
-8. Giant Campanile
-9. Henodus
-10. Ichthyosaurus
-11. King Lingcod
-12. Leedsichthys
-13. Lingcod
-14. Pachyrhinosaurus
-15. Prognathodon
-16. Rhizodus
-17. Shringasaurus
-18. Spike-Toothed Salmon
-19. Therizinosaurus
-20. Thylacine
-21. Tusoteuthis
-22. Woolly Mammoth
+2. Brontoscorpio
+3. Cameroceras
+4. Concavenator
+5. Cotylorhynchus
+6. Gastric Brooding Frog
+7. Giant Campanile
+8. Henodus
+9. Ichthyosaurus
+10. King Lingcod
+11. Leedsichthys
+12. Lingcod
+13. Pachyrhinosaurus
+14. Prognathodon
+15. Rhizodus
+16. Shringasaurus
+17. Spike-Toothed Salmon
+18. Therizinosaurus
+19. Thylacine
+20. Tusoteuthis
+21. Woolly Mammoth
 
-This list comes from the active UP2 2.0.0 donor registry compared with the current target registry. It is not based on stale progress counters. arthropleura_part is a multipart helper entity and is part of the Arthropleura feature, not a separate species.
+The complete remaining set, including Arthropleura, is 22 species. It is derived from the active donor registry compared with the target registry, not from stale progress counters. `arthropleura_part` is a multipart helper entity and is part of the Arthropleura feature, not a separate species.
 
 Dire Wolf is intentionally removed and must not be reintroduced. Grug is also intentionally removed from the target. They are not pending ports.
 

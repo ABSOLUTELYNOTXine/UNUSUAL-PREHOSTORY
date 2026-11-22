@@ -16,9 +16,9 @@ Eleven of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Source integrated; chase smooth; wandering-specific steering change pending build #41 | Build #40 passed with the stale-target guard. The latest source now uses donor waypoint steering for active navigation without a combat target and keeps 1.25-block look-ahead for pursuit only; build #41 and in-game verification are pending |
+| Austroraptor | Source integrated; wandering/pursuit rotation behavior accepted in game on Build #41 | User confirms ordinary wandering no longer spins in place and player pursuit remains smooth. Dedicated-server, client model/render/animation and remaining behavior QA are still open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
-| Cryptoclidus | Integrated | Body/glow atlas corrected from the pinned independent UP2 2.0.0 source; strict model/renderer/atlas gate pending new CI run; client visual acceptance remains open |
+| Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
 | Hynerpeton | Integrated | Raft egg, bucket and reduced water speed are source-integrated; runtime QA remains |
 | Lorrainosaurus | Integrated | Texture client-confirmed; land pursuit/swimming/combat checks remain |
@@ -26,27 +26,26 @@ Eleven of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
-This is a **source-integrated count**, not a runtime-accepted count. Austroraptor is the first current species in this batch with an exact-HEAD downloadable test build; do not infer runtime acceptance for it or the other species.
+This is a **source-integrated count**, not a count of species with every runtime gate complete. Austroraptor's wandering/pursuit rotation behavior is specifically runtime-confirmed on Build #41; do not infer that its separate server, rendering, animation or full interaction checks are complete.
 
 The 22 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austroraptor has moved into source integration and is no longer counted among the remaining species. arthropleura_part and austroraptor_egg are supporting entities, not species. Dire Wolf and Grug are intentionally removed and must not be restored.
 
 ## Current exact build state
 
-**Latest successful downloadable build: #40. The current source has a newer Austroraptor wandering-only steering change pending build #41.**
+**Latest successful downloadable build: #41. Austroraptor's wandering/pursuit rotation fix is also confirmed in game.**
 
-- Run: `45061498187` (#40)
-- Tested source HEAD: `3d320eb65db2eeca76a4c2e2cf4607155e288ca5`
+- Run: `45066376570` (#41)
+- Tested source HEAD: `1410516431b7a6319f8223b2e6dd30693fd06717`
 - Runner: GitHub-hosted `windows-2022`; Java 17.
-- Result: donor identity/assets, strict model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict JSON/resource validation, Forge build, JAR inspection, checksum generation and private Release publication succeeded.
-- Private Release: [UP3 Forge 1.20.1 test build #40](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45061498187-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45061498187-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- SHA-256: `4ac63a3fca8ba4db2780cf1c54ce06989f789f4a0d92d20f763ee336cd581209`.
-- Build #40 compiled and packaged the stale-target guard. Runtime behavior remains subject to an in-game test.
-- The latest source now uses donor-equivalent waypoint steering for active paths when no combat target exists; the 1.25-block look-ahead is retained only for active target pursuit. Completed/null navigation with no target still skips stale wanted-position steering.
-- This new source needs exact-HEAD build #41 and in-game checks of repeated wandering, short routes, obstacle turns and player pursuit regression.
+- Result: pinned donor identity/assets, strict model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict JSON/model/sound checks, Forge build, JAR inspection, checksum verification and private Release publication all succeeded.
+- Private Release: [UP3 Forge 1.20.1 test build #41](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45066376570-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45066376570-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- SHA-256: `b688703807de1475ae5cda7337cc9b2e0699079879a9a55a64153a6622ca029e`.
+- User-side runtime result: ordinary wandering no longer spins in place; player pursuit remains smooth. The reported Austroraptor movement/rotation issue is accepted.
+- The target steering behavior is species-local: active paths without a combat target use donor-equivalent next-waypoint steering; the 1.25-block look-ahead remains for active target pursuit; null/completed navigation without a target skips stale wanted-position steering.
 
-Build/package verification is separate from runtime acceptance. Dedicated-server startup, client model bake/render inspection, and the complete in-world species behavior matrix remain open.
-  
+Build/package verification is separate from the remaining runtime acceptance gates. Austroraptor's dedicated-server startup, client model bake/render inspection, animations and full behavior matrix remain open. Cryptoclidus' client/server runtime checklist also remains open.
+
 ## Cryptoclidus
 
 Entity behavior, model/animation, renderer/glow layer, registrations, attributes, spawn egg, Cryptic Fossil, embryo, tags, recipe, advancements, Paleopedia, language entries and donor audio/visual assets are source-integrated.
