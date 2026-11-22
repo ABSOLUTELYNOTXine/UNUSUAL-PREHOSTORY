@@ -1,3 +1,5 @@
+> **Upstream UP2 1.4.3 historical changelog.** This is the original imported project changelog, not the current UP3 change log. Do not use it to infer current UP3 feature status or the latest changes. Current project status is documented in AI_START_HERE.md and UP3_PORT_STATUS.md.
+
 ## Version 1.4.3
 - Fixed metasequoia and dryophyllum leaves dropping ginkgo fruit
 - Fixed pachycephalosaurus banner pattern not being tagged as a mesozoic banner pattern
