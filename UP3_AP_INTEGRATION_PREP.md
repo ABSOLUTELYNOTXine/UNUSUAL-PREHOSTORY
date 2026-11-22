@@ -2,12 +2,12 @@
 
 This document is a forward-looking integration contract. It does not mean AP has already been merged. AP integration starts only after the UP2 2.0.0 feature port to Forge 1.20.1 is stable and reviewed.
 
-**UP2 donor source reminder:** all UP2 2.0.0 mob and feature source comparisons for this port use the read-only snapshot [`Xinees/up2-recap/main/Unusual-Prehistory-2-old-main/`](https://github.com/Xinees/up2-recap/tree/main/Unusual-Prehistory-2-old-main). The official `platypushasnohat/Unusual-Prehistory-2-old` branch `1.20.1` is the Forge target/template, not the source of the new 2.0.0 mobs.
+**UP2 donor source reminder:** all UP2 2.0.0 mob and feature source comparisons for this port use the read-only snapshot [`original-mods/Unusual-Prehistory-2-old-main/`](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main). The official `platypushasnohat/Unusual-Prehistory-2-old` branch `1.20.1` is the Forge target/template, not the source of the new 2.0.0 mobs.
 
 ## Source facts verified
 
 AP source in this repository:
-- Root: `Average-Prehistory-main/`
+- Root: `original-mods/Average-Prehistory-main/` (read-only reference)
 - Minecraft: 1.20.1
 - Forge: 47.2.0
 - Java: 17
