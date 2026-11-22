@@ -29,7 +29,6 @@ The donor directory's own `gradle.properties` identifies it as Minecraft 1.21.1 
 **Do not conflate these inputs:** the external `Unusual-Prehistory-2-old/tree/1.20.1` repository branch is the old Forge target template; it is **not** the donor for new 2.0.0 mobs. New UP2 2.0.0 mob code must be read from `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/original-mods/Unusual-Prehistory-2-old-main/`, then deliberately adapted to Forge 1.20.1. Do not modify the donor snapshot or copy its NeoForge build/API setup directly.
 
 ## Tree statistics
-## Tree statistics
 
 | Metric | UP2 1.4.3 Forge | UP2 2.0.0 NeoForge |
 |---|---:|---:|
