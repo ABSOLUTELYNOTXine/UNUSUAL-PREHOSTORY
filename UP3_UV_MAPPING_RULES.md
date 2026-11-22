@@ -6,6 +6,20 @@ This document records the exact UV rectangle calculation used by vanilla Minecra
 
 It does **not** claim that every cuboid in a model is assigned to the semantically correct region of its texture atlas. The formula calculates where Minecraft samples each face after a `.texOffs(u, v).addBox(...)` declaration. It cannot infer which painted area the model author intended.
 
+## Fast path for future texture fixes
+
+Use this order before changing model geometry, UV offsets or image pixels:
+
+1. Read the model renderer's literal texture `ResourceLocation`. Resolve it to `assets/<namespace>/<path>`; do not guess from the model or species folder name.
+2. Open the donor model's `createBodyLayer()`. Record every `.texOffs(u, v).addBox(x, y, z, w, h, d)`, `mirror()` flag, part hierarchy and `LayerDefinition.create(mesh, atlasWidth, atlasHeight)` dimensions.
+3. Compare the complete target model-layer method to the pinned donor. If the geometry and UV declarations match, do not rewrite its UVs.
+4. For each cuboid, calculate the six non-degenerate face rectangles with the exact matrix below. Check the rectangles against the atlas dimensions. Ignore zero-area faces; retain `mirror()` as orientation metadata, not as a different rectangle origin.
+5. Verify that the PNG at the renderer-resolved path is the exact donor atlas: dimensions and SHA-256 must match the pinned source revision. A same-named image in another directory is not a substitute.
+6. If the model method matches, every visible face is in bounds, and the donor PNG hash matches, the first suspect is the renderer-to-resource path or a wrong atlas file, not the model. Correct the resource reference / file placement; do not paint over the symptom.
+7. Run the repository UV audit and the Windows-hosted test-build workflow, then inspect the model in the actual client. Static UV checks prove mapping bounds and resource identity, not that a runtime render looks correct.
+
+The six-rectangle matrix is the canonical calculation. Do not use hand-drawn UV guesses, texture overlays, or a JSON conversion for a donor that uses Java `LayerDefinition`.
+
 ## Exact face rectangles
 
 For one cuboid:
@@ -59,6 +73,7 @@ Alpha coverage is not a semantic correctness test. A fully transparent face can 
 - The nested PNG present in the pinned donor source tree is not the image its own renderer requests. It is an orphaned resource for this renderer and must not be treated as the canonical Lorrainosaurus atlas.
 - The canonical source atlas is pinned at `YoussefMEGA/Unusual-Prehistory-2@bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a`. Its `gradle.properties` identifies it as UP2 `2.0.0` for Minecraft `1.21.1`; its model builder and renderer path match the pinned donor. The exact atlas is 256x256 with SHA-256 `436a7d7a8d9db9a4a3904e1a3cd00dcfa02693992f664a671c27479b2bfaa117`.
 - The Forge target now uses that original atlas at the renderer's original flat resource path. The incorrect nested target PNG is removed. No pixels are synthesized, copied between UV islands, recolored or re-laid out; the model UV declarations remain unchanged.
+- The user has confirmed the corrected Lorrainosaurus texture renders correctly in the game client (2026-11-22). Preserve this renderer path, atlas file and model UV layout while fixing unrelated movement behavior.
 - Static source, path, hash, atlas-size and UV-bounds checks are automated by `.github/workflows/up3-lorrain-reference.yml`. A successful build or static audit does not replace client-side model bake and in-world checks of the mouth, teeth, flippers and tail.
 - Future species whose renderer/layer registration is commented out are not active runtime evidence for the currently visible texture problem.
 
