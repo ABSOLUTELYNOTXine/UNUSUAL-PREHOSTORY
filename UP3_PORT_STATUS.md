@@ -513,4 +513,7 @@ All three build workflows now use Gradle `--info --stacktrace --console=plain` w
 - Read-only donor/reference branch: `original-mods`, branch commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; UP2 2.0.0 source subtree `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
 - The current main tree has 556 Java source files and 2,187 non-Java files under `src/main/resources`; there is no leftover `up2-recap-main/` nested project copy and no accidental root-level `main/java/` source tree.
 - The three active build workflows target the self-hosted Runner with labels `self-hosted, linux, x64`. The Runner environment is WSL2 on Windows 10, Java 17; those Linux labels describe the runner host, not the mod's target platform.
+
+- **Gradle wrapper permission correction (2026-11-22):** the imported `gradlew` blob was present but its Git tree mode was `100644`, contradicting the earlier baseline note. Restored the executable Git mode `100755` (commit `988332a3429a2565044ce829056f338bc5039818`) and added an explicit `chmod +x gradlew` to the manual `forge-1.20.1-build.yml` before execution (commit `92ce9a66677ef2d1b186ef161dc7441bab2259ad`). The other two active workflows already apply `chmod +x`.
+
 - New-repository test-build run [#1](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/44971451128) was cancelled. Run [#2](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/44971520953) remains queued at `f9cad5581035d065e578359f4b0243732febe907` with no steps executed. No successful build on the migrated repository is recorded yet.
