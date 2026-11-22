@@ -1,6 +1,6 @@
 # UP3 current port status
 
-Last reconciled: 2026-11-22  
+Last reconciled: 2026-11-23  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
@@ -10,13 +10,14 @@ This file replaces the earlier long status history. Its counts and states are cu
 
 ## Source-integration inventory
 
-Eleven of the 34 new UP2 2.0.0 donor species have source integrations in the target:
+Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the target:
 
 | Species | Source state | Important caveat |
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
 | Austroraptor | Source integrated; wandering/pursuit rotation behavior accepted in game on Build #41 | User confirms ordinary wandering no longer spins in place and player pursuit remains smooth. Dedicated-server, client model/render/animation and remaining behavior QA are still open |
+| Arthropleura | Source integrated; manual donor parity comparison complete | Exact-HEAD Windows CI build/JAR inspection, dedicated-server startup, client model-layer bake and in-world multipart/riding/AI/render checks remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
@@ -28,11 +29,11 @@ Eleven of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 
 This is a **source-integrated count**, not a count of species with every runtime gate complete. Austroraptor's wandering/pursuit rotation behavior is specifically runtime-confirmed on Build #41; do not infer that its separate server, rendering, animation or full interaction checks are complete.
 
-The 22 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austroraptor has moved into source integration and is no longer counted among the remaining species. arthropleura_part and austroraptor_egg are supporting entities, not species. Dire Wolf and Grug are intentionally removed and must not be restored.
+The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austroraptor has moved into source integration and is no longer counted among the remaining species. arthropleura_part and austroraptor_egg are supporting entities, not species. Dire Wolf and Grug are intentionally removed and must not be restored.
 
 ## Current exact build state
 
-**Latest successful downloadable build: #41. Austroraptor's wandering/pursuit rotation fix is also confirmed in game.**
+**Latest successful downloadable build remains #41. It predates the Arthropleura source integration.**
 
 - Run: `45066376570` (#41)
 - Tested source HEAD: `1410516431b7a6319f8223b2e6dd30693fd06717`
@@ -44,7 +45,20 @@ The 22 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 - User-side runtime result: ordinary wandering no longer spins in place; player pursuit remains smooth. The reported Austroraptor movement/rotation issue is accepted.
 - The target steering behavior is species-local: active paths without a combat target use donor-equivalent next-waypoint steering; the 1.25-block look-ahead remains for active target pursuit; null/completed navigation without a target skips stale wanted-position steering.
 
-Build/package verification is separate from the remaining runtime acceptance gates. Austroraptor's dedicated-server startup, client model bake/render inspection, animations and full behavior matrix remain open. Cryptoclidus' client/server runtime checklist also remains open.
+Build/package verification is separate from the remaining runtime acceptance gates. The exact current Arthropleura HEAD has not yet been confirmed by a successful Windows CI build or published JAR. Austroraptor's dedicated-server startup, client model bake/render inspection, animations and full behavior matrix remain open. Cryptoclidus' client/server runtime checklist also remains open.
+
+## Arthropleura
+
+The root entity and all segment sources are integrated against the pinned UP2 2.0.0 donor. Manual parity comparison after the explicitly documented Forge 1.20.1/base-class normalizations matched: `Arthropleura.java`, `ArthropleuraPart.java`, Head/Body/Tail models, full animation file, root and segment renderers, rider layer and `SaddlelessItemBasedSteering`.
+
+- Five variant textures, all three donor model layers, separate root/part renderers, rider overlay and segment texture selection are present.
+- The Forge target registers the root and segment entity types, attributes, model layers/renderers, Spawn Egg, Forcipule Fossil and Brown Mushroom on a Stick. Detritivore diet, temptation, carry-exclusion and Paleozoic entity tags are connected.
+- All 17 donor-backed visual/audio resources are locked by Git blob ID/size and restored through the Windows CI helper.
+- Paleopedia entry uses the donor's non-revivable presentation, with fossil and rider-control feature callouts.
+- Donor boundary: only a Spawn Egg is registered. `arthropleura_eggs.png` exists as unregistered item/block textures; there is no laid-egg item/block, throwable egg, embryo, revival recipe/advancement or natural-spawn registration. Forcipule recipe mapping unlocks the Paleopedia entry; it is not a Transmogrifier recipe.
+- Exact-HEAD CI, packaged JAR verification, dedicated-server startup, client layer bake/rendering and in-world behavior remain pending.
+
+See `UP3_ARTHROPLEURA_PORT_AUDIT.md` for the complete source/content comparison and `UP3_RUNTIME_AUDIT_TASKS.md` for acceptance tests.
 
 ## Cryptoclidus
 

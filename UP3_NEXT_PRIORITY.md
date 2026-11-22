@@ -1,6 +1,6 @@
 # UP3 next priority — authoritative task order
 
-Last reconciled: 2026-11-22  
+Last reconciled: 2026-11-23  
 Working branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Behavior donor: pinned UP2 2.0.0 source subtree in original-mods/Unusual-Prehistory-2-old-main/ (read-only)
@@ -17,19 +17,19 @@ Exact-HEAD Build #41 (run `45066376570`) passed on GitHub-hosted `windows-2022`,
 
 The user tested Build #41 in game and confirmed that ordinary wandering now works without in-place spinning and player pursuit remains smooth. This accepts the reported movement/rotation issue. Dedicated-server startup, client model bake/rendering, animation and the rest of the Austroraptor behavior matrix remain separate open QA gates in `UP3_RUNTIME_AUDIT_TASKS.md`.
 
-## 2. Arthropleura — next species port
+## 2. Arthropleura — source-integrated; exact build and runtime acceptance pending
 
-Arthropleura is the next species selected by the developer. Begin from the pinned, read-only UP2 2.0.0 donor snapshot at `original-mods/Unusual-Prehistory-2-old-main/`, adapting only what is required for Forge 1.20.1.
+The Arthropleura source integration is now present on `main` and has been compared against the pinned, read-only UP2 2.0.0 donor. It includes `arthropleura_part`, all five variants, the three separate head/body/tail model layers, the rider layer and the donor steering helper. Species-specific compatibility hooks compensate for documented differences in the target `PrehistoricMob` base without modifying shared controllers.
 
-The port includes the full Arthropleura feature, including `arthropleura_part`, its multipart helper entity. Do not treat that helper as a standalone species or omit its behavior. Inspect the complete donor implementation and all dependencies before editing: entity lifecycle, multipart behavior and synchronization, AI/goals/targets, controls/navigation, attack/damage behavior, attributes/dimensions, model/UV, animations, renderer, sounds, assets, registrations, spawn/acquisition and every item/data link actually present in the donor. Preserve donor mechanics; keep API adaptations species-local unless a shared change is proven safe. Record donor absences instead of inventing replacement content.
+The content closure includes the donor Spawn Egg, Forcipule Fossil, Brown Mushroom on a Stick, detritivore/tempt/carry tags, donor sounds, all five 128x128 variant atlases, fossil/control item icons, Paleopedia icon/render, sound resources and the Paleopedia entry. The donor also contains `arthropleura_eggs.png` item/block textures, but no registered egg item/block or egg lifecycle. Do not create a laid egg, embryo, throwable egg or revival recipe. Forcipule's recipe-mapping tag is a Paleopedia mapping, not a Transmogrifier recipe.
 
-The official UP2 1.4.3 Forge 1.20.1 source remains the target framework/template only. Never edit the read-only donor subtree.
+Manual source parity passed for the root entity, multipart entity, all three models, animation file, both renderers, rider layer and `SaddlelessItemBasedSteering` after exact Forge 1.20.1 compatibility normalization. The strict automated gate and exact-HEAD Windows build still need to pass. Do not mark Arthropleura runtime-accepted before client/server and in-world checks. See `UP3_ARTHROPLEURA_PORT_AUDIT.md` and `UP3_RUNTIME_AUDIT_TASKS.md`.
 
-Cryptoclidus remains source-integrated with its required source/build/resource gates passed, but its client/server runtime acceptance is still open. Keep that backlog in `UP3_RUNTIME_AUDIT_TASKS.md`; do not restart the Cryptoclidus port or silently mark its runtime QA complete.
+After Arthropleura passes its exact-HEAD build/resource gate and required runtime acceptance, Brontoscorpio is next. Cryptoclidus remains source-integrated with its required source/build/resource gates passed, but its client/server runtime acceptance is still open. Keep that backlog in `UP3_RUNTIME_AUDIT_TASKS.md`; do not restart the Cryptoclidus port or silently mark its runtime QA complete.
 
-## 3. Remaining 22 unported UP2 2.0.0 species
+## 3. Remaining 21 unported UP2 2.0.0 species
 
-Arthropleura is the selected first task in this remaining set. After it, the other 21 donor-backed species are:
+Arthropleura is now source-integrated and is not counted in this remaining set. The 21 other donor-backed species, in order, are:
 
 1. Ammonite
 2. Brontoscorpio

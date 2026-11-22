@@ -1,6 +1,6 @@
 # UP3 outstanding runtime and acceptance tasks
 
-Last reconciled: 2026-11-22  
+Last reconciled: 2026-11-23  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Working branch: main  
 Pinned donor: UP2 2.0.0 source subtree SHA 534107f09cf3b3ade3b0a29057ef3a5b63389e69 (original-mods, read-only)
@@ -51,6 +51,28 @@ Donor boundary: Cryptoclidus has a spawn egg and `cryptoclidus_embryo` revival i
 - [ ] Verify land/water transitions, deep/mid/shallow swimming and stationary water-idle vertical stability.
 - [ ] Recheck feeding, healing, baby growth, Eepy wake-up, kill-heal and breeding/variant inheritance.
 - [ ] Check spawn egg, embryo/fossil recipe, recipe unlock and Paleopedia acquisition in game.
+
+## P1 — Arthropleura (source integrated; exact-HEAD build and runtime acceptance pending)
+
+- [x] Full root/segment source, model, animation, renderer and rider-layer comparison against pinned UP2 2.0.0 donor, including all species dependencies.
+- [x] Compare and compensate inherited `PrehistoricMob` behavior differences locally: donor food interactions for non-edible Dirt/Mushrooms; donor Eepy cooldown damage behavior; disable target-only auto-eating; donor baby walk-animation speed and Eepy particle position; donor rider yaw behavior; donor vanilla body rotation control. No shared controller/base class was changed.
+- [x] Preserve Arthropleura's own donor `isPushable() == false` override; no conflicting compatibility override remains.
+- [x] Restore missing `SaddlelessItemBasedSteering.getBoostProgress()` from donor; preserve the helper's existing boost timing/math.
+- [x] Integrate Spawn Egg, Forcipule Fossil, Brown Mushroom on a Stick, item/entity tags, sounds, model layers, renderers, creative-tab entries and Paleopedia page.
+- [x] Lock 17 actual donor resources by Git blob SHA-1 and size for Windows CI restoration.
+- [ ] Run strict Python/unit-test gates and exact-HEAD GitHub Actions build on GitHub-hosted `windows-2022`; inspect packaged JAR and checksums.
+- [ ] Dedicated-server startup and common Mixin smoke; spawn from Spawn Egg and verify root entity attributes/size/health.
+- [ ] Verify 3–7 multipart body segments spawn, remain linked to the correct head, maintain order and synchronize IDs/UUIDs.
+- [ ] Save/reload, chunk unload/reload, dimension transfer, death/removal and entity cleanup: no detached, duplicated or orphaned parts; segment count, health and root dimensions remain consistent.
+- [ ] Forge client startup and model-layer bake for head/body/tail; verify each segment selects body vs tail model correctly and is not culled when the head/adjacent segment is outside the frustum.
+- [ ] Verify all five variants (royal, crimson, golden, scarab, trilobite) render consistently on the root and every segment; check atlas alignment/UV and full walk/idle/Eepy/sit animations.
+- [ ] Test natural AI: wandering path shape, panic response, temptation using Dirt/Mushrooms and rider-control item, feeding/healing, baby growth and Eepy/sitting transitions.
+- [ ] Test mounting and steering: Brown Mushroom on a Stick in main hand and offhand, forward/look steering, boost start/duration/cooldown, speed/turn easing, item damage and conversion to Fishing Rod on break, dismount and remount.
+- [ ] Verify rider pose/position, player head-look while mounted and smooth segment passenger positioning; ensure target's generic rider clamp does not restrict the donor's view.
+- [ ] Verify collision, damage forwarding from segments to root, no self-collision, invulnerability to fall/in-wall damage, water floating and step/jump behavior.
+- [ ] Verify ambient/hurt/death/step sounds, all donor audio variants, Forcipule Fossil classification, Spawn Egg and Brown Mushroom item models, creative tab and Paleopedia mapping/page.
+
+Donor boundary: the pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**, not a laid-egg item/block, throwable egg, embryo or revival recipe. It contains `textures/block/arthropleura_eggs.png` and `textures/item/arthropleura_eggs.png`, but neither is backed by an item/block registration or egg lifecycle. Do not turn these orphan textures into mechanics. The `recipe_mappings/arthropleura` tag contains the Spawn Egg and Forcipule Fossil for Paleopedia unlock only; it is not a Transmogrifier recipe. There is no donor natural-spawn registration or Arthropleura revival advancement.
 
 ## P1 — prior source-integrated species runtime QA
 
