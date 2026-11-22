@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class ManipulatorRenderer extends MobRenderer<Manipulator, ManipulatorModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/manipulator/manipulator.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/manipulator/manipulator.png");
 
     public ManipulatorRenderer(EntityRendererProvider.Context context) {
         super(context, new ManipulatorModel(context.bakeLayer(UP2ModelLayers.MANIPULATOR)), 0.9F);
