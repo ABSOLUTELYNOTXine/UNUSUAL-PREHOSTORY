@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class PalaeophisRenderer extends MobRenderer<Palaeophis, PalaeophisModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/palaeophis.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/palaeophis.png");
 
     public PalaeophisRenderer(EntityRendererProvider.Context context) {
         super(context, new PalaeophisModel(context.bakeLayer(UP2ModelLayers.PALAEOPHIS)), 0.1F);
