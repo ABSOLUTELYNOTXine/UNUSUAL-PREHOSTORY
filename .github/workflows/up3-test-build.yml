@@ -8,6 +8,7 @@ on:
     paths:
       - UP3_TEST_BUILD.flag
       - .github/workflows/up3-test-build.yml
+      - src/main/java/com/barlinc/unusual_prehistory/utils/SmoothAnimationState.java
 
 permissions:
   contents: write
