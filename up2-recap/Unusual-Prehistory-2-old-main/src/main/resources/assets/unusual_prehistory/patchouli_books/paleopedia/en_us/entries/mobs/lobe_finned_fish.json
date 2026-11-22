@@ -1,0 +1,37 @@
+{
+  "name": "Lobe Finned Fish",
+  "icon": "unusual_prehistory:textures/gui/paleopedia/icons/lobe_finned_fish.png",
+  "category": "unusual_prehistory:mobs",
+  "advancement": "unusual_prehistory:obtain_lobe_finned_fish_roe",
+  "turnin": "unusual_prehistory:revive_lobe_finned_fish",
+  "extra_recipe_mappings": {
+    "tag:unusual_prehistory:recipe_mappings/lobe_finned_fish": 0
+  },
+  "pages": [
+    {
+      "type": "unusual_prehistory:mob_display",
+      "id": "lobe_finned_fish",
+
+      "rarity": "common",
+      "fossil_item": "unusual_prehistory:fish_fossil",
+      "egg_item": "unusual_prehistory:lobe_finned_fish_roe",
+
+      "variant_key": "1 Allenypterus 2 Scaumenacia 3 Laccognathus 4 Eusthenopteron 5 Gooloongia",
+      "image_tooltip": "Ancient fish with fleshy, limb-like fins, Lobe Finned Fish offer a glimpse into life’s journey from sea to land."
+    },
+    {
+      "type": "unusual_prehistory:mob_features",
+      "id": "lobe_finned_fish",
+
+      "era": "lobe_finned_fish",
+      "temperament": "passive",
+      "clone_type": "aquatic_egg",
+      "activity": "sleepless",
+      "diet": "herbivore",
+      
+      "feature_1.collectable_item": "unusual_prehistory:lobe_finned_fish_bucket[minecraft:bucket_entity_data={Variant:0}],unusual_prehistory:lobe_finned_fish_bucket[minecraft:bucket_entity_data={Variant:1}],unusual_prehistory:lobe_finned_fish_bucket[minecraft:bucket_entity_data={Variant:2}],unusual_prehistory:lobe_finned_fish_bucket[minecraft:bucket_entity_data={Variant:3}],unusual_prehistory:lobe_finned_fish_bucket[minecraft:bucket_entity_data={Variant:4}]",
+      "feature_1.item": "minecraft:water_bucket",
+      "feature_1.collectable": true
+    }
+  ]
+}

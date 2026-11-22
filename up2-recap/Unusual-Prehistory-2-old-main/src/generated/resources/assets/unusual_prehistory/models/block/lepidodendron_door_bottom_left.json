@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "textures": {
+    "bottom": "unusual_prehistory:block/lepidodendron_door_bottom",
+    "top": "unusual_prehistory:block/lepidodendron_door_top"
+  }
+}

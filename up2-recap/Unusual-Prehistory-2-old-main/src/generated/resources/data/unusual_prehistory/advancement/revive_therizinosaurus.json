@@ -1,0 +1,41 @@
+{
+  "parent": "unusual_prehistory:revive_prognathodon",
+  "criteria": {
+    "revive_therizinosaurus": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "unusual_prehistory:therizinosaurus"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:summoned_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.unusual_prehistory.revive_therizinosaurus.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "unusual_prehistory:therizinosaurus_egg"
+    },
+    "title": {
+      "translate": "advancements.unusual_prehistory.revive_therizinosaurus.title"
+    }
+  },
+  "requirements": [
+    [
+      "revive_therizinosaurus"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  },
+  "sends_telemetry_event": true
+}

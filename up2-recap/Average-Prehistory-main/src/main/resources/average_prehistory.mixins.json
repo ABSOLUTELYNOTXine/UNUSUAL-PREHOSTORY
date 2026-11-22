@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.platypushasnohat.average_prehistory.mixins",
+  "minVersion": "0.8",
+  "refmap": "average_prehistory.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "PoseMixin"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

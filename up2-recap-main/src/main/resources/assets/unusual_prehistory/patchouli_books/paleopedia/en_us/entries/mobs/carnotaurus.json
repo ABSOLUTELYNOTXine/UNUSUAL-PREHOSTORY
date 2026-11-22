@@ -1,0 +1,49 @@
+{
+  "name": "Carnotaurus",
+  "icon": "unusual_prehistory:textures/gui/paleopedia/icons/carnotaurus.png",
+  "category": "unusual_prehistory:mobs",
+  "advancement": "unusual_prehistory:revive_carnotaurus",
+  "extra_recipe_mappings": {
+    "unusual_prehistory:fury_fossil": 0,
+    "unusual_prehistory:carnotaurus_egg": 0,
+    "unusual_prehistory:carnotaurus_spawn_egg": 0
+  },
+  "pages": [
+    {
+      "type": "unusual_prehistory:mob_entry_1",
+      "display_name": "Carnotaurus",
+      "id": "carnotaurus",
+      "flavor_text": "meat-eating-bull",
+      "fossil_item": "unusual_prehistory:fury_fossil",
+      "egg_item": "unusual_prehistory:carnotaurus_egg",
+      "variant_key": "",
+      "image_tooltip": "An abelisaur with a short, deep skull and massive pair of horns, Carnotaurus furiously charges at anything it sets its sights on in a blind, rage-fuelled stampede."
+    },
+    {
+      "id": "carnotaurus",
+      "type": "unusual_prehistory:mob_entry_2",
+
+      "era_image": "late_cretaceous",
+      "era_tooltip_period": "Late Cretaceous Period",
+
+      "temperament.temperament_type": "hostile",
+
+      "clone.clone_type": "nest_egg",
+      "clone.clone_tooltip_heading": "Nest Egg",
+      "clone.clone_tooltip": "Egg must be placed down to hatch",
+
+      "activity.activity_type": "diurnal",
+      "activity.activity_tooltip": "Active during the day",
+
+      "feature_1.item": "minecraft:skeleton_skull",
+      "feature_1.tooltip": "Carnotaurus charges at any mob it sees, ramming them with its horns",
+      "feature_1.title_one_line": "Furious",
+      "feature_1.title_two_line": "",
+
+      "feature_2.item": "tag:unusual_prehistory:permanently_pacifies_mob",
+      "feature_2.tooltip": "Carnotaurus will continue to attack monsters, even after being §apacified§7",
+      "feature_2.title_one_line": "Bodyguard!",
+      "feature_2.title_two_line": ""
+    }
+  ]
+}

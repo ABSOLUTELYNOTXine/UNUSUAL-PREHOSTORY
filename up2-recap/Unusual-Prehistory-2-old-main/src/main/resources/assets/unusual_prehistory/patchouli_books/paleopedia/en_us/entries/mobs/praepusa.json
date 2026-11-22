@@ -1,0 +1,46 @@
+{
+  "name": "Praepusa",
+  "icon": "unusual_prehistory:textures/gui/paleopedia/icons/praepusa.png",
+  "category": "unusual_prehistory:mobs",
+  "advancement": "unusual_prehistory:obtain_praepusa_embryo",
+  "turnin": "unusual_prehistory:revive_praepusa",
+  "extra_recipe_mappings": {
+    "tag:unusual_prehistory:recipe_mappings/praepusa": 0
+  },
+  "pages": [
+    {
+      "type": "unusual_prehistory:mob_display",
+      "id": "praepusa",
+
+      "rarity": "uncommon",
+      "fossil_item": "unusual_prehistory:flipper_fossil",
+      "egg_item": "unusual_prehistory:praepusa_embryo",
+
+      "flavor_text": "early-seal",
+      "image_tooltip": "An earless seal with big eyes and a stout body, Praepusa has the remarkable ability to reproduce itself seemingly out of thin air"
+    },
+    {
+      "type": "unusual_prehistory:mob_features",
+      "id": "praepusa",
+
+      "era": "neogene",
+      "temperament": "passive",
+      "clone_type": "embryo",
+      "activity": "diurnal",
+      "diet": "piscivore",
+
+      "feature_1.item": "tag:unusual_prehistory:diet/piscivore",
+      "feature_1.tooltip": "Upon ingesting fish, the miracle of life ensues",
+      "feature_1.title": "Mitosis",
+
+      "feature_2.collectable_item": "unusual_prehistory:praepusa_bucket",
+      "feature_2.collectable": true,
+      "feature_2.item":  "minecraft:water_bucket",
+
+      "feature_3.item": "minecraft:slime_block",
+      "feature_3.tooltip": "Capable of withstanding great heights, Praepusa bounces harmlessly when dropped from any height",
+      "feature_3.title": "Boioioioioing"
+
+    }
+  ]
+}

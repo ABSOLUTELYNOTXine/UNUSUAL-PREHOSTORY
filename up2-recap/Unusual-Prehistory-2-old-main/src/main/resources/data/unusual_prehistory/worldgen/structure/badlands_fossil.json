@@ -1,0 +1,7 @@
+{
+  "type": "unusual_prehistory:badlands_fossil",
+  "biomes": "#minecraft:has_structure/mineshaft_mesa",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

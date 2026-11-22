@@ -1,0 +1,15 @@
+name: Retired UP3 baseline importer
+
+on:
+  push:
+    branches:
+      - up3/forge-1.20.1
+    paths:
+      - .github/workflows/prepare-up2-143.yml
+
+jobs:
+  retired:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm that the one-time import is retired
+        run: echo 'The baseline has already been imported. This workflow is intentionally inactive.'
