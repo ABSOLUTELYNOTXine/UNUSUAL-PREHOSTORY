@@ -23,6 +23,7 @@ public class UnusualPrehistory2Tab {
                         // Prehistoric
                         output.accept(AEGIROCASSIS_SPAWN_EGG.get());
                         output.accept(ANTARCTOPELTA_SPAWN_EGG.get());
+                        output.accept(AUSTRORAPTOR_SPAWN_EGG.get());
                         output.accept(AQUILOLAMNA_SPAWN_EGG.get());
                         output.accept(BRACHIOSAURUS_SPAWN_EGG.get());
                         output.accept(CARNOTAURUS_SPAWN_EGG.get());
@@ -189,6 +190,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(DOLPHIN_FOSSIL.get()); // nihohae
                         output.accept(WING_FOSSIL.get()); // pterodactylus
                         output.accept(SNOW_SHOVEL_FOSSIL.get()); // antarctopelta
+                        output.accept(GRACILE_FOSSIL.get()); // austroraptor
                         output.accept(ANVIL_FOSSIL.get()); // stethacanthus
                         output.accept(AGED_FEATHER.get()); // talpanas
                         output.accept(MOSSY_FOSSIL.get()); // tartuosteus
@@ -216,6 +218,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(METASEQUOIA_FOSSIL.get());
 
                         output.accept(UP2Blocks.AEGIROCASSIS_EGGS.get());
+                        output.accept(AUSTRORAPTOR_EGG.get());
                         output.accept(UP2Blocks.BRACHIOSAURUS_EGG.get());
                         output.accept(UP2Blocks.CARNOTAURUS_EGG.get());
                         output.accept(UP2Blocks.DESMATOSUCHUS_EGG.get());
