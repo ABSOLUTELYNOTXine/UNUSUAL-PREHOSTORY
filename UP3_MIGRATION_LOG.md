@@ -1,3 +1,5 @@
+> **Chronological history only — not a current handoff.** This file preserves the steps, source diffs, donor blob mappings and test evidence recorded at the time of each change. Later entries supersede earlier ones, and even the final historical entry may predate the live main HEAD. Do not take a next task, branch name, runner configuration, build conclusion or species progress count from this journal. For current instructions and status, read AI_START_HERE.md, UP3_NEXT_PRIORITY.md and UP3_PORT_STATUS.md. Before changing code, verify the live main HEAD, current source and latest GitHub Actions result.
+
 # UP3 migration journal
 
 Last updated: 2026-11-22
