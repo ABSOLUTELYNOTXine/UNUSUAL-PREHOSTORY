@@ -6,7 +6,7 @@
     "forge_baseline": "47.2.0",
     "java": 17,
     "mod_id": "unusual_prehistory",
-    "working_branch": "up3/forge-1.20.1"
+    "working_branch": "main"
   },
   "source_baseline": {
     "repository": "platypushasnohat/Unusual-Prehistory-2-old",
@@ -17,9 +17,9 @@
     "role": "forge_1_20_1_target_template"
   },
   "feature_reference": {
-    "repository": "Xinees/up2-recap",
-    "branch": "main",
-    "commit": "1130eda9daf841486721cdb4c955009e5c3dadb9",
+    "repository": "ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY",
+    "branch": "original-mods",
+    "commit": "34c67daacb9e93ccbd1aaceec12a53b13e608fda",
     "tree": "2d3a0cb6b4fe1163953222fa19ce560d2e943398",
     "source_path": "Unusual-Prehistory-2-old-main/",
     "minecraft": "1.21.1",
@@ -29,12 +29,12 @@
     "version": "2.0.0",
     "role": "read_only_up2_2_0_0_mob_and_content_donor",
     "source_tree": "534107f09cf3b3ade3b0a29057ef3a5b63389e69",
-    "source_url": "https://github.com/Xinees/up2-recap/tree/main/Unusual-Prehistory-2-old-main"
+    "source_url": "https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main"
   },
   "ap_reference": {
-    "repository": "Xinees/up2-recap",
-    "branch": "main",
-    "commit": "1130eda9daf841486721cdb4c955009e5c3dadb9",
+    "repository": "ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY",
+    "branch": "original-mods",
+    "commit": "34c67daacb9e93ccbd1aaceec12a53b13e608fda",
     "source_path": "Average-Prehistory-main/",
     "minecraft": "1.20.1",
     "loader": "Forge",
@@ -53,7 +53,7 @@
     "preserve_ap_resource_namespace": "average_prehistory",
     "preserve_up2_resource_namespace": "unusual_prehistory",
     "donor_snapshot_is_read_only": true,
-    "new_up2_mobs_must_be_sourced_from": "Unusual-Prehistory-2-old-main/",
+    "new_up2_mobs_must_be_sourced_from": "original-mods/Unusual-Prehistory-2-old-main/",
     "external_1_20_1_branch_is_target_template_not_2_0_0_mob_source": true
   }
 }
