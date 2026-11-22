@@ -162,7 +162,10 @@ public class UP2EntityTagProvider extends EntityTypeTagsProvider {
         );
 
 
+        this.tag(UP2EntityTags.ARTHROPLEURA_CANT_CARRY).add(EntityType.ENDER_DRAGON, EntityType.WITHER, UP2Entities.ARTHROPLEURA.get(), UP2Entities.ARTHROPLEURA_PART.get());
+
         this.tag(UP2EntityTags.PALEOZOIC_MOBS).add(
+                UP2Entities.ARTHROPLEURA.get(),
                 AEGIROCASSIS.get(),
                 DUNKLEOSTEUS.get(),
                 JAWLESS_FISH.get(),

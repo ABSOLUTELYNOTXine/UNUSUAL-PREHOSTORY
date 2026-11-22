@@ -11,6 +11,8 @@ import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Lorrainosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Hynerpeton;
+import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Arthropleura;
+import com.barlinc.unusual_prehistory.entity.mob.paleozoic.ArthropleuraPart;
 import com.barlinc.unusual_prehistory.entity.mob.cenozoic.Nihohae;
 import com.barlinc.unusual_prehistory.entity.mob.ambient.Ampyx;
 import com.barlinc.unusual_prehistory.entity.mob.ambient.Setapedites;
@@ -106,6 +108,8 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<Nihohae>> NIHOHAE = registerLivingEntity("nihohae", Nihohae::new, MobCategory.WATER_CREATURE, builder -> builder.sized(1.125F, 0.8F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Hesperornis>> HESPERORNIS = registerLivingEntity("hesperornis", Hesperornis::new, MobCategory.WATER_CREATURE, builder -> builder.sized(0.8F, 1.9F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Hynerpeton>> HYNERPETON = registerLivingEntity("hynerpeton", Hynerpeton::new, MobCategory.CREATURE, builder -> builder.sized(0.8F, 0.5F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Arthropleura>> ARTHROPLEURA = registerLivingEntity("arthropleura", Arthropleura::new, MobCategory.CREATURE, builder -> builder.sized(1.5F, 0.75F).eyeHeight(0.375F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<ArthropleuraPart>> ARTHROPLEURA_PART = ENTITY_TYPE.register("arthropleura_part", () -> EntityType.Builder.of(ArthropleuraPart::new, MobCategory.MISC).sized(1.5F, 0.75F).setTrackingRange(10).noSummon().setShouldReceiveVelocityUpdates(true).setUpdateInterval(3).build(UnusualPrehistory2.modPrefix("arthropleura_part").toString()));
     public static final RegistryObject<EntityType<Lorrainosaurus>> LORRAINOSAURUS = registerLivingEntity("lorrainosaurus", Lorrainosaurus::new, MobCategory.WATER_CREATURE, builder -> builder.sized(2.6F, 2.2F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Cryptoclidus>> CRYPTOCLIDUS = registerLivingEntity("cryptoclidus", Cryptoclidus::new, MobCategory.WATER_CREATURE, builder -> builder.sized(1.7F, 1.25F).setTrackingRange(10));
 

@@ -256,6 +256,11 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> AUSTRORAPTOR_ATTACK = registerSoundEvent("austroraptor_attack");
     public static final RegistryObject<SoundEvent> AUSTRORAPTOR_SCREAM = registerSoundEvent("austroraptor_scream");
 
+    public static final RegistryObject<SoundEvent> ARTHROPLEURA_HURT = registerSoundEvent("arthropleura_hurt");
+    public static final RegistryObject<SoundEvent> ARTHROPLEURA_DEATH = registerSoundEvent("arthropleura_death");
+    public static final RegistryObject<SoundEvent> ARTHROPLEURA_IDLE = registerSoundEvent("arthropleura_idle");
+    public static final RegistryObject<SoundEvent> ARTHROPLEURA_STEP = registerSoundEvent("arthropleura_step");
+
     private static RegistryObject<SoundEvent> registerSoundEvent(final String soundName) {
         return SOUND_EVENTS.register(soundName, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(UnusualPrehistory2.MOD_ID, soundName)));
     }

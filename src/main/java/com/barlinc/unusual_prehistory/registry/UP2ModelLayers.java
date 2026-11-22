@@ -98,6 +98,10 @@ public class UP2ModelLayers {
         return new ModelLayerLocation(UnusualPrehistory2.modPrefix(id), name);
     }
 
+    public static final ModelLayerLocation ARTHROPLEURA_HEAD = registerLayer("arthropleura", "head");
+    public static final ModelLayerLocation ARTHROPLEURA_BODY = registerLayer("arthropleura", "body");
+    public static final ModelLayerLocation ARTHROPLEURA_TAIL = registerLayer("arthropleura", "tail");
+
     private static ModelLayerLocation mainLayer(String id) {
         return registerLayer(id, "main");
     }

@@ -169,6 +169,10 @@ public class UP2ItemTags {
     public static final TagKey<Item> CRYPTOCLIDUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/cryptoclidus");
     public static final TagKey<Item> HYNERPETON_RECIPE_MAPPINGS = modItemTag("recipe_mappings/hynerpeton");
 
+    public static final TagKey<Item> DIET_DETRITIVORE = modItemTag("diet/detritivore");
+    public static final TagKey<Item> TEMPTS_ARTHROPLEURA = modItemTag("tempts_arthropleura");
+    public static final TagKey<Item> ARTHROPLEURA_RECIPE_MAPPINGS = modItemTag("recipe_mappings/arthropleura");
+
     private static TagKey<Item> modItemTag(String name) {
         return itemTag(UnusualPrehistory2.MOD_ID, name);
     }

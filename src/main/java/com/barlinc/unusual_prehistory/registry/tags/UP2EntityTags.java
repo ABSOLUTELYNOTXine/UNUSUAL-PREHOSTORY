@@ -76,6 +76,9 @@ public class UP2EntityTags {
     public static final TagKey<EntityType<?>> DIMORPHODON_CANT_GRAB = modEntityTag("dimorphodon_cant_grab");
     public static final TagKey<EntityType<?>> DIMORPHODON_CAN_GRAB = modEntityTag("dimorphodon_can_grab");
 
+    public static final TagKey<EntityType<?>> ARTHROPLEURA_CANT_CARRY = modEntityTag("arthropleura_cant_carry");
+    public static final TagKey<EntityType<?>> ARTHROPLEURA_CAN_CARRY = modEntityTag("arthropleura_can_carry");
+
     private static TagKey<EntityType<?>> modEntityTag(String name) {
         return entityTag(UnusualPrehistory2.MOD_ID, name);
     }

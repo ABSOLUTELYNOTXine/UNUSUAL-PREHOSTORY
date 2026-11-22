@@ -41,6 +41,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 Items.SPIDER_EYE
         );
         this.tag(UP2ItemTags.DIET_INSECTIVORE).add(
+        this.tag(UP2ItemTags.DIET_DETRITIVORE).addTags(ItemTags.DIRT, Tags.Items.MUSHROOMS);
+        this.tag(UP2ItemTags.TEMPTS_ARTHROPLEURA).addTags(UP2ItemTags.DIET_DETRITIVORE).add(BROWN_MUSHROOM_ON_A_STICK.get());
                 Items.SPIDER_EYE,
                 Items.FERMENTED_SPIDER_EYE
         );
@@ -279,6 +281,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         );
 
         this.tag(UP2ItemTags.PALEOZOIC_FOSSILS).add(
+                FORCIPULE_FOSSIL.get(),
                 BRISTLE_FOSSIL.get(),
                 COMBUSTIBLE_FOSSIL.get(),
                 GUILLOTINE_FOSSIL.get(),
@@ -402,6 +405,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         this.copy(UP2BlockTags.PREVENTS_EGG_HATCHING, UP2ItemTags.PREVENTS_EGG_HATCHING);
 
         this.tag(UP2ItemTags.ANTARCTOPELTA_RECIPE_MAPPINGS).add(ANTARCTOPELTA_SPAWN_EGG.get(), SNOW_SHOVEL_FOSSIL.get());
+        this.tag(UP2ItemTags.ARTHROPLEURA_RECIPE_MAPPINGS).add(ARTHROPLEURA_SPAWN_EGG.get(), FORCIPULE_FOSSIL.get());
         this.tag(UP2ItemTags.AUSTRORAPTOR_RECIPE_MAPPINGS).add(AUSTRORAPTOR_SPAWN_EGG.get(), GRACILE_FOSSIL.get(), AUSTRORAPTOR_EGG.get());
         this.tag(UP2ItemTags.AQUILOLAMNA_RECIPE_MAPPINGS).add(AQUILOLAMNA_SPAWN_EGG.get());
         this.tag(UP2ItemTags.SALTOPUS_RECIPE_MAPPINGS).add(SALTOPUS_SPAWN_EGG.get());
