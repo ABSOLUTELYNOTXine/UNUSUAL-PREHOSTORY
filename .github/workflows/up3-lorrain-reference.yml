@@ -1,4 +1,4 @@
-name: UP3 Lorrainosaurus original-atlas comparison
+name: UP3 Lorrainosaurus original-atlas parity
 
 on:
   workflow_dispatch:
@@ -7,109 +7,223 @@ on:
       - main
     paths:
       - UV_DIAGNOSTIC.flag
+      - UP3_UV_MAPPING_RULES.md
       - .github/workflows/up3-lorrain-reference.yml
+      - src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/LorrainosaurusModel.java
+      - src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/LorrainosaurusRenderer.java
+      - src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java
+      - src/main/java/com/barlinc/unusual_prehistory/registry/UP2ModelLayers.java
+      - src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus.png
+      - src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus/lorrainosaurus.png
 
 permissions:
   contents: read
 
 jobs:
-  compare-original-atlases:
-    runs-on: ubuntu-latest
+  verify-original-atlas:
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Check out active Forge implementation
         uses: actions/checkout@v4
-      - name: Check out pinned UP2 donor snapshot
+
+      - name: Check out pinned UP2 2.0.0 donor source
         uses: actions/checkout@v4
         with:
           ref: original-mods
           path: donor-source
           sparse-checkout: |
-            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/models/entity/mob/mesozoic/LorrainosaurusModel.java
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/renderer/entity/mob/mesozoic/LorrainosaurusRenderer.java
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/registry/UP2ModelLayers.java
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus/lorrainosaurus.png
           sparse-checkout-cone-mode: false
-      - name: Download independent UP2 2.0.0 source-copy atlas
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install atlas validation dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Fetch exact UP2 2.0.0 source asset and provenance
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p build/lorrain-reference
-          curl --fail --location --retry 3 \
-            'https://raw.githubusercontent.com/YoussefMEGA/Unusual-Prehistory-2/bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a/src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus.png' \
-            --output build/lorrain-reference/lorrainosaurus-independent-reference.png
-          sha256sum build/lorrain-reference/lorrainosaurus-independent-reference.png > build/lorrain-reference/SHA256.txt
-      - name: Compare exact active model UV rectangles against three atlases
+          base='https://raw.githubusercontent.com/YoussefMEGA/Unusual-Prehistory-2/bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a'
+          curl --fail --location --retry 3 "$base/src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus.png" --output build/lorrain-reference/lorrainosaurus-reference.png
+          curl --fail --location --retry 3 "$base/gradle.properties" --output build/lorrain-reference/gradle.properties
+          curl --fail --location --retry 3 "$base/src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/update_6/LorrainosaurusModel.java" --output build/lorrain-reference/LorrainosaurusModel.java
+          curl --fail --location --retry 3 "$base/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/update_6/LorrainosaurusRenderer.java" --output build/lorrain-reference/LorrainosaurusRenderer.java
+          printf '%s  %s\n' \
+            '436a7d7a8d9db9a4a3904e1a3cd00dcfa02693992f664a671c27479b2bfaa117' \
+            'build/lorrain-reference/lorrainosaurus-reference.png' \
+            | sha256sum --check
+          sha256sum build/lorrain-reference/lorrainosaurus-reference.png > build/lorrain-reference/SHA256.txt
+
+      - name: Verify original model geometry, layer registration, renderer path and atlas bytes
         shell: bash
         run: |
-          python -m pip install --disable-pip-version-check Pillow
+          set -euo pipefail
           python - <<'PY'
           import hashlib
           import json
+          import re
           from pathlib import Path
           from PIL import Image
 
           from tools.verify_model_uvs import extract_boxes, face_uv_rectangles, texture_size
 
-          model_path = Path("src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/LorrainosaurusModel.java")
-          model_source = model_path.read_text(encoding="utf-8")
-          boxes = extract_boxes(model_source)
-          atlas_sources = {
-              "pinned_original_mods": Path("donor-source/Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus/lorrainosaurus.png"),
-              "independent_up2_source_copy": Path("build/lorrain-reference/lorrainosaurus-independent-reference.png"),
-              "current_forge_target": Path("src/main/resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus/lorrainosaurus.png"),
+          target_root = Path("src/main")
+          donor_root = Path("donor-source/Unusual-Prehistory-2-old-main/src/main")
+          reference_root = Path("build/lorrain-reference")
+          target_model = target_root / "java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/LorrainosaurusModel.java"
+          donor_model = donor_root / "java/com/barl_inc/unusual_prehistory/client/models/entity/mob/mesozoic/LorrainosaurusModel.java"
+          independent_model = reference_root / "LorrainosaurusModel.java"
+          target_renderer = target_root / "java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/LorrainosaurusRenderer.java"
+          donor_renderer = donor_root / "java/com/barl_inc/unusual_prehistory/client/renderer/entity/mob/mesozoic/LorrainosaurusRenderer.java"
+          independent_renderer = reference_root / "LorrainosaurusRenderer.java"
+          target_layers = target_root / "java/com/barlinc/unusual_prehistory/registry/UP2ModelLayers.java"
+          donor_layers = donor_root / "java/com/barl_inc/unusual_prehistory/registry/UP2ModelLayers.java"
+          client_events = target_root / "java/com/barlinc/unusual_prehistory/events/ClientModEvents.java"
+          target_atlas = target_root / "resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus.png"
+          nested_target_atlas = target_root / "resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus/lorrainosaurus.png"
+          nested_donor_atlas = donor_root / "resources/assets/unusual_prehistory/textures/entity/mob/lorrainosaurus/lorrainosaurus.png"
+          reference_atlas = reference_root / "lorrainosaurus-reference.png"
+
+          def create_body_layer(source: str) -> str:
+              signature = "public static LayerDefinition createBodyLayer()"
+              start = source.index(signature)
+              opening = source.index("{", start)
+              depth = 0
+              quoted = False
+              escaped = False
+              for index in range(opening, len(source)):
+                  char = source[index]
+                  if quoted:
+                      if escaped:
+                          escaped = False
+                      elif char == "\\":
+                          escaped = True
+                      elif char == '"':
+                          quoted = False
+                      continue
+                  if char == '"':
+                      quoted = True
+                  elif char == "{":
+                      depth += 1
+                  elif char == "}":
+                      depth -= 1
+                      if depth == 0:
+                          return re.sub(r"\s+", "", source[start:index + 1])
+              raise AssertionError("Unclosed createBodyLayer()")
+
+          def texture_path(path: Path) -> str:
+              source = path.read_text(encoding="utf-8")
+              match = re.search(r'modPrefix\s*\(\s*"([^"]+)"\s*\)', source)
+              if not match:
+                  raise AssertionError(f"No literal modPrefix texture reference in {path}")
+              return match.group(1)
+
+          target_source = target_model.read_text(encoding="utf-8")
+          donor_source = donor_model.read_text(encoding="utf-8")
+          independent_source = independent_model.read_text(encoding="utf-8")
+          target_builder = create_body_layer(target_source)
+          if target_builder != create_body_layer(donor_source):
+              raise AssertionError("Forge createBodyLayer() differs from the pinned original-mods donor.")
+          if target_builder != create_body_layer(independent_source):
+              raise AssertionError("Forge createBodyLayer() differs from the independent UP2 2.0.0 source model.")
+
+          expected_texture = "textures/entity/mob/lorrainosaurus.png"
+          renderer_paths = {
+              "target": texture_path(target_renderer),
+              "pinned_donor": texture_path(donor_renderer),
+              "independent_up2_2_0_0": texture_path(independent_renderer),
           }
-          report = {
-              "model_sha256": hashlib.sha256(model_path.read_bytes()).hexdigest(),
-              "layer_size": texture_size(model_source),
-              "model_box_count": len(boxes),
-              "atlases": {},
-              "visible_faces": [],
-          }
-          for label, path in atlas_sources.items():
-              data = path.read_bytes()
-              image = Image.open(path).convert("RGBA")
-              report["atlases"][label] = {
-                  "path": str(path),
-                  "sha256": hashlib.sha256(data).hexdigest(),
-                  "size": list(image.size),
-              }
+          if set(renderer_paths.values()) != {expected_texture}:
+              raise AssertionError(f"Renderer texture paths are not source-identical: {renderer_paths}")
+          if not target_atlas.is_file():
+              raise AssertionError(f"Renderer target texture is missing: {target_atlas}")
+          if nested_target_atlas.exists():
+              raise AssertionError(f"Stale nested target atlas must be removed: {nested_target_atlas}")
+
+          target_layer_line = re.search(r'LORRAINOSAURUS\s*=\s*mainLayer\("([^"]+)"\)', target_layers.read_text(encoding="utf-8"))
+          donor_layer_line = re.search(r'LORRAINOSAURUS\s*=\s*mainLayer\("([^"]+)"\)', donor_layers.read_text(encoding="utf-8"))
+          if not target_layer_line or not donor_layer_line or target_layer_line.group(1) != donor_layer_line.group(1) or target_layer_line.group(1) != "lorrainosaurus":
+              raise AssertionError("ModelLayerLocation identifier differs from the UP2 donor.")
+          if not re.search(r'registerLayerDefinition\s*\(\s*UP2ModelLayers\.LORRAINOSAURUS\s*,\s*LorrainosaurusModel::createBodyLayer\s*\)', client_events.read_text(encoding="utf-8")):
+              raise AssertionError("ClientModEvents does not register the Lorrainosaurus createBodyLayer method.")
+
+          props = (reference_root / "gradle.properties").read_text(encoding="utf-8")
+          if not re.search(r"(?m)^mod_version\s*=\s*2\.0\.0\s*$", props):
+              raise AssertionError("Pinned independent source does not identify itself as UP2 2.0.0.")
+          if not re.search(r"(?m)^minecraft_version\s*=\s*1\.21\.1\s*$", props):
+              raise AssertionError("Pinned independent source is not the expected Minecraft 1.21.1 donor.")
+
+          expected_sha256 = "436a7d7a8d9db9a4a3904e1a3cd00dcfa02693992f664a671c27479b2bfaa117"
+          target_bytes = target_atlas.read_bytes()
+          reference_bytes = reference_atlas.read_bytes()
+          target_sha256 = hashlib.sha256(target_bytes).hexdigest()
+          reference_sha256 = hashlib.sha256(reference_bytes).hexdigest()
+          if target_sha256 != expected_sha256 or reference_sha256 != expected_sha256:
+              raise AssertionError(f"Atlas SHA-256 mismatch: target={target_sha256}, reference={reference_sha256}")
+          if target_bytes != reference_bytes:
+              raise AssertionError("Target atlas is not byte-identical to the pinned UP2 2.0.0 atlas.")
+
+          layer_size = texture_size(target_source)
+          if layer_size is None:
+              raise AssertionError("Could not read LayerDefinition texture dimensions.")
+          with Image.open(target_atlas) as image:
+              atlas_size = image.size
+          if atlas_size != layer_size:
+              raise AssertionError(f"Atlas size {atlas_size} does not match model layer {layer_size}.")
+
+          boxes = extract_boxes(target_source)
+          visible_faces = 0
           for box_index, box in enumerate(boxes, 1):
-              for face, (x, y, width, height, area) in face_uv_rectangles(box).items():
+              for face, (u, v, width, height, area) in face_uv_rectangles(box).items():
                   if area <= 0 or width <= 0 or height <= 0:
                       continue
-                  row = {
-                      "box": box_index,
-                      "face": face,
-                      "uv": [x, y, width, height],
-                      "geometric_area": area,
-                      "alpha_coverage": {},
-                      "rgb_signature": {},
-                  }
-                  for label, path in atlas_sources.items():
-                      image = Image.open(path).convert("RGBA")
-                      if x < 0 or y < 0 or x + width > image.width or y + height > image.height:
-                          row["alpha_coverage"][label] = None
-                          continue
-                      crop = image.crop((int(x), int(y), int(x + width), int(y + height)))
-                      pixels = list(crop.getdata())
-                      row["alpha_coverage"][label] = round(sum(px[3] > 0 for px in pixels) / len(pixels), 4)
-                      opaque = [px for px in pixels if px[3] > 0]
-                      row["rgb_signature"][label] = {
-                          "unique_rgba": len(set(pixels)),
-                          "opaque_unique_rgba": len(set(opaque)),
-                      }
-                  report["visible_faces"].append(row)
-          output = Path("build/lorrain-reference/ATLAS_COMPARISON.json")
+                  visible_faces += 1
+                  if u < 0 or v < 0 or u + width > atlas_size[0] or v + height > atlas_size[1]:
+                      raise AssertionError(f"Out-of-bounds UV: box={box_index}, face={face}, rect={(u, v, width, height)}")
+
+          report = {
+              "source": {
+                  "repository": "YoussefMEGA/Unusual-Prehistory-2",
+                  "commit": "bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a",
+                  "mod_version": "2.0.0",
+                  "minecraft_version": "1.21.1",
+                  "texture_path": expected_texture,
+                  "texture_sha256": expected_sha256,
+              },
+              "model": {
+                  "target_matches_pinned_donor_createBodyLayer": True,
+                  "target_matches_independent_up2_createBodyLayer": True,
+                  "boxes": len(boxes),
+                  "visible_faces": visible_faces,
+                  "layer_size": layer_size,
+              },
+              "renderers": renderer_paths,
+              "model_layer_id": target_layer_line.group(1),
+              "target_atlas": str(target_atlas),
+              "target_atlas_sha256": target_sha256,
+              "target_atlas_size": atlas_size,
+              "stale_nested_target_atlas_exists": nested_target_atlas.exists(),
+              "nested_donor_png_exists_but_is_not_referenced": nested_donor_atlas.exists(),
+          }
+          output = Path("build/lorrain-reference/ATLAS_PARITY.json")
           output.write_text(json.dumps(report, indent=2), encoding="utf-8")
-          for label, values in report["atlases"].items():
-              print(label, values)
-          for row in report["visible_faces"]:
-              cover = row["alpha_coverage"]
-              if any(value is None or value < 1 for value in cover.values()):
-                  print("PARTIAL_OR_EMPTY", row["box"], row["face"], row["uv"], cover)
+          print(json.dumps(report, indent=2))
           PY
-      - name: Upload reference image and face comparison report
+
+      - name: Upload Lorrainosaurus source parity evidence
         uses: actions/upload-artifact@v4
         with:
-          name: UP3-LORRAIN-ATLAS-COMPARISON-${{ github.run_number }}
+          name: UP3-LORRAIN-ORIGINAL-ATLAS-PARITY
           path: |
             build/lorrain-reference/
           if-no-files-found: error

@@ -54,10 +54,27 @@ Alpha coverage is not a semantic correctness test. A fully transparent face can 
 ## Current audit status (2026-11-22)
 
 - The nine active UP3 species models added after the older baseline were compared with their pinned UP2 2.0.0 donor models: their `.texOffs` / `.addBox` UV and geometry sequences match.
-- The target Lorrainosaurus body PNG does not match the pinned donor PNG. It contains a previous target-side pixel-copy repair. The old report that every affected face had "100% alpha coverage" did not prove that each face sampled the correct species part.
-- The previous alpha-fill repair is not accepted as a semantic UV fix. Preserve the donor snapshot unchanged. Do not generate another atlas patch by copying arbitrary opaque pixels.
-- The Lorrainosaurus mouth, tail and flipper atlas mapping remains open until each visible face is assigned to an intended painted island and checked against an actual client render.
+- Lorrainosaurus' `createBodyLayer()` is byte-for-byte equivalent after whitespace normalization to both the pinned `original-mods` model and the independently pinned UP2 2.0.0 source model. Its hierarchy, geometry, UV offsets, mirror flags and 256x256 layer dimensions are already correct.
+- The Lorrainosaurus renderer in both the pinned donor and the independent UP2 2.0.0 source references `textures/entity/mob/lorrainosaurus.png`. The Forge port had changed that reference to the nested `textures/entity/mob/lorrainosaurus/lorrainosaurus.png` path.
+- The nested PNG present in the pinned donor source tree is not the image its own renderer requests. It is an orphaned resource for this renderer and must not be treated as the canonical Lorrainosaurus atlas.
+- The canonical source atlas is pinned at `YoussefMEGA/Unusual-Prehistory-2@bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a`. Its `gradle.properties` identifies it as UP2 `2.0.0` for Minecraft `1.21.1`; its model builder and renderer path match the pinned donor. The exact atlas is 256x256 with SHA-256 `436a7d7a8d9db9a4a3904e1a3cd00dcfa02693992f664a671c27479b2bfaa117`.
+- The Forge target now uses that original atlas at the renderer's original flat resource path. The incorrect nested target PNG is removed. No pixels are synthesized, copied between UV islands, recolored or re-laid out; the model UV declarations remain unchanged.
+- Static source, path, hash, atlas-size and UV-bounds checks are automated by `.github/workflows/up3-lorrain-reference.yml`. A successful build or static audit does not replace client-side model bake and in-world checks of the mouth, teeth, flippers and tail.
 - Future species whose renderer/layer registration is commented out are not active runtime evidence for the currently visible texture problem.
+
+## Source-first model and texture porting rule
+
+For UP2 models implemented with `LayerDefinition`, the authoritative mesh is the original Java `createBodyLayer()` method. Preserve that method's part hierarchy, `CubeListBuilder` calls, `texOffs`, `addBox`, `mirror`, deformations and atlas dimensions. Port only the surrounding API/package/animation code needed by Forge. Do not recreate the model by eye, generate replacement UVs, or convert a Java model into JSON merely to avoid the normal Minecraft model-layer bake.
+
+Use the original renderer's `ResourceLocation` as the source of truth for the atlas path. Copy the exact PNG at that path from the same pinned source revision or source JAR. A similarly named PNG in another directory is not interchangeable. Before accepting a species, automate these checks:
+
+1. Compare the target `createBodyLayer()` against the exact donor method after whitespace normalization.
+2. Confirm the target model layer identifier and registration event point to that target model's `createBodyLayer()`.
+3. Extract the donor renderer's literal texture path and require the target renderer to use the same path.
+4. Require exactly that PNG at the resolved asset path, verify dimensions against `LayerDefinition.create(...)`, and compare its SHA-256 against the pinned source asset.
+5. Calculate all non-degenerate face rectangles with the vanilla formula above and check their bounds. This is a structural check, not a substitute for inspecting a client render.
+
+Only use JSON/Geo models when the donor itself uses that model format. The vanilla runtime bake from `LayerDefinition` to `ModelPart` is the normal rendering pipeline, not a texture or UV conversion step.
 
 ## Example
 

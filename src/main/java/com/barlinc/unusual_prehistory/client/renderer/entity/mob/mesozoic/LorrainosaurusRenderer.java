@@ -17,7 +17,7 @@ import org.jetbrains.annotations.Nullable;
 @OnlyIn(Dist.CLIENT)
 public class LorrainosaurusRenderer extends MobRenderer<Lorrainosaurus, LorrainosaurusModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/lorrainosaurus/lorrainosaurus.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/lorrainosaurus.png");
 
     public LorrainosaurusRenderer(EntityRendererProvider.Context context) {
         super(context, new LorrainosaurusModel(context.bakeLayer(UP2ModelLayers.LORRAINOSAURUS)), 1.0F);
