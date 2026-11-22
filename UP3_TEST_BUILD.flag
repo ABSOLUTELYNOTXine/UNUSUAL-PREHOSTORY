@@ -1,54 +1,15 @@
-Fresh downloadable test build requested for the current `main` HEAD.
+Fresh downloadable Cryptoclidus parity build requested for the current `main` HEAD.
 
-Runner requirements:
-- Use only the GitHub-hosted `windows-2022` runner.
-- Run Bash steps with Git for Windows (`shell: bash`); use Windows PowerShell only for Windows-specific process handling.
-- Do not use Ubuntu, any Linux runner, WSL2, or a self-hosted runner.
+Target: Minecraft 1.20.1 / Forge 47.x / Java 17.
+Workflow: `.github/workflows/up3-test-build.yml`.
+Runner: GitHub-hosted `windows-2022` only; use Bash (`shell: bash`). No Ubuntu, Linux, WSL2, self-hosted or local runners.
 
-Workflow: `.github/workflows/up3-test-build.yml`. Trigger by this flag or manual dispatch. Run Java 17 Forge 1.20.1 DataGen, generated-resource validation, strict resource validation, UV regression tests and full model/texture audit, AP compatibility build, distributable JAR inspection, checksum generation, Actions artifact upload and private test Release publication.
+Build the corrected Cryptoclidus source and run the full workflow: Forge DataGen, generated-resource verification, strict JSON/model/sound validation, UV regression/model audit, AP compatibility compile, distributable JAR checks and SHA-256 checksums. Publish the normal private downloadable test Release only after every step succeeds.
 
-This request verifies compilation and packaging only. Lorrainosaurus client rendering and in-world texture acceptance remain separate manual checks.
+Source corrections in this request:
+- `Cryptoclidus.java`: correct target `SmoothAnimationState` import and use Forge 1.20.1 `BlockPathTypes.WATER`.
+- `CryptoclidusGlowLayer.java`: remove unavailable `UP2ColorUtils` dependency and use the target model's RGBA render overload.
 
-Latest build request (2026-11-22):
-- Compile and package the current Lorrainosaurus movement-controller fixes.
-- Include the updated UV quick-reference documentation in the GitHub Release.
-- Preserve the already client-confirmed Lorrainosaurus texture; no atlas, renderer path, model geometry or UV edits are requested.
-- Confirm the build runs on GitHub-hosted windows-2022 with Bash only. No Ubuntu, Linux, WSL2 or self-hosted runners.
+Preserve donor-backed Cryptoclidus behavior, model geometry/UV, animation keys, renderer/atlas, audio, spawn egg, Cryptic Fossil, embryo, recipe, tags, advancements and Paleopedia content. Do not add a Cryptoclidus egg block or archaeology loot weight absent from the pinned donor.
 
-
-Latest build request (2026-11-22, Lorrainosaurus render-overload correction; supersedes the earlier movement-controller build request):
-- Compile and package the Lorrainosaurus swim-model partial-tick overload correction in `LorrainosaurusModel.java`.
-- Preserve all texture, atlas, renderer path, model geometry, UV and animation-key data.
-- Run only on GitHub-hosted `windows-2022`, with Bash steps. Do not use Ubuntu, Linux, WSL2 or self-hosted runners.
-- Publish the normal private downloadable test Release and checksums.
-- Build success proves compilation and packaging only. Lorrainosaurus in-client render and in-world swimming verification remain manual gates.
-
-
-Latest build request (2026-11-22, Lorrainosaurus land-pursuit correction; supersedes the previous swim-model request):
-- Compile and package the Lorrainosaurus pursuit changes in LorrainosaurusAttackGoal.java, Lorrainosaurus.java and new LorrainosaurusLandMoveControl.java.
-- Include the updated runtime audit and migration notes in the repository.
-- Preserve other species shared path navigation and move-control behavior.
-- Run only on GitHub-hosted windows-2022, with Bash steps. Do not use Ubuntu, Linux, WSL2 or self-hosted runners.
-- Publish the normal private test Release and checksums.
-- Build success proves compilation and packaging only. Land pursuit, bite/grab and movement-turning behavior require in-game verification.
-
-Latest build request (2026-11-22, compile correction for Lorrainosaurus land pursuit):
-- Correct the `double` to `float` conversion in `LorrainosaurusLandMoveControl.java`.
-- Re-run the full Java 17 / Forge 1.20.1 test build, resource validation, UV audit, distributable JAR inspection and checksums.
-- Publish a fresh private downloadable test Release only after all build steps pass.
-- Use only GitHub-hosted `windows-2022` with Bash steps; no Ubuntu, Linux, WSL2 or self-hosted runner.
-- Build success is not in-world acceptance. Keep Lorrainosaurus land pursuit and combat runtime tests pending.
-
-Latest build request (2026-11-22, Cryptoclidus initial Forge 1.20.1 port):
-- Compile and package the Cryptoclidus donor-backed entity, AI, amphibious movement, model/animations, glow renderer, attribute/entity registrations, items, tags, recipe, advancements, Paleopedia and donor sound/texture assets.
-- Run Java 17 Forge 1.20.1 DataGen, generated-resource validation, strict resource validation, UV regression tests and full model/texture audit, AP compatibility build, distributable JAR inspection and checksums.
-- Use only GitHub-hosted `windows-2022` with Bash steps. No Ubuntu, Linux, WSL2 or self-hosted runner.
-- Build success verifies compilation and packaging only. Cryptoclidus land/water/day-night behavior, hunting, attacks, breeding, embryo revival, sounds and glow require in-game validation.
-
-
-Build refresh request (2026-11-22, follow-up integration pass):
-- Re-run the complete downloadable test build against the latest main HEAD, including the creative-tab and language changes.
-- Same Java 17 / Forge 1.20.1, DataGen, strict JSON/model/sound reference validation, UV/model audit, AP compatibility, JAR inspection and checksums.
-- GitHub-hosted `windows-2022` only, Bash shell. No Linux/Ubuntu/WSL/self-hosted.
-
-Build refresh request: include the Cryptic Fossil sprite asset and verify the generated cryptic_fossil item model resolves its texture. Continue to use only windows-2022.
+CI success proves build/resource packaging only. Dedicated-server startup, client model bake, rendering and in-world Cryptoclidus behavior remain separate manual acceptance gates.
