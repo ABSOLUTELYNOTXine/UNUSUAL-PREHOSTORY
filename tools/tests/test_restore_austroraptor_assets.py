@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 import sys
 import tempfile
 import unittest
@@ -26,17 +25,18 @@ class RestoreAustroraptorAssetsTests(unittest.TestCase):
 
             original = restore_austroraptor_assets.ASSETS
             restore_austroraptor_assets.ASSETS = {
-                relative: [hashlib.sha256(payload).hexdigest(), len(payload)]
+                relative: [restore_austroraptor_assets.git_blob_sha(payload), len(payload)]
             }
             try:
                 first = restore_austroraptor_assets.restore_assets(donor, project)
                 self.assertEqual(target_root.joinpath(relative).read_bytes(), payload)
                 second = restore_austroraptor_assets.restore_assets(donor, project)
                 self.assertEqual(first, second)
+                self.assertEqual(first[0]["sha256"], restore_austroraptor_assets.sha256(payload))
             finally:
                 restore_austroraptor_assets.ASSETS = original
 
-    def test_rejects_donor_hash_mismatch(self):
+    def test_rejects_donor_git_blob_mismatch(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             donor = root / "donor"
@@ -47,7 +47,7 @@ class RestoreAustroraptorAssetsTests(unittest.TestCase):
             source.write_bytes(b"not-the-locked-bytes")
 
             original = restore_austroraptor_assets.ASSETS
-            restore_austroraptor_assets.ASSETS = {relative: ["0" * 64, 10]}
+            restore_austroraptor_assets.ASSETS = {relative: ["0" * 40, 10]}
             try:
                 with self.assertRaises(ValueError):
                     restore_austroraptor_assets.restore_assets(donor, project)

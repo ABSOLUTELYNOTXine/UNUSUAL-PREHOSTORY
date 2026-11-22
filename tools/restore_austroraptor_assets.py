@@ -80,6 +80,11 @@ ASSETS = {
     ]
 }
 
+def git_blob_sha(data: bytes) -> str:
+    header = f"blob {len(data)}\0".encode("ascii")
+    return hashlib.sha1(header + data).hexdigest()
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -89,18 +94,18 @@ def restore_assets(donor_root: Path, project_root: Path) -> list[dict]:
     target_assets = project_root / "src/main/resources/assets/unusual_prehistory"
     results = []
 
-    for relative_path, (expected_sha, expected_size) in sorted(ASSETS.items()):
+    for relative_path, (expected_blob_sha, expected_size) in sorted(ASSETS.items()):
         source = donor_assets / relative_path
         target = target_assets / relative_path
         if not source.is_file():
             raise FileNotFoundError(f"Pinned donor asset is missing: {source}")
 
         source_bytes = source.read_bytes()
-        source_sha = sha256(source_bytes)
-        if len(source_bytes) != expected_size or source_sha != expected_sha:
+        source_blob_sha = git_blob_sha(source_bytes)
+        if len(source_bytes) != expected_size or source_blob_sha != expected_blob_sha:
             raise ValueError(
                 f"Donor asset does not match the pinned lock: {relative_path} "
-                f"(size={len(source_bytes)}, sha256={source_sha})"
+                f"(size={len(source_bytes)}, git_blob_sha={source_blob_sha})"
             )
 
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -108,14 +113,15 @@ def restore_assets(donor_root: Path, project_root: Path) -> list[dict]:
             shutil.copyfile(source, target)
 
         target_bytes = target.read_bytes()
-        target_sha = sha256(target_bytes)
-        if target_sha != expected_sha or len(target_bytes) != expected_size:
+        target_blob_sha = git_blob_sha(target_bytes)
+        if target_blob_sha != expected_blob_sha or len(target_bytes) != expected_size:
             raise ValueError(f"Restored target asset failed verification: {target}")
 
         results.append({
             "path": relative_path,
             "size": expected_size,
-            "sha256": expected_sha,
+            "git_blob_sha": expected_blob_sha,
+            "sha256": sha256(target_bytes),
         })
 
     return results

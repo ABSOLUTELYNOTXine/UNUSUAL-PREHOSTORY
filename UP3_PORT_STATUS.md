@@ -87,3 +87,7 @@ Archaeology is the final migration task and is limited to loot tables for existi
 GitHub Actions must run on GitHub-hosted windows-2022 only. Use Bash with shell: bash; PowerShell only for Windows-specific process control. Never use Ubuntu/Linux, WSL2, self-hosted runners or local runner infrastructure.
 
 A build verifies only the code/resource steps that actually ran. Dedicated-server smoke, client model bake, visual inspection and in-world behavior are separate acceptance gates. When a fresh build publishes successfully, report the direct JAR Release asset link, not merely the Actions page.
+
+### Austroraptor build #22 note
+
+Build #22 (run `45039551968`) stopped in the asset-restoration preflight before the strict source gate, DataGen or Forge compilation. File sizes matched, but the script compared the donor's Git blob SHA-1 with a calculated SHA-256. The lock/verifier mismatch is corrected in the follow-up commit: source bytes are checked using Git's blob-object hash, and normal SHA-256 values are still included in the restoration report. This failure is not a Forge compile result; a new exact-HEAD build is required.
