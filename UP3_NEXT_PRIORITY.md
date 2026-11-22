@@ -19,13 +19,15 @@ The DataGen Gradle daemon exited after logs confirmed all providers and HashCach
 
 The required Cryptoclidus source/build/resource gates are passed. Its client/server runtime checklist remains open. Austroraptor's exact-HEAD source/build/resource/package gates now also pass; complete its runtime checklist before treating the species as fully accepted.
 
-## 2. Austroraptor (source integrated; pursuit improved; wandering yaw residual)
+## 2. Austroraptor (pursuit steering retained; wandering-specific fix pending build #41)
 
-Exact-HEAD build #39 (run `45059180560`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `8b9b0f32b8e2ac850229ad00d5ecd881fa40b9c7`. Its private test JAR is [here](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45059180560-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar); the [Release page](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45059180560-attempt-1) contains the other distributables and audit outputs.
+Exact-HEAD build #40 (run `45061498187`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `3d320eb65db2eeca76a4c2e2cf4607155e288ca5`. Its private test JAR is [here](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45061498187-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar); the [Release page](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45061498187-attempt-1) contains the other distributables and audit outputs.
 
-The user tested #39 and reports that player pursuit is now smooth and the previous side-to-side turning is largely resolved. One residual issue remains: the Austroraptor occasionally spins in place during ordinary wandering, while pursuit is reported as correct.
+The user has already confirmed that the 1.25-block look-ahead makes player pursuit smooth. Build #40 additionally compiled and packaged the guard that avoids steering toward stale MoveControl coordinates after navigation ends, but the ordinary-wandering behavior still needs user-side confirmation.
 
-The current follow-up keeps the 1.25-block look-ahead and 30-degree yaw limit for active paths, but no longer points toward stale `MoveControl` wanted coordinates when navigation is null/completed and no target is active. This is intended to prevent an end-of-wander rotation after the path has ended. It is a narrow hypothesis, not runtime-confirmed. Build the exact new HEAD on GitHub-hosted `windows-2022`, then retest repeated wander path completion/restart, short paths, corners/obstacles, and player pursuit as a regression. Do not mark Austroraptor runtime-accepted until these checks and the separate client/server gates are complete.
+The latest source isolates the remaining difference: when a path is active and no combat target exists, Austroraptor now uses the donor's normal waypoint steering through `super.rotateBody()`. The 1.25-block look-ahead is retained for active target pursuit only. Completed/null navigation without a target still does not rotate toward stale wanted coordinates. This follows donor behavior for random wandering while preserving the chase behavior the user already accepted.
+
+This change requires exact-HEAD build #41 on GitHub-hosted `windows-2022`. Retest repeated wander route completion/restart, short paths and corners/obstacles, then stationary and sprinting-player pursuit as a regression. Build #40 is not a test of this newest source change, and neither CI result alone establishes runtime acceptance.
 
 ## 3. Remaining 22 unported UP2 2.0.0 species
 

@@ -53,13 +53,14 @@ The donor does not define a dedicated `revive_austroraptor` advancement; none wa
 
 ## Verification state
 
-**Build #39 and the user's pursuit test pass; ordinary-wandering yaw still needs one targeted runtime fix.**
+**Build #40 passed; ordinary wandering has a new species-local steering change pending exact-HEAD build #41 and in-game validation.**
 
 - Build #27 (run `45043892836`) completed successfully on GitHub-hosted `windows-2022`, Java 17, exact source HEAD `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`. All 27 workflow steps succeeded.
-- Build #37 (run `45056554389`) also passed its exact-HEAD Windows build and package checks, but the user confirmed its first waypoint reversal filter did not fix yaw instability.
-- Build #39 (run `45059180560`) passed on exact source HEAD `8b9b0f32b8e2ac850229ad00d5ecd881fa40b9c7`, GitHub-hosted `windows-2022`, Java 17. It passed pinned donor identity, exact binary asset verification, strict model/renderer/atlas/UV checks, DataGen/generated resources, strict JSON/model/sound validation, Forge compilation, JAR inspection, checksum generation and private Release publication.
-- Build #39 Release: [UP3 Forge 1.20.1 test build #39](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45059180560-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45059180560-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- The user tested #39 and reports that player pursuit is now smooth. The remaining observed symptom is an occasional in-place spin during ordinary wandering.
-- The current follow-up leaves active-path look-ahead steering (1.25 blocks) and the 30-degree yaw cap unchanged. When the path is null/completed and the Austroraptor has no target, it now declines to steer toward the stale `MoveControl` wanted coordinates. This is a targeted hypothesis for turns caused at the end of a random-wander path; it is not yet build-verified or runtime-accepted.
-- The next exact-HEAD Windows build must include this guard. In game, retest repeated wander path completion/restart and short paths, then verify obstacle turns and player pursuit regression. Dedicated-server startup, client model-layer bake/rendering and the rest of the species behavior matrix also remain separate acceptance gates.
-
+- Build #37 (run `45056554389`) passed build/package checks, but its first three-tick heading filter did not fix the reported yaw instability.
+- Build #39 (run `45059180560`) passed on exact source HEAD `8b9b0f32b8e2ac850229ad00d5ecd881fa40b9c7`. The user confirmed that player pursuit became smooth, while a residual in-place spin remained during ordinary wandering.
+- Build #40 (run `45061498187`) passed on exact source HEAD `3d320eb65db2eeca76a4c2e2cf4607155e288ca5`, GitHub-hosted `windows-2022`, Java 17. It passed pinned donor identity, binary asset verification, strict model/renderer/atlas/UV checks, DataGen/generated resources, strict JSON/model/sound validation, Forge compilation, JAR inspection, checksum generation and private Release publication.
+- Build #40 Release: [UP3 Forge 1.20.1 test build #40](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45061498187-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45061498187-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). SHA-256: `4ac63a3fca8ba4db2780cf1c54ce06989f789f4a0d92d20f763ee336cd581209`.
+- Source review found the 1.25-block look-ahead was being used for wandering as well as pursuit, although it was introduced to smooth chase heading. The donor uses ordinary MoveControl waypoint steering for all of these paths.
+- The new candidate preserves the look-ahead only when a combat target is active. For any active path without a combat target, it calls `super.rotateBody()` and restores donor-equivalent waypoint steering. The null/completed-path stale-target guard remains. The 30-degree yaw cap is unchanged.
+- This candidate is newer than build #40 and needs exact-HEAD build #41. In game, test repeated random-wander path completion/restart, short routes and obstacle turns, then verify stationary and sprinting-player pursuit remains smooth. Build success is not runtime acceptance.
+- Dedicated-server startup, client model-layer bake/rendering and the rest of the species behavior matrix remain separate acceptance gates.

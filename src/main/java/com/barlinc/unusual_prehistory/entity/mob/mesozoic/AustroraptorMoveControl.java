@@ -18,17 +18,24 @@ final class AustroraptorMoveControl extends PrehistoricMoveControl {
     @Override
     public void rotateBody() {
         Path path = this.mob.getNavigation().getPath();
-        Vec3 target;
 
         if (path == null || path.isDone()) {
             if (this.mob.getTarget() == null) {
                 return;
             }
-            target = new Vec3(this.wantedX, this.wantedY, this.wantedZ);
-        } else {
-            target = this.getSteeringTarget(path);
+            this.rotateToward(new Vec3(this.wantedX, this.wantedY, this.wantedZ));
+            return;
         }
 
+        if (this.mob.getTarget() == null) {
+            super.rotateBody();
+            return;
+        }
+
+        this.rotateToward(this.getSteeringTarget(path));
+    }
+
+    private void rotateToward(Vec3 target) {
         double xDiff = target.x - this.mob.getX();
         double zDiff = target.z - this.mob.getZ();
         if (xDiff * xDiff + zDiff * zDiff < MIN_HORIZONTAL_TARGET_DISTANCE_SQUARED) {

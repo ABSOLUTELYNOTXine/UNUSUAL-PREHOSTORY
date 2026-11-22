@@ -36,7 +36,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 ## 3. Current work order — do not reorder
 
 1. Keep Cryptoclidus client/server runtime acceptance open; its required source/build/resource gates have passed.
-2. Complete Austroraptor client/server runtime acceptance. Build #39's look-ahead version is build-verified; the user reports that player pursuit is now smooth, but an occasional in-place spin remains during ordinary wandering. A narrow stale-navigation-target guard is now added and requires a fresh exact-HEAD build and in-world regression test.
+2. Complete Austroraptor client/server runtime acceptance. Build #40 verified the stale-target guard, but ordinary-wandering rotation still needs a user-side test. The next species-local change restores donor waypoint steering for navigation without a combat target while retaining look-ahead steering for pursuit; exact-HEAD build #41 and in-world regression are pending.
 3. Port the remaining 22 UP2 2.0.0 species listed in UP3_NEXT_PRIORITY.md.
 4. Only after all remaining mobs are ported and checked, add archaeology loot-table entries only.
 5. AP integration is later and requires an explicit start decision.
@@ -63,7 +63,7 @@ Eleven of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge 
 
 **Source-integrated does not mean runtime-accepted.** Cryptoclidus body/glow atlas correction and strict glow-layer/package checks passed in builds #19, #21 and #27. Austroraptor also passed the exact-HEAD build #27 gates. Client rendering, dedicated-server startup and in-world behavior acceptance remain open for both species.
 
-Latest successful downloadable test build is #39 (run `45059180560`) on source HEAD `8b9b0f32b8e2ac850229ad00d5ecd881fa40b9c7`, published as `up3-test-45059180560-attempt-1`. It includes the Austroraptor 1.25-block path look-ahead controller. The user tested this JAR and reports that pursuit is now smooth, with only occasional in-place rotation during ordinary wandering. The current source adds a narrow guard for completed/missing navigation paths when no target is active; this newer change still requires an exact-HEAD build.
+Latest successful downloadable test build is #40 (run `45061498187`) on source HEAD `3d320eb65db2eeca76a4c2e2cf4607155e288ca5`, published as `up3-test-45061498187-attempt-1`. It contains the stale-navigation-target guard and passed the full Windows-hosted build/package workflow. The current follow-up separates chase steering from wandering: active paths without a combat target use the donor's ordinary waypoint steering; look-ahead remains enabled for active pursuit paths. This follow-up is newer than #40 and requires exact-HEAD build #41 plus user-side testing.
 
 ### Current Cryptoclidus build state
 
@@ -87,15 +87,18 @@ The user confirmed the corrected Lorrainosaurus texture renders correctly in the
 
 ### Current Austroraptor build state
 
-Exact-HEAD build #39 (run `45059180560`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `8b9b0f32b8e2ac850229ad00d5ecd881fa40b9c7`. It passed the donor identity and binary-asset checks, strict model/renderer/atlas/UV validation, DataGen and generated-resource checks, strict resource validation, Forge compilation, packaged JAR inspection, SHA-256 generation and private Release publication.
+Exact-HEAD build #40 (run `45061498187`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `3d320eb65db2eeca76a4c2e2cf4607155e288ca5`. It passed donor identity and binary-asset checks, strict model/renderer/atlas/UV validation, DataGen and generated-resource checks, strict resource validation, Forge compilation, packaged JAR inspection, SHA-256 generation and private Release publication.
 
-Private test Release: [UP3 Forge 1.20.1 test build #39](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45059180560-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45059180560-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). The Release also contains the all-in-one JAR and `DISTRIBUTABLE_SHA256SUMS.txt`.
+Private test Release: [UP3 Forge 1.20.1 test build #40](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45061498187-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45061498187-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). SHA-256: `4ac63a3fca8ba4db2780cf1c54ce06989f789f4a0d92d20f763ee336cd581209`.
 
-The user tested build #39 in game and reports that player pursuit now behaves smoothly. The remaining symptom is an occasional in-place spin during ordinary wandering; it is not reported during pursuit. The look-ahead path steering remains unchanged for active paths. The current species-local follow-up prevents `AustroraptorMoveControl` from steering toward stale `wantedX/wantedY/wantedZ` coordinates when navigation has no active path and the mob has no target. This is a targeted explanation for a possible end-of-wander rotation, not yet a confirmed runtime fix.
+Build #40 verifies the previous stale-target guard compiles and packages; it does not confirm the in-game rotation behavior. The user reports that pursuit is already smooth, with the remaining issue limited to ordinary wandering.
 
-The new stale-target guard is newer than build #39 and needs an exact-HEAD Windows-hosted build and another in-world test. Specifically verify repeated random-wander route completion/restart, short paths and obstacle turns, then recheck stationary and sprinting player pursuit to ensure the accepted chase behavior remains unchanged.
+The next source change keeps the 1.25-block look-ahead for active paths while a combat target exists. For active paths without a target, Austroraptor now calls the donor-equivalent `PrehistoricMoveControl.rotateBody()`, which steers toward the current MoveControl waypoint instead of looking 1.25 blocks ahead. If navigation is null/completed and there is no target, it still skips stale wanted coordinates. This avoids applying chase-specific look-ahead to random stroll routes and keeps the adjustment isolated to Austroraptor.
+
+This new source requires exact-HEAD build #41 on GitHub-hosted `windows-2022` and in-world regression tests for repeated wander completion/restart, short random routes, turns around obstacles, idle look behavior, and stationary/sprinting-player pursuit. Do not mark the behavior fixed from compilation alone.
 
 Austroraptor's dedicated-server startup and the separate client model-layer/texture/animation acceptance checks remain open. Build success alone does not establish runtime acceptance.
+
 ## 5. CI and runner policy — mandatory
 
 All GitHub Actions workflows use GitHub-hosted windows-2022 runners only.

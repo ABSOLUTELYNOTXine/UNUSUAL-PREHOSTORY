@@ -16,7 +16,7 @@ Eleven of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Source integrated; pursuit smooth in user test; wandering yaw follow-up pending | Build #39 passed with 1.25-block path look-ahead. User reports chase is now smooth but occasional in-place spin remains during ordinary wandering. Current source adds a stale-target guard for null/completed navigation when no target is active; it needs a new exact-HEAD build and runtime test |
+| Austroraptor | Source integrated; chase smooth; wandering-specific steering change pending build #41 | Build #40 passed with the stale-target guard. The latest source now uses donor waypoint steering for active navigation without a combat target and keeps 1.25-block look-ahead for pursuit only; build #41 and in-game verification are pending |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated | Body/glow atlas corrected from the pinned independent UP2 2.0.0 source; strict model/renderer/atlas gate pending new CI run; client visual acceptance remains open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
@@ -32,17 +32,18 @@ The 22 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 ## Current exact build state
 
-**Latest successful downloadable build: #39; current source contains a newer Austroraptor wandering-yaw guard that still needs its own build.**
+**Latest successful downloadable build: #40. The current source has a newer Austroraptor wandering-only steering change pending build #41.**
 
-- Run: `45059180560` (#39)
-- Tested source HEAD: `8b9b0f32b8e2ac850229ad00d5ecd881fa40b9c7`
+- Run: `45061498187` (#40)
+- Tested source HEAD: `3d320eb65db2eeca76a4c2e2cf4607155e288ca5`
 - Runner: GitHub-hosted `windows-2022`; Java 17.
 - Result: donor identity/assets, strict model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict JSON/resource validation, Forge build, JAR inspection, checksum generation and private Release publication succeeded.
-- Private Release: [UP3 Forge 1.20.1 test build #39](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45059180560-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45059180560-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- The user tested #39: player pursuit now behaves smoothly; occasional in-place rotation remains only during ordinary wandering.
-- Current source retains 1.25-block look-ahead steering and the 30-degree per-tick yaw limit for active paths. The new follow-up prevents turning toward stale `wantedX/wantedY/wantedZ` values when navigation has no active path and no target is active. This end-of-wander explanation is plausible but not yet runtime-confirmed.
-- The follow-up is newer than #39. It requires a fresh exact-HEAD Windows build and runtime regression checks for wander path completion/restart, short paths, obstacle turns and player pursuit.
+- Private Release: [UP3 Forge 1.20.1 test build #40](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45061498187-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45061498187-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- SHA-256: `4ac63a3fca8ba4db2780cf1c54ce06989f789f4a0d92d20f763ee336cd581209`.
+- Build #40 compiled and packaged the stale-target guard. Runtime behavior remains subject to an in-game test.
+- The latest source now uses donor-equivalent waypoint steering for active paths when no combat target exists; the 1.25-block look-ahead is retained only for active target pursuit. Completed/null navigation with no target still skips stale wanted-position steering.
+- This new source needs exact-HEAD build #41 and in-game checks of repeated wandering, short routes, obstacle turns and player pursuit regression.
 
 Build/package verification is separate from runtime acceptance. Dedicated-server startup, client model bake/render inspection, and the complete in-world species behavior matrix remain open.
   
