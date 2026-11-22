@@ -8,3 +8,9 @@ Runner requirements:
 Workflow: `.github/workflows/up3-test-build.yml`. Trigger by this flag or manual dispatch. Run Java 17 Forge 1.20.1 DataGen, generated-resource validation, strict resource validation, UV regression tests and full model/texture audit, AP compatibility build, distributable JAR inspection, checksum generation, Actions artifact upload and private test Release publication.
 
 This request verifies compilation and packaging only. Lorrainosaurus client rendering and in-world texture acceptance remain separate manual checks.
+
+Latest build request (2026-11-22):
+- Compile and package the current Lorrainosaurus movement-controller fixes.
+- Include the updated UV quick-reference documentation in the GitHub Release.
+- Preserve the already client-confirmed Lorrainosaurus texture; no atlas, renderer path, model geometry or UV edits are requested.
+- Confirm the build runs on GitHub-hosted windows-2022 with Bash only. No Ubuntu, Linux, WSL2 or self-hosted runners.
