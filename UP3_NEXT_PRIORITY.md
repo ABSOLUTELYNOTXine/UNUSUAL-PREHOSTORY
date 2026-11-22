@@ -1,65 +1,91 @@
-# UP3 next-priority port plan
+# UP3 next priority — authoritative task order
 
-Target branch: `main`  
-Target platform: Minecraft 1.20.1 / Forge 47.x / Java 17  
-Behavior donor: pinned UP2 2.0.0 snapshot on `original-mods/Unusual-Prehistory-2-old-main/` (read-only)
+Last reconciled: 2026-11-22  
+Working branch: main  
+Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
+Behavior donor: pinned UP2 2.0.0 source subtree in original-mods/Unusual-Prehistory-2-old-main/ (read-only)
 
-This is the developer's requested order for the next content work after the current runtime-fix/removal batch. Do not reorder without an explicit decision.
+This file contains the current requested order only. It supersedes all older priority lists and "next task" statements in historical documents.
 
-## 1. Cryptoclidus — active work
+## 1. Finish Cryptoclidus
 
-**Status:** begin immediately. This explicit user decision supersedes the earlier instruction to wait for all Lorrainosaurus acceptance gates before starting Cryptoclidus.
+The species source and content package are already integrated. Do not restart the port or add another parallel implementation.
 
-Port the complete UP2 2.0.0 donor-backed species to Forge 1.20.1. Treat it as a full feature, not just an entity class. Read the whole donor package and dependency/resource closure before implementation. Include:
-- Entity behavior, attributes, breeding/variants, land/water switching, movement/look controls, navigation, target selection, day/night behavior and attack timing.
-- Every required AI goal/helper and any existing shared dependency that differs between donor and target.
-- Entity, model-layer, sound and item registrations.
-- Spawn egg, Cryptic Fossil, Cryptoclidus Embryo, transmogrification recipe, recipe-mapping tag, target tag and all other donor-backed tags.
-- Paleopedia entry, obtain/revive advancements, translations, item models, entity model/animation, renderer/glow layer, textures and all eight donor sound files.
-- Spawn/biome data and any other registry/data/resource references used by the donor.
+Immediate work:
+- Fix the five compiler diagnostics from test-build run 45015849915.
+- SmoothAnimationState belongs to the target package com.barlinc.unusual_prehistory.utils.
+- Use the Forge 1.20.1 pathfinding type BlockPathTypes, not donor PathType.
+- UP2ColorUtils does not exist in the target; replace the glow-layer color call with the correct existing target-side equivalent.
+- Reinspect the full Cryptoclidus source for any additional 1.21.1-only assumptions, including attribute/API mappings, before rerunning CI.
+- Run the exact-current-HEAD downloadable test build, generated-resource checks, strict resource validation, UV/model audit, AP compatibility compilation, JAR inspection and checksum generation.
+- Confirm the build uses GitHub-hosted windows-2022 only.
+- Then separately test dedicated-server startup, client launch/model bake and every item in UP3_RUNTIME_AUDIT_TASKS.md.
 
-Preserve donor behavior and values unless a 1.20.1 Forge adaptation or a confirmed donor data defect requires a documented correction. Do not import NeoForge APIs. Do not silently change shared behavior for other species. Resolve the donor Paleopedia advancement reference mismatch before copying it: the entry points to obtain_cryptoclidus_egg, while the pinned donor tree contains obtain_cryptoclidus_embryo and no obtain_cryptoclidus_egg resource.
-
-The previous Lorrainosaurus build/runtime checks remain pending and must not be marked accepted. They no longer block beginning Cryptoclidus; continue tracking them separately.
+Run 45015849915 failed at compileJava on source HEAD a67862b95a836c582b90e527d05491e246b7eaff. No fresh JAR was published. The failure is not a passed build, and no runtime test has been accepted.
 
 ## 2. Austroraptor
 
-Port after Cryptoclidus. Use the donor's actual mechanics and complete feature package. Include the entity, AI/support classes, spawn behavior, fossils, summon egg and any placed egg/embryo/drop/recipe/loot/spawn/advancement/translation/model/animation/sound resources. Anything absent from the donor remains absent.
+Start only after Cryptoclidus passes its required source/build/resource gates. Port the complete donor-backed feature, not merely the entity class:
+- Entity behavior, AI, target filters, attributes, dimensions, breeding/variants and spawn behavior.
+- Required supporting/helper entity, including austroraptor_egg, as a dependency of the species rather than a separate species count.
+- Every donor-backed egg, item, fossil, recipe, tag, advancement, loot/drop, sound, translation, Paleopedia and creative-tab link.
+- Model, animations, renderer, texture, layer registration and client assets.
+- Record every donor-absent feature explicitly. Do not invent one.
 
-## 3. Remaining UP2 2.0.0 mob species
+Read the complete donor entity, dependencies and resource closure first. Keep all 1.20.1 Forge adaptations explicit.
 
-After Cryptoclidus and Austroraptor, finish every other still-unported mob species in the active UP2 2.0.0 donor registry/migration inventory. Use the pinned donor registry as the source of the remaining list; do not assume that completing the three currently highlighted mobs means the full mob migration is complete. Keep multipart helper entities and supporting egg entities distinct from species counts.
+## 3. Remaining 22 unported UP2 2.0.0 species
 
-## 4. Archaeology loot tables — strictly after all mobs
+After Austroraptor, the remaining donor-backed species are:
 
-Archaeology is moved to the very end, after every mob species has been ported and checked. The current requested scope is **loot tables only** for the existing archaeology content: define the rarity/weighting and the list/pool of newly added fossil items for the appropriate archaeology loot sources.
+1. Ammonite
+2. Arthropleura
+3. Brontoscorpio
+4. Cameroceras
+5. Concavenator
+6. Cotylorhynchus
+7. Gastric Brooding Frog
+8. Giant Campanile
+9. Henodus
+10. Ichthyosaurus
+11. King Lingcod
+12. Leedsichthys
+13. Lingcod
+14. Pachyrhinosaurus
+15. Prognathodon
+16. Rhizodus
+17. Shringasaurus
+18. Spike-Toothed Salmon
+19. Therizinosaurus
+20. Thylacine
+21. Tusoteuthis
+22. Woolly Mammoth
 
-The earlier proposal to port or rebuild archaeology structures, brushable blocks, reveal-stage blocks or brush interaction is superseded. Do not start that broader system work unless the user explicitly changes the scope. Do not invent fossil entries or rarity values; derive the eligible items and weights from the donor or an explicit user-supplied list.
+This list comes from the active UP2 2.0.0 donor registry compared with the current target registry. It is not based on stale progress counters. arthropleura_part is a multipart helper entity and is part of the Arthropleura feature, not a separate species.
 
-## Implementation and verification constraints
+Dire Wolf is intentionally removed and must not be reintroduced. Grug is also intentionally removed from the target. They are not pending ports.
 
-- Read and compare the pinned donor source for each item before coding.
-- Work only on `main`; never edit the donor snapshot in `original-mods`.
-- Preserve Forge 1.20.1 APIs and the existing UP2 registry/resource namespaces.
-- Do not fabricate species fossils, eggs, loot, recipes or spawn rules. Record "not present in donor" explicitly.
-- Keep code, data providers, generated resources, tags, loot, worldgen, localization and client assets in the same reviewable feature batch.
-- After each species/system batch: runData, strict resource validation, Java build, archive/resource inspection, dedicated-server startup and client launch. Runtime AI/visual/interaction checks remain separate acceptance steps.
+## 4. Archaeology loot tables — last UP2 content task
 
+Do this only after every remaining mob species has been ported and checked.
 
-**Acquisition parity follow-up (2026-11-21):** Restored the previously missing Nihohae Dolphin Fossil -> embryo recipe and its recipe-unlock advancement. The donor-backed animal transmogrification recipe parity inventory is now 32 entries; exact-HEAD DataGen and validator checks must pass before considering acquisition parity closed.
+Current scope is limited to loot tables for existing archaeology content:
+- Add the donor-backed new fossil item pool to the appropriate archaeology loot sources.
+- Preserve the donor's actual rarity/weighting rules.
+- Check all item IDs, loot conditions, tables and resource references.
 
+Do not port/rebuild archaeology structures, brushable suspicious blocks, reveal-stage blocks or brush interaction. That broader system scope was superseded. Do not fabricate fossil IDs, rarity values or weights.
 
-The donor-backed animal transmogrification inventory is now explicitly validated at 32 entries; the restored Nihohae Dolphin Fossil recipe is included in that inventory. Client/runtime acquisition checks remain separate from data-generation validation.
+## 5. Average Prehistory
 
+AP integration remains deferred until UP2 2.0.0 parity and stability are accepted. Do not start AP work or modify its read-only snapshot without an explicit developer instruction.
 
-The Lorrainosaurus embryo is also included in the donor-equivalent `MESOZOIC_EGGS` tag; the generated-resource validator checks its presence. Nihohae's missing fossil-to-embryo recipe and unlock have been restored, bringing donor-matched animal transmogrification parity to 32 recipes.
+## Shared acceptance rules
 
-
-The creative-tab positions for the new Lorrainosaurus items have also been aligned to the donor: Clamp Jaw before Dolphin Fossil, and the embryo in the Mesozoic embryo sequence before Metriorhynchus and later Cenozoic entries.
-
-
-### Current Lorrainosaurus land-pursuit follow-up (2026-11-22)
-
-Lorrainosaurus remains the active P0 task. Its land-pursuit quality pass is committed, but the first exact-HEAD test run (`45012573652`) exposed a single compile error in the new species-only land move controller (double-to-float angle conversion). The explicit cast is corrected in the following commit; exact-HEAD DataGen/build/JAR and in-world pursuit tests must pass before advancing.
-
-**Next species after Lorrainosaurus is fully closed: Cryptoclidus.** Do not begin it during the current Lorrainosaurus compile/runtime-fix cycle. After acceptance, read the complete Cryptoclidus donor package and dependencies before porting.
+- Work only on main. Keep original-mods read-only.
+- Compare against the pinned UP2 2.0.0 donor, not class names or memory.
+- Preserve behavior; isolate compatibility changes to the species unless a shared change is proven safe for all dependants.
+- Do not invent fossils, eggs, drops, loot, recipes, sounds or spawn rules absent from the donor.
+- Keep source parity, successful build, dedicated-server startup, client rendering and in-world behavior as separate gates.
+- For each species, update the current status and runtime checklist. Keep historical details in UP3_MIGRATION_LOG.md without leaving contradictory priority instructions.
+- All GitHub Actions must use GitHub-hosted windows-2022. Bash steps use shell: bash. Never use Ubuntu, Linux, WSL2, self-hosted or local runners.
