@@ -970,3 +970,7 @@ Changes on the Forge target:
 - Preserved the donor behavior of carrying a successfully grabbed land target toward water. The 10-sample local-water search now chooses the closest water candidate instead of the first random hit; it may still intentionally turn away from a grabbed target to reach water.
 
 The exact-HEAD Forge build, JAR verification and in-world pursuit/attack tests remain required. Do not mark the behavior as accepted until the stationary/sprinting/cornering cases and successful bite/grab behavior are checked in a Forge client.
+
+### Lorrainosaurus land-controller compile correction (2026-11-22)
+
+The first pursuit test build, run `45012573652` on commit `dd135f50a6744a8258779437a9f85eea858e7c31`, failed at `:compileJava` with one error: `Mth.wrapDegrees(...)` produced a `double` assigned to the `float movementAngle` without an explicit conversion in `LorrainosaurusLandMoveControl.java`. The fix adds the explicit `(float)` cast, matching the existing target movement-control convention. No behavior constants or control flow changed. Re-run the exact-HEAD build before publishing or asking for an in-game test.

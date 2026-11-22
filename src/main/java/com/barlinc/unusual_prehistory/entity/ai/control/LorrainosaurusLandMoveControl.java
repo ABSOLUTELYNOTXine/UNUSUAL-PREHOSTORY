@@ -27,7 +27,7 @@ public class LorrainosaurusLandMoveControl extends PrehistoricMoveControl {
             return;
         }
 
-        float movementAngle = Mth.wrapDegrees(Mth.atan2(z, x) * Mth.RAD_TO_DEG - 90.0F);
+        float movementAngle = (float) Mth.wrapDegrees(Mth.atan2(z, x) * Mth.RAD_TO_DEG - 90.0F);
         float degreesToTurn = Math.abs(Mth.wrapDegrees(this.mob.getYRot() - movementAngle));
         this.mob.setYRot(this.rotlerp(this.mob.getYRot(), movementAngle, this.maxYRotChange));
 

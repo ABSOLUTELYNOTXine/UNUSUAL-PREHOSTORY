@@ -51,3 +51,10 @@ The Lorrainosaurus embryo is also included in the donor-equivalent `MESOZOIC_EGG
 
 
 The creative-tab positions for the new Lorrainosaurus items have also been aligned to the donor: Clamp Jaw before Dolphin Fossil, and the embryo in the Mesozoic embryo sequence before Metriorhynchus and later Cenozoic entries.
+
+
+### Current Lorrainosaurus land-pursuit follow-up (2026-11-22)
+
+Lorrainosaurus remains the active P0 task. Its land-pursuit quality pass is committed, but the first exact-HEAD test run (`45012573652`) exposed a single compile error in the new species-only land move controller (double-to-float angle conversion). The explicit cast is corrected in the following commit; exact-HEAD DataGen/build/JAR and in-world pursuit tests must pass before advancing.
+
+**Next species after Lorrainosaurus is fully closed: Cryptoclidus.** Do not begin it during the current Lorrainosaurus compile/runtime-fix cycle. After acceptance, read the complete Cryptoclidus donor package and dependencies before porting.

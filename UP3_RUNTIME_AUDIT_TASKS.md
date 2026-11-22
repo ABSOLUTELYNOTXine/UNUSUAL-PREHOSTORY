@@ -403,3 +403,12 @@ This is a source-level root-cause correction. Build success will verify compilat
 The new land controller slows the animal while its yaw is misaligned with the next path node, then restores speed as it faces the route. This is specific to Lorrainosaurus; the shared prehistoric movement controller is unchanged. The land-grab retreat behavior is retained: after a successful grab, Lorrainosaurus intentionally tries to carry the target toward water. Only the choice among the existing 10 random nearby water samples changes, selecting the closest candidate to reduce abrupt, arbitrary reversals.
 
 These are intentional species-level changes beyond strict donor parity. Build success validates source, resources and packaging only; client/world movement and combat acceptance remain pending.
+
+### Lorrainosaurus land-controller compile correction (2026-11-22)
+
+- [x] Inspect the failed exact-HEAD build log from run `45012573652`.
+- [x] Correct the single Java type error in `LorrainosaurusLandMoveControl`: explicitly cast the wrapped `double` angle to `float`, matching the existing target/donor movement-control conversion.
+- [ ] Re-run DataGen, strict resource validation, UV audit, Forge compilation, JAR checksums and private test Release on the corrected HEAD.
+- [ ] Complete the Lorrainosaurus land-pursuit client tests already listed above.
+
+**Build failure detail:** run `45012573652` reached `:compileJava`; the sole compiler error was `LorrainosaurusLandMoveControl.java:30`, where `Mth.wrapDegrees(...)` returned a `double` that was assigned to `float` without an explicit cast. This was a compile-time type mismatch, not a DataGen/resource/UV failure. The corrected line now uses `(float) Mth.wrapDegrees(...)`. No movement values, thresholds, path timing or AI behavior were changed by this compile-only correction.

@@ -31,3 +31,10 @@ Latest build request (2026-11-22, Lorrainosaurus land-pursuit correction; supers
 - Run only on GitHub-hosted windows-2022, with Bash steps. Do not use Ubuntu, Linux, WSL2 or self-hosted runners.
 - Publish the normal private test Release and checksums.
 - Build success proves compilation and packaging only. Land pursuit, bite/grab and movement-turning behavior require in-game verification.
+
+Latest build request (2026-11-22, compile correction for Lorrainosaurus land pursuit):
+- Correct the `double` to `float` conversion in `LorrainosaurusLandMoveControl.java`.
+- Re-run the full Java 17 / Forge 1.20.1 test build, resource validation, UV audit, distributable JAR inspection and checksums.
+- Publish a fresh private downloadable test Release only after all build steps pass.
+- Use only GitHub-hosted `windows-2022` with Bash steps; no Ubuntu, Linux, WSL2 or self-hosted runner.
+- Build success is not in-world acceptance. Keep Lorrainosaurus land pursuit and combat runtime tests pending.
