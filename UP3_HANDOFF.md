@@ -434,7 +434,7 @@ Next ports are explicitly ordered in `UP3_NEXT_PRIORITY.md`: Lorrainosaurus, Cry
 ## Current repository continuation state (2026-11-22)
 
 - Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY` (private).
-- Active implementation branch: `main`, current HEAD `9cf8b7fcb320044b6d17360ef6e0a043e0839f6f`.
+- Active implementation branch: `main` (use the live branch ref for the current commit SHA).
 - Read-only donor/reference branch: `original-mods`, current branch commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; the UP2 2.0.0 donor source subtree remains `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
 - The three active Forge build workflows use `[self-hosted, linux, x64]`. The runner executes on the developer's Windows 10 machine through WSL2, at `~/actions-runner`, started with `./run.sh`, using Java 17. The Linux labels describe the Runner host environment only; the project target remains Minecraft 1.20.1 / Forge / Java 17.
 - New-repository Actions status: test-build run [#2](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/44971520953) is queued for source commit `f9cad5581035d065e578359f4b0243732febe907`; run #1 was cancelled. No successful build on the migrated repository has yet been established. Check that the self-hosted Runner is registered and online for this repository before treating CI as operational.
