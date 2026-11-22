@@ -88,13 +88,13 @@ public class ArthropleuraBodyModel extends UP2Model<ArthropleuraPart> {
         return LayerDefinition.create(meshdefinition, 128, 128);
 	}
 
-	@Override
-	    public void setBodyRotation(float rotationX, float rotationY) {
+	public void setBodyRotation(float rotationX, float rotationY) {
         this.rotationX = rotationX;
         this.rotationY = rotationY;
     }
 
-public void setupAnim(@NotNull ArthropleuraPart entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+	@Override
+	public void setupAnim(@NotNull ArthropleuraPart entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		this.root().getAllParts().forEach(ModelPart::resetPose);
         float partialTicks = ageInTicks - entity.tickCount;
 
