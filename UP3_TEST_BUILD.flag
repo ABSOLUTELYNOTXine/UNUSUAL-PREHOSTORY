@@ -13,3 +13,7 @@ Source corrections in this request:
 Preserve donor-backed Cryptoclidus behavior, model geometry/UV, animation keys, renderer/atlas, audio, spawn egg, Cryptic Fossil, embryo, recipe, tags, advancements and Paleopedia content. Do not add a Cryptoclidus egg block or archaeology loot weight absent from the pinned donor.
 
 CI success proves build/resource packaging only. Dedicated-server startup, client model bake, rendering and in-world Cryptoclidus behavior remain separate manual acceptance gates.
+Additional Forge 1.20.1 compatibility corrections after Build #16 diagnostics:
+- Replace donor `Attributes.STEP_HEIGHT` with `Entity#setMaxUpStep(1.1F)`.
+- Replace donor `EntityType.Builder.eyeHeight(1.1F)` with the equivalent Cryptoclidus standing-eye-height override.
+- Adapt `finalizeSpawn` to the target five-argument Forge signature and forward `CompoundTag` to the base implementation.
