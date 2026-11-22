@@ -4,6 +4,7 @@ import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.update_1.*;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.AntarctopeltaModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.AquilolamnaModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.AustroraptorModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.SaltopusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.cenozoic.NihohaeModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.HesperornisModel;
@@ -35,6 +36,7 @@ import com.barlinc.unusual_prehistory.client.renderer.entity.UP2ChestBoatRendere
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.update_1.*;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.AntarctopeltaRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.AquilolamnaRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.AustroraptorRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.SaltopusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.cenozoic.NihohaeRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.HesperornisRenderer;
@@ -140,6 +142,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.PTERODACTYLUS.get(), PterodactylusRenderer::new);
         event.registerEntityRenderer(UP2Entities.ULUGHBEGSAURUS.get(), UlughbegsaurusRenderer::new);
 
+        event.registerEntityRenderer(UP2Entities.AUSTRORAPTOR_EGG.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(UP2Entities.PSILOPTERUS_EGG.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(UP2Entities.PTERODACTYLUS_EGG.get(), ThrownItemRenderer::new);
 
@@ -151,6 +154,7 @@ public class ClientModEvents {
 
         event.registerEntityRenderer(UP2Entities.ANTARCTOPELTA.get(), AntarctopeltaRenderer::new);
         event.registerEntityRenderer(UP2Entities.AQUILOLAMNA.get(), AquilolamnaRenderer::new);
+        event.registerEntityRenderer(UP2Entities.AUSTRORAPTOR.get(), AustroraptorRenderer::new);
         event.registerEntityRenderer(UP2Entities.NIHOHAE.get(), NihohaeRenderer::new);
         event.registerEntityRenderer(UP2Entities.HESPERORNIS.get(), HesperornisRenderer::new);
         event.registerEntityRenderer(UP2Entities.HYNERPETON.get(), HynerpetonRenderer::new);
@@ -242,6 +246,7 @@ public class ClientModEvents {
 
         event.registerLayerDefinition(UP2ModelLayers.ANTARCTOPELTA, AntarctopeltaModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.AQUILOLAMNA, AquilolamnaModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.AUSTRORAPTOR, AustroraptorModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.NIHOHAE, NihohaeModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.HESPERORNIS, HesperornisModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.HYNERPETON, HynerpetonModel::createBodyLayer);

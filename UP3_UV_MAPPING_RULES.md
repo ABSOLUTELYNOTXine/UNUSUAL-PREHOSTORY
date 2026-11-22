@@ -132,3 +132,48 @@ The build workflow checks out the pinned read-only donor snapshot and the separa
 - Lorrainosaurus remains paired with its independent UP2 2.0.0 body atlas using the already user-confirmed flat renderer path.
 
 Passing the strict source-pair gate proves the exact model/renderer/resource relationship and source-byte parity. It still does not prove the rendered result in Minecraft; client model bake and in-world visual acceptance remain separate gates.
+
+
+## Practical workflow: identifying texture fragments from a model's Java source
+
+When a texture atlas looks like a collection of disconnected painted islands, do not try to identify and move islands by appearance alone. Read the donor model and use the code to label the atlas.
+
+1. Start at the renderer. Its literal `ResourceLocation` identifies the one atlas Minecraft actually samples. Resolve the path under `assets/unusual_prehistory/`. A similarly named image elsewhere is not automatically the right texture.
+2. Open the matching model's `createBodyLayer()`. Follow each `addOrReplaceChild("part_name", ...)` call and the constructor's `getChild("part_name")` calls. This hierarchy tells you whether a cuboid belongs to the body, neck, eye, jaw, crest, wing, tail or leg. A variable name alone is not enough; follow the parent-child chain.
+3. For every `CubeListBuilder` entry, record `texOffs(u, v)`, the next `addBox(x, y, z, width, height, depth)`, the current `mirror()` state, and the owning part name. The `addBox` values describe model-space geometry. `texOffs` is the starting UV origin for the vanilla six-face cuboid layout. Neither set of coordinates translates the actual texture image.
+4. Calculate each non-zero-area face rectangle with the matrix in this document. Label the rectangle with both the owning part and face direction. A cuboid can use six different atlas rectangles, while a zero-thickness plane may have only one visible pair of faces.
+5. Inspect the pixels in those calculated rectangles. This is the point where you identify which painted island supplies the body side, top, underside, eye, feather, claw, etc. Use a temporary labelled overlay or CSV/JSON report for inspection only; never treat the overlay as a replacement texture.
+6. Preserve `mirror()` as orientation information. It changes face winding/orientation, not the calculated rectangle origin. Preserve the exact atlas dimensions from `LayerDefinition.create(mesh, width, height)`.
+7. If the target `createBodyLayer()` matches the pinned donor and the PNG bytes match the exact donor atlas, do not move the islands or rewrite the UVs to compensate for a wrong renderer path. Correct the resource path or file placement instead, and record any donor path inconsistency in the texture-pair manifest.
+
+### Example: Austroraptor
+
+The pinned Austroraptor model declares a 128x128 atlas and names the body parts in its hierarchy. The first UV origins are:
+
+| Java model part / geometry | `texOffs(u, v)` origin |
+|---|---:|
+| `body` | `(0, 56)` |
+| `neck1` | `(26, 80)` |
+| `neck2` | `(56, 84)` |
+| `head` main cube | `(84, 26)` |
+| `head` muzzle cube | `(0, 80)` |
+| `head` brow/details cube | `(12, 92)` |
+| `eye_left` / `eye_right` | `(100, 28)` |
+| `jaw` | `(80, 0)` |
+| `crest` | `(58, 27)` |
+| `crest_top` | `(84, 37)` |
+| `crest_left` / `crest_right` | `(44, 84)` |
+| `arm_left1` / `arm_right1` | `(72, 91)`, `(0, 92)`, `(90, 68)` |
+| `arm_left2` / `arm_right2` | `(94, 55)` |
+| `wing_left` / `wing_right` | `(74, 68)` |
+| `tail1` | `(44, 68)` |
+| `tail2` | `(0, 27)` |
+| `tail3` feather planes | `(44, 56)` |
+| tail feather planes on `tail1` / `tail2` | `(58, 47)`, `(3, 3)` |
+| `leg_left1` / `leg_right1` | `(80, 11)` |
+| `leg_left2` / `leg_right2` | `(90, 79)` |
+| `leg_left3` / `leg_right3` | `(82, 91)`, `(82, 41)` |
+
+These are UV origins, not whole rectangles and not model-space positions. Use each matching `addBox` width/height/depth to derive its face rectangles. The right-side parts use mirrored builders; their rectangles remain in the same atlas locations but their orientation is mirrored.
+
+This workflow was used to verify the Austroraptor model against the pinned donor. The port keeps its Java geometry and UV declarations unchanged and uses the exact donor atlas from the path that actually exists in the donor resources.
