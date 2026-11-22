@@ -119,7 +119,9 @@
           "source": "independent",
           "source_path": "textures/entity/mob/cryptoclidus/cryptoclidus_glow.png",
           "role": "glow",
-          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/layers/CryptoclidusGlowLayer.java"
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/layers/CryptoclidusGlowLayer.java",
+          "renderer_layer_class": "CryptoclidusGlowLayer",
+          "render_type": "eyes"
         }
       ]
     },

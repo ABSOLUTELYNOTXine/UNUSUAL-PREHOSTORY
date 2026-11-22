@@ -57,5 +57,30 @@ class ModelTexturePairTests(unittest.TestCase):
         self.assertNotRegex(bad, pattern)
 
 
+    def test_glow_layer_must_be_registered_on_renderer(self):
+        renderer = "this.addLayer(new ExampleGlowLayer(this));"
+        layer = "class ExampleGlowLayer extends RenderLayer<Example, ExampleModel> { RenderType.eyes(TEXTURE); }"
+        entry = {"class": "Example"}
+        asset = {"renderer_layer_class": "ExampleGlowLayer", "render_type": "eyes"}
+        pairs.validate_renderer_layer(renderer, layer, entry, asset, "example/glow")
+
+    def test_unregistered_glow_layer_fails(self):
+        renderer = "super(context, model, 0.5F);"
+        layer = "class ExampleGlowLayer extends RenderLayer<Example, ExampleModel> { RenderType.eyes(TEXTURE); }"
+        entry = {"class": "Example"}
+        asset = {"renderer_layer_class": "ExampleGlowLayer", "render_type": "eyes"}
+        with self.assertRaises(AssertionError):
+            pairs.validate_renderer_layer(renderer, layer, entry, asset, "example/glow")
+
+    def test_glow_layer_must_use_expected_render_type(self):
+        renderer = "this.addLayer(new ExampleGlowLayer(this));"
+        layer = "class ExampleGlowLayer extends RenderLayer<Example, ExampleModel> { RenderType.entityCutout(TEXTURE); }"
+        entry = {"class": "Example"}
+        asset = {"renderer_layer_class": "ExampleGlowLayer", "render_type": "eyes"}
+        with self.assertRaises(AssertionError):
+            pairs.validate_renderer_layer(renderer, layer, entry, asset, "example/glow")
+
+
+
 if __name__ == "__main__":
     unittest.main()

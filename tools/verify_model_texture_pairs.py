@@ -91,6 +91,45 @@ def validate_renderer(source: str, entry: dict, label: str, mode_key: str) -> li
     return refs
 
 
+
+def validate_renderer_layer(renderer_source: str, layer_source: str, entry: dict, asset: dict, label: str) -> None:
+    layer_class = asset.get("renderer_layer_class")
+    render_type = asset.get("render_type")
+    if render_type and not layer_class:
+        raise AssertionError(f"{label}: render_type requires renderer_layer_class.")
+    if not layer_class:
+        return
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", layer_class):
+        raise AssertionError(f"{label}: invalid renderer layer class name {layer_class!r}.")
+
+    layer_name = re.escape(layer_class)
+    if not re.search(
+        rf"\bthis\s*\.\s*addLayer\s*\(\s*new\s+{layer_name}\s*\(\s*this\s*\)\s*\)\s*;",
+        renderer_source,
+    ):
+        raise AssertionError(f"{label}: renderer does not attach {layer_class} to this entity renderer.")
+
+    entity_name = re.escape(entry["class"])
+    layer_type = (
+        rf"\bclass\s+{layer_name}\s+extends\s+RenderLayer\s*<\s*"
+        rf"{entity_name}\s*,\s*{entity_name}Model\s*>"
+    )
+    if not re.search(layer_type, layer_source):
+        raise AssertionError(
+            f"{label}: {layer_class} is not a RenderLayer<{entry['class']}, {entry['class']}Model>."
+        )
+
+    render_type_patterns = {
+        "eyes": r"\bRenderType\s*\.\s*eyes\s*\(",
+    }
+    if render_type:
+        pattern = render_type_patterns.get(render_type)
+        if not pattern:
+            raise AssertionError(f"{label}: unsupported required render type {render_type!r}.")
+        if not re.search(pattern, layer_source):
+            raise AssertionError(f"{label}: {layer_class} does not use RenderType.{render_type}().")
+
+
 def validate_layer(layers: str, events: str, entry: dict, label: str) -> None:
     constant = re.escape(entry["layer_constant"])
     match = re.search(rf"\b{constant}\s*=\s*mainLayer\s*\(\s*\"([^\"]+)\"\s*\)", layers)
@@ -183,7 +222,7 @@ def validate_asset(project_root: Path, donor_root: Path, independent_root: Path,
         if asset["target_path"] not in owner_refs:
             raise AssertionError(f"{label}: resource owner {owner} does not reference {asset['target_path']}; found {owner_refs}.")
 
-    return {
+    result = {
         "role": asset.get("role", "body"),
         "target_path": target_rel.as_posix(),
         "source": asset["source"],
@@ -191,6 +230,11 @@ def validate_asset(project_root: Path, donor_root: Path, independent_root: Path,
         "sha256": target_sha,
         "dimensions": list(dimensions),
     }
+    if asset.get("renderer_layer_class"):
+        result["renderer_layer_class"] = asset["renderer_layer_class"]
+    if asset.get("render_type"):
+        result["render_type"] = asset["render_type"]
+    return result
 
 
 def validate_uv_bounds(source: str, atlas_size: tuple[int, int], label: str) -> tuple[int, int]:
@@ -311,10 +355,17 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
                 raise AssertionError(f"{label}: donor fallback texture path differs from the manifest.")
 
         boxes, visible = validate_uv_bounds(target_model, atlas_size, label)
-        assets = [
-            validate_asset(project_root, donor_root, independent_root, asset, atlas_size, f"{label}/{asset.get('role','body')}")
-            for asset in entry["assets"]
-        ]
+        assets = []
+        for asset in entry["assets"]:
+            asset_label = f"{label}/{asset.get('role', 'body')}"
+            if asset.get("renderer_layer_class"):
+                if not asset.get("resource_owner"):
+                    raise AssertionError(f"{asset_label}: renderer layer has no resource_owner.")
+                layer_source = read_text(project_root / asset["resource_owner"])
+                validate_renderer_layer(target_renderer, layer_source, entry, asset, asset_label)
+            assets.append(
+                validate_asset(project_root, donor_root, independent_root, asset, atlas_size, asset_label)
+            )
         if not assets:
             raise AssertionError(f"{label}: no texture assets registered.")
         if entry["target_renderer_mode"] == "static":

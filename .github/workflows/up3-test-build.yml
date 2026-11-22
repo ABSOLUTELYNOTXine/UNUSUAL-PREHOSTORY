@@ -16,6 +16,7 @@ on:
       - src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java
       - src/main/resources/assets/unusual_prehistory/textures/entity/mob/**
       - tools/verify_model_texture_pairs.py
+      - tools/verify_packaged_model_textures.py
       - tools/model_texture_pair_manifest.json
       - tools/tests/**
       - UP3_UV_MAPPING_RULES.md
@@ -102,6 +103,7 @@ jobs:
           mkdir -p build/up3-verification
           python -m pip install --disable-pip-version-check Pillow
           python -m unittest discover -s tools/tests -p 'test_verify_model_texture_pairs.py' -v
+          python -m unittest discover -s tools/tests -p 'test_verify_packaged_model_textures.py' -v
           python tools/verify_model_texture_pairs.py \
             --project-root . \
             --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \
@@ -201,11 +203,13 @@ jobs:
             exit 1
           fi
           : > build/libs/DISTRIBUTABLE_SHA256SUMS.txt
+          jar_args=()
           for jar in "${jars[@]}"; do
             jar tf "$jar" > "$jar.contents.txt"
             grep -q '^META-INF/mods.toml$' "$jar.contents.txt"
             grep -q '^META-INF/accesstransformer.cfg$' "$jar.contents.txt"
             grep -q '^unusual_prehistory.mixins.json$' "$jar.contents.txt"
+            jar_args+=(--jar "$jar")
             size="$(stat -c '%s' "$jar")"
             if (( size >= 2 * 1024 * 1024 * 1024 )); then
               echo "GitHub Release assets must be smaller than 2 GiB per file; $jar is $size bytes." >&2
@@ -213,6 +217,7 @@ jobs:
             fi
             sha256sum "$jar" | tee -a build/libs/DISTRIBUTABLE_SHA256SUMS.txt
           done
+          python tools/verify_packaged_model_textures.py "${jar_args[@]}"
           echo "jar_paths<<UP3_JARS" >> "$GITHUB_OUTPUT"
           printf '%s\n' "${jars[@]}" >> "$GITHUB_OUTPUT"
           echo "UP3_JARS" >> "$GITHUB_OUTPUT"
