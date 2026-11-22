@@ -25,7 +25,7 @@ jobs:
             'https://cdn.modrinth.com/data/KwCqEdeN/versions/rK3pXSWK/Unusual-Prehistory-2-1.21.1-2.0.0-beta3.jar' \
             --output build/uv-forensics/UP2-2.0.0-beta3.jar
           sha256sum build/uv-forensics/UP2-2.0.0-beta3.jar > build/uv-forensics/REFERENCE_SHA256.txt
-      - name: Extract every donor entity atlas and create inventory
+      - name: Inventory and extract donor PNGs without assuming namespace or path
         shell: bash
         run: |
           python3 - <<'PY'
@@ -40,29 +40,30 @@ jobs:
           with ZipFile(archive) as jar:
               names = sorted(
                   name for name in jar.namelist()
-                  if name.startswith("assets/unusual_prehistory/textures/entity/mob/")
-                  and name.lower().endswith(".png")
+                  if name.lower().endswith(".png")
               )
               if not names:
-                  raise SystemExit("No UP2 entity texture PNGs found in the official 2.0.0 JAR.")
+                  raise SystemExit("Official UP2 2.0.0 JAR contains no PNG resources.")
+              print(f"Total PNG resources in donor JAR: {len(names)}")
               for name in names:
+                  if "lorrainosaurus" in name.lower() or "textures/entity/mob/" in name.lower():
+                      print(f"DONOR RESOURCE: {name}")
                   data = jar.read(name)
-                  target = output / name.removeprefix("assets/unusual_prehistory/textures/entity/mob/")
+                  target = output / name
                   target.parent.mkdir(parents=True, exist_ok=True)
                   target.write_bytes(data)
                   rows.append(f"{name}\t{len(data)}\t{hashlib.sha256(data).hexdigest()}")
-          (Path("build/uv-forensics") / "DONOR_TEXTURE_INVENTORY.tsv").write_text(
+          (Path("build/uv-forensics") / "DONOR_PNG_INVENTORY.tsv").write_text(
               "\n".join(rows) + "\n", encoding="utf-8"
           )
-          print(f"Extracted {len(names)} donor entity atlases.")
-          for row in rows[1:]:
-              if "lorrainosaurus" in row.lower():
-                  print(row)
           PY
-      - name: Upload donor atlases for local UV analysis
+      - name: Upload all original donor PNGs and archive metadata
         uses: actions/upload-artifact@v4
         with:
-          name: UP3-UP2-2.0.0-donor-atlases
-          path: build/uv-forensics/
+          name: UP3-UP2-2.0.0-donor-pngs
+          path: |
+            build/uv-forensics/reference/
+            build/uv-forensics/DONOR_PNG_INVENTORY.tsv
+            build/uv-forensics/REFERENCE_SHA256.txt
           if-no-files-found: error
           retention-days: 14
