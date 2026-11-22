@@ -1,19 +1,11 @@
-Fresh downloadable Cryptoclidus parity build requested for the current `main` HEAD.
+Fresh downloadable Austroraptor wandering-yaw regression build requested for the current main HEAD.
 
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17.
-Workflow: `.github/workflows/up3-test-build.yml`.
-Runner: GitHub-hosted `windows-2022` only; use Bash (`shell: bash`). No Ubuntu, Linux, WSL2, self-hosted or local runners.
+Workflow: .github/workflows/up3-test-build.yml.
+Runner: GitHub-hosted windows-2022 only; use Bash (shell: bash). No Ubuntu, Linux, WSL2, self-hosted or local runners.
 
-Build the corrected Cryptoclidus source and run the full workflow: Forge DataGen, generated-resource verification, strict JSON/model/sound validation, UV regression/model audit, AP compatibility compile, distributable JAR checks and SHA-256 checksums. Publish the normal private downloadable test Release only after every step succeeds.
+Build the current Austroraptor steering change and run the full workflow: verify pinned donor identity and binary assets, strict model/renderer/atlas/UV pairing, Forge DataGen and generated resources, strict JSON/model/sound validation, UV checks, AP compatibility compile, distributable JAR inspection and SHA-256 checksums. Publish the private test Release only after every required step succeeds.
 
-Source corrections in this request:
-- `Cryptoclidus.java`: correct target `SmoothAnimationState` import and use Forge 1.20.1 `BlockPathTypes.WATER`.
-- `CryptoclidusGlowLayer.java`: remove unavailable `UP2ColorUtils` dependency and use the target model's RGBA render overload.
+Current runtime report from the user: build #39 fixed player pursuit and removed most side-to-side yaw jitter, but Austroraptor occasionally spins in place during ordinary wandering. The current source keeps the 1.25-block path look-ahead and 30-degree yaw cap for active paths, and skips stale MoveControl wanted-position steering when navigation is null/completed and no target is active. Confirm that this guard compiles and that the new JAR is available for in-world regression testing.
 
-Preserve donor-backed Cryptoclidus behavior, model geometry/UV, animation keys, renderer/atlas, audio, spawn egg, Cryptic Fossil, embryo, recipe, tags, advancements and Paleopedia content. Do not add a Cryptoclidus egg block or archaeology loot weight absent from the pinned donor.
-
-CI success proves build/resource packaging only. Dedicated-server startup, client model bake, rendering and in-world Cryptoclidus behavior remain separate manual acceptance gates.
-Additional Forge 1.20.1 compatibility corrections after Build #16 diagnostics:
-- Replace donor `Attributes.STEP_HEIGHT` with `Entity#setMaxUpStep(1.1F)`.
-- Replace donor `EntityType.Builder.eyeHeight(1.1F)` with the equivalent Cryptoclidus standing-eye-height override.
-- Adapt `finalizeSpawn` to the target five-argument Forge signature and forward `CompoundTag` to the base implementation.
+Do not modify donor behavior, shared movement/navigation code, chase timing, attack behavior, models, textures or assets as part of this focused fix. CI success proves build/resource packaging only; client rendering, dedicated-server startup and the in-world wandering/pursuit tests remain separate.

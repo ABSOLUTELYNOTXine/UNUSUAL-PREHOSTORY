@@ -17,7 +17,18 @@ final class AustroraptorMoveControl extends PrehistoricMoveControl {
 
     @Override
     public void rotateBody() {
-        Vec3 target = this.getSteeringTarget();
+        Path path = this.mob.getNavigation().getPath();
+        Vec3 target;
+
+        if (path == null || path.isDone()) {
+            if (this.mob.getTarget() == null) {
+                return;
+            }
+            target = new Vec3(this.wantedX, this.wantedY, this.wantedZ);
+        } else {
+            target = this.getSteeringTarget(path);
+        }
+
         double xDiff = target.x - this.mob.getX();
         double zDiff = target.z - this.mob.getZ();
         if (xDiff * xDiff + zDiff * zDiff < MIN_HORIZONTAL_TARGET_DISTANCE_SQUARED) {
@@ -28,12 +39,7 @@ final class AustroraptorMoveControl extends PrehistoricMoveControl {
         this.mob.setYRot(this.rotlerp(this.mob.getYRot(), targetAngle, this.maxYRotChange));
     }
 
-    private Vec3 getSteeringTarget() {
-        Path path = this.mob.getNavigation().getPath();
-        if (path == null || path.isDone()) {
-            return new Vec3(this.wantedX, this.wantedY, this.wantedZ);
-        }
-
+    private Vec3 getSteeringTarget(Path path) {
         Vec3 previous = this.mob.position();
         double remainingDistance = LOOKAHEAD_DISTANCE;
         int firstNode = Math.max(0, path.getNextNodeIndex());

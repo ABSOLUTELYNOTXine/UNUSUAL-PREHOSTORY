@@ -36,7 +36,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 ## 3. Current work order — do not reorder
 
 1. Keep Cryptoclidus client/server runtime acceptance open; its required source/build/resource gates have passed.
-2. Complete Austroraptor client/server runtime acceptance; build #37 passed, but its first yaw mitigation failed the user's runtime test. The replacement path look-ahead steering is pending exact-HEAD build and runtime validation.
+2. Complete Austroraptor client/server runtime acceptance. Build #39's look-ahead version is build-verified; the user reports that player pursuit is now smooth, but an occasional in-place spin remains during ordinary wandering. A narrow stale-navigation-target guard is now added and requires a fresh exact-HEAD build and in-world regression test.
 3. Port the remaining 22 UP2 2.0.0 species listed in UP3_NEXT_PRIORITY.md.
 4. Only after all remaining mobs are ported and checked, add archaeology loot-table entries only.
 5. AP integration is later and requires an explicit start decision.
@@ -63,7 +63,7 @@ Eleven of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge 
 
 **Source-integrated does not mean runtime-accepted.** Cryptoclidus body/glow atlas correction and strict glow-layer/package checks passed in builds #19, #21 and #27. Austroraptor also passed the exact-HEAD build #27 gates. Client rendering, dedicated-server startup and in-world behavior acceptance remain open for both species.
 
-Latest successful downloadable build is #37 (run `45056554389`) on source HEAD `8e27df50e06c598cfd2b7afda679e81fbf05cb06`, published as `up3-test-45056554389-attempt-1`. It includes the former Austroraptor heading-reversal filter. The user tested that JAR and confirmed the yaw jitter remained. The newer look-ahead source commit `61a6fe1abd45b5467081d78a70a4c5d1cb311971` and its follow-up documentation are not included in #37 and need a new exact-HEAD build.
+Latest successful downloadable test build is #39 (run `45059180560`) on source HEAD `8b9b0f32b8e2ac850229ad00d5ecd881fa40b9c7`, published as `up3-test-45059180560-attempt-1`. It includes the Austroraptor 1.25-block path look-ahead controller. The user tested this JAR and reports that pursuit is now smooth, with only occasional in-place rotation during ordinary wandering. The current source adds a narrow guard for completed/missing navigation paths when no target is active; this newer change still requires an exact-HEAD build.
 
 ### Current Cryptoclidus build state
 
@@ -87,14 +87,15 @@ The user confirmed the corrected Lorrainosaurus texture renders correctly in the
 
 ### Current Austroraptor build state
 
-Exact-HEAD build #27 (run `45043892836`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`. All 27 workflow steps succeeded. Donor subtree identity, all 17 binary donor assets, model/renderer/atlas pairing, DataGen, generated-resource verification, strict JSON/model/sound checks, exact ModelPart UV rectangles, Forge compilation, AP compatibility compilation, distributable JAR inspection and SHA-256 checksums all passed.
+Exact-HEAD build #39 (run `45059180560`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `8b9b0f32b8e2ac850229ad00d5ecd881fa40b9c7`. It passed the donor identity and binary-asset checks, strict model/renderer/atlas/UV validation, DataGen and generated-resource checks, strict resource validation, Forge compilation, packaged JAR inspection, SHA-256 generation and private Release publication.
 
-Private test Release: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45043892836-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). The main JAR SHA-256 is `1c8f7c39571aaf5e99b03bf199a6258da8941dba774842551b1930b1ed1e2091`; the Release also includes the `-all.jar`, checksum file, model/texture audit and UV reports.
+Private test Release: [UP3 Forge 1.20.1 test build #39](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45059180560-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45059180560-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). The Release also contains the all-in-one JAR and `DISTRIBUTABLE_SHA256SUMS.txt`.
 
-Austroraptor's dedicated-server startup, client model bake/visual inspection and in-world behavior remain untested. Build success is not runtime acceptance.
+The user tested build #39 in game and reports that player pursuit now behaves smoothly. The remaining symptom is an occasional in-place spin during ordinary wandering; it is not reported during pursuit. The look-ahead path steering remains unchanged for active paths. The current species-local follow-up prevents `AustroraptorMoveControl` from steering toward stale `wantedX/wantedY/wantedZ` coordinates when navigation has no active path and the mob has no target. This is a targeted explanation for a possible end-of-wander rotation, not yet a confirmed runtime fix.
 
-The user confirmed that build #37's three-tick reversal filter did not remove the abrupt full-turn swings and side-to-side jitter during either ordinary walking or player pursuit. Source comparison found no Austroraptor-specific random yaw path on land: `PrehistoricAmphibiousMob.shouldFlop()` is false, its vanilla `BodyRotationControl` matches the donor, and the body/head model animations do not rotate the whole entity. The leading source hypothesis is discontinuous steering toward individual navigation waypoints. Commit `61a6fe1abd45b5467081d78a70a4c5d1cb311971` replaces the failed filter with species-local look-ahead steering: it targets a point 1.25 blocks ahead along the current path and applies shortest-angle yaw correction capped at 30 degrees per movement tick. Shared move control, navigation, chase timing, attack behavior and other species remain unchanged. This replacement is newer than build #37 and still requires exact-HEAD build plus user-side in-world validation.
+The new stale-target guard is newer than build #39 and needs an exact-HEAD Windows-hosted build and another in-world test. Specifically verify repeated random-wander route completion/restart, short paths and obstacle turns, then recheck stationary and sprinting player pursuit to ensure the accepted chase behavior remains unchanged.
 
+Austroraptor's dedicated-server startup and the separate client model-layer/texture/animation acceptance checks remain open. Build success alone does not establish runtime acceptance.
 ## 5. CI and runner policy — mandatory
 
 All GitHub Actions workflows use GitHub-hosted windows-2022 runners only.

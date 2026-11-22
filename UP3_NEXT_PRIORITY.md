@@ -19,17 +19,13 @@ The DataGen Gradle daemon exited after logs confirmed all providers and HashCach
 
 The required Cryptoclidus source/build/resource gates are passed. Its client/server runtime checklist remains open. Austroraptor's exact-HEAD source/build/resource/package gates now also pass; complete its runtime checklist before treating the species as fully accepted.
 
-## 2. Austroraptor (source integrated; yaw correction under runtime investigation)
+## 2. Austroraptor (source integrated; pursuit improved; wandering yaw residual)
 
-The donor-backed Austroraptor port passed exact-HEAD build #27, and the later build #37 (run `45056554389`) also passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `8e27df50e06c598cfd2b7afda679e81fbf05cb06`. The build #37 private test Release is [here](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45056554389-attempt-1). Its direct JAR asset was tested in game by the user, who confirmed that the first species-local yaw filter did not solve full-turn spins and left-right jitter during both wandering and pursuit.
+Exact-HEAD build #39 (run `45059180560`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `8b9b0f32b8e2ac850229ad00d5ecd881fa40b9c7`. Its private test JAR is [here](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45059180560-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar); the [Release page](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45059180560-attempt-1) contains the other distributables and audit outputs.
 
-The failed filter has been replaced in source commit `61a6fe1abd45b5467081d78a70a4c5d1cb311971` by look-ahead steering toward a point 1.25 blocks ahead along the current path. This aims to smooth yaw across path-node transitions while keeping the correction species-local. It is newer than build #37 and needs an exact-HEAD Windows build and another in-game test. Do not use the #37 JAR to validate the new controller.
+The user tested #39 and reports that player pursuit is now smooth and the previous side-to-side turning is largely resolved. One residual issue remains: the Austroraptor occasionally spins in place during ordinary wandering, while pursuit is reported as correct.
 
-Remaining work includes dedicated-server startup, client model-layer bake/rendering, and separate checks of ordinary wandering, stationary/sprinting-player chase, corner/obstacle handling, attack transitions, and legitimate U-turns. Do not mark runtime acceptance from CI evidence alone.
-
-The port includes entity behavior/AI, attributes/dimensions/variant handling, the supporting throwable egg, spawn egg and fossil, recipe/unlock/tags, sounds/translations, creative-tab entries, model/animations/renderer/held-item layer and donor binary assets. The UV method and Austroraptor texture origins are documented in `UP3_UV_MAPPING_RULES.md` and the species audit.
-
-Keep the pinned donor read-only. The donor fish-goal `findWater()` returns null while the animal is on land; preserve this behavior rather than inventing a new search algorithm unless the developer explicitly requests a behavior change.
+The current follow-up keeps the 1.25-block look-ahead and 30-degree yaw limit for active paths, but no longer points toward stale `MoveControl` wanted coordinates when navigation is null/completed and no target is active. This is intended to prevent an end-of-wander rotation after the path has ended. It is a narrow hypothesis, not runtime-confirmed. Build the exact new HEAD on GitHub-hosted `windows-2022`, then retest repeated wander path completion/restart, short paths, corners/obstacles, and player pursuit as a regression. Do not mark Austroraptor runtime-accepted until these checks and the separate client/server gates are complete.
 
 ## 3. Remaining 22 unported UP2 2.0.0 species
 

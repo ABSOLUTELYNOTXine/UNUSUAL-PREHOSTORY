@@ -16,7 +16,7 @@ Eleven of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Build #37 passed; yaw issue still open | The user tested #37 and confirmed that the first local yaw filter did not remove full-turn spins or side-to-side jitter during wandering and pursuit. The current source replaces it with 1.25-block path look-ahead steering; exact-HEAD build and runtime validation are pending |
+| Austroraptor | Source integrated; pursuit smooth in user test; wandering yaw follow-up pending | Build #39 passed with 1.25-block path look-ahead. User reports chase is now smooth but occasional in-place spin remains during ordinary wandering. Current source adds a stale-target guard for null/completed navigation when no target is active; it needs a new exact-HEAD build and runtime test |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated | Body/glow atlas corrected from the pinned independent UP2 2.0.0 source; strict model/renderer/atlas gate pending new CI run; client visual acceptance remains open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
@@ -32,20 +32,20 @@ The 22 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 ## Current exact build state
 
-**Latest successful downloadable test build: #37; current source has advanced beyond that build and the Austroraptor yaw issue remains under runtime investigation.**
+**Latest successful downloadable build: #39; current source contains a newer Austroraptor wandering-yaw guard that still needs its own build.**
 
-- Run: `45056554389` (#37)
-- Tested source HEAD: `8e27df50e06c598cfd2b7afda679e81fbf05cb06`
+- Run: `45059180560` (#39)
+- Tested source HEAD: `8b9b0f32b8e2ac850229ad00d5ecd881fa40b9c7`
 - Runner: GitHub-hosted `windows-2022`; Java 17.
-- Result: all build, resource, UV, Forge compilation, distributable JAR/checksum and private Release publication steps succeeded.
-- Exact private Release: [UP3 Forge 1.20.1 test build #37](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45056554389-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45056554389-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar), 21,085,626 bytes; SHA-256 `387a6a1032cb3319571ec6f6f8b5cd416a921715719ed3d42651d7eb2b83a30c`.
-- `Unusual-Prehistory-2-1.20.1-1.4.3-all.jar`, `DISTRIBUTABLE_SHA256SUMS.txt`, `MODEL_TEXTURE_PAIR_AUDIT.json`, `UV_AUDIT.csv`, `UV_AUDIT.json` and `UP3_UV_MAPPING_RULES.md` are also attached to the Release.
-- The #37 JAR contained the prior three-tick waypoint reversal filter. The user tested it and reported that full-turn spins and left-right jitter still occurred during ordinary walking and player pursuit. Build #37 is build-verified, not a successful behavioral fix.
-- Current source includes commit `61a6fe1abd45b5467081d78a70a4c5d1cb311971`, which replaces that filter with a 1.25-block path look-ahead steering point. The new source and this documentation update require an exact-HEAD build and a fresh in-world test. No new JAR is verified yet.
+- Result: donor identity/assets, strict model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict JSON/resource validation, Forge build, JAR inspection, checksum generation and private Release publication succeeded.
+- Private Release: [UP3 Forge 1.20.1 test build #39](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45059180560-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45059180560-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- The user tested #39: player pursuit now behaves smoothly; occasional in-place rotation remains only during ordinary wandering.
+- Current source retains 1.25-block look-ahead steering and the 30-degree per-tick yaw limit for active paths. The new follow-up prevents turning toward stale `wantedX/wantedY/wantedZ` values when navigation has no active path and no target is active. This end-of-wander explanation is plausible but not yet runtime-confirmed.
+- The follow-up is newer than #39. It requires a fresh exact-HEAD Windows build and runtime regression checks for wander path completion/restart, short paths, obstacle turns and player pursuit.
 
-Build/package verification does not establish runtime acceptance. Dedicated-server startup, Forge client/model bake, visible texture alignment and the in-world behavior matrix remain separate acceptance gates.
-
+Build/package verification is separate from runtime acceptance. Dedicated-server startup, client model bake/render inspection, and the complete in-world species behavior matrix remain open.
+  
 ## Cryptoclidus
 
 Entity behavior, model/animation, renderer/glow layer, registrations, attributes, spawn egg, Cryptic Fossil, embryo, tags, recipe, advancements, Paleopedia, language entries and donor audio/visual assets are source-integrated.
