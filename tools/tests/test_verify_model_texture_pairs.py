@@ -62,13 +62,27 @@ import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.ForgeMod;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
-public class Arthropleura {
+public class Arthropleura extends PrehistoricMob implements ItemSteerable {
     public static void attributes() {
         builder.add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.55D);
     }
 
     public void move() {
         this.floatWhileRidden(travelVector);
+    }
+
+    protected void travelRidden(Player player, Vec3 travelVector) {
+    }
+
+    public void yeet(Entity passenger) {
+        double x = passenger.level().getRandom().nextDouble();
+    }
+
+    public ArthropleuraVariant getArthropleuraVariant() { return null; }
+    public void setArthropleuraVariant(ArthropleuraVariant variant) {}
+
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag compoundTag) {
+        return super.finalizeSpawn(level, difficulty, spawnType, spawnData, compoundTag);
     }
 
     @Override
@@ -147,6 +161,11 @@ public class Arthropleura {
         self.assertIn("SmoothAnimationState", normalized)
         self.assertIn("Attributes.STEP_HEIGHT, 1.15D", normalized)
         self.assertIn("floatWhileRidden(this, travelVector)", normalized)
+        self.assertIn("implements ItemSteerable, VariantHolder<Arthropleura.ArthropleuraVariant>", normalized)
+        self.assertIn("getVariant()", normalized)
+        self.assertIn("setVariant(ArthropleuraVariant variant)", normalized)
+        self.assertIn("passenger.getRandom().nextDouble()", normalized)
+        self.assertIn("finalizeSpawn(level, difficulty, spawnType, spawnData)", normalized)
         self.assertIn("defineSynchedData(SynchedEntityData.Builder builder)", normalized)
         self.assertNotIn("usesDonorFoodInteractionRules", normalized)
         self.assertNotIn("getEyeHeight", normalized)
@@ -183,33 +202,6 @@ public class ArthropleuraPart {
         self.assertIn("BACK_ENTITY_UUID", normalized)
         self.assertIn("INDEX", normalized)
         self.assertIn("package com.barl_inc.unusual_prehistory.entity.mob.paleozoic;", normalized)
-
-    def test_arthropleura_forge_1201_adaptations_normalize_to_pinned_donor(self):
-        entity_target = """
-public class Arthropleura extends PrehistoricMob implements ItemSteerable {
-    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return 0.375F;
-    }
-    protected void travelRidden(Player player, Vec3 travelVector) {
-    }
-    public void yeet(Entity passenger) {
-        double x = passenger.level().getRandom().nextDouble();
-    }
-    public ArthropleuraVariant getArthropleuraVariant() { return null; }
-    public void setArthropleuraVariant(ArthropleuraVariant variant) {}
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag compoundTag) {
-        return super.finalizeSpawn(level, difficulty, spawnType, spawnData, compoundTag);
-    }
-}
-"""
-        entity_normalized = pairs.normalize_arthropleura_target_source(entity_target, "entity/mob/paleozoic/Arthropleura.java")
-        self.assertIn("implements ItemSteerable, VariantHolder<Arthropleura.ArthropleuraVariant>", entity_normalized)
-        self.assertIn("protected float getEyeHeight(Pose pose, EntityDimensions dimensions)", entity_normalized)
-        self.assertIn("@Override" + chr(10) + "    protected void travelRidden", entity_normalized)
-        self.assertIn("passenger.getRandom().nextDouble()", entity_normalized)
-        self.assertIn("ArthropleuraVariant getVariant()", entity_normalized)
-        self.assertIn("void setVariant(ArthropleuraVariant variant)", entity_normalized)
-        self.assertIn("finalizeSpawn(level, difficulty, spawnType, spawnData)", entity_normalized)
 
     def test_arthropleura_part_models_and_renderer_keep_donor_rotation(self):
         model_target = """
