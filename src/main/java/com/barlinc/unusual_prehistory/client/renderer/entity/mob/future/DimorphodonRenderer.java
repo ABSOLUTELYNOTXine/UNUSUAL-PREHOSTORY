@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class DimorphodonRenderer extends MobRenderer<Dimorphodon, DimorphodonModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/dimorphodon.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/dimorphodon.png");
 
     public DimorphodonRenderer(EntityRendererProvider.Context context) {
         super(context, new DimorphodonModel(context.bakeLayer(UP2ModelLayers.DIMORPHODON)), 0.5F);
