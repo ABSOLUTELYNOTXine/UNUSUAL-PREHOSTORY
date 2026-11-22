@@ -36,8 +36,8 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 ## 3. Current work order
 
 1. Austroraptor's reported in-place rotation during ordinary wandering is fixed and runtime-confirmed on exact-HEAD Build #41. The user confirmed that wandering now works normally and player pursuit remains smooth. Do not reopen this issue without a new regression.
-2. Arthropleura has been source-integrated against the pinned donor, including the multipart helper `arthropleura_part`, all three model layers, five variants, sounds, Forcipule Fossil, Spawn Egg and Paleopedia. Its exact-HEAD Windows CI build and all runtime acceptance gates are still pending; do not count it as runtime-accepted.
-3. After Arthropleura's exact-HEAD build/resource acceptance, continue with Brontoscorpio, then the remaining donor species in UP3_NEXT_PRIORITY.md. Do not invent or replace donor mechanics.
+2. Arthropleura is source-integrated and exact-HEAD Build #79 passed all CI/source/resource/package gates against the pinned donor. Dedicated-server startup, Forge client/model-layer bake and in-world multipart/riding/AI/render acceptance remain open; do not count it as runtime-accepted.
+3. After Arthropleura's runtime acceptance, continue with Ammonite, then follow UP3_NEXT_PRIORITY.md. Do not invent or replace donor mechanics.
 4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item. Its source/build/resource gates have passed; do not restart its port, and do not let this separate checklist silently disappear.
 5. Only after all remaining mobs are ported and checked, add archaeology loot-table entries only. AP integration remains deferred until explicitly started.
 
@@ -56,13 +56,27 @@ Twelve of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge 
 - Saltopus
 - Setapedites
 - Austroraptor (source integration and movement/rotation runtime acceptance verified on Build #41; dedicated-server, client-rendering and remaining species QA are still separate)
-- Arthropleura (full source integration and manual donor parity comparison complete; exact-HEAD CI build, JAR inspection and all runtime checks remain open)
+- Arthropleura (manual donor parity and exact-HEAD Build #79 CI/JAR acceptance complete; dedicated-server, client and in-world runtime checks remain open)
 
 **Source-integrated does not mean runtime-accepted.** Cryptoclidus body/glow atlas correction and strict glow-layer/package checks passed in builds #19 and #21; its client/server runtime checklist remains open. Austroraptor's movement/rotation behavior has now been separately accepted in game on Build #41, while dedicated-server startup, client model/render/animation checks and the rest of its behavior matrix remain open.
 
-Latest successful downloadable test build remains #41 (run `45066376570`) on source HEAD `1410516431b7a6319f8223b2e6dd30693fd06717`, published as `up3-test-45066376570-attempt-1`. It predates the Arthropleura port and does not verify it. The user tested Build #41 in game and confirmed that Austroraptor now wanders normally without spinning in place while player pursuit remains smooth. Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45066376570-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). SHA-256: `b688703807de1475ae5cda7337cc9b2e0699079879a9a55a64153a6622ca029e`.
+Latest successful downloadable test build is #79 (run `45079994139`) on exact source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add`, published as `up3-test-45079994139-attempt-1`. It passed the full GitHub-hosted `windows-2022`, Java 17 workflow: pinned donor identity, 17 exact Arthropleura donor assets, restore unit tests, strict model/renderer/atlas/UV and multipart source-parity checks, Forge DataGen/generated-resource verification, strict JSON/model/sound validation, exact ModelPart UV audit, Forge build, distributable JAR inspection/checksums, artifact upload and private Release publication. Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). SHA-256: `74a6a4313183b9c43099a89ff3c9be1511efd6a38076c396aa9434c98756f49c`. The user has not yet runtime-tested Arthropleura.
 
-Arthropleura is now source-integrated on current main. The source files and multipart model layers were manually compared against the pinned donor after explicit Forge 1.20.1/base-class compatibility normalization. Strict CI verification and an exact-HEAD JAR have not yet been confirmed; see `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
+Arthropleura has passed exact-HEAD Build #79. Ten key source files match the pinned donor after explicit Forge 1.20.1/base-class compatibility normalization; the automated multipart model/renderer/layer/variant-texture gate and all 17 donor-resource locks passed. Full acceptance remains open until the user verifies dedicated-server startup, client model bake/rendering and in-world multipart/AI/riding behavior. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
+
+### Current Arthropleura build state
+
+Exact-HEAD Build #79 (run `45079994139`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add`.
+
+- Private test Release: [UP3 Forge 1.20.1 test build #79](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45079994139-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- Main JAR SHA-256: `74a6a4313183b9c43099a89ff3c9be1511efd6a38076c396aa9434c98756f49c`.
+- All-in-one JAR SHA-256: `b1afe0c88481a0e264361e7067efd72af768c3d6f2dce9eec88a7e4957e3e2b1`.
+- Supporting audit: [MODEL_TEXTURE_PAIR_AUDIT.json](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/MODEL_TEXTURE_PAIR_AUDIT.json) and [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt).
+
+The CI gate verified 12 model/renderer pairs (14 tracked models, including the Arthropleura multipart head/body/tail set), 10 source files against the pinned donor after documented Forge 1.20.1 normalization, five 128x128 variant atlases, all 17 locked Arthropleura resources, DataGen, strict resources, UV bounds, Forge compilation and packaged JARs. This verifies source/build/resource/package acceptance only.
+
+Still pending: dedicated-server startup and multipart entity lifecycle/synchronization; Forge client launch and all three model-layer bakes; five-variant segment rendering, frustum behavior, animations and audio; AI, feeding, mounting/boost, collision/damage forwarding and save/reload behavior. No in-world acceptance has yet been recorded.
 
 ### Current Cryptoclidus build state
 

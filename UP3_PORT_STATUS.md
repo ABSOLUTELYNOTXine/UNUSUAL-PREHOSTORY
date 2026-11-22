@@ -17,7 +17,7 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
 | Austroraptor | Source integrated; wandering/pursuit rotation behavior accepted in game on Build #41 | User confirms ordinary wandering no longer spins in place and player pursuit remains smooth. Dedicated-server, client model/render/animation and remaining behavior QA are still open |
-| Arthropleura | Source integrated; manual donor parity comparison complete | Exact-HEAD Windows CI build/JAR inspection, dedicated-server startup, client model-layer bake and in-world multipart/riding/AI/render checks remain open |
+| Arthropleura | Source-integrated; exact-HEAD Build #79 and package/resource gates passed | Strict multipart/source parity and all 17 donor asset locks passed; dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
@@ -33,19 +33,19 @@ The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 ## Current exact build state
 
-**Latest successful downloadable build remains #41. It predates the Arthropleura source integration.**
+**Latest successful downloadable build: #79.** This exact-HEAD build contains the Arthropleura port.
 
-- Run: `45066376570` (#41)
-- Tested source HEAD: `1410516431b7a6319f8223b2e6dd30693fd06717`
+- Run: `45079994139` (#79)
+- Tested source HEAD: `d543e1868092f81f7fac3d47840a8a0d431b3add`
 - Runner: GitHub-hosted `windows-2022`; Java 17.
-- Result: pinned donor identity/assets, strict model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict JSON/model/sound checks, Forge build, JAR inspection, checksum verification and private Release publication all succeeded.
-- Private Release: [UP3 Forge 1.20.1 test build #41](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45066376570-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45066376570-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- SHA-256: `b688703807de1475ae5cda7337cc9b2e0699079879a9a55a64153a6622ca029e`.
-- User-side runtime result: ordinary wandering no longer spins in place; player pursuit remains smooth. The reported Austroraptor movement/rotation issue is accepted.
-- The target steering behavior is species-local: active paths without a combat target use donor-equivalent next-waypoint steering; the 1.25-block look-ahead remains for active target pursuit; null/completed navigation without a target skips stale wanted-position steering.
+- Result: pinned donor identity; 17 exact Arthropleura asset restores and unit tests; strict model/renderer/atlas/UV/multipart parity; Forge DataGen/generated-resource checks; strict JSON/model/sound validation; exact ModelPart UV audit; Forge build; distributable JAR inspection/checksums; Actions artifact upload; private Release publication.
+- Private Release: [UP3 Forge 1.20.1 test build #79](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45079994139-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- Main JAR SHA-256: `74a6a4313183b9c43099a89ff3c9be1511efd6a38076c396aa9434c98756f49c`.
+- All-in-one JAR SHA-256: `b1afe0c88481a0e264361e7067efd72af768c3d6f2dce9eec88a7e4957e3e2b1`.
+- Supporting audit: [MODEL_TEXTURE_PAIR_AUDIT.json](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/MODEL_TEXTURE_PAIR_AUDIT.json); [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt).
 
-Build/package verification is separate from the remaining runtime acceptance gates. The exact current Arthropleura HEAD has not yet been confirmed by a successful Windows CI build or published JAR. Austroraptor's dedicated-server startup, client model bake/render inspection, animations and full behavior matrix remain open. Cryptoclidus' client/server runtime checklist also remains open.
+Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's previously reported wandering/pursuit rotation issue remains accepted on Build #41; its separate server/client/full behavior QA remains open. Cryptoclidus client/server runtime acceptance also remains open.
 
 ## Arthropleura
 
@@ -56,7 +56,7 @@ The root entity and all segment sources are integrated against the pinned UP2 2.
 - All 17 donor-backed visual/audio resources are locked by Git blob ID/size and restored through the Windows CI helper.
 - Paleopedia entry uses the donor's non-revivable presentation, with fossil and rider-control feature callouts.
 - Donor boundary: only a Spawn Egg is registered. `arthropleura_eggs.png` exists as unregistered item/block textures; there is no laid-egg item/block, throwable egg, embryo, revival recipe/advancement or natural-spawn registration. Forcipule recipe mapping unlocks the Paleopedia entry; it is not a Transmogrifier recipe.
-- Exact-HEAD CI, packaged JAR verification, dedicated-server startup, client layer bake/rendering and in-world behavior remain pending.
+- **Exact-HEAD CI and packaged JAR verification passed in Build #79** (run `45079994139`, source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add`). Dedicated-server startup, client layer bake/rendering and in-world behavior remain pending. No runtime acceptance is inferred.
 
 See `UP3_ARTHROPLEURA_PORT_AUDIT.md` for the complete source/content comparison and `UP3_RUNTIME_AUDIT_TASKS.md` for acceptance tests.
 

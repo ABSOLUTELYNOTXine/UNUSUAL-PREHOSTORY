@@ -1,95 +1,128 @@
-# Arthropleura Forge 1.20.1 port audit
+# Arthropleura — UP3 port audit
 
-Last reconciled: 2026-11-23  
-Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`  
-Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
-Behavior donor: pinned UP2 2.0.0 source subtree SHA `534107f09cf3b3ade3b0a29057ef3a5b63389e69` (read-only)
+Behavior donor: pinned UP2 2.0.0 subtree `534107f09cf3b3ade3b0a29057ef3a5b63389e69`  
+Target branch: `main`  
+Build acceptance: Build #79, run `45079994139`, exact source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add`  
+Runtime acceptance: pending
 
-## Current state
+## Source-of-truth and port scope
 
-The full Arthropleura source/content integration is present in the Forge target. The latest source parity check manually normalized only documented target-API and base-class compatibility hooks, then matched all ten donor source files listed below byte-for-byte after normalization.
+The UP2 2.0.0 donor is read-only. The port was compared directly against its pinned source, not inferred from names or older documentation. The species consists of the root `Arthropleura` and the multipart helper entity `ArthropleuraPart` (`arthropleura_part`). The helper is essential to the articulated body and is not an additional species.
 
-**Not yet accepted:** the exact current HEAD has not yet passed the Windows-hosted strict CI/build/package workflow. Dedicated-server startup, client model-layer bake, rendering and in-world behavior remain separate pending acceptance gates. The latest successful downloadable project build remains Austroraptor Build #41 and does not contain this port.
+The target integrates the root and multipart entity, the head/body/tail models, the full animation file, root and segment renderers, rider layer and `SaddlelessItemBasedSteering`.
 
-## Donor identity and feature structure
+The strict CI source-parity gate compares ten donor source files after applying only the required Forge 1.20.1/base-class compatibility normalization:
+- `Arthropleura.java`
+- `ArthropleuraPart.java`
+- `ArthropleuraHeadModel.java`
+- `ArthropleuraBodyModel.java`
+- `ArthropleuraTailModel.java`
+- `ArthropleuraAnimations.java`
+- `ArthropleuraRenderer.java`
+- `ArthropleuraPartRenderer.java`
+- `ArthropleuraRiderLayer.java`
+- `SaddlelessItemBasedSteering.java`
 
-Arthropleura is a root mob with a chain of separate `ArthropleuraPart` entities. The parts are not a standalone species and cannot be replaced by decorative model bones. The chain stores and synchronizes head/front/back UUIDs and runtime entity IDs, index, and links. The final segment uses the tail model; intermediate segments use the body model. The head uses its own model and renderer.
+Build #79's automated report marks all ten sources as matching the pinned donor after the explicit 1.20.1 normalization. No shared `PrehistoricMob`, `UP2Model`, navigation or movement-controller class was modified for this species.
 
-Donor characteristics preserved:
-- Root size 1.5 x 0.75, eye height 0.375; health 10, movement speed 0.225, armor 12, step height 1.15.
-- 3–7 body segments at spawn.
-- Five variants: Royal, Crimson, Golden, Scarab and Trilobite.
-- Segment health and root dimensions are refreshed from segment count.
-- Segment damage is forwarded to the head/root; self-collision is excluded; fall and in-wall damage are ignored.
-- Donor movement, custom wandering/panic/temptation goals, rider control, passenger handling, boost math and segment follow behavior retained.
-- The rider-control item is Brown Mushroom on a Stick, durability 100 and consume damage 1; boost use breaks it into a Fishing Rod.
-- Root and segments select the same one of five variant textures.
+## Multipart model and lifecycle
 
-## Source files and manual parity
+- The root uses a dedicated head model/layer and root renderer.
+- Body and tail segments use their own model layers and a shared part renderer that selects body vs tail based on the donor's link state.
+- Model layer IDs are kept distinct: `arthropleura_head`, `arthropleura_body`, `arthropleura_tail`.
+- Five donor variants are applied consistently to the root and segment textures: royal, crimson, golden, scarab and trilobite.
+- The part entity retains donor head/front/back UUID and entity-ID references plus its segment index, including the target 1.20.1 data-sync/interpolation adaptations.
+- The rider layer is attached to the root renderer. Segment models receive the donor body rotation through species-local setters because the target's shared `UP2Model` does not expose the donor helper fields/methods.
+- The source retains donor root/part behavior for movement, AI, collisions, forwarded damage and riding. These behaviors still require in-game verification.
 
-The following files were compared against the pinned donor. Target-specific namespace, Forge distmarker, 1.20.1 API and inherited-base adapters were normalized before exact content comparison:
+## Forge 1.20.1 compatibility adaptations
 
-1. `entity/mob/paleozoic/Arthropleura.java`
-2. `entity/mob/paleozoic/ArthropleuraPart.java`
-3. `client/models/entity/mob/paleozoic/ArthropleuraHeadModel.java`
-4. `client/models/entity/mob/paleozoic/ArthropleuraBodyModel.java`
-5. `client/models/entity/mob/paleozoic/ArthropleuraTailModel.java`
-6. `client/animations/entity/mob/paleozoic/ArthropleuraAnimations.java`
-7. `client/renderer/entity/mob/paleozoic/ArthropleuraRenderer.java`
-8. `client/renderer/entity/mob/paleozoic/ArthropleuraPartRenderer.java`
-9. `client/renderer/entity/mob/paleozoic/layers/ArthropleuraRiderLayer.java`
-10. `entity/utils/SaddlelessItemBasedSteering.java`
+The source parity normalizer records the following API/base differences; the target code remains local to Arthropleura:
 
-The target steering helper was missing the donor's `getBoostProgress()` accessor used by Arthropleura's boost-turn easing. That read-only accessor was restored with the exact donor formula; existing boost duration, state synchronization, sine curve and boost factor were left unchanged.
+- The base target `PrehistoricMob` already uses integer variant accessors, so the species uses `getArthropleuraVariant()` / `setArthropleuraVariant(...)` for the donor enum variant rather than overriding the target's integer `getVariant()` API.
+- Donor `getEyeHeight` is adapted to target `getStandingEyeHeight`, preserving the donor's `0.375F` value.
+- Target `finalizeSpawn` takes a `CompoundTag` argument and passes it to the target superclass call.
+- Synched entity data uses the target 1.20.1 no-argument `defineSynchedData()` lifecycle.
+- The multipart part uses target `LivingEntity#getScale()` in place of donor `getAgeScale()`.
+- Multipart interpolation uses the target's `lerpTo(..., boolean teleport)` signature.
+- The rider/body helper is adapted to the target `floatWhileRidden` API and target world random access.
+- Donor step-height addition is represented with Forge's step-height attribute.
+- The root keeps species-local compatibility hooks for donor food interaction, Eepy/sitting damage behavior, disabled target-only main-hand auto-eating, baby walk animation speed, Eepy particle placement, rider yaw clamp and body rotation control.
+- Body/tail model rotation and the Forge 1.20.1 render overload are handled locally in the two models and part renderer.
 
-### Required target compatibility adaptations
+## Content and registration closure
 
-The target's `PrehistoricMob` base is not identical to the UP2 2.0.0 donor base. These differences are compensated only in Arthropleura; shared controllers/base classes were not changed.
+The target registers:
+- Root entity `arthropleura` and multipart helper `arthropleura_part`.
+- Root attributes and all three model layers/renderers.
+- Arthropleura Spawn Egg.
+- Forcipule Fossil.
+- Brown Mushroom on a Stick, which is the donor's custom rider steering/boost item.
+- Detritivore, temptation, carry-exclusion and Paleozoic mob tags.
+- Hurt, death, idle and step sound events and their generated definitions.
+- Creative-tab entries and the Paleopedia entry.
 
-- Forge 1.20.1 uses `ForgeMod.STEP_HEIGHT_ADDITION` with +0.55 to reach the donor's total step height 1.15. The target entity type builder does not provide the newer `eyeHeight()` method, so the entity returns 0.375F from `getEyeHeight(Pose, EntityDimensions)`.
-- The target uses the no-argument synced-data declaration API; donor uses `SynchedEntityData.Builder`. Root and part synced data are mapped to the target 1.20.1 lifecycle.
-- Target `PrehistoricMob` defaults to its newer food interaction path. Arthropleura explicitly selects donor food rules because its Dirt/Mushroom diet items do not have FoodProperties; the donor heal fallback is 10% of max health.
-- Target base damage handling resets the wrong cooldown when an Eepy mob is hit. Arthropleura selects donor sitting/sleep damage rules so Eepy state clears and Eepy cooldown resets.
-- Target base automatically eats food from main hand during ticks; donor's equivalent auto-eating block is disabled/commented out. Arthropleura disables the target-only behavior.
-- Target baby walk-animation speed is 3.0F; donor uses 5.0F. Arthropleura restores 5.0F for babies and 10.0F for adults, which also feeds the segment animation parameters.
-- Target Eepy particle position is calculated from head yaw and a negative body-width offset; donor uses the body-yaw vector `(0.0, 0.25, bbWidth)`. Arthropleura restores that donor vector.
-- Target base rider positioning clamps passenger yaw. Donor positioning does not clamp the player's head/body look. Arthropleura suppresses this extra clamp while keeping the rider's body yaw aligned to the mob.
-- Target base uses `SmoothBodyRotationControl`; donor uses vanilla `BodyRotationControl`. Arthropleura has a species-local vanilla body controller with the donor's `refuseToLook()` guard.
-- Arthropleura's own donor `isPushable() == false` override was preserved; no conflicting compatibility override remains.
+The detritivore food tag retains the donor Dirt and Mushroom item-tag sources. The custom control item is included in the Arthropleura temptation tag as in the donor. The Fossil and Spawn Egg appear in the Arthropleura recipe-mapping tag used to unlock the Paleopedia entry; this tag is not a Transmogrifier recipe.
 
-The target source parity normalizer checks the exact expected compatibility methods and removes them only for the donor comparison. All remaining Arthropleura implementation code must match the pinned donor.
+## Exact donor resources
 
-## Registrations and content closure
+A restoration script locks all 17 donor resource files by Git blob SHA-1 and byte size, verifies their hashes and restores their original bytes on the Windows CI runner:
+- Five 128x128 variant texture atlases.
+- Paleopedia icon and render image.
+- Forcipule Fossil and Brown Mushroom on a Stick item textures.
+- Eight OGGs: death1, hurt1–3 and idle1–4.
 
-The Forge target has registrations/data for:
-- Root `arthropleura` creature entity and `arthropleura_part` helper entity.
-- Root attributes, three exact donor model-layer IDs (`arthropleura_head`, `arthropleura_body`, `arthropleura_tail`), root/part renderers, rider layer and five variant textures.
-- `arthropleura_spawn_egg` with donor colors `0x854885` and `0xf8dc3d`.
-- `forcipule_fossil`, included in Paleozoic Fossils and Arthropleura Paleopedia recipe-mapping tags.
-- `brown_mushroom_on_a_stick`, donor durability 100 and no-lang registration.
-- `DIET_DETRITIVORE` = `ItemTags.DIRT` + `Tags.Items.MUSHROOMS`; `TEMPTS_ARTHROPLEURA` includes that diet plus Brown Mushroom on a Stick.
-- `ARTHROPLEURA_CANT_CARRY` / `ARTHROPLEURA_CAN_CARRY` tags and Paleozoic entity tag membership.
-- Hurt, death, idle and step sound events; 8 actual donor OGG files (death1, hurt1–3, idle1–4). Step sounds reuse vanilla spider steps with donor pitch/volume.
-- Creative-tab entries, item models, Paleopedia icon/render resources and a non-revivable Paleopedia entry with fossil/rider-control callouts.
+The step sound event uses vanilla spider step sounds, matching the donor; the eight custom OGGs cover the donor's death, hurt and idle variations.
 
-A Windows CI asset-restoration helper locks 17 donor resources by Git blob SHA-1 and byte size, including all five 128x128 variant PNGs, Paleopedia art, fossil/control item icons and the 8 OGGs. The Paleopedia render is copied from donor `textures/gui/paleopedia/images/mob_renders/arthropleura.png` to the target template's referenced `textures/gui/paleopedia/images/arthropleura.png` path, preserving the exact image bytes.
+## Eggs, fossil and explicit donor absences
 
-## Explicit donor absences: eggs and acquisition
+The pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**. It does **not** register:
+- A laid-egg item or block.
+- A throwable egg entity.
+- An embryo or revival item.
+- A Transmogrifier/revival recipe.
+- A dedicated Arthropleura revival advancement.
+- A natural-spawn placement/biome registration.
 
-The donor registers one **Arthropleura Spawn Egg** and one **Forcipule Fossil**. It does **not** register a laid-egg item, egg block, throwable egg entity, embryo/revival item, egg-laying/incubation lifecycle, Transmogrifier recipe, revival advancement or natural-spawn rule.
+The donor contains `arthropleura_eggs.png` as orphaned item/block artwork. It is not backed by an item/block registration or an egg lifecycle, so it is deliberately not turned into gameplay. No fossil transmogrification recipe, drop table or natural spawn has been invented.
 
-The donor has two unconnected art files, `textures/block/arthropleura_eggs.png` and `textures/item/arthropleura_eggs.png`. They are not connected to item/block registrations or egg behavior. They are intentionally not converted into mechanics or included in the restore list.
+## Build and package verification
 
-The `recipe_mappings/arthropleura` tag contains the Spawn Egg and Forcipule Fossil for Paleopedia unlock mapping only. It is not a Transmogrifier recipe. No recipe, advancement or fossil archaeology drop weight was invented.
+<badge>CI passed</badge>
 
-## Remaining acceptance gates
+Build #79 (run `45079994139`) completed successfully on GitHub-hosted `windows-2022`, Java 17, exact source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add`.
 
-- Exact-HEAD Windows-hosted `windows-2022` Python/unit-test, DataGen/resource, Forge compile, JAR inspection and checksum workflow.
-- Dedicated-server startup/common Mixin smoke.
-- Client startup, all three model-layer bakes, multipart renderer initialization, no missing texture/model/registry errors.
-- Spawn Egg root creation, 3–7 segments, UUID/entity-ID links, five variants and correct model selection/texture on all segments.
-- World save/load, chunk unload/reload and entity cleanup without orphaned parts; segment count, health and root dimensions remain coherent.
-- All AI, rider steering/boost/break conversion, damage forwarding, collisions, water movement, Eepy/sitting, sounds, variants, Paleopedia/fossil and creative-tab behavior in-world.
+Passed gates:
+- Pinned donor subtree identity and 17 exact resource restores/unit tests.
+- Strict model/renderer/atlas/UV and multipart source-parity gate.
+- Forge DataGen and generated-resource verification.
+- Strict JSON/model/sound-reference validation.
+- Exact ModelPart UV rectangle and atlas-reference audit.
+- Forge build/compilation.
+- Distributable JAR inspection and SHA-256 generation.
+- Actions artifact upload and private Release publication.
 
-Passing source parity or CI does not complete client/server/runtime acceptance. Keep every gate separate in `UP3_RUNTIME_AUDIT_TASKS.md`.
+Private Release: [UP3 Forge 1.20.1 test build #79](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45079994139-attempt-1)  
+Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar)  
+Main JAR SHA-256: `74a6a4313183b9c43099a89ff3c9be1511efd6a38076c396aa9434c98756f49c`  
+All-in-one JAR SHA-256: `b1afe0c88481a0e264361e7067efd72af768c3d6f2dce9eec88a7e4957e3e2b1`  
+Audit asset: [MODEL_TEXTURE_PAIR_AUDIT.json](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/MODEL_TEXTURE_PAIR_AUDIT.json)  
+Distribution checksums: [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt)
+
+**Build/package acceptance is complete. Runtime acceptance is not.**
+
+## Runtime acceptance still required
+
+- Dedicated-server startup and common Mixin smoke; spawn the root entity and inspect errors.
+- Forge client startup and model-layer bake for head/body/tail; inspect missing textures, layers and registry errors.
+- Spawn the entity with its Spawn Egg. Verify adult/baby dimensions, health, hitbox and eye height.
+- Verify the 3–7 multipart chain, segment order, head/front/back references, sync, frustum visibility and no duplicate/orphan parts.
+- Save/reload entities and worlds; test chunk unload/reload, removal/death and entity cleanup.
+- Inspect all five variants across root and every segment, atlas alignment, UV, idle/walk/Eepy/sit animations and all sound variations.
+- Test donor AI: wandering, panic, Dirt/Mushroom temptation, feeding/healing, baby growth and Eepy/sitting transitions.
+- Test mounting with Brown Mushroom on a Stick in main/offhand, steering, boost timing/cooldown, speed/turn easing, durability and Fishing Rod conversion on break, dismount/remount and passenger positioning.
+- Verify collision rules, segment damage forwarding, no self-collision, carried-entity exclusions, water floating and step/jump behavior.
+- Verify Forcipule Fossil/Spawn Egg/Brown Mushroom on a Stick models, creative tab and Paleopedia unlock/page in game.
+
+Do not mark any runtime item complete until it is verified in the game on the exact Build #79 JAR.

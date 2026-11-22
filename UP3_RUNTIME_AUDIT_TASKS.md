@@ -52,7 +52,7 @@ Donor boundary: Cryptoclidus has a spawn egg and `cryptoclidus_embryo` revival i
 - [ ] Recheck feeding, healing, baby growth, Eepy wake-up, kill-heal and breeding/variant inheritance.
 - [ ] Check spawn egg, embryo/fossil recipe, recipe unlock and Paleopedia acquisition in game.
 
-## P1 — Arthropleura (source integrated; exact-HEAD build and runtime acceptance pending)
+## P1 — Arthropleura (Build #79 passed; runtime acceptance pending)
 
 - [x] Full root/segment source, model, animation, renderer and rider-layer comparison against pinned UP2 2.0.0 donor, including all species dependencies.
 - [x] Compare and compensate inherited `PrehistoricMob` behavior differences locally: donor food interactions for non-edible Dirt/Mushrooms; donor Eepy cooldown damage behavior; disable target-only auto-eating; donor baby walk-animation speed and Eepy particle position; donor rider yaw behavior; donor vanilla body rotation control. No shared controller/base class was changed.
@@ -60,7 +60,9 @@ Donor boundary: Cryptoclidus has a spawn egg and `cryptoclidus_embryo` revival i
 - [x] Restore missing `SaddlelessItemBasedSteering.getBoostProgress()` from donor; preserve the helper's existing boost timing/math.
 - [x] Integrate Spawn Egg, Forcipule Fossil, Brown Mushroom on a Stick, item/entity tags, sounds, model layers, renderers, creative-tab entries and Paleopedia page.
 - [x] Lock 17 actual donor resources by Git blob SHA-1 and size for Windows CI restoration.
-- [ ] Run strict Python/unit-test gates and exact-HEAD GitHub Actions build on GitHub-hosted `windows-2022`; inspect packaged JAR and checksums.
+- [x] Exact-HEAD Build #79 (run `45079994139`, source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add`) passed on GitHub-hosted `windows-2022`, Java 17: pinned donor identity, restore tests, strict multipart model/renderer/atlas/UV and source-parity gates, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compilation, JAR inspection/checksums, Actions artifact upload and private Release publication.
+- [x] Packaged artifacts and distribution checksums verified. [Build #79 Release](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45079994139-attempt-1); [main JAR](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar); SHA-256: `74a6a4313183b9c43099a89ff3c9be1511efd6a38076c396aa9434c98756f49c`.
+
 - [ ] Dedicated-server startup and common Mixin smoke; spawn from Spawn Egg and verify root entity attributes/size/health.
 - [ ] Verify 3–7 multipart body segments spawn, remain linked to the correct head, maintain order and synchronize IDs/UUIDs.
 - [ ] Save/reload, chunk unload/reload, dimension transfer, death/removal and entity cleanup: no detached, duplicated or orphaned parts; segment count, health and root dimensions remain consistent.

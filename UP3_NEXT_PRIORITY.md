@@ -17,15 +17,28 @@ Exact-HEAD Build #41 (run `45066376570`) passed on GitHub-hosted `windows-2022`,
 
 The user tested Build #41 in game and confirmed that ordinary wandering now works without in-place spinning and player pursuit remains smooth. This accepts the reported movement/rotation issue. Dedicated-server startup, client model bake/rendering, animation and the rest of the Austroraptor behavior matrix remain separate open QA gates in `UP3_RUNTIME_AUDIT_TASKS.md`.
 
-## 2. Arthropleura — source-integrated; exact build and runtime acceptance pending
+## 2. Arthropleura — Build #79 passed; runtime acceptance pending
 
-The Arthropleura source integration is now present on `main` and has been compared against the pinned, read-only UP2 2.0.0 donor. It includes `arthropleura_part`, all five variants, the three separate head/body/tail model layers, the rider layer and the donor steering helper. Species-specific compatibility hooks compensate for documented differences in the target `PrehistoricMob` base without modifying shared controllers.
+Arthropleura is source-integrated on `main`, including the multipart helper entity `arthropleura_part`. Manual source comparison and the strict CI parity gate confirm that the root entity, multipart entity, three models, animation file, both renderers, rider layer and `SaddlelessItemBasedSteering` match the pinned UP2 2.0.0 donor after only documented Forge 1.20.1/base-class compatibility normalization.
 
-The content closure includes the donor Spawn Egg, Forcipule Fossil, Brown Mushroom on a Stick, detritivore/tempt/carry tags, donor sounds, all five 128x128 variant atlases, fossil/control item icons, Paleopedia icon/render, sound resources and the Paleopedia entry. The donor also contains `arthropleura_eggs.png` item/block textures, but no registered egg item/block or egg lifecycle. Do not create a laid egg, embryo, throwable egg or revival recipe. Forcipule's recipe-mapping tag is a Paleopedia mapping, not a Transmogrifier recipe.
+Exact-HEAD Build #79 passed on source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add` with GitHub-hosted `windows-2022`, Java 17. It passed pinned donor identity, the 17 locked Arthropleura resource restores and their unit tests, strict model/renderer/atlas/UV and multipart source-parity gate, DataGen/generated-resource validation, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compilation, JAR structure/checksum checks, Actions artifact upload and private Release publication.
 
-Manual source parity passed for the root entity, multipart entity, all three models, animation file, both renderers, rider layer and `SaddlelessItemBasedSteering` after exact Forge 1.20.1 compatibility normalization. The strict automated gate and exact-HEAD Windows build still need to pass. Do not mark Arthropleura runtime-accepted before client/server and in-world checks. See `UP3_ARTHROPLEURA_PORT_AUDIT.md` and `UP3_RUNTIME_AUDIT_TASKS.md`.
+- Private test Release: [UP3 Forge 1.20.1 test build #79](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45079994139-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- Main JAR SHA-256: `74a6a4313183b9c43099a89ff3c9be1511efd6a38076c396aa9434c98756f49c`.
+- All-in-one JAR SHA-256: `b1afe0c88481a0e264361e7067efd72af768c3d6f2dce9eec88a7e4957e3e2b1`.
+- Multipart/model/resource audit: [MODEL_TEXTURE_PAIR_AUDIT.json](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/MODEL_TEXTURE_PAIR_AUDIT.json).
+- Distribution checksums: [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt).
 
-After Arthropleura passes its exact-HEAD build/resource gate and required runtime acceptance, Brontoscorpio is next. Cryptoclidus remains source-integrated with its required source/build/resource gates passed, but its client/server runtime acceptance is still open. Keep that backlog in `UP3_RUNTIME_AUDIT_TASKS.md`; do not restart the Cryptoclidus port or silently mark its runtime QA complete.
+The port includes five 128x128 variants (royal, crimson, golden, scarab and trilobite), separate head/body/tail layers, multipart synchronization/rendering, the donor rider layer/helper, Spawn Egg, Forcipule Fossil, Brown Mushroom on a Stick, detritivore/tempt/carry tags, the donor sound set, 17 exact donor visual/audio resources, creative-tab entries and a non-revivable Paleopedia entry.
+
+Donor boundary: the donor registers an **Arthropleura Spawn Egg** and **Forcipule Fossil**, not a laid-egg item/block, throwable egg, embryo or revival recipe. `arthropleura_eggs.png` is an orphan texture, not an egg lifecycle. The recipe-mapping tag unlocks the Paleopedia entry; it is not a Transmogrifier recipe. No natural-spawn registration or revival advancement is present. Do not invent any of these features.
+
+**Runtime is not accepted yet.** The user still needs to test dedicated-server startup, Forge client/model-layer bake, the full multipart chain and save/reload lifecycle, five-variant rendering, animations/audio, natural AI/feeding, rider positioning and Brown Mushroom on a Stick boost/durability behavior. See `UP3_ARTHROPLEURA_PORT_AUDIT.md` and `UP3_RUNTIME_AUDIT_TASKS.md`.
+
+After Arthropleura's runtime acceptance, **Ammonite** is the next planned donor species. Cryptoclidus client/server runtime acceptance remains a separate open QA item; do not restart its port or mark it complete.
+
+
 
 ## 3. Remaining 21 unported UP2 2.0.0 species
 
