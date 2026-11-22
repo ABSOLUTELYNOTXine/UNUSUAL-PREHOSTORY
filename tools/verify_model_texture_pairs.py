@@ -499,8 +499,10 @@ def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict
 
     target_entities = read_text(target_prefix / "registry/UP2Entities.java")
     donor_entities = read_text(donor_prefix / "registry/UP2Entities.java")
-    if 'registerLivingEntity("arthropleura"' not in target_entities or 'registerLivingEntity("arthropleura"' not in donor_entities:
-        raise AssertionError(f"{label}: root Arthropleura type registration is missing.")
+    if 'registerLivingEntity("arthropleura"' not in target_entities:
+        raise AssertionError(f"{label}: target root Arthropleura entity type is not registered.")
+    if 'registerEntity("arthropleura"' not in donor_entities:
+        raise AssertionError(f"{label}: pinned donor root Arthropleura entity type is not registered.")
     if "ARTHROPLEURA_PART" not in target_entities or "ARTHROPLEURA_PART" not in donor_entities:
         raise AssertionError(f"{label}: ArthropleuraPart type registration is missing.")
 

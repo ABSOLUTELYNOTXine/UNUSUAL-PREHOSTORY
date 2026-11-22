@@ -140,8 +140,8 @@ jobs:
           python tools/restore_austroraptor_assets.py \
             --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \
             --project-root .
-          python tools/restore_arthropleura_assets.py \\
-            --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \\
+          python tools/restore_arthropleura_assets.py \
+            --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \
             --project-root .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -150,13 +150,15 @@ jobs:
             src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/austroraptor.png \
             src/main/resources/assets/unusual_prehistory/textures/item/austroraptor_egg.png \
             src/main/resources/assets/unusual_prehistory/textures/item/gracile_fossil.png \
-            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/austroraptor \\
-            src/main/resources/assets/unusual_prehistory/textures/entity/mob/arthropleura \\
-            src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/arthropleura.png \\
-            src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/images/arthropleura.png \\
-            src/main/resources/assets/unusual_prehistory/textures/item/forcipule_fossil.png \\
-            src/main/resources/assets/unusual_prehistory/textures/item/brown_mushroom_on_a_stick.png \\
-            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura          if ! git diff --cached --quiet; then
+            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/austroraptor \
+            src/main/resources/assets/unusual_prehistory/textures/entity/mob/arthropleura \
+            src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/arthropleura.png \
+            src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/images/arthropleura.png \
+            src/main/resources/assets/unusual_prehistory/textures/item/forcipule_fossil.png \
+            src/main/resources/assets/unusual_prehistory/textures/item/brown_mushroom_on_a_stick.png \
+            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura
+          if ! git diff --cached --quiet; then
+
             git commit -m "Add pinned Austroraptor donor assets [skip ci]"
             git push origin HEAD:main
           fi

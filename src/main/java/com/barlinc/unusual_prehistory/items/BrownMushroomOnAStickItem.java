@@ -4,6 +4,7 @@ import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Arthropleura;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -27,11 +28,17 @@ public class BrownMushroomOnAStickItem extends UP2FoodOnAStickItem {
                     && arthropleura.getRidingPlayer() == player
                     && player.isPassenger()
                     && arthropleura.boost()) {
+                CompoundTag tag = itemStack.getTag();
+                if (tag != null) {
+                    tag = tag.copy();
+                }
                 itemStack.hurtAndBreak(this.consumeItemDamage, player, brokenPlayer -> brokenPlayer.broadcastBreakEvent(hand));
                 arthropleura.playSound(arthropleura.getEatingSound());
                 if (itemStack.isEmpty()) {
                     ItemStack replacement = new ItemStack(Items.FISHING_ROD);
-                    replacement.setTag(itemStack.getTag());
+                    if (tag != null) {
+                        replacement.setTag(tag);
+                    }
                     return InteractionResultHolder.success(replacement);
                 }
                 return InteractionResultHolder.success(itemStack);
