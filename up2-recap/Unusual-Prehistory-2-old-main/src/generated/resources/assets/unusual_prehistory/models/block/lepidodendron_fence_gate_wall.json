@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/template_fence_gate_wall",
-  "textures": {
-    "texture": "unusual_prehistory:block/lepidodendron_planks"
-  }
-}
