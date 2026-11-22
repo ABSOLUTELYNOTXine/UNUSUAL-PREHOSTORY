@@ -1,19 +1,22 @@
 # UP3 migration journal
 
-Last updated: 2026-11-20
+Last updated: 2026-11-22
 
 ## Pinned project roles
 
-- Target branch: `up3/forge-1.20.1`
+- Target branch: `main` (post-migration active implementation branch)
 - Target source HEAD before batch 001: `d6b686a34b608556b1f7518736b989d39ae9ac6c`
 - Target platform: Minecraft 1.20.1, Forge 47.2.x, Java 17
 - Target template: official UP2 1.4.3 Forge source, repository `platypushasnohat/Unusual-Prehistory-2-old`, branch `1.20.1`, commit `650280961b9d1c294bb5a2c1d210d977e0be5d09`
-- Donor: `Xinees/up2-recap/main/Unusual-Prehistory-2-old-main/`
+- Current donor location: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/original-mods/Unusual-Prehistory-2-old-main/` (read-only)
 - Donor commit: `1130eda9daf841486721cdb4c955009e5c3dadb9`
 - Donor directory tree: `534107f09cf3b3ade3b0a29057ef3a5b63389e69`
 - Donor platform: UP2 2.0.0, Minecraft 1.21.1, NeoForge 21.1.235, Java 21
 
 The donor directory is a read-only source snapshot. New UP2 2.0.0 species and supporting code are taken from it and adapted to the Forge 1.20.1 target. Do not modify the donor snapshot or copy its NeoForge build configuration.
+
+**Repository migration note (2026-11-22):** the donor snapshot was mirrored from the former `Xinees/up2-recap` repository into this repository's `original-mods` branch without changing the donor source subtree (`534107f09cf3b3ade3b0a29057ef3a5b63389e69`). The current mirror branch commit is `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; the original source import commit `1130eda9daf841486721cdb4c955009e5c3dadb9` remains as historical provenance. Entries below intentionally preserve the repository and branch names that applied when each migration batch was recorded.
+
 
 ## Migration batch 001: Antarctopelta
 
@@ -921,3 +924,12 @@ The model's original donor UV offsets and geometry are restored and unchanged. T
 The reported approximately 0.1-block bob was found in the position animation, not the travel/physics or navigation path. In each of `SWIM`, `SWIM_FAST` and `SWIM_IDLE`, the `body_main` POSITION channel varied Y from 0.0 to 2.0 model pixels (0.125 block). Since `body_main` is parent to the visible body, head, tail and flippers, the entire animal rose and fell. The target now holds the Y component at 1.0 pixel for all 24 `SWIM` keys, 24 `SWIM_FAST` keys and 33 `SWIM_IDLE` keys. Z stroke, rotations and fin movement are preserved. No travel, water physics, swimming control, navigation or shared base code was changed. This is a deliberate visual deviation from the donor's bobbing animation.
 
 Exact-HEAD build and client model bake still need verification. In-world checks must cover stationary water idle, slow swim and fast swim, plus close-up texture continuity on jaws/throat, front/rear flippers and tail.
+
+
+## Repository migration and latest verification state (2026-11-22)
+
+The active implementation repository is now `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`, branch `main`, HEAD `9cf8b7fcb320044b6d17360ef6e0a043e0839f6f`. The donor snapshot is read-only on `original-mods` at branch commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; the UP2 2.0.0 source subtree is still `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
+
+The current target `src/main/java/com/barlinc/unusual_prehistory/utils/SmoothAnimationState.java` uses the donor-equivalent fade-out stop threshold (`factor < 0.001F`). The accidental root-level duplicate `main/java/com/barlinc/unusual_prehistory/utils/SmoothAnimationState.java` was deleted; no such duplicate remains in the current tree.
+
+The new repository's test-build run #1 (`44971451128`) was cancelled. Run #2 (`44971520953`) is queued at source commit `f9cad5581035d065e578359f4b0243732febe907` and has not executed any job steps. This is not a successful build result. Verify that the self-hosted Runner is registered and online for the new repository.
