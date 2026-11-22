@@ -16,7 +16,7 @@ Eleven of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Source-integrated; exact-HEAD build pending | Entity, AI, model/animations, renderer, held-item layer, egg helper, item/fossil, recipe/tags, sounds and donor assets integrated; runtime and strict build gates pending |
+| Austroraptor | Build verified (#27) | Exact-HEAD Java 17 Forge build, DataGen, strict model/UV/resource gates, JAR integrity and private Release passed; dedicated-server/client/in-world runtime acceptance remains open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated | Body/glow atlas corrected from the pinned independent UP2 2.0.0 source; strict model/renderer/atlas gate pending new CI run; client visual acceptance remains open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
@@ -26,23 +26,23 @@ Eleven of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
-This is a **source-integrated count**, not a verified, released or runtime-accepted count. Do not relabel it as 10/34 verified.
+This is a **source-integrated count**, not a runtime-accepted count. Austroraptor is the first current species in this batch with an exact-HEAD downloadable test build; do not infer runtime acceptance for it or the other species.
 
 The 22 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austroraptor has moved into source integration and is no longer counted among the remaining species. arthropleura_part and austroraptor_egg are supporting entities, not species. Dire Wolf and Grug are intentionally removed and must not be restored.
 
 ## Current exact build state
 
-**Latest downloadable test build: SUCCESS (#19); strict texture/package additions also passed in build #21. Austroraptor source changes are newer and pending an exact-HEAD build.**
+**Latest downloadable test build: SUCCESS (#27); exact-HEAD Austroraptor port and all strict verification/package gates passed.**
 
-- Run: `45030104648` (#19)
-- Tested source HEAD: `7496723cba28ee2d437b7bf59e49e0ac5be26518`
-- Runner: GitHub-hosted `windows-2022`
-- Result: strict model/renderer/atlas/UV source-pair gate and unit tests, DataGen output verification, strict target JSON/model/sound-reference validation, broad UV audit, Java 17 Forge build, AP compatibility compile, distributable JAR inspection, SHA-256 checksums and private Release publication all succeeded.
-- DataGen caveat: Gradle's daemon disappeared after logs confirmed all providers and HashCache completed. The workflow then verified generated outputs on disk successfully and proceeded through every remaining gate. This is recorded rather than hiding the daemon termination.
-- Standalone UV audit #8 also passed on the same source HEAD: run `45030104640`.
-- Exact private Release: [UP3 Forge 1.20.1 test build #19](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45030104648-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45030104648-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- `-all.jar`, `DISTRIBUTABLE_SHA256SUMS.txt`, `MODEL_TEXTURE_PAIR_AUDIT.json`, `UV_AUDIT.csv`, `UV_AUDIT.json` and `UP3_UV_MAPPING_RULES.md` are also attached to that Release.
+- Run: `45043892836` (#27)
+- Tested source HEAD: `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`
+- Runner: GitHub-hosted `windows-2022`; Java 17.
+- Result: all 27 workflow steps succeeded. Pinned donor subtree identity, exact restoration of all 17 Austroraptor binary assets, strict model/renderer/atlas/UV source-pair tests, DataGen and generated-resource verification, strict target JSON/model/sound validation, exact ModelPart UV audit, Forge build, AP compatibility compile, distributable JAR inspection, SHA-256 generation, artifact upload and private Release publication all succeeded.
+- Exact private Release: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45043892836-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar), 21,082,682 bytes; SHA-256 `1c8f7c39571aaf5e99b03bf199a6258da8941dba774842551b1930b1ed1e2091`.
+- `Unusual-Prehistory-2-1.20.1-1.4.3-all.jar`, `DISTRIBUTABLE_SHA256SUMS.txt`, `MODEL_TEXTURE_PAIR_AUDIT.json`, `UV_AUDIT.csv`, `UV_AUDIT.json` and `UP3_UV_MAPPING_RULES.md` are also attached to the Release.
+- The artifact bundle uploaded to Actions is `UP3-Forge-1.20.1-27` (59,379,538 bytes; expires 2026-12-06).
+- This is build/package verification, not runtime acceptance. Dedicated-server startup, Forge client/model bake, visible texture alignment and the in-world behavior matrix remain open.
 
 Build #21 (run `45033353207`) additionally passed the strict renderer-layer wiring and packaged-texture byte checks on source commit `6827c16822962bce65088b3d61bd817dc87d39ba`. It predates Austroraptor. This proves the checked source/resource pairing and packaging on those commits. It does not prove dedicated-server startup, client model bake or correct visual appearance in Minecraft. Those remain separate runtime acceptance gates.
 
@@ -50,7 +50,7 @@ Build #21 (run `45033353207`) additionally passed the strict renderer-layer wiri
 
 Entity behavior, model/animation, renderer/glow layer, registrations, attributes, spawn egg, Cryptic Fossil, embryo, tags, recipe, advancements, Paleopedia, language entries and donor audio/visual assets are source-integrated.
 
-**Texture pair and static verification now pass.** The body and glow PNGs come from the independently pinned UP2 2.0.0 reference because the older pinned-donor atlas pair was inconsistent with the unchanged model UV layout. On exact current HEAD, build #19's strict gate confirmed:
+**Texture pair and static verification pass.** The body and glow PNGs come from the independently pinned UP2 2.0.0 reference because the older pinned-donor atlas pair was inconsistent with the unchanged model UV layout. Build #27 also passed the strict model/renderer/atlas/UV and packaged-texture gates on its tested HEAD. Build #19's strict gate confirmed:
 - Target `createBodyLayer()` matches both the pinned donor and independent UP2 2.0.0 model.
 - Atlas/model layer dimensions: `128 x 128`.
 - Geometry: 38 cuboids and 140 non-degenerate UV faces, all in bounds.

@@ -36,18 +36,18 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 ## 3. Current work order — do not reorder
 
 1. Keep Cryptoclidus client/server runtime acceptance open; its required source/build/resource gates have passed.
-2. Complete and verify the in-progress Austroraptor Forge 1.20.1 port.
+2. Complete Austroraptor client/server runtime acceptance; its exact-HEAD build and private test Release have passed.
 3. Port the remaining 22 UP2 2.0.0 species listed in UP3_NEXT_PRIORITY.md.
 4. Only after all remaining mobs are ported and checked, add archaeology loot-table entries only.
 5. AP integration is later and requires an explicit start decision.
 
-Cryptoclidus has already been source-integrated. Do not restart its port from zero. Fix its current compile failures first.
+Cryptoclidus has already been source-integrated and its current source/resource/build gates pass. Do not restart its port from zero; its remaining work is runtime acceptance.
 
 Archaeology scope is deliberately restricted to loot tables for existing archaeology content: eligible new fossil items and donor-backed rarity/weighting. Do not port archaeology structures, brushable blocks, reveal-stage blocks or brush interaction. Do not invent items or weights.
 
 ## 4. Current implementation and verification state
 
-Ten of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge target:
+Eleven of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge target:
 
 - Ampyx
 - Antarctopelta
@@ -59,11 +59,11 @@ Ten of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge tar
 - Nihohae
 - Saltopus
 - Setapedites
-- Austroraptor (source integration in progress; exact-HEAD build pending)
+- Austroraptor (source integration and exact-HEAD build verified; runtime acceptance open)
 
-**Source-integrated does not mean verified or runtime-accepted.** Cryptoclidus body/glow atlas correction is included in the verified build #19 JAR. A stricter gate for glow-layer wiring and packaged-JAR texture bytes was added in source commit `6827c16822962bce65088b3d61bd817dc87d39ba`; its first full validation is pending in Actions run #21. Client rendering and dedicated-server runtime acceptance remain open.
+**Source-integrated does not mean runtime-accepted.** Cryptoclidus body/glow atlas correction and strict glow-layer/package checks passed in builds #19, #21 and #27. Austroraptor also passed the exact-HEAD build #27 gates. Client rendering, dedicated-server startup and in-world behavior acceptance remain open for both species.
 
-The latest previously verified source commit is `6827c16822962bce65088b3d61bd817dc87d39ba` (`Verify packaged texture pairs and glow-layer wiring`). Austroraptor source integration is now in progress; resolve live `main` and its exact-HEAD Actions result before treating it as build-verified.
+Latest build-verified source HEAD is `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe` (Austroraptor donor idle-goal parity correction). Exact-HEAD build #27, run `45043892836`, passed on GitHub-hosted `windows-2022` and published private test Release `up3-test-45043892836-attempt-1`.
 
 ### Current Cryptoclidus build state
 
@@ -84,6 +84,14 @@ Content clarification: the donor has a spawn egg, `cryptic_fossil` and `cryptocl
 Lorrainosaurus source integration and the latest land-pursuit source changes are present. The exact Lorrainosaurus test build run 45013454622 succeeded on earlier commit 43efb0cb23d8504f489c7aa33ac4861e366e082d, before the Cryptoclidus commits. It does not verify the current branch HEAD.
 
 The user confirmed the corrected Lorrainosaurus texture renders correctly in the Forge client. Preserve its current renderer path, canonical atlas and model UV layout. Land-pursuit, swimming, attack/grab and other behavior checks remain separate runtime tasks.
+
+### Current Austroraptor build state
+
+Exact-HEAD build #27 (run `45043892836`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`. All 27 workflow steps succeeded. Donor subtree identity, all 17 binary donor assets, model/renderer/atlas pairing, DataGen, generated-resource verification, strict JSON/model/sound checks, exact ModelPart UV rectangles, Forge compilation, AP compatibility compilation, distributable JAR inspection and SHA-256 checksums all passed.
+
+Private test Release: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45043892836-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). The main JAR SHA-256 is `1c8f7c39571aaf5e99b03bf199a6258da8941dba774842551b1930b1ed1e2091`; the Release also includes the `-all.jar`, checksum file, model/texture audit and UV reports.
+
+Austroraptor's dedicated-server startup, client model bake/visual inspection and in-world behavior remain untested. Build success is not runtime acceptance.
 
 ## 5. CI and runner policy — mandatory
 

@@ -1026,3 +1026,22 @@ The earlier build run for the pre-follow-up commit is superseded. A fresh build 
 ### Cryptic Fossil sprite follow-up (2026-11-22)
 
 A cross-name resource scan found the donor fossil sprite under cryptic_fossil rather than cryptoclidus. Copied the donor asset to textures/item/cryptic_fossil.png; the target ItemModelProvider generates the matching item model. The initial six Cryptoclidus-named PNG assets plus this fossil sprite make seven PNG assets required by the species feature.
+
+
+### Austroraptor UP2 2.0.0 port and exact-HEAD build #27 (2026-11-22)
+
+Target source HEAD: `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`. Donor: read-only UP2 2.0.0 tree `aaa81c13796a0754745de3c67489fac787cb0e47`, subtree SHA `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
+
+The port retains the donor's amphibious entity behavior, attack and fishing goals, shearing response, hated-player state, preening/shaking/eating animations, variant inheritance, throwable egg, recipe and all linked content. The complete normalized `AustroraptorModel.createBodyLayer()` and animation definitions match the donor. The renderer uses the actual nested donor atlas path because the flat path requested by the donor renderer does not exist in the pinned donor resource tree. The 128x128 atlas, geometry and UV declarations remain unchanged.
+
+The first downloadable attempt exposed issues in stages:
+- Build #22 found a Git blob SHA-1 versus SHA-256 comparison error in the asset restoration script.
+- Build #23 exposed a 39-character `idle4.ogg` lock value. The correct pinned donor blob ID is `5ad22aac89d40375e5130590ce291d0ecca07486` (10,535 bytes). The missing `c` was fixed; the script now validates 40 lowercase hexadecimal characters and a regression test checks every one of the 17 assets.
+- Build #24 passed donor identity and model/renderer/atlas source-pair checks, then found Forge 1.20.1 API incompatibilities. The final source uses `ForgeMod.STEP_HEIGHT_ADDITION = 0.6` to represent the donor absolute step height of 1.2 on top of vanilla 0.6; `Tags.Items.SHEARS`; `MinecraftServer#getLootData().getLootTable(ResourceLocation)`; and the Austroraptor's random source for feather velocity. The donor's five random samples and velocity factors are retained.
+- The integration review found and fixed absent creative-tab entries, missing `mesozoic_mobs` membership and the missing `Austroraptor chirps` idle subtitle. A local idle goal was made faithful to donor cancellation conditions rather than inheriting target-only dancing behavior.
+
+Exact-HEAD build #27 (Actions run `45043892836`) passed on GitHub-hosted `windows-2022` with Java 17. All 27 workflow steps succeeded. This includes donor subtree identity, restoration of 17 exact donor assets, strict model/renderer/atlas/UV source-pair checks, DataGen, generated-resource assertions, strict target JSON/model/sound checks, exact UV face-rectangle audit, Forge and AP compatibility compilation, JAR inspection, SHA-256 checksums, artifact upload and private Release creation.
+
+Private test Release: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45043892836-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). Main JAR SHA-256: `1c8f7c39571aaf5e99b03bf199a6258da8941dba774842551b1930b1ed1e2091`.
+
+Runtime work is explicitly not complete: dedicated-server startup, Forge client launch/model bake, visual atlas inspection, and all in-world AI/animation/interaction checks remain unchecked. The donor's fish-goal `findWater()` returns null on land; this observed behavior was intentionally preserved rather than silently changed. See `UP3_AUSTRORAPTOR_PORT_AUDIT.md`, `UP3_RUNTIME_AUDIT_TASKS.md` and `UP3_UV_MAPPING_RULES.md`.

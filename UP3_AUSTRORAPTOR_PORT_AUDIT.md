@@ -39,7 +39,7 @@ The donor does not define a dedicated `revive_austroraptor` advancement; none wa
 - Synched-data registration uses the target 1.20.1 no-argument `defineSynchedData()` API.
 - The donor base's `EAT_TICKS` and `eatAnimationState` were species-localized because the target 1.4.3 `PrehistoricMob` does not expose those donor 2.0.0 base fields. The timer is synchronized and ticked on the entity.
 - The donor idle-goal constructor is not available in the target shared helper. An Austroraptor-local goal preserves the donor's chance, cooldown, predicate, movement stop, combat and Eepy cancellation rules. The target-only shared helper has extra water/dancing rules, so they are deliberately not inherited by Austroraptor.
-- The target 1.20.1 loot manager uses `ServerLevel.getLootData().getLootTable(...)`; this replaces the donor 1.21.1 reloadable-registry lookup.
+- The target 1.20.1 lookup uses `MinecraftServer.getLootData().getLootTable(ResourceLocation)` via `austroraptor.level().getServer()`; this replaces the donor 1.21.1 reloadable-registry lookup.
 
 ## Explicit donor absences / limitations
 
@@ -50,12 +50,13 @@ The donor does not define a dedicated `revive_austroraptor` advancement; none wa
 
 ## Verification state
 
-Source integration is not equivalent to compile or runtime acceptance.
+**Build-verified on the exact current source HEAD; runtime acceptance remains open.**
 
-- Standalone UV audit #12 (run `45042302926`) passed on source commit `b5e8fed7ab7c1a6d0e77b3ba023443ada8329fa6`.
-- Build #24 (run `45042302941`) passed asset restoration, donor-tree identity and the strict model/renderer/atlas/UV source-pair gate; DataGen was still running when this audit was updated. The workflow also restored and persisted the exact 17 donor resources in commit `ee50fa5d326583cbcb434becd367955326bacefd`.
-- Follow-up source review found and corrected additional parity omissions: creative-tab entries for the spawn egg, Gracile Fossil and throwable egg; Austroraptor membership in `mesozoic_mobs`; and the missing donor idle subtitle. The generated-resource verifier now asserts the Austroraptor recipe/unlock, tags, six sounds and all donor English keys.
-- The 39-character `idle4.ogg` lock typo is corrected. The restore utility rejects malformed Git blob IDs, and its unit tests validate all 17 asset entries as 40 lowercase hexadecimal characters.
-- Build #24 (run `45042302941`) reached `compileJava` and exposed four API mismatch groups in the initial Austroraptor port: step-height attribute, shears tag, loot-table identifier type, and `ItemEntity#getRandom()`. These are corrected using Forge 1.20.1 APIs in this source update; exact-HEAD compilation must confirm the corrections.
+- Build #27 (run `45043892836`) completed successfully on GitHub-hosted `windows-2022`, Java 17, exact source HEAD `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`. All 27 workflow steps succeeded; none failed.
+- The build verified pinned donor subtree identity, restored all 17 exact donor binary assets, passed the strict model/renderer/atlas/UV source-pair gate, completed DataGen and generated-resource checks, passed strict JSON/model/sound-reference validation, audited every exact ModelPart UV rectangle against the atlas, compiled the Forge mod and AP compatibility sources, inspected distributable JARs and generated SHA-256 checksums.
+- The private prerelease is [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45043892836-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). Its SHA-256 is `1c8f7c39571aaf5e99b03bf199a6258da8941dba774842551b1930b1ed1e2091`; the Release includes the all-in-one JAR, checksum file, model/texture pair report and broad UV reports.
+- The asset-lock typo for `idle4.ogg` was corrected. The restore utility now rejects malformed Git blob IDs, and unit tests validate all 17 entries as 40 lowercase hexadecimal characters.
+- The initial build #24 compile failures were corrected with Forge 1.20.1 equivalents: `ForgeMod.STEP_HEIGHT_ADDITION`, `Tags.Items.SHEARS`, `MinecraftServer#getLootData()` with a `ResourceLocation`, and the mob random source for feather scatter.
+- Follow-up parity checks also restored the donor's creative-tab items, Mesozoic mob tag and idle subtitle, and removed target-only dancing cancellation from the local idle animation goal.
 
-The current exact-HEAD Windows-hosted build must still pass asset restoration, strict model/renderer/atlas/UV and packaged-JAR texture gates, DataGen, generated-resource validation, Java compilation, AP compatibility compilation, JAR integrity and Release publication. Dedicated-server startup, client model bake, visual inspection and the in-world behavior matrix remain separate pending runtime gates. All GitHub Actions jobs must use GitHub-hosted `windows-2022` only.
+Dedicated-server startup, Forge client startup/model bake, visible texture inspection and the full in-world behavior matrix remain untested. These are runtime acceptance gates, not build gates. Do not describe the species as runtime-accepted until they have evidence. All GitHub Actions jobs must use GitHub-hosted `windows-2022` only.

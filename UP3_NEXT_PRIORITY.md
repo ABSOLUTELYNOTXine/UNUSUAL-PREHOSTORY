@@ -17,18 +17,17 @@ The DataGen Gradle daemon exited after logs confirmed all providers and HashCach
 
 **Remaining Cryptoclidus QA is runtime-only:** dedicated-server startup, Forge client startup/model bake, visible body/glow alignment, animations and the in-world interaction matrix remain unchecked. See `UP3_RUNTIME_AUDIT_TASKS.md`. A successful source/build gate does not establish in-game appearance.
 
-The required Cryptoclidus source/build/resource gates are passed. Its client/server runtime checklist remains open. Austroraptor is now the active source-integration task; its exact-HEAD Forge build and runtime checks are pending.
+The required Cryptoclidus source/build/resource gates are passed. Its client/server runtime checklist remains open. Austroraptor's exact-HEAD source/build/resource/package gates now also pass; complete its runtime checklist before treating the species as fully accepted.
 
-## 2. Austroraptor (active source integration)
+## 2. Austroraptor (build verified; runtime acceptance pending)
 
-The port is now in progress. Source files, model/animation/renderer, helper throwable egg, registries, item/recipe/tag/resource wiring and the texture-pair manifest have been added. The new source has not yet passed an exact-HEAD build. Complete the donor-backed feature, not merely the entity class:
-- Entity behavior, AI, target filters, attributes, dimensions, breeding/variants and spawn behavior.
-- Required supporting/helper entity, including austroraptor_egg, as a dependency of the species rather than a separate species count.
-- Every donor-backed egg, item, fossil, recipe, tag, advancement, loot/drop, sound, translation, Paleopedia and creative-tab link.
-- Model, animations, renderer, texture, layer registration and client assets.
-- Record every donor-absent feature explicitly. Do not invent one.
+The complete donor-backed feature is source-integrated and passed exact-HEAD build #27, run `45043892836`, on commit `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe` using GitHub-hosted `windows-2022`. The private test Release contains the JAR and audit reports: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45043892836-attempt-1).
 
-Keep the pinned donor read-only. See `UP3_AUSTRORAPTOR_PORT_AUDIT.md` for copied behavior, Forge 1.20.1 API adaptations, resource paths and donor-absent features. The donor's fish-goal `findWater()` always returns null when the animal is on land; preserve and document this donor behavior rather than silently inventing a new search algorithm.
+Remaining work is runtime-only: dedicated-server startup, client model-layer bake and visible rendering, then the species behavior matrix in `UP3_RUNTIME_AUDIT_TASKS.md`. Do not mark these complete from CI evidence alone.
+
+The port includes entity behavior/AI, attributes/dimensions/variant handling, the supporting throwable egg, spawn egg and fossil, recipe/unlock/tags, sounds/translations, creative-tab entries, model/animations/renderer/held-item layer and donor binary assets. The UV method and Austroraptor texture origins are documented in `UP3_UV_MAPPING_RULES.md` and the species audit.
+
+Keep the pinned donor read-only. The donor fish-goal `findWater()` returns null while the animal is on land; preserve this behavior rather than inventing a new search algorithm unless the developer explicitly requests a behavior change.
 
 ## 3. Remaining 22 unported UP2 2.0.0 species
 

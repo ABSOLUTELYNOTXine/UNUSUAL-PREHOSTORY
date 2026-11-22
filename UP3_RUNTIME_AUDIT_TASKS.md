@@ -81,9 +81,9 @@ The following species have source integrations but their complete in-world behav
 
 Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed donor/source comparisons to UP3_MIGRATION_LOG.md, but do not append an obsolete priority order or stale build status.
 
-## P1 — Austroraptor (new source integration; exact-HEAD build pending)
+## P1 — Austroraptor (exact-HEAD build verified; runtime acceptance pending)
 
-- [ ] Exact-HEAD GitHub-hosted `windows-2022` DataGen, strict model/renderer/atlas/UV pair gate, resource checks, Forge compile and distributable JAR inspection.
+- [x] Exact-HEAD build #27 (run `45043892836`, source HEAD `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`) passed on GitHub-hosted `windows-2022`: donor subtree lock, 17 exact binary assets, strict model/renderer/atlas/UV source-pair gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge build, AP compatibility compile, JAR structure/checksums, Actions artifact upload and private Release publication. Main JAR: [build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
 - [ ] Dedicated-server startup and common Mixin smoke with Austroraptor entity and throwable egg registrations.
 - [ ] Forge client startup, Austroraptor model-layer bake, 128x128 atlas lookup, held-item layer and item model registration.
 - [ ] Compare body/neck/head/jaw/crest/eyes/arms/wings/tail/legs texture regions against the source atlas; model geometry and UVs must remain donor-identical.
