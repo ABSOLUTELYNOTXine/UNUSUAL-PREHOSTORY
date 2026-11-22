@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - up3/forge-1.20.1
+      - main
     paths:
       - UP3_BUILD.flag
 
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    if: github.repository == 'Xinees/up2-recap' && github.ref == 'refs/heads/up3/forge-1.20.1'
+    if: github.repository == 'ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY' && github.ref == 'refs/heads/main'
     runs-on: [self-hosted, linux, x64]
     steps:
       - name: Check out UP3 Forge source
@@ -21,7 +21,7 @@ jobs:
       - name: Check out pinned UP2 2.0.0 source reference
         uses: actions/checkout@v7
         with:
-          ref: 1130eda9daf841486721cdb4c955009e5c3dadb9
+          ref: original-mods
           path: _reference
       - name: Install Java 17
         uses: actions/setup-java@v6
