@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class MammothRenderer extends MobRenderer<Mammoth, MammothModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mammoth.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/mammoth.png");
 
     public MammothRenderer(EntityRendererProvider.Context context) {
         super(context, new MammothModel(context.bakeLayer(UP2ModelLayers.MAMMOTH)), 0.5F);
