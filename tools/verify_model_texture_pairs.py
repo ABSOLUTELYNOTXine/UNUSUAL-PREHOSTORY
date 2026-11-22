@@ -357,12 +357,6 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
 
 """,
             """    @Override
-    public boolean isPushable() {
-        return true;
-    }
-
-""",
-            """    @Override
     protected BodyRotationControl createBodyControl() {
         return new ArthropleuraBodyRotationControl(this);
     }

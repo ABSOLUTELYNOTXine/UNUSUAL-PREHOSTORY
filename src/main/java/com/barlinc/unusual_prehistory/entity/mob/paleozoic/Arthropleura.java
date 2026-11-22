@@ -140,11 +140,6 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable, Varia
     }
 
     @Override
-    public boolean isPushable() {
-        return true;
-    }
-
-    @Override
     public boolean isFood(ItemStack itemStack) {
         return itemStack.is(UP2ItemTags.DIET_DETRITIVORE);
     }

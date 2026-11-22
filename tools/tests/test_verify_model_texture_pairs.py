@@ -99,7 +99,6 @@ public class Arthropleura {
         self.assertNotIn("getWalkAnimationSpeed", normalized)
         self.assertNotIn("getEepyParticleVec", normalized)
         self.assertNotIn("clampRotation", normalized)
-        self.assertNotIn("isPushable", normalized)
         self.assertNotIn("createBodyControl", normalized)
         self.assertNotIn("ArthropleuraBodyRotationControl", normalized)
 
