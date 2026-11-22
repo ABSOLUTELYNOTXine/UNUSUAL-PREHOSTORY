@@ -130,10 +130,19 @@ def validate_fallback(project_root: Path, entry: dict, label: str) -> None:
         raise AssertionError(f"{label}: manifest computed fallback path is inconsistent.")
 
 
+def safe_texture_path(rel: Path) -> bool:
+    return (
+        not rel.is_absolute()
+        and ".." not in rel.parts
+        and bool(rel.parts)
+        and rel.parts[0] == "textures"
+    )
+
+
 def validate_asset(project_root: Path, donor_root: Path, independent_root: Path, asset: dict, atlas_size: tuple[int, int], label: str) -> dict:
     target_rel, source_rel = Path(asset["target_path"]), Path(asset["source_path"])
     for rel in (target_rel, source_rel):
-        if rel.is_absolute() or ".." in rel.parts or not str(rel).startswith("textures/"):
+        if not safe_texture_path(rel):
             raise AssertionError(f"{label}: invalid asset path {rel}.")
 
     target = project_root / "src/main/resources/assets/unusual_prehistory" / target_rel

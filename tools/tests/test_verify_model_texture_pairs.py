@@ -32,6 +32,12 @@ class ModelTexturePairTests(unittest.TestCase):
             (folder / "FutureMobModel.java").write_text("class FutureMobModel {}", encoding="utf-8")
             self.assertEqual(len(pairs.discovered_models(root, ["mesozoic"])), 1)
 
+    def test_windows_texture_path_is_valid(self):
+        self.assertTrue(pairs.safe_texture_path(Path("textures/entity/mob/cryptoclidus.png")))
+
+    def test_parent_traversal_texture_path_is_rejected(self):
+        self.assertFalse(pairs.safe_texture_path(Path("textures/../secrets.png")))
+
     def test_out_of_bounds_uv_fails_gate(self):
         source = """
         public static LayerDefinition createBodyLayer() {
