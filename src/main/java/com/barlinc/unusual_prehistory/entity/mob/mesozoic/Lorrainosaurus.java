@@ -2,9 +2,10 @@ package com.barlinc.unusual_prehistory.entity.mob.mesozoic;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.utils.LivingEntityAccessor;
+import com.barlinc.unusual_prehistory.entity.ai.control.LorrainosaurusBodyRotationControl;
+import com.barlinc.unusual_prehistory.entity.ai.control.LorrainosaurusSwimmingLookControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricLookControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricMoveControl;
-import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricSwimmingLookControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricSwimmingMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.goals.*;
 import com.barlinc.unusual_prehistory.entity.ai.goals.update_6.LorrainosaurusAttackGoal;
@@ -27,6 +28,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
@@ -75,6 +77,11 @@ public class Lorrainosaurus extends PrehistoricAmphibiousMob implements Grabbing
     public Lorrainosaurus(EntityType<? extends PrehistoricAmphibiousMob> entityType, Level level) {
         super(entityType, level);
         this.switchNavigator(true);
+    }
+
+    @Override
+    protected BodyRotationControl createBodyControl() {
+        return new LorrainosaurusBodyRotationControl(this);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -129,7 +136,7 @@ public class Lorrainosaurus extends PrehistoricAmphibiousMob implements Grabbing
             this.isLandNavigator = true;
         } else {
             this.moveControl = new PrehistoricSwimmingMoveControl(this, 85, 5, 0.8F);
-            this.lookControl = new PrehistoricSwimmingLookControl(this, 5);
+            this.lookControl = new LorrainosaurusSwimmingLookControl(this, 5);
             this.isLandNavigator = false;
         }
     }
