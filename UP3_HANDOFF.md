@@ -2,6 +2,9 @@
 
 ## Read this first
 
+> **Repository migration (2026-11-22):** The active private repository is [ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY). Work on `main`. The read-only UP2 2.0.0 and AP source snapshots are on `original-mods`. Historical progress entries later in this file may retain the former repository and branch names that were current when those entries were written; the current state and rules in this opening section take precedence.
+
+
 **Species migration journal:** read `UP3_MIGRATION_LOG.md` before modifying migration code. It contains the exact donor source blob IDs, target file map, Forge-version API mappings, resource/tag changes, upstream defects and verification state. Update it in the same commit as each migration batch.
 
 This repository is the working area for **UP3**, the planned combined Unusual Prehistory 3 project.
@@ -16,8 +19,8 @@ The developer is the original project developer and is doing private development
 
 ## Branch policy
 
-- Active working branch: `up3/forge-1.20.1`.
-- Do not modify `main` or existing UP2 source snapshots unless explicitly requested.
+- Active working branch: `main`.
+- Do not modify the read-only source snapshots on `original-mods`; use them only as donor/reference material.
 - Do not create speculative parallel rewrites.
 - Keep commits small and attributable to one subsystem or one verified migration step.
 - Never report a baseline or port as complete unless the complete source tree, build, and relevant runtime behavior have been verified.
@@ -38,16 +41,17 @@ Official UP2 1.4.3 Forge source:
 - Java: 17
 - Loader APIs: Forge, `SimpleChannel`, Forge event bus, Forge registry and capability systems.
 
-This is the **target platform template**. The active working branch `up3/forge-1.20.1` is the Forge 1.20.1 project based on this source. Keep its Forge lifecycle, mappings, registries and compatibility constraints.
+This is the **target platform template**. The active working branch `main` is the Forge 1.20.1 project based on this source. Keep its Forge lifecycle, mappings, registries and compatibility constraints.
 
 ### Donor source: UP2 2.0.0 mobs, features and behavior
 
 The authoritative donor for new UP2 2.0.0 mobs and their supporting implementation is the vendored source snapshot in this repository:
-- Repository: `Xinees/up2-recap`
-- Branch: `main`
-- Exact source directory: [`Unusual-Prehistory-2-old-main/`](https://github.com/Xinees/up2-recap/tree/main/Unusual-Prehistory-2-old-main)
-- Main snapshot commit: `1130eda9daf841486721cdb4c955009e5c3dadb9`
-- Directory tree: `534107f09cf3b3ade3b0a29057ef3a5b63389e69`
+- Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`
+- Branch: `original-mods` (read-only)
+- Exact source directory: [`Unusual-Prehistory-2-old-main/`](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main)
+- Current mirror branch commit: `34c67daacb9e93ccbd1aaceec12a53b13e608fda`
+- Source directory tree: `534107f09cf3b3ade3b0a29057ef3a5b63389e69`
+- Original source import commit in the former repository: `1130eda9daf841486721cdb4c955009e5c3dadb9` (provenance only)
 - Minecraft: 1.21.1
 - Loader: NeoForge 21.1.235
 - Java: 21
@@ -56,13 +60,13 @@ The authoritative donor for new UP2 2.0.0 mobs and their supporting implementati
 
 The snapshot's own `gradle.properties` confirms Minecraft 1.21.1, NeoForge 21.1.235, Java 21 and mod version 2.0.0. Its `UP2Entities.java` is the donor registry for the 2.0.0 mob set.
 
-**When adding or porting mobs from UP2 2.0.0, take their source implementation from `main/Unusual-Prehistory-2-old-main/`**, including the relevant AI, base classes, animation/model/renderer code, assets, sounds, spawn/loot data and other dependencies. Then adapt those implementations to the Forge 1.20.1 target. Do not use the external 1.20.1 branch above as the source of the new 2.0.0 mobs: that external branch is the old Forge template, not the 2.0.0 donor.
+**When adding or porting mobs from UP2 2.0.0, take their source implementation from `original-mods/Unusual-Prehistory-2-old-main/`**, including the relevant AI, base classes, animation/model/renderer code, assets, sounds, spawn/loot data and other dependencies. Then adapt those implementations to the Forge 1.20.1 target. Do not use the external 1.20.1 branch above as the source of the new 2.0.0 mobs: that external branch is the old Forge template, not the 2.0.0 donor.
 
 The `Unusual-Prehistory-2-old-main/` directory is a read-only reference snapshot. Do not edit it while porting. Do not transplant its NeoForge build configuration or NeoForge APIs as-is; preserve its gameplay behavior while implementing against the Forge 1.20.1 target APIs.
 
 ### AP source
 
-- Path: `Average-Prehistory-main/` in the `Xinees/up2-recap` main source snapshot.
+- Path: `original-mods/Average-Prehistory-main/` in this repository's read-only `original-mods` snapshot.
 - AP 1.0.0 is a Forge 1.20.1 addon currently depending on UP2 1.20.1 artifact `barlinc:Unusual-Prehistory-2:1.20.1-1.3.0`.
 - AP package root: `com.platypushasnohat.average_prehistory`.
 - AP imports UP2 internals, including `PrehistoricMob`, navigation, riding/keybind support, pose support, goals, network packets and screen-shake events.
@@ -175,7 +179,7 @@ No Aquilolamna natural spawn was invented because the pinned donor snapshot cont
 
 The complete batch tree is integrated, but compilation, resource validation, JAR inspection, client/dedicated-server startup and in-world behavior are not yet verified. Run one controlled current-HEAD build before beginning another species batch. Do not launch repeated workflows or treat a queued build as evidence.
 
-The active branch remains `up3/forge-1.20.1`; preserve the donor `main/Unusual-Prehistory-2-old-main/` snapshot and do not touch AP yet.
+The active branch remains `up3/forge-1.20.1`; preserve the donor `original-mods/Unusual-Prehistory-2-old-main/` snapshot and do not touch AP yet.
 
 
 
@@ -425,3 +429,15 @@ Dire Wolf and Grug are fully removed from the active target; donor snapshots are
 The normal Forge workflow `44837031175` passed compilation and JAR existence checks; dedicated-server/common-Mixin smoke was still in progress when this handoff was updated. User-side client tests for Transmogrifier appearance/item/screen lighting and Aquilolamna movement remain pending and must be recorded separately.
 
 Next ports are explicitly ordered in `UP3_NEXT_PRIORITY.md`: Lorrainosaurus, Cryptoclidus, Austroraptor, then archaeology structures and the brush/reveal/break fossil block interaction. Do not start any of them until the developer gives the next command.
+
+
+## Current repository continuation state (2026-11-22)
+
+- Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY` (private).
+- Active implementation branch: `main`, current HEAD `9cf8b7fcb320044b6d17360ef6e0a043e0839f6f`.
+- Read-only donor/reference branch: `original-mods`, current branch commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; the UP2 2.0.0 donor source subtree remains `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
+- The three active Forge build workflows use `[self-hosted, linux, x64]`. The runner executes on the developer's Windows 10 machine through WSL2, at `~/actions-runner`, started with `./run.sh`, using Java 17. The Linux labels describe the Runner host environment only; the project target remains Minecraft 1.20.1 / Forge / Java 17.
+- New-repository Actions status: test-build run [#2](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/44971520953) is queued for source commit `f9cad5581035d065e578359f4b0243732febe907`; run #1 was cancelled. No successful build on the migrated repository has yet been established. Check that the self-hosted Runner is registered and online for this repository before treating CI as operational.
+- The current `SmoothAnimationState` fade-out stop condition matches the donor's `factor < 0.001F` behavior. The misplaced duplicate under root-level `main/java/` has been removed; the current tree has no such duplicate.
+
+The dated continuation notes above this section are historical records from the former repository layout. Use this section, `UP3_REFERENCE_LOCK.json`, and the current branch policy as the authoritative post-migration state.
