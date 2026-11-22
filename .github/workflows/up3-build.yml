@@ -9,9 +9,17 @@ permissions:
 jobs:
   build:
     if: github.repository == 'ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Check out UP3 Forge source
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
         uses: actions/checkout@v7
       - name: Check out pinned UP2 2.0.0 source reference
         uses: actions/checkout@v7
@@ -58,11 +66,11 @@ jobs:
             fi
             echo 'Gradle daemon exited after DataGenerator and HashCache completed. Verifying the generated output on disk before continuing.'
           fi
-          python3 tools/verify_generated_resources.py src/generated/resources
+          python tools/verify_generated_resources.py src/generated/resources
 
       - name: Strictly validate target JSON and model/sound references
         shell: bash
-        run: python3 tools/validate_resources.py --strict src/main/resources
+        run: python tools/validate_resources.py --strict src/main/resources
 
       - name: Build on Forge 1.20.1 without deleting ForgeGradle mapped cache
         shell: bash
@@ -103,7 +111,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 tools/validate_resources.py src/main/resources _reference/Unusual-Prehistory-2-old-main/src/main/resources > build/up3-verification/RESOURCE_AUDIT.txt
+          python tools/validate_resources.py src/main/resources _reference/Unusual-Prehistory-2-old-main/src/main/resources > build/up3-verification/RESOURCE_AUDIT.txt
           cat build/up3-verification/RESOURCE_AUDIT.txt
       - name: Publish private verified build to GitHub Releases
         shell: bash

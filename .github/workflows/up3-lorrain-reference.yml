@@ -21,7 +21,10 @@ permissions:
 
 jobs:
   verify-original-atlas:
-    runs-on: ubuntu-24.04
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 10
     steps:
       - name: Check out active Forge implementation

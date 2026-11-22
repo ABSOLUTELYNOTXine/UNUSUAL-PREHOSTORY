@@ -8,10 +8,10 @@ This is the active UP3 implementation project targeting **Minecraft 1.20.1, Forg
 - `UP3_MIGRATION_LOG.md`: source-level port history and donor mappings.
 - `UP3_NEXT_PRIORITY.md`: ordered next feature work.
 
-## CI and build runner policy
+## CI runner policy
 
-Use **GitHub-hosted Actions runners only**. Do not route builds through a self-hosted runner.
+**This project does not use Ubuntu runners, Linux runners, or self-hosted runners. Do not configure or dispatch a workflow on any of them.**
 
-The normal fresh downloadable Java 17 / Forge 1.20.1 test build is triggered by updating `UP3_TEST_BUILD.flag` on `main`, or by manually dispatching `UP3 Forge downloadable test build`. Its workflow is `.github/workflows/up3-test-build.yml` and is pinned to `ubuntu-24.04`.
+All GitHub Actions jobs use the GitHub-hosted **`windows-2022`** runner. Shell scripts run through **Bash** (Git for Windows); Windows-specific process control uses PowerShell where required.
 
-`UP3_BUILD.flag` is not the normal downloadable test-build trigger. The older verified-build workflow is manual-dispatch only; the other manual build workflow also uses GitHub-hosted `ubuntu-24.04`.
+The normal fresh downloadable Java 17 / Forge 1.20.1 test build is triggered by updating `UP3_TEST_BUILD.flag` on `main`, or by manually dispatching `UP3 Forge downloadable test build`. Its workflow is `.github/workflows/up3-test-build.yml`.

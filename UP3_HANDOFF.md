@@ -27,10 +27,11 @@ The developer is the original project developer and is doing private development
 
 ## CI and build runner policy
 
-- Use GitHub-hosted Actions runners only. Do not use self-hosted runners for this project.
-- The normal fresh downloadable Java 17 / Forge 1.20.1 test build is triggered through `UP3_TEST_BUILD.flag` or manual dispatch of `UP3 Forge downloadable test build`.
-- That workflow is `.github/workflows/up3-test-build.yml` and must use the pinned `ubuntu-24.04` image.
-- Do not trigger `up3-build.yml` by editing `UP3_BUILD.flag`; it is a separate legacy verified-build workflow and is manual-dispatch only. `forge-1.20.1-build.yml` is also manual-dispatch only. All manually dispatched builds must use GitHub-hosted `ubuntu-24.04`.
+- **Never use Ubuntu or any Linux runner. Never use a self-hosted runner.**
+- All GitHub Actions workflows, including builds, test builds, UV audits, donor forensics and model/texture checks, must use the GitHub-hosted `windows-2022` runner.
+- All Bash scripts must run with `shell: bash` on that Windows runner. Use PowerShell only for Windows-specific process management.
+- The normal downloadable Java 17 / Forge 1.20.1 test build is triggered through `UP3_TEST_BUILD.flag` or manual dispatch of `UP3 Forge downloadable test build`.
+- Do not trigger `up3-build.yml` by editing `UP3_BUILD.flag`; it is a separate legacy verified-build workflow and is manual-dispatch only. `forge-1.20.1-build.yml` is also manual-dispatch only.
 
 ## Authoritative source baselines
 
@@ -443,8 +444,7 @@ Next ports are explicitly ordered in `UP3_NEXT_PRIORITY.md`: Lorrainosaurus, Cry
 - Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY` (private).
 - Active implementation branch: `main` (use the live branch ref for the current commit SHA).
 - Read-only donor/reference branch: `original-mods`, current branch commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; the UP2 2.0.0 donor source subtree remains `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
-- The three active Forge build workflows use `[self-hosted, linux, x64]`. The runner executes on the developer's Windows 10 machine through WSL2, at `~/actions-runner`, started with `./run.sh`, using Java 17. The Linux labels describe the Runner host environment only; the project target remains Minecraft 1.20.1 / Forge / Java 17.
-- New-repository Actions status: test-build run [#2](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/44971520953) is queued for source commit `f9cad5581035d065e578359f4b0243732febe907`; run #1 was cancelled. No successful build on the migrated repository has yet been established. Check that the self-hosted Runner is registered and online for this repository before treating CI as operational.
+- **Superseded historical runner note:** prior entries describing Ubuntu/Linux, WSL2 or self-hosted GitHub Actions runners are obsolete and must not be followed. This project uses GitHub-hosted `windows-2022` runners with Bash; Ubuntu, Linux and self-hosted runners are explicitly not used.
 - The current `SmoothAnimationState` fade-out stop condition matches the donor's `factor < 0.001F` behavior. The misplaced duplicate under root-level `main/java/` has been removed; the current tree has no such duplicate.
 
 The dated continuation notes above this section are historical records from the former repository layout. Use this section, `UP3_REFERENCE_LOCK.json`, and the current branch policy as the authoritative post-migration state.

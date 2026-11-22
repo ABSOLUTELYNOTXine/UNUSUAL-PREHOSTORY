@@ -21,11 +21,19 @@ jobs:
   build:
     name: Build and attach private test JAR
     if: github.repository == 'ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 45
 
     steps:
       - name: Check out source
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
         uses: actions/checkout@v7
 
       - name: Check out pinned AP compatibility sources
@@ -42,7 +50,7 @@ jobs:
       - name: Remove obsolete AP wildcard imports
         shell: bash
         run: |
-          python3 - <<'PY'
+          python - <<'PY'
           from pathlib import Path
 
           obsolete_imports = {
@@ -87,18 +95,16 @@ jobs:
             fi
             echo 'Gradle daemon exited after DataGenerator and HashCache completed. Verifying the generated output on disk before continuing.'
           fi
-          python3 tools/verify_generated_resources.py src/generated/resources
+          python tools/verify_generated_resources.py src/generated/resources
 
       - name: Strictly validate target JSON and model/sound references
         shell: bash
-        run: python3 tools/validate_resources.py --strict src/main/resources
+        run: python tools/validate_resources.py --strict src/main/resources
 
       - name: Audit exact ModelPart UV rectangles and atlas references
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m venv .venv-uv
-          source .venv-uv/bin/activate
           python -m pip install --disable-pip-version-check Pillow
           python -m unittest discover -s tools/tests -p 'test_verify_model_uvs.py' -v
           python tools/verify_model_uvs.py \

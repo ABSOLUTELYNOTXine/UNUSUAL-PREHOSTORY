@@ -14,10 +14,18 @@ permissions:
 
 jobs:
   extract-donor-source-atlases:
-    runs-on: ubuntu-latest
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 15
     steps:
       - name: Check out read-only UP2 2.0.0 source snapshot
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
         uses: actions/checkout@v4
         with:
           repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
@@ -32,7 +40,7 @@ jobs:
       - name: Copy source atlases and create immutable SHA inventory
         shell: bash
         run: |
-          python3 - <<'PY'
+          python - <<'PY'
           from pathlib import Path
           import hashlib
           import shutil
@@ -66,7 +74,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/uv-forensics/vanilla
-          python3 - <<'PY'
+          python - <<'PY'
           import json
           import urllib.request
           from pathlib import Path

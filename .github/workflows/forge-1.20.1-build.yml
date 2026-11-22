@@ -14,11 +14,19 @@ jobs:
   build:
     name: Build on Java 17
     if: github.repository == 'ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 45
 
     steps:
       - name: Check out source
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
         uses: actions/checkout@v7
 
       - name: Check out pinned AP compatibility sources
@@ -35,7 +43,7 @@ jobs:
       - name: Remove obsolete AP wildcard imports
         shell: bash
         run: |
-          python3 - <<'PY'
+          python - <<'PY'
           from pathlib import Path
 
           obsolete_imports = {
@@ -85,39 +93,40 @@ jobs:
           printf '%s\n' "${jars[@]}"
 
       - name: Smoke-test dedicated Forge server and common mixins
-        shell: bash
+        shell: pwsh
         run: |
-          mkdir -p run
-          printf 'eula=true\n' > run/eula.txt
+          New-Item -ItemType Directory -Force run | Out-Null
+          Set-Content -Path run/eula.txt -Value 'eula=true' -Encoding ascii
+          $stdout = Join-Path $PWD 'server-smoke.stdout.log'
+          $stderr = Join-Path $PWD 'server-smoke.stderr.log'
+          Remove-Item $stdout, $stderr -Force -ErrorAction SilentlyContinue
 
-          set +e
-          timeout --signal=TERM --kill-after=30s 360s ./gradlew --no-daemon runServer 2>&1 | tee server-smoke.log
-          server_status=${PIPESTATUS[0]}
-          set -e
+          $process = Start-Process -FilePath 'cmd.exe' -ArgumentList '/c', 'gradlew.bat --no-daemon runServer' -WorkingDirectory $PWD -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru -WindowStyle Hidden
+          $deadline = (Get-Date).AddSeconds(360)
+          while (-not $process.HasExited -and (Get-Date) -lt $deadline) {
+            Start-Sleep -Seconds 2
+            $process.Refresh()
+          }
 
-          log_files=(server-smoke.log)
-          if [[ -f run/logs/latest.log ]]; then
-            log_files+=(run/logs/latest.log)
-          fi
+          if (-not $process.HasExited) {
+            & taskkill.exe /PID $process.Id /T /F | Out-Null
+            $serverStatus = 124
+          } else {
+            $serverStatus = $process.ExitCode
+          }
 
-          if ! grep -q 'Done (' "${log_files[@]}"; then
-            echo "Dedicated server did not reach startup completion (exit ${server_status})."
-            exit 1
-          fi
-
-          if ! grep -Eq 'Validated [0-9]+ custom entity pose names' "${log_files[@]}"; then
-            echo "Custom Pose runtime validation did not run."
-            exit 1
-          fi
-
-          if grep -E 'InvalidMixinException|MixinApplyError|Critical injection failure|NoSuchFieldError|Mixin apply failed|Shadow field .* was not located in the target class' "${log_files[@]}"; then
-            echo "A Mixin failure was found in the dedicated server logs."
-            exit 1
-          fi
-
-          if (( server_status != 0 && server_status != 124 && server_status != 137 )); then
-            echo "Dedicated server exited unexpectedly with status ${server_status}."
-            exit "${server_status}"
-          fi
-
-          echo "Dedicated Forge server passed startup and common Mixin checks."
+          $logFiles = @($stdout, $stderr, (Join-Path $PWD 'run/logs/latest.log')) | Where-Object { Test-Path $_ }
+          $allLogs = ($logFiles | ForEach-Object { Get-Content $_ -Raw }) -join "`n"
+          if ($allLogs -notmatch 'Done \(') {
+            throw "Dedicated server did not reach startup completion (exit $serverStatus)."
+          }
+          if ($allLogs -notmatch 'Validated [0-9]+ custom entity pose names') {
+            throw 'Custom Pose runtime validation did not run.'
+          }
+          if ($allLogs -match 'InvalidMixinException|MixinApplyError|Critical injection failure|NoSuchFieldError|Mixin apply failed|Shadow field .* was not located in the target class') {
+            throw 'A Mixin failure was found in the dedicated server logs.'
+          }
+          if ($serverStatus -ne 0 -and $serverStatus -ne 124) {
+            throw "Dedicated Forge server exited unexpectedly with status $serverStatus."
+          }
+          Write-Host 'Dedicated Forge server passed startup and common Mixin checks.'

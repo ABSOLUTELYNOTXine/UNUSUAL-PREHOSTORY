@@ -1,20 +1,10 @@
-Downloadable test build requested for the current up3/forge-1.20.1 HEAD after restoring the donor Nihohae Dolphin Fossil -> embryo recipe and recipe-unlock (1.0 XP / 1,200 ticks), 32-entry donor animal XP/mapping parity, the Lorrainosaurus MESOZOIC_EGGS tag, and the complete Lorrainosaurus/Transmogrifier parity changes. The test-build workflow must run Forge DataGen, generated-resource semantic validation, strict main-resource validation and Forge build before attaching distributable Java 17 Forge JARs as a downloadable Actions artifact and private test Release. Keep the pinned UP2 2.0.0 donor and main branch untouched. This flag changes only the build trigger; runtime verification remains separate.
+Fresh downloadable test build requested for the current `main` HEAD.
 
+Runner requirements:
+- Use only the GitHub-hosted `windows-2022` runner.
+- Run Bash steps with Git for Windows (`shell: bash`); use Windows PowerShell only for Windows-specific process handling.
+- Do not use Ubuntu, any Linux runner, WSL2, or a self-hosted runner.
 
-Verify the final creative tab retains donor-relative item ordering and keeps the Spawn Egg, fossil and embryo in their proper groups.
+Workflow: `.github/workflows/up3-test-build.yml`. Trigger by this flag or manual dispatch. Run Java 17 Forge 1.20.1 DataGen, generated-resource validation, strict resource validation, UV regression tests and full model/texture audit, AP compatibility build, distributable JAR inspection, checksum generation, Actions artifact upload and private test Release publication.
 
-
-Fresh downloadable test build requested for exact source HEAD 812cccb5c5366c8e2b1e08c50f1be503fbfbee3b: repaired Lorrainosaurus body atlas while preserving donor model UV offsets/geometry, and fixed whole-body vertical bob in SWIM, SWIM_FAST and SWIM_IDLE (24/24/33 body_main Y keys held constant at 1.0 pixel). Run Java 17 Forge 1.20.1 DataGen, generated-resource validation, strict resource validation, AP compatibility build, distributable JAR inspection, Actions artifact upload and private test Release publication. This flag update triggers CI only; no gameplay source changes.
-
-
-Retry on a pinned GitHub-hosted Ubuntu 24.04 image, avoiding the floating ubuntu-latest label after its Ubuntu 26.04 migration. Build exact branch HEAD d76d05a2636e3389e39198bcb436dff5fdb83f22 and publish the Java 17 Forge 1.20.1 test JAR plus SHA-256 only after DataGen, validation and Gradle build pass.
-
-
-Fallback runner test for the exact visual-fix source state at 9f8677d4e6ac144bb3b9c824de59d52f9195beb5. Use ubuntu-22.04 on the private JAR workflow only to determine whether the prior ubuntu-24.04 hosted-runner assignment failures are image-pool specific. Build must run DataGen, strict validation and Gradle verifyApCompatibility, then upload normal and JarJar JARs plus checksums to the private test Release. No Java or resource changes in this trigger.
-
-
-Second fallback runner test for visual-fix sources at f717d318b69641b7d88692367964c6e6bbff9fbd. Use windows-2022 with bash shell for this dedicated Java 17 Forge build, in case hosted Linux runner assignment remains unavailable. Do not alter source files. Run DataGen, strict resource validation, full Gradle/AP compatibility build, JAR inspection and private release upload.
-
-Requested fresh downloadable test build after correcting repository migration, Gradle wrapper permissions, and Forge workflow execution.
-
-Fresh downloadable test build requested for the current `main` HEAD after the Lorrainosaurus renderer/resource-path correction and the runner-policy correction. Use only the GitHub-hosted `ubuntu-24.04` runner through `.github/workflows/up3-test-build.yml`. Run Java 17 Forge 1.20.1 DataGen, generated-resource validation, strict resource validation, UV audit, AP compatibility build, JAR integrity checks, Actions artifact upload and private test Release publication. This CI request verifies compilation and packaging only; Lorrainosaurus client rendering and in-world texture acceptance remain separate manual checks.
+This request verifies compilation and packaging only. Lorrainosaurus client rendering and in-world texture acceptance remain separate manual checks.
