@@ -31,32 +31,24 @@ The 23 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 ## Current exact build state
 
-**Source baseline inspected:**
-
-The source tree inspected before documentation cleanup was main commit a67862b95a836c582b90e527d05491e246b7eaff. Documentation-only commits follow it; they do not change code, assets, resources, build scripts or workflows.
-
-**Latest downloadable test build: FAILED**
+**Latest downloadable test build: IN PROGRESS**
 
 - Workflow: UP3 Forge downloadable test build
-- Run: 45015849915
-- Tested source HEAD: a67862b95a836c582b90e527d05491e246b7eaff
-- Result: failure at compileJava
-- No fresh distributable JAR or release was published.
+- Run: `45022664146` (#16)
+- Tested source HEAD: `1d7f162c05596a771d2de353573a45d1628b75fa`
+- Runner: GitHub-hosted `windows-2022`
+- Last observed step: Forge `runData` and generated-resource verification
+- No fresh JAR or Release asset has been verified yet.
 
-Compiler diagnostics:
-1. Cryptoclidus.java imports SmoothAnimationState from the wrong package; the existing target class is com.barlinc.unusual_prehistory.utils.SmoothAnimationState.
-2. Cryptoclidus.java uses donor PathType; Forge 1.20.1 uses BlockPathTypes.
-3. CryptoclidusGlowLayer.java imports UP2ColorUtils, which does not exist in the target.
-
-These three causes produced five unresolved-symbol errors. The workflow's runData task also stopped because compileJava failed in its task graph. Do not describe this as a DataGen JSON/resource failure.
-
-The previous successful Lorrainosaurus downloadable build (run 45013454622) tested earlier source commit 43efb0cb23d8504f489c7aa33ac4861e366e082d. It does not verify the later Cryptoclidus additions or current main HEAD.
+The previous run `45015849915` failed at compileJava on pre-fix source SHA `a67862b95a836c582b90e527d05491e246b7eaff`. The three source causes are now corrected: `SmoothAnimationState` import, donor `PathType` replaced with Forge `BlockPathTypes`, and missing `UP2ColorUtils` replaced with the target RGBA render overload. See `UP3_CRYPTOCLIDUS_PORT_AUDIT.md`.
 
 ## Cryptoclidus
 
-Entity, species behavior, model/animation, renderer and glow layer, entity/item/sound registrations, attributes, spawn egg, Cryptic Fossil, embryo, tags, recipe, advancements, Paleopedia, language entries and donor audio/visual assets are present in source.
+Entity behavior, model/animation, renderer/glow layer, registrations, attributes, spawn egg, Cryptic Fossil, embryo, tags, recipe, advancements, Paleopedia, language entries and donor audio/visual assets are source-integrated. Corrected source has been pushed and is being tested in run `45022664146`; verify the run and exact Release assets before accepting the build.
 
-Its full source/resource build acceptance is still open. Fix the compiler errors above, inspect for additional Forge 1.20.1 mapping issues, then run the full downloadable test workflow on exact current HEAD. Do not mark the species complete until the client/server and in-world tests also pass. Detailed inventory: UP3_CRYPTOCLIDUS_PORT_AUDIT.md.
+The donor has a spawn egg and `cryptoclidus_embryo` revival item, not a placed egg block or throwable egg entity. Its four Mesozoic fossil archaeology rarity tables omit `cryptic_fossil`; do not invent an archaeology loot weight during this species pass.
+
+Dedicated-server, client model-bake, visual and in-world behavior acceptance remain separate. Detailed inventory: UP3_CRYPTOCLIDUS_PORT_AUDIT.md.
 
 ## Lorrainosaurus
 
