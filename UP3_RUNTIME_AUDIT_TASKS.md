@@ -1,11 +1,11 @@
 # UP3 runtime QA and continuation task list
 
-Updated: 2026-11-21  
+Updated: 2026-11-22  
 Target: Minecraft 1.20.1 + Forge 47.x + Java 17  
 Authoritative donor: UP2 2.0.0, Minecraft 1.21.1 + NeoForge 21.1.235, Java 21  
-Pinned donor snapshot: `Xinees/up2-recap/main/Unusual-Prehistory-2-old-main/`  
-Pinned donor commit: `1130eda9daf841486721cdb4c955009e5c3dadb9`  
-Working branch: `up3/forge-1.20.1`
+Pinned donor snapshot: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/original-mods/Unusual-Prehistory-2-old-main/` (read-only)  
+Pinned mirror branch commit: `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; source tree: `534107f09cf3b3ade3b0a29057ef3a5b63389e69`; original import commit: `1130eda9daf841486721cdb4c955009e5c3dadb9` (provenance)  
+Working branch: `main`
 
 ## Read this before continuing
 
@@ -16,7 +16,7 @@ Working branch: `up3/forge-1.20.1`
 5. `UP3_RUNTIME_TEST_FINDINGS.md`
 6. `UP3_MOB_BASE_API_AUDIT.md`
 
-The pinned UP2 2.0.0 donor tree on `main` is read-only. Make changes only on `up3/forge-1.20.1`. Do not import NeoForge APIs into the Forge target. Do not claim a feature works because a class, registry entry, model or JSON file merely exists.
+The pinned UP2 2.0.0 donor tree on `original-mods` is read-only. Make changes only on `main`. Do not import NeoForge APIs into the Forge target. Do not claim a feature works because a class, registry entry, model or JSON file merely exists.
 
 ## Rules for future AI operators
 
