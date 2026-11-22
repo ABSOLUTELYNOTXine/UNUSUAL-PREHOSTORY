@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -160,11 +161,66 @@ def audit_root(root: Path, strict: bool) -> tuple[list[str], Counter[str]]:
                 else:
                     check_sound_entries(event_data, event_name)
 
+    renderer_findings, renderer_counts = audit_java_renderer_textures(root)
+    findings.extend(renderer_findings)
+    counts.update(renderer_counts)
+
     counts["findings"] = len(findings)
     if strict and findings:
         counts["strict_failure"] = 1
     return findings, counts
 
+
+
+def audit_java_renderer_textures(root: Path) -> tuple[list[str], Counter[str]]:
+    findings: list[str] = []
+    counts: Counter[str] = Counter()
+    java_root = root.parent / "java"
+    renderer_files = [
+        path for path in java_root.rglob("*Renderer.java")
+        if "/client/renderer/entity/mob/" in path.as_posix()
+    ] if java_root.is_dir() else []
+    counts["renderer_files"] = len(renderer_files)
+
+    asset_root = root / "assets" / "unusual_prehistory"
+    for source in renderer_files:
+        try:
+            source_text = source.read_text(encoding="utf-8")
+        except OSError as exc:
+            findings.append(f"RENDERER READ ERROR: {source}: {exc}")
+            counts["renderer_read_errors"] += 1
+            continue
+
+        for match in re.finditer(r'\bmodPrefix\s*\(\s*"([^"]+)"', source_text):
+            resource = match.group(1).replace(chr(92), "/")
+            if not resource.startswith("textures/"):
+                continue
+
+            candidate = asset_root / resource
+            exists = False
+            if resource.lower().endswith(".png"):
+                exists = candidate.is_file()
+            elif resource.endswith("/"):
+                exists = candidate.is_dir() and any(candidate.rglob("*.png"))
+            else:
+                parent = candidate.parent
+                prefix = candidate.name
+                exists = parent.is_dir() and any(
+                    item.is_file()
+                    and item.suffix.lower() == ".png"
+                    and item.name.startswith(prefix)
+                    for item in parent.iterdir()
+                )
+
+            if not exists:
+                counts["missing_renderer_textures"] += 1
+                findings.append(
+                    f'MISSING RENDERER TEXTURE: {source.relative_to(java_root)} '
+                    f'modPrefix("{resource}") -> {candidate.relative_to(root)}'
+                )
+
+    counts["renderer_texture_findings"] = len(findings)
+    return findings, counts
 
 def main() -> int:
     parser = argparse.ArgumentParser()
@@ -179,7 +235,7 @@ def main() -> int:
         total.update(counts)
         all_findings.extend(f"[{root}] {line}" for line in findings)
         print(f"RESOURCE AUDIT: {root}")
-        for key in ("json_files", "invalid_json", "invalid_variant_data", "missing_textures", "missing_models", "missing_sounds", "missing_variant_textures", "findings"):
+        for key in ("json_files", "invalid_json", "invalid_variant_data", "missing_textures", "missing_models", "missing_sounds", "missing_variant_textures", "renderer_files", "missing_renderer_textures", "findings"):
             print(f"  {key}: {counts.get(key, 0)}")
 
     print("\nDETAILED FINDINGS")
