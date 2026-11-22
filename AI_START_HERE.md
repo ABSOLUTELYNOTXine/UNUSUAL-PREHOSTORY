@@ -36,7 +36,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 ## 3. Current work order — do not reorder
 
 1. Keep Cryptoclidus client/server runtime acceptance open; its required source/build/resource gates have passed.
-2. Complete Austroraptor client/server runtime acceptance; its exact-HEAD build and private test Release have passed.
+2. Complete Austroraptor client/server runtime acceptance; build #37 passed, but its first yaw mitigation failed the user's runtime test. The replacement path look-ahead steering is pending exact-HEAD build and runtime validation.
 3. Port the remaining 22 UP2 2.0.0 species listed in UP3_NEXT_PRIORITY.md.
 4. Only after all remaining mobs are ported and checked, add archaeology loot-table entries only.
 5. AP integration is later and requires an explicit start decision.
@@ -63,7 +63,7 @@ Eleven of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge 
 
 **Source-integrated does not mean runtime-accepted.** Cryptoclidus body/glow atlas correction and strict glow-layer/package checks passed in builds #19, #21 and #27. Austroraptor also passed the exact-HEAD build #27 gates. Client rendering, dedicated-server startup and in-world behavior acceptance remain open for both species.
 
-Latest build-verified source HEAD is `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe` (Austroraptor donor idle-goal parity correction). Exact-HEAD build #27, run `45043892836`, passed on GitHub-hosted `windows-2022` and published private test Release `up3-test-45043892836-attempt-1`.
+Latest successful downloadable build is #37 (run `45056554389`) on source HEAD `8e27df50e06c598cfd2b7afda679e81fbf05cb06`, published as `up3-test-45056554389-attempt-1`. It includes the former Austroraptor heading-reversal filter. The user tested that JAR and confirmed the yaw jitter remained. The newer look-ahead source commit `61a6fe1abd45b5467081d78a70a4c5d1cb311971` and its follow-up documentation are not included in #37 and need a new exact-HEAD build.
 
 ### Current Cryptoclidus build state
 
@@ -93,7 +93,7 @@ Private test Release: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOL
 
 Austroraptor's dedicated-server startup, client model bake/visual inspection and in-world behavior remain untested. Build success is not runtime acceptance.
 
-After the user reported residual full-turn yaw swings during both wandering and pursuit, `main` gained a species-local `AustroraptorMoveControl`. It caps heading changes at 30 degrees per move tick, ignores near-zero horizontal waypoint vectors and requires a large (at least 135-degree) waypoint reversal to remain stable for three ticks before accepting it. Shared `PrehistoricMoveControl`, navigation, speed, attack behavior and other species are unchanged. This follow-up source change is newer than build #27 and is not yet exact-HEAD build-verified or runtime-accepted. Do not use the #27 JAR to test this fix.
+The user confirmed that build #37's three-tick reversal filter did not remove the abrupt full-turn swings and side-to-side jitter during either ordinary walking or player pursuit. Source comparison found no Austroraptor-specific random yaw path on land: `PrehistoricAmphibiousMob.shouldFlop()` is false, its vanilla `BodyRotationControl` matches the donor, and the body/head model animations do not rotate the whole entity. The leading source hypothesis is discontinuous steering toward individual navigation waypoints. Commit `61a6fe1abd45b5467081d78a70a4c5d1cb311971` replaces the failed filter with species-local look-ahead steering: it targets a point 1.25 blocks ahead along the current path and applies shortest-angle yaw correction capped at 30 degrees per movement tick. Shared move control, navigation, chase timing, attack behavior and other species remain unchanged. This replacement is newer than build #37 and still requires exact-HEAD build plus user-side in-world validation.
 
 ## 5. CI and runner policy — mandatory
 

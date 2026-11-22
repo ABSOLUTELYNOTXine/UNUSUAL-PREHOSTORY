@@ -81,14 +81,15 @@ The following species have source integrations but their complete in-world behav
 
 Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed donor/source comparisons to UP3_MIGRATION_LOG.md, but do not append an obsolete priority order or stale build status.
 
-## P1 — Austroraptor (exact-HEAD build verified; runtime acceptance pending)
+## P1 — Austroraptor (build #37 passed; first yaw mitigation failed runtime test; path look-ahead replacement pending)
 
 - [x] Exact-HEAD build #27 (run `45043892836`, source HEAD `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`) passed on GitHub-hosted `windows-2022`: donor subtree lock, 17 exact binary assets, strict model/renderer/atlas/UV source-pair gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge build, AP compatibility compile, JAR structure/checksums, Actions artifact upload and private Release publication. Main JAR: [build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- [x] Exact-HEAD build #37 (run `45056554389`, source HEAD `8e27df50e06c598cfd2b7afda679e81fbf05cb06`) passed DataGen, strict resource/UV checks, Forge build, JAR checksums and private Release publication on GitHub-hosted `windows-2022`. The user tested its 30-degree/three-tick waypoint reversal filter and confirmed that full-turn yaw swings and lateral jitter still occurred during both wandering and pursuit. The #37 JAR is therefore not an accepted behavioral fix. Release: [build #37](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45056554389-attempt-1).
 - [ ] Dedicated-server startup and common Mixin smoke with Austroraptor entity and throwable egg registrations.
 - [ ] Forge client startup, Austroraptor model-layer bake, 128x128 atlas lookup, held-item layer and item model registration.
 - [ ] Compare body/neck/head/jaw/crest/eyes/arms/wings/tail/legs texture regions against the source atlas; model geometry and UVs must remain donor-identical.
 - [ ] Verify walk/run/swim/fall/bite/fishing/preen/shake/eat/sleep animations, including baby scale and sheared overlay.
-- [ ] Verify Austroraptor head/body rotation and yaw stability during idle player-look, random wandering, target acquisition, moving-player chase, attack wind-up and obstacle turns. Specifically test that `AustroraptorMoveControl` prevents full-turn waypoint reversals without delaying legitimate U-turns or destabilizing obstacle navigation.
+- [ ] Verify Austroraptor head/body rotation and yaw stability during idle player-look, random wandering, target acquisition, moving-player chase, attack wind-up, path-node transitions and obstacle turns. Current `AustroraptorMoveControl` aims at a 1.25-block look-ahead point along the active path and caps shortest-angle yaw correction at 30 degrees per movement tick. Confirm that normal walking and pursuit no longer jerk left/right or spin, while corners, genuine U-turns and obstacle navigation still work.
 - [ ] Verify the 1.20.1 chase-path recalculation interval (4–10 ticks, immediate on one-block target displacement) prevents land-path oscillation without creating noticeable pursuit lag; compare stationary and sprinting targets on open ground and around obstacles.
 - [ ] Verify piscivore food temptation, main-hand eating, healing, breeding and variant inheritance.
 - [ ] Verify bite wind-up, strike timing/range/damage, sound and attack cooldown.

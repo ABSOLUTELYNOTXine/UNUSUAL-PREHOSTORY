@@ -19,13 +19,13 @@ The DataGen Gradle daemon exited after logs confirmed all providers and HashCach
 
 The required Cryptoclidus source/build/resource gates are passed. Its client/server runtime checklist remains open. Austroraptor's exact-HEAD source/build/resource/package gates now also pass; complete its runtime checklist before treating the species as fully accepted.
 
-## 2. Austroraptor (build verified; runtime acceptance pending)
+## 2. Austroraptor (source integrated; yaw correction under runtime investigation)
 
-The complete donor-backed feature passed exact-HEAD build #27, run `45043892836`, on commit `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe` using GitHub-hosted `windows-2022`. The private test Release contains that earlier JAR and audit reports: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45043892836-attempt-1).
+The donor-backed Austroraptor port passed exact-HEAD build #27, and the later build #37 (run `45056554389`) also passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `8e27df50e06c598cfd2b7afda679e81fbf05cb06`. The build #37 private test Release is [here](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45056554389-attempt-1). Its direct JAR asset was tested in game by the user, who confirmed that the first species-local yaw filter did not solve full-turn spins and left-right jitter during both wandering and pursuit.
 
-After the user reported residual 360-degree yaw turns during wandering and pursuit, `main` gained a local `AustroraptorMoveControl` that limits yaw changes to 30 degrees per tick and requires large waypoint reversals to remain stable for three ticks. This does not change shared movement code or other species. The follow-up source is newer than build #27; an exact-HEAD Windows build and in-world validation are still required. The #27 JAR does not include this fix.
+The failed filter has been replaced in source commit `61a6fe1abd45b5467081d78a70a4c5d1cb311971` by look-ahead steering toward a point 1.25 blocks ahead along the current path. This aims to smooth yaw across path-node transitions while keeping the correction species-local. It is newer than build #37 and needs an exact-HEAD Windows build and another in-game test. Do not use the #37 JAR to validate the new controller.
 
-Remaining work is runtime-only: dedicated-server startup, client model-layer bake and visible rendering, then the species behavior matrix in `UP3_RUNTIME_AUDIT_TASKS.md`. Do not mark these complete from CI evidence alone.
+Remaining work includes dedicated-server startup, client model-layer bake/rendering, and separate checks of ordinary wandering, stationary/sprinting-player chase, corner/obstacle handling, attack transitions, and legitimate U-turns. Do not mark runtime acceptance from CI evidence alone.
 
 The port includes entity behavior/AI, attributes/dimensions/variant handling, the supporting throwable egg, spawn egg and fossil, recipe/unlock/tags, sounds/translations, creative-tab entries, model/animations/renderer/held-item layer and donor binary assets. The UV method and Austroraptor texture origins are documented in `UP3_UV_MAPPING_RULES.md` and the species audit.
 

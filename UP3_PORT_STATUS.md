@@ -16,7 +16,7 @@ Eleven of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Build #27 passed; follow-up yaw fix pending build | Build #27 verified the earlier source; `main` now has a species-local heading stabilizer for the reported full-turn swings. The newer source has not yet passed an exact-HEAD build or in-world acceptance |
+| Austroraptor | Build #37 passed; yaw issue still open | The user tested #37 and confirmed that the first local yaw filter did not remove full-turn spins or side-to-side jitter during wandering and pursuit. The current source replaces it with 1.25-block path look-ahead steering; exact-HEAD build and runtime validation are pending |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated | Body/glow atlas corrected from the pinned independent UP2 2.0.0 source; strict model/renderer/atlas gate pending new CI run; client visual acceptance remains open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
@@ -32,19 +32,19 @@ The 22 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 ## Current exact build state
 
-**Latest downloadable test build: SUCCESS (#27); exact-HEAD Austroraptor port and all strict verification/package gates passed.**
+**Latest successful downloadable test build: #37; current source has advanced beyond that build and the Austroraptor yaw issue remains under runtime investigation.**
 
-- Run: `45043892836` (#27)
-- Tested source HEAD: `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`
+- Run: `45056554389` (#37)
+- Tested source HEAD: `8e27df50e06c598cfd2b7afda679e81fbf05cb06`
 - Runner: GitHub-hosted `windows-2022`; Java 17.
-- Result: all 27 workflow steps succeeded. Pinned donor subtree identity, exact restoration of all 17 Austroraptor binary assets, strict model/renderer/atlas/UV source-pair tests, DataGen and generated-resource verification, strict target JSON/model/sound validation, exact ModelPart UV audit, Forge build, AP compatibility compile, distributable JAR inspection, SHA-256 generation, artifact upload and private Release publication all succeeded.
-- Exact private Release: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45043892836-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar), 21,082,682 bytes; SHA-256 `1c8f7c39571aaf5e99b03bf199a6258da8941dba774842551b1930b1ed1e2091`.
+- Result: all build, resource, UV, Forge compilation, distributable JAR/checksum and private Release publication steps succeeded.
+- Exact private Release: [UP3 Forge 1.20.1 test build #37](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45056554389-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45056554389-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar), 21,085,626 bytes; SHA-256 `387a6a1032cb3319571ec6f6f8b5cd416a921715719ed3d42651d7eb2b83a30c`.
 - `Unusual-Prehistory-2-1.20.1-1.4.3-all.jar`, `DISTRIBUTABLE_SHA256SUMS.txt`, `MODEL_TEXTURE_PAIR_AUDIT.json`, `UV_AUDIT.csv`, `UV_AUDIT.json` and `UP3_UV_MAPPING_RULES.md` are also attached to the Release.
-- The artifact bundle uploaded to Actions is `UP3-Forge-1.20.1-27` (59,379,538 bytes; expires 2026-12-06).
-- This is build/package verification, not runtime acceptance. Dedicated-server startup, Forge client/model bake, visible texture alignment and the in-world behavior matrix remain open.
+- The #37 JAR contained the prior three-tick waypoint reversal filter. The user tested it and reported that full-turn spins and left-right jitter still occurred during ordinary walking and player pursuit. Build #37 is build-verified, not a successful behavioral fix.
+- Current source includes commit `61a6fe1abd45b5467081d78a70a4c5d1cb311971`, which replaces that filter with a 1.25-block path look-ahead steering point. The new source and this documentation update require an exact-HEAD build and a fresh in-world test. No new JAR is verified yet.
 
-Build #21 (run `45033353207`) additionally passed the strict renderer-layer wiring and packaged-texture byte checks on source commit `6827c16822962bce65088b3d61bd817dc87d39ba`. It predates Austroraptor. This proves the checked source/resource pairing and packaging on those commits. It does not prove dedicated-server startup, client model bake or correct visual appearance in Minecraft. Those remain separate runtime acceptance gates.
+Build/package verification does not establish runtime acceptance. Dedicated-server startup, Forge client/model bake, visible texture alignment and the in-world behavior matrix remain separate acceptance gates.
 
 ## Cryptoclidus
 
