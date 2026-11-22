@@ -68,3 +68,7 @@ Target-only compatibility adjustments:
 - Paleopedia's dangling advancement ID `obtain_cryptoclidus_egg` was corrected to `obtain_cryptoclidus_embryo`, matching the registered obtain advancement.
 
 Remaining gates: exact-HEAD DataGen/build, generated resource validation, UV/atlas audit, distributable JAR inspection, dedicated-server and client launch, and in-game behavior/visual checks. Do not mark the species complete before all required gates are resolved.
+
+- [x] Add the spawn egg, Cryptic Fossil and embryo to the prehistoric creative-tab list and add donor-equivalent advancement/subtitle translations.
+
+The current source port includes the creative-tab and language-provider entries. The build triggered before this follow-up commit targets the previous HEAD and is superseded by a fresh build of the updated HEAD.

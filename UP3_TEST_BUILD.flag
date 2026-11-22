@@ -44,3 +44,9 @@ Latest build request (2026-11-22, Cryptoclidus initial Forge 1.20.1 port):
 - Run Java 17 Forge 1.20.1 DataGen, generated-resource validation, strict resource validation, UV regression tests and full model/texture audit, AP compatibility build, distributable JAR inspection and checksums.
 - Use only GitHub-hosted `windows-2022` with Bash steps. No Ubuntu, Linux, WSL2 or self-hosted runner.
 - Build success verifies compilation and packaging only. Cryptoclidus land/water/day-night behavior, hunting, attacks, breeding, embryo revival, sounds and glow require in-game validation.
+
+
+Build refresh request (2026-11-22, follow-up integration pass):
+- Re-run the complete downloadable test build against the latest main HEAD, including the creative-tab and language changes.
+- Same Java 17 / Forge 1.20.1, DataGen, strict JSON/model/sound reference validation, UV/model audit, AP compatibility, JAR inspection and checksums.
+- GitHub-hosted `windows-2022` only, Bash shell. No Linux/Ubuntu/WSL/self-hosted.

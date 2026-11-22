@@ -34,6 +34,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(HIBBERTOPTERUS_SPAWN_EGG.get());
                         output.accept(HESPERORNIS_SPAWN_EGG.get());
                         output.accept(LORRAINOSAURUS_SPAWN_EGG.get());
+                        output.accept(CRYPTOCLIDUS_SPAWN_EGG.get());
                         output.accept(HYNERPETON_SPAWN_EGG.get());
                         output.accept(JAWLESS_FISH_SPAWN_EGG.get());
                         output.accept(KAPROSUCHUS_SPAWN_EGG.get());
@@ -184,6 +185,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(FLIPPER_FOSSIL.get()); // praepusa
                         output.accept(CROOKED_BEAK_FOSSIL.get()); // desmatosuchus
                         output.accept(CLAMP_JAW_FOSSIL.get()); // lorrainosaurus
+                        output.accept(CRYPTIC_FOSSIL.get()); // cryptoclidus
                         output.accept(DOLPHIN_FOSSIL.get()); // nihohae
                         output.accept(WING_FOSSIL.get()); // pterodactylus
                         output.accept(SNOW_SHOVEL_FOSSIL.get()); // antarctopelta
@@ -235,6 +237,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(UP2Blocks.ULUGHBEGSAURUS_EGG.get());
 
                         output.accept(LORRAINOSAURUS_EMBRYO.get());
+                        output.accept(CRYPTOCLIDUS_EMBRYO.get());
                         output.accept(METRIORHYNCHUS_EMBRYO.get());
                         output.accept(LEPTICTIDIUM_EMBRYO.get());
                         output.accept(NIHOHAE_EMBRYO.get());

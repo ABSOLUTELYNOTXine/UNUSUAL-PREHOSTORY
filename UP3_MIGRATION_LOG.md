@@ -1013,3 +1013,10 @@ Source compatibility findings:
 - Corrected the donor's dangling Paleopedia advancement reference from obtain_cryptoclidus_egg to the real obtain_cryptoclidus_embryo advancement.
 
 The initial source pass is not build-verified yet. The exact current HEAD must pass Java 17 / Forge 1.20.1 DataGen, strict resource validation, UV regression/model audit, AP compatibility build, JAR inspection and checksum generation. Client rendering, land/water/day-night transitions, target filters, attack timing, breeding, embryo revival, sounds and glow must still be tested in game.
+
+
+### Cryptoclidus creative-tab and language completion (2026-11-22)
+
+A second integration pass found that new registrations were present but three items were not yet listed in the explicit creative tab. Added Cryptoclidus Spawn Egg, Cryptic Fossil and Cryptoclidus Embryo in their corresponding prehistoric sections. Added the donor's advancement title "Creep of the Deep", description "Revive a Cryptoclidus", and idle subtitle "Cryptoclidus bellows". Attribute creation event registration had also been added in the prior source pass.
+
+The earlier build run for the pre-follow-up commit is superseded. A fresh build request is included in the updated test-build flag.

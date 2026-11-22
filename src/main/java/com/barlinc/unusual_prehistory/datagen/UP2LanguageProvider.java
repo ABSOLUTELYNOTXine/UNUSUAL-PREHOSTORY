@@ -100,7 +100,7 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.sound(UP2SoundEvents.HYNERPETON_STEP, "Hynerpeton steps");
         this.sound(UP2SoundEvents.CRYPTOCLIDUS_HURT, "Cryptoclidus hurts");
         this.sound(UP2SoundEvents.CRYPTOCLIDUS_DEATH, "Cryptoclidus dies");
-        this.sound(UP2SoundEvents.CRYPTOCLIDUS_IDLE, "Cryptoclidus calls");
+        this.sound(UP2SoundEvents.CRYPTOCLIDUS_IDLE, "Cryptoclidus bellows");
         this.sound(UP2SoundEvents.CRYPTOCLIDUS_ATTACK, "Cryptoclidus bites");
         this.sound(UP2SoundEvents.CRYPTOCLIDUS_STEP, "Cryptoclidus steps");
 
@@ -248,6 +248,8 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.add("unusual_prehistory.jei.transmogrification", "Transmogrification");
         this.add("advancement.unusual_prehistory.revive_lorrainosaurus", "Cruel Sea");
         this.add("advancement.unusual_prehistory.revive_lorrainosaurus.desc", "Revive a Lorrainosaurus");
+        this.add("advancement.unusual_prehistory.revive_cryptoclidus", "Creep of the Deep");
+        this.add("advancement.unusual_prehistory.revive_cryptoclidus.desc", "Revive a Cryptoclidus");
 
         this.add("entity.unusual_prehistory.all.command_0", "%s is wandering");
         this.add("entity.unusual_prehistory.all.command_1", "%s is staying");
