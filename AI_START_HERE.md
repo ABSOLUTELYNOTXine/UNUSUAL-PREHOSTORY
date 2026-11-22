@@ -93,6 +93,8 @@ Private test Release: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOL
 
 Austroraptor's dedicated-server startup, client model bake/visual inspection and in-world behavior remain untested. Build success is not runtime acceptance.
 
+After the user reported residual full-turn yaw swings during both wandering and pursuit, `main` gained a species-local `AustroraptorMoveControl`. It caps heading changes at 30 degrees per move tick, ignores near-zero horizontal waypoint vectors and requires a large (at least 135-degree) waypoint reversal to remain stable for three ticks before accepting it. Shared `PrehistoricMoveControl`, navigation, speed, attack behavior and other species are unchanged. This follow-up source change is newer than build #27 and is not yet exact-HEAD build-verified or runtime-accepted. Do not use the #27 JAR to test this fix.
+
 ## 5. CI and runner policy — mandatory
 
 All GitHub Actions workflows use GitHub-hosted windows-2022 runners only.
