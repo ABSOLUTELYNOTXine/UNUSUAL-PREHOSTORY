@@ -66,41 +66,51 @@ public class Arthropleura {
     public static void attributes() {
         builder.add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.55D);
     }
+
     public void move() {
         this.floatWhileRidden(travelVector);
     }
+
     @Override
     protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
         return 0.375F;
     }
+
     @Override
     protected boolean usesDonorFoodInteractionRules() {
         return true;
     }
+
     @Override
     protected boolean usesDonorSittingSleepDamageRules() {
         return true;
     }
+
     @Override
     protected boolean shouldAutoEatFromMainHand() {
         return false;
     }
+
     @Override
     public float getWalkAnimationSpeed() {
         return this.isBaby() ? 5.0F : 10.0F;
     }
+
     @Override
     public Vec3 getEepyParticleVec() {
         return new Vec3(0.0D, 0.25D, this.getBbWidth()).yRot(-this.yBodyRot * ((float) Math.PI / 180F));
     }
+
     @Override
     protected void clampRotation(LivingEntity livingEntity, float clampRange) {
         livingEntity.setYBodyRot(this.yBodyRot);
     }
+
     @Override
     protected BodyRotationControl createBodyControl() {
         return new ArthropleuraBodyRotationControl(this);
     }
+
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
@@ -108,6 +118,7 @@ public class Arthropleura {
         this.entityData.define(BOOST_TIME, 0);
         this.entityData.define(SEGMENTS, 0);
     }
+
     private static class ArthropleuraBodyRotationControl extends BodyRotationControl {
 
         private final Arthropleura arthropleura;
@@ -144,10 +155,31 @@ public class Arthropleura {
         self.assertNotIn("ArthropleuraBodyRotationControl", normalized)
         self.assertNotIn("BodyRotationControl", normalized)
 
-    def test_arthropleura_donor_normalization_checks_source_files_only(self):
-        source = "package com.barlinc.unusual_prehistory.entity.mob.paleozoic;\n"
+    def test_arthropleura_part_synced_data_normalization_checks_all_links(self):
+        source = """
+package com.barlinc.unusual_prehistory.entity.mob.paleozoic;
+
+public class ArthropleuraPart {
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(HEAD_ENTITY_UUID, Optional.empty());
+        this.entityData.define(HEAD_ENTITY_ID, -1);
+        this.entityData.define(FRONT_ENTITY_UUID, Optional.empty());
+        this.entityData.define(FRONT_ENTITY_ID, -1);
+        this.entityData.define(BACK_ENTITY_UUID, Optional.empty());
+        this.entityData.define(BACK_ENTITY_ID, -1);
+        this.entityData.define(INDEX, 0);
+    }
+}
+"""
         normalized = pairs.normalize_arthropleura_target_source(source, "entity/mob/paleozoic/ArthropleuraPart.java")
-        self.assertEqual(normalized, "package com.barl_inc.unusual_prehistory.entity.mob.paleozoic;\n")
+        self.assertIn("defineSynchedData(SynchedEntityData.Builder builder)", normalized)
+        self.assertIn("HEAD_ENTITY_UUID", normalized)
+        self.assertIn("FRONT_ENTITY_UUID", normalized)
+        self.assertIn("BACK_ENTITY_UUID", normalized)
+        self.assertIn("INDEX", normalized)
+        self.assertIn("package com.barl_inc.unusual_prehistory.entity.mob.paleozoic;", normalized)
 
     def test_arthropleura_multipart_models_map_to_the_shared_renderers(self):
         self.assertEqual(pairs.verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraHeadModel.java"], "paleozoic/ArthropleuraRenderer.java")
