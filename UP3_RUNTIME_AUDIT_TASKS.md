@@ -21,9 +21,9 @@ Passing one gate never implies another has passed. Never mark a test complete wi
 
 ## P0 — unblock Cryptoclidus
 
-- [ ] Fix the five compiler errors in run 45015849915: wrong SmoothAnimationState package, donor PathType instead of Forge BlockPathTypes, and missing target UP2ColorUtils class in CryptoclidusGlowLayer.
-- [ ] Inspect the entire species source for other 1.21.1-only API assumptions after those errors are fixed.
-- [ ] Run exact-current-HEAD UP3 Forge downloadable test build, including DataGen completion checks, generated-resource assertions, strict JSON/model/sound validation, UV regression/model audit, AP compatibility compile, JAR inspection and checksums.
+- [x] Fix the five compiler errors from run 45015849915: correct `SmoothAnimationState` package, Forge `BlockPathTypes`, and target RGBA glow render overload (source commits `becd958d5d81b7b1a5cb5a4e984d9b13b82a1d8a`, `e75f3f812fd1a8e147c2b5aeefcd6c9435a3d692`).
+- [x] Compare entity and inherited amphibious base, controls, goals, navigation, model/UV, animations, renderer, resources, registrations and content links against the pinned donor; no further Cryptoclidus-specific NeoForge-only behavior code was identified.
+- [ ] Verify run `45022664146` on source HEAD `1d7f162c05596a771d2de353573a45d1628b75fa` completes DataGen, generated-resource verification, strict JSON/model/sound checks, UV audit, AP compatibility compile, JAR inspection and checksums. At last check `runData` was still in progress.
 - [ ] Verify that a fresh direct-download JAR Release asset was published. No fresh JAR exists from run 45015849915.
 - [ ] Dedicated-server startup and common Mixin smoke.
 - [ ] Forge client launch, Cryptoclidus model-layer bake, no missing registry/attribute/model/resource errors.
@@ -34,6 +34,8 @@ Passing one gate never implies another has passed. Never mark a test complete wi
 - [ ] Piscivore temptation, breeding and offspring variant inheritance.
 - [ ] Attack wind-up sound, donor attack timing, strike range and damage.
 - [ ] Cryptic Fossil transmogrification to one embryo, donor XP/time, egg-tag classification and revival.
+
+Donor boundary: Cryptoclidus has a spawn egg and `cryptoclidus_embryo` revival item, but no placed egg block or throwable egg entity. The four donor Mesozoic fossil archaeology rarity tables omit `cryptic_fossil`; do not invent a drop or weight during this species pass. Archaeology loot-table integration remains deferred.
 - [ ] All custom idle/hurt/death/attack sounds and frog-derived step sounds.
 - [ ] Emissive glow layer and texture alignment under bright and dark lighting.
 - [ ] Paleopedia entry, icon/render textures, obtain/revive advancement and recipe-mapping unlock chain.
