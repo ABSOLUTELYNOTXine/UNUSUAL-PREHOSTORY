@@ -109,11 +109,14 @@ public class Arthropleura {
         this.entityData.define(SEGMENTS, 0);
     }
     private static class ArthropleuraBodyRotationControl extends BodyRotationControl {
+
         private final Arthropleura arthropleura;
+
         public ArthropleuraBodyRotationControl(Arthropleura arthropleura) {
             super(arthropleura);
             this.arthropleura = arthropleura;
         }
+
         @Override
         public void clientTick() {
             if (!this.arthropleura.refuseToLook()) {
