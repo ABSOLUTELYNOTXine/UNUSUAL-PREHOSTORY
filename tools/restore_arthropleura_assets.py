@@ -16,7 +16,7 @@ ASSETS = {
     "textures/entity/mob/arthropleura/crimson.png": ["2c5f71c091c07d76b823ba1839d61e1dd34597cd", 4631],
     "textures/entity/mob/arthropleura/golden.png": ["2728db99f500270b972b91c1293625e0bdf78331", 4557],
     "textures/entity/mob/arthropleura/scarab.png": ["116bd9e6911fd4c4eef38bfa6cb884266b2d1292", 5305],
-    "textures/entity/mob/arthropleura/trilobite.png": ["0dc6a2b67b2fc2b294bdf672dd5b57902db3f3f", 5332],
+    "textures/entity/mob/arthropleura/trilobite.png": ["0dc6a2b67b2fc2b294bdf672dd5b57902db3f3f1", 5332],
     "textures/gui/paleopedia/icons/arthropleura.png": ["1aca9a170e36e1db3d78bbe0dabb5151b92d7e94", 259],
     "textures/gui/paleopedia/images/arthropleura.png": [
         "b69f0610334e89af5a6237cc9ebf52f5a3041207",
