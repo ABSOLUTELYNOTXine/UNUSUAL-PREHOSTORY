@@ -47,6 +47,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -107,7 +108,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
                 .add(Attributes.MAX_HEALTH, 24.0D)
                 .add(Attributes.ATTACK_DAMAGE, 6.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.25F)
-                .add(Attributes.STEP_HEIGHT, 1.2D);
+                .add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.6D);
     }
 
     @Override
@@ -262,7 +263,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
     @Override
     public @NotNull InteractionResult mobInteract(Player player, @NotNull InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
-        if (!this.isBaby() && this.getShearedTicks() <= 0 && itemStack.is(Tags.Items.TOOLS_SHEAR)) {
+        if (!this.isBaby() && this.getShearedTicks() <= 0 && itemStack.is(Tags.Items.SHEARS)) {
             if (this.isEepy()) {
                 this.setEepy(false);
                 this.setEepyCooldown(100);
@@ -291,7 +292,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
         } else {
             this.level().addFreshEntity(item);
         }
-        item.setDeltaMovement(item.getDeltaMovement().add((item.getRandom().nextFloat() - item.getRandom().nextFloat()) * 0.1F, item.getRandom().nextFloat() * 0.05F, (item.getRandom().nextFloat() - item.getRandom().nextFloat()) * 0.1F));
+        item.setDeltaMovement(item.getDeltaMovement().add((this.getRandom().nextFloat() - this.getRandom().nextFloat()) * 0.1F, this.getRandom().nextFloat() * 0.05F, (this.getRandom().nextFloat() - this.getRandom().nextFloat()) * 0.1F));
     }
 
     @Override

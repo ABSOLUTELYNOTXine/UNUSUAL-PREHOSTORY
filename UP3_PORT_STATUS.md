@@ -95,3 +95,7 @@ Build #22 (run `45039551968`, source `7eff16a52eae7867aeb2e4e1f844f5eeb5d8390a`)
 Build #23 (run `45039831283`, source `f8c649368429cae642f73f69dd949d9814ad96a8`) passed both restore-script unit tests but stopped on the pinned `idle4.ogg` lock entry. The entry contained a 39-character value (`5ad22aac89d40375e5130590e291d0ecca07486`); the pinned donor tree confirms the correct 40-character Git blob ID is `5ad22aac89d40375e5130590ce291d0ecca07486` and the file size is 10,535 bytes. The donor file itself is correct; this was a one-character transcription error in the lock. The fix validates lock ID shape and adds a regression test covering every asset entry.
 
 Standalone UV audit #11 (run `45039831290`) passed on that same pre-fix source commit. Build #23 failed before the strict model/renderer/atlas gate, DataGen, JSON/resource checks or Forge compilation. Therefore Austroraptor is still not build-verified. A fresh exact-HEAD Windows-hosted build is required after the lock correction.
+
+### Austroraptor compile findings
+
+Build #24 (run `45042302941`, source commit `b5e8fed7ab7c1a6d0e77b3ba023443ada8329fa6`) passed asset restoration and strict model/renderer/atlas/UV pairing, then failed at `compileJava` with four API mismatch groups. This source update applies Forge 1.20.1 equivalents for step-height addition, the shears tag, loot-table ResourceLocation lookup and ItemEntity random access. No build success is inferred from UV success.

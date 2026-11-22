@@ -31,6 +31,10 @@ The donor does not define a dedicated `revive_austroraptor` advancement; none wa
 ## Forge 1.20.1 adaptations
 
 - NeoForge package imports were changed to their Forge equivalents.
+- Donor `Attributes.STEP_HEIGHT = 1.2` is represented using Forge's `ForgeMod.STEP_HEIGHT_ADDITION = 0.6`, added to the vanilla 0.6 step height.
+- Donor shears tag check uses Forge 1.20.1 `Tags.Items.SHEARS`.
+- The shearing loot table is looked up by `ResourceLocation`, which is the 1.20.1 `LootDataResolver#getLootTable` API; later dynamic-registry `ResourceKey` usage is not available here.
+- Feather scatter uses the Austroraptor's random source because 1.20.1 `ItemEntity` does not expose the donor-version `getRandom()` method. The same five random float samples and velocity factors are retained.
 - `PathType.WATER` became target `BlockPathTypes.WATER`.
 - Synched-data registration uses the target 1.20.1 no-argument `defineSynchedData()` API.
 - The donor base's `EAT_TICKS` and `eatAnimationState` were species-localized because the target 1.4.3 `PrehistoricMob` does not expose those donor 2.0.0 base fields. The timer is synchronized and ticked on the entity.
@@ -52,5 +56,6 @@ Source integration is not equivalent to compile or runtime acceptance.
 - Build #24 (run `45042302941`) passed asset restoration, donor-tree identity and the strict model/renderer/atlas/UV source-pair gate; DataGen was still running when this audit was updated. The workflow also restored and persisted the exact 17 donor resources in commit `ee50fa5d326583cbcb434becd367955326bacefd`.
 - Follow-up source review found and corrected additional parity omissions: creative-tab entries for the spawn egg, Gracile Fossil and throwable egg; Austroraptor membership in `mesozoic_mobs`; and the missing donor idle subtitle. The generated-resource verifier now asserts the Austroraptor recipe/unlock, tags, six sounds and all donor English keys.
 - The 39-character `idle4.ogg` lock typo is corrected. The restore utility rejects malformed Git blob IDs, and its unit tests validate all 17 asset entries as 40 lowercase hexadecimal characters.
+- Build #24 (run `45042302941`) reached `compileJava` and exposed four API mismatch groups in the initial Austroraptor port: step-height attribute, shears tag, loot-table identifier type, and `ItemEntity#getRandom()`. These are corrected using Forge 1.20.1 APIs in this source update; exact-HEAD compilation must confirm the corrections.
 
 The current exact-HEAD Windows-hosted build must still pass asset restoration, strict model/renderer/atlas/UV and packaged-JAR texture gates, DataGen, generated-resource validation, Java compilation, AP compatibility compilation, JAR integrity and Release publication. Dedicated-server startup, client model bake, visual inspection and the in-world behavior matrix remain separate pending runtime gates. All GitHub Actions jobs must use GitHub-hosted `windows-2022` only.
