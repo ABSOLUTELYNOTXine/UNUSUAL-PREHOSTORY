@@ -182,6 +182,65 @@ public class ArthropleuraPart {
         self.assertIn("INDEX", normalized)
         self.assertIn("package com.barl_inc.unusual_prehistory.entity.mob.paleozoic;", normalized)
 
+    def test_arthropleura_forge_1201_adaptations_normalize_to_pinned_donor(self):
+        entity_target = """
+public class Arthropleura extends PrehistoricMob implements ItemSteerable {
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return 0.375F;
+    }
+    protected void travelRidden(Player player, Vec3 travelVector) {
+    }
+    public void yeet(Entity passenger) {
+        double x = passenger.level().getRandom().nextDouble();
+    }
+    public ArthropleuraVariant getArthropleuraVariant() { return null; }
+    public void setArthropleuraVariant(ArthropleuraVariant variant) {}
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag compoundTag) {
+        return super.finalizeSpawn(level, difficulty, spawnType, spawnData, compoundTag);
+    }
+}
+"""
+        entity_normalized = pairs.normalize_arthropleura_target_source(entity_target, "entity/mob/paleozoic/Arthropleura.java")
+        self.assertIn("implements ItemSteerable, VariantHolder<Arthropleura.ArthropleuraVariant>", entity_normalized)
+        self.assertIn("protected float getEyeHeight(Pose pose, EntityDimensions dimensions)", entity_normalized)
+        self.assertIn("@Override\\n    protected void travelRidden", entity_normalized)
+        self.assertIn("passenger.getRandom().nextDouble()", entity_normalized)
+        self.assertIn("ArthropleuraVariant getVariant()", entity_normalized)
+        self.assertIn("void setVariant(ArthropleuraVariant variant)", entity_normalized)
+        self.assertIn("finalizeSpawn(level, difficulty, spawnType, spawnData)", entity_normalized)
+
+    def test_arthropleura_part_models_and_renderer_keep_donor_rotation(self):
+        model_target = """
+public class ArthropleuraBodyModel {
+    private float rotationX;
+    private float rotationY;
+    public void setBodyRotation(float rotationX, float rotationY) {
+        this.rotationX = rotationX;
+        this.rotationY = rotationY;
+    }
+    public void setupAnim() {
+        rotation_control.yRot += this.rotationY * ((float) Math.PI / 180F);
+        rotation_control.xRot += this.rotationX * ((float) Math.PI / 180F);
+    }
+}
+"""
+        model_normalized = pairs.normalize_arthropleura_target_source(model_target, "client/models/entity/mob/paleozoic/ArthropleuraBodyModel.java")
+        self.assertIn("this.look(rotation_control, rotationY, rotationX, 1.0F, 1.0F)", model_normalized)
+        self.assertNotIn("setBodyRotation", model_normalized)
+        self.assertNotIn("rotationX;", model_normalized)
+
+        renderer_target = """
+if (this.model == this.tailModel) {
+    this.tailModel.setBodyRotation(bodyRotationX, bodyRotationY);
+} else {
+    this.bodyModel.setBodyRotation(bodyRotationX, bodyRotationY);
+}
+this.model.renderToBuffer(poseStack, vertexconsumer, packedLight, i, 1.0F, 1.0F, 1.0F, 1.0F);
+"""
+        renderer_normalized = pairs.normalize_arthropleura_target_source(renderer_target, "client/renderer/entity/mob/paleozoic/ArthropleuraPartRenderer.java")
+        self.assertIn("this.model.setBodyRotation(bodyRotationX, bodyRotationY)", renderer_normalized)
+        self.assertIn("this.model.renderToBuffer(poseStack, vertexconsumer, packedLight, i, -1)", renderer_normalized)
+
     def test_arthropleura_multipart_models_map_to_the_shared_renderers(self):
         self.assertEqual(pairs.verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraHeadModel.java"], "paleozoic/ArthropleuraRenderer.java")
         self.assertEqual(pairs.verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraBodyModel.java"], "paleozoic/ArthropleuraPartRenderer.java")

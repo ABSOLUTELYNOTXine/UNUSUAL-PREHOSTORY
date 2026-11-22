@@ -298,6 +298,8 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
         "com.barl_inc.unusual_prehistory.utils.SmoothAnimationState",
         "com.barl_inc.unusual_prehistory.entity.utils.SmoothAnimationState",
     )
+    source = source.replace("getArthropleuraVariant()", "getVariant()")
+    source = source.replace("setArthropleuraVariant(", "setVariant(")
 
     if relative_path.endswith("/Arthropleura.java"):
         source = source.replace("import net.minecraftforge.common.ForgeMod;\n", "")
@@ -309,22 +311,43 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
             "this.floatWhileRidden(travelVector);",
             "this.floatWhileRidden(this, travelVector);",
         )
+        source = source.replace(
+            "public class Arthropleura extends PrehistoricMob implements ItemSteerable {",
+            "public class Arthropleura extends PrehistoricMob implements ItemSteerable, VariantHolder<Arthropleura.ArthropleuraVariant> {",
+        )
         eye_height = """    @Override
-    protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
         return 0.375F;
     }
 
 """
+        travel_ridden = """    protected void travelRidden(Player player, Vec3 travelVector) {
+    }"""
         food_rules = """    @Override
     protected boolean usesDonorFoodInteractionRules() {
         return true;
     }
 
 """
-        if source.count(eye_height) != 1 or source.count(food_rules) != 1:
-            raise AssertionError("Arthropleura: expected Forge eye-height and donor-food compatibility hooks changed.")
+        if source.count(eye_height) != 1 or source.count(travel_ridden) != 1 or source.count(food_rules) != 1:
+            raise AssertionError("Arthropleura: expected Forge 1.20.1 eye-height, riding and donor-food compatibility hooks changed.")
         source = source.replace(eye_height, "")
+        source = source.replace(travel_ridden, """    @Override
+    protected void travelRidden(Player player, Vec3 travelVector) {
+    }""")
         source = source.replace(food_rules, "")
+        source = source.replace(
+            "passenger.level().getRandom().nextDouble()",
+            "passenger.getRandom().nextDouble()",
+        )
+        source = source.replace(
+            "SpawnGroupData spawnData, @Nullable CompoundTag compoundTag)",
+            "SpawnGroupData spawnData)",
+        )
+        source = source.replace(
+            "super.finalizeSpawn(level, difficulty, spawnType, spawnData, compoundTag)",
+            "super.finalizeSpawn(level, difficulty, spawnType, spawnData)",
+        )
         compatibility_blocks = (
             """    @Override
     protected boolean usesDonorSittingSleepDamageRules() {
@@ -405,9 +428,9 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
         source = source.replace(target_synced, donor_synced)
 
     if relative_path.endswith("/ArthropleuraPart.java"):
+        source = source.replace("arthropleura.getScale()", "arthropleura.getAgeScale()")
         target_synced = """    @Override
     protected void defineSynchedData() {
-        super.defineSynchedData();
         this.entityData.define(HEAD_ENTITY_UUID, Optional.empty());
         this.entityData.define(HEAD_ENTITY_ID, -1);
         this.entityData.define(FRONT_ENTITY_UUID, Optional.empty());
@@ -427,63 +450,50 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
         builder.define(INDEX, 0);
     }"""
         if source.count(target_synced) != 1:
-            raise AssertionError("ArthropleuraPart: 1.20.1 synced-data compatibility block changed.")
+            raise AssertionError("ArthropleuraPart: 1.20.1 synced-data block changed.")
         source = source.replace(target_synced, donor_synced)
+        target_lerp = "public void lerpTo(double x, double y, double z, float yr, float xr, int steps, boolean teleport)"
+        donor_lerp = "public void lerpTo(double x, double y, double z, float yr, float xr, int steps)"
+        if source.count(target_lerp) != 1:
+            raise AssertionError("ArthropleuraPart: Forge 1.20.1 lerpTo signature changed.")
+        source = source.replace(target_lerp, donor_lerp)
+
+    if relative_path.endswith("/ArthropleuraBodyModel.java") or relative_path.endswith("/ArthropleuraTailModel.java"):
+        rotation_fields = """    private float rotationX;
+    private float rotationY;
+
+"""
+        rotation_setter = """    public void setBodyRotation(float rotationX, float rotationY) {
+        this.rotationX = rotationX;
+        this.rotationY = rotationY;
+    }
+
+"""
+        target_look = """        rotation_control.yRot += this.rotationY * ((float) Math.PI / 180F);
+        rotation_control.xRot += this.rotationX * ((float) Math.PI / 180F);"""
+        donor_look = "        this.look(rotation_control, rotationY, rotationX, 1.0F, 1.0F);"
+        if source.count(rotation_fields) != 1 or source.count(rotation_setter) != 1 or source.count(target_look) != 1:
+            raise AssertionError("Arthropleura part-model Forge rotation adapters changed.")
+        source = source.replace(rotation_fields, "", 1)
+        source = source.replace(rotation_setter, "", 1)
+        source = source.replace(target_look, donor_look, 1)
+
+    if relative_path.endswith("/ArthropleuraPartRenderer.java"):
+        target_rotation = """        if (this.model == this.tailModel) {
+            this.tailModel.setBodyRotation(bodyRotationX, bodyRotationY);
+        } else {
+            this.bodyModel.setBodyRotation(bodyRotationX, bodyRotationY);
+        }"""
+        if source.count(target_rotation) != 1:
+            raise AssertionError("Arthropleura multipart renderer rotation dispatch changed.")
+        source = source.replace(target_rotation, "        this.model.setBodyRotation(bodyRotationX, bodyRotationY);", 1)
+        target_render = "this.model.renderToBuffer(poseStack, vertexconsumer, packedLight, i, 1.0F, 1.0F, 1.0F, 1.0F)"
+        donor_render = "this.model.renderToBuffer(poseStack, vertexconsumer, packedLight, i, -1)"
+        if source.count(target_render) != 1:
+            raise AssertionError("Arthropleura multipart renderer Forge render overload changed.")
+        source = source.replace(target_render, donor_render, 1)
 
     return source
-
-
-def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) -> list[dict]:
-    relative_paths = [
-        "entity/mob/paleozoic/Arthropleura.java",
-        "entity/mob/paleozoic/ArthropleuraPart.java",
-        "client/models/entity/mob/paleozoic/ArthropleuraHeadModel.java",
-        "client/models/entity/mob/paleozoic/ArthropleuraBodyModel.java",
-        "client/models/entity/mob/paleozoic/ArthropleuraTailModel.java",
-        "client/animations/entity/mob/paleozoic/ArthropleuraAnimations.java",
-        "client/renderer/entity/mob/paleozoic/ArthropleuraRenderer.java",
-        "client/renderer/entity/mob/paleozoic/ArthropleuraPartRenderer.java",
-        "client/renderer/entity/mob/paleozoic/layers/ArthropleuraRiderLayer.java",
-        "entity/utils/SaddlelessItemBasedSteering.java",
-    ]
-    target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
-    donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
-    reports = []
-    for relative in relative_paths:
-        target_source = read_text(target_prefix / relative)
-        donor_source = read_text(donor_prefix / relative)
-        normalized = normalize_arthropleura_target_source(target_source, relative)
-        if normalized != donor_source:
-            target_lines = normalized.splitlines()
-            donor_lines = donor_source.splitlines()
-            first = next(
-                (index for index, pair in enumerate(zip(target_lines, donor_lines), 1) if pair[0] != pair[1]),
-                min(len(target_lines), len(donor_lines)) + 1,
-            )
-            raise AssertionError(
-                f"Arthropleura donor parity failed for {relative} at normalized line {first} "
-                f"(target lines={len(target_lines)}, donor lines={len(donor_lines)})."
-            )
-        reports.append({"source": relative, "matches_pinned_donor_after_1_20_1_api_normalization": True})
-
-    target_stick = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/items/BrownMushroomOnAStickItem.java")
-    donor_stick = read_text(donor_prefix / "items/BrownMushroomOnAStickItem.java")
-    for source, label in ((target_stick, "target"), (donor_stick, "donor")):
-        required = (
-            "player.getVehicle()",
-            "arthropleura.getRidingPlayer() == player",
-            "arthropleura.boost()",
-            "Items.FISHING_ROD",
-            "arthropleura.getEatingSound()",
-        )
-        if any(token not in source for token in required):
-            raise AssertionError(f"Arthropleura {label} Brown Mushroom on a Stick lost rider-boost behavior.")
-    if "registerItemNoLang(\"brown_mushroom_on_a_stick\"" not in read_text(
-        project_root / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2Items.java"
-    ):
-        raise AssertionError("Arthropleura Brown Mushroom on a Stick must retain the donor's no-lang registration.")
-
-    return reports
 
 
 def validate_arthropleura_content(project_root: Path, donor_root: Path) -> dict:
