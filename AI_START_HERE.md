@@ -60,9 +60,9 @@ Ten of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge tar
 - Saltopus
 - Setapedites
 
-**Source-integrated does not mean verified or runtime-accepted.** Cryptoclidus source fixes are committed; its exact-head full test build is in progress and no new JAR is verified yet.
+**Source-integrated does not mean verified or runtime-accepted.** Cryptoclidus body/glow atlas correction is included in the verified build #19 JAR. A stricter gate for glow-layer wiring and packaged-JAR texture bytes was added in source commit `6827c16822962bce65088b3d61bd817dc87d39ba`; its first full validation is pending in Actions run #21. Client rendering and dedicated-server runtime acceptance remain open.
 
-The current `main` HEAD is `7496723cba28ee2d437b7bf59e49e0ac5be26518` (`Fix Windows path handling in strict model texture gate`). Resolve the live `main` HEAD before further work; do not rely on older source-baseline notes.
+The latest source-changing commit is `6827c16822962bce65088b3d61bd817dc87d39ba` (`Verify packaged texture pairs and glow-layer wiring`). The subsequent handoff-document update is documentation-only. Resolve the live `main` HEAD before further work.
 
 ### Current Cryptoclidus build state
 
@@ -74,7 +74,7 @@ The previous downloadable build, run 45015849915, tested pre-fix source HEAD a67
 
 The species was also compared against the pinned donor across AI/targets, controls/navigation, inherited amphibious behavior, model/UV, animations, renderer, sounds, entity/items/attributes, item tags, recipe, advancements and Paleopedia. Detailed results and donor absences are in `UP3_CRYPTOCLIDUS_PORT_AUDIT.md`.
 
-Full downloadable build #19, run `45030104648`, completed successfully on exact current source HEAD `7496723cba28ee2d437b7bf59e49e0ac5be26518`, using GitHub-hosted `windows-2022`. The strict model/renderer/atlas/UV source-pair gate, generated-resource verification, strict JSON/resource validation, broad UV audit, Java 17 Forge build, AP compatibility compile, JAR inspection, checksums and private Release publication all completed successfully. The `runData` Gradle daemon exited after all providers and HashCache completed; the workflow verified generated outputs on disk and continued successfully. Exact JAR Release assets were verified. Client rendering and dedicated-server runtime acceptance remain open.
+Full downloadable build #19, run `45030104648`, completed successfully on exact source commit `7496723cba28ee2d437b7bf59e49e0ac5be26518`, using GitHub-hosted `windows-2022`. It passed the strict source-pair gate, generated-resource verification, strict JSON/resource validation, broad UV audit, Java 17 Forge build, AP compatibility compile, JAR inspection, checksums and private Release publication. The `runData` Gradle daemon exited after all providers and HashCache completed; the workflow verified generated outputs on disk and continued. The Cryptoclidus body and glow assets were then confirmed byte-for-byte inside the JAR. Source commit `6827c16822962bce65088b3d61bd817dc87d39ba` adds mandatory renderer-layer wiring tests and a post-package check for every manifest PNG in each distributable JAR. Run #21 is the first CI run for those additions; do not mark the new checks passed until it completes. Client rendering and dedicated-server runtime acceptance remain open.
 
 Content clarification: the donor has a spawn egg, `cryptic_fossil` and `cryptoclidus_embryo`. The embryo is the revival item classified as an egg; there is no Cryptoclidus placed egg block or throwable egg entity. The four donor Mesozoic fossil archaeology rarity tables do not list `cryptic_fossil`; do not invent a drop weight. Archaeology loot-table work remains deferred to the final archaeology stage.
 

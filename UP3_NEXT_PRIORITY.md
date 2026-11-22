@@ -9,9 +9,9 @@ This file contains the current requested order only. It supersedes all older pri
 
 ## 1. Finish Cryptoclidus
 
-The Cryptoclidus source, Forge compile corrections, generated resources, strict model/renderer/atlas gate and downloadable test build are complete on current `main` HEAD `7496723cba28ee2d437b7bf59e49e0ac5be26518`.
+The Cryptoclidus source, Forge compile corrections, corrected body/glow atlas pair and build #19 JAR are verified on source commit `7496723cba28ee2d437b7bf59e49e0ac5be26518`. Source commit `6827c16822962bce65088b3d61bd817dc87d39ba` adds the final pre-package glow-layer wiring check and post-package byte-for-byte PNG checks; run #21 is the first CI acceptance run for those additions.
 
-Verified by build #19, run `45030104648`, on GitHub-hosted `windows-2022`: the complete target `createBodyLayer()` matches both the pinned UP2 2.0.0 donor and independently pinned UP2 2.0.0 visual source; the model layer and both atlases are 128 x 128; the model has 38 cuboids and 140 non-degenerate UV faces; the renderer body path resolves correctly; exact PNG bytes, layer registration, resource ownership and UV bounds passed the strict gate. DataGen outputs, strict resources, broad UV audit, Java 17 Forge build, AP compatibility compile, JAR integrity/checksums and private Release publication also passed.
+Verified by build #19, run `45030104648`, on GitHub-hosted `windows-2022`: the complete target `createBodyLayer()` matches both pinned model references; the model layer and both atlases are 128 x 128; the model has 38 cuboids and 140 non-degenerate UV faces; renderer body path, PNG hashes, model-layer registration, resource ownership and UV bounds passed. DataGen outputs, strict resources, broad UV audit, Java 17 Forge build, AP compatibility compile, JAR integrity/checksums and Release publication also passed. Run #21 adds mandatory proof that declared glow layers are wired into renderers and every manifest PNG is preserved inside the built JAR.
 
 The DataGen Gradle daemon exited after logs confirmed all providers and HashCache completed. The workflow verified generated resources on disk and continued successfully.
 
