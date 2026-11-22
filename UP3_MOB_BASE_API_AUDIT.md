@@ -9,10 +9,10 @@
 
 **Donor source:**
 - UP2 2.0.0, MC 1.21.1 NeoForge 21.1.235
-- Repository snapshot: `Xinees/up2-recap` / `main`
-- Source root: [`Unusual-Prehistory-2-old-main/`](https://github.com/Xinees/up2-recap/tree/main/Unusual-Prehistory-2-old-main)
+- Repository snapshot: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY` / `original-mods` (read-only)
+- Source root: [`Unusual-Prehistory-2-old-main/`](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main)
 - File: `Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/entity/mob/base/PrehistoricMob.java`
-- This is the donor implementation to adapt; the active target remains the Forge 1.20.1 branch.
+- This is the donor implementation to adapt; the active target is the Forge 1.20.1 implementation on `main`.
 - 27,557 characters
 
 The package path is `com.barlinc...` in 1.4.3 and `com.barl_inc...` in 2.0.0. The active UP3 base currently remains 1.4.3 with only its default navigation changed to `SmoothGroundNavigation`. It has not yet been replaced with the 2.0.0 base.
