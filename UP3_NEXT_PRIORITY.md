@@ -1,8 +1,8 @@
 # UP3 next-priority port plan
 
-Target branch: `up3/forge-1.20.1`  
+Target branch: `main`  
 Target platform: Minecraft 1.20.1 / Forge 47.x / Java 17  
-Behavior donor: pinned UP2 2.0.0 snapshot on `main/Unusual-Prehistory-2-old-main/` (read-only)
+Behavior donor: pinned UP2 2.0.0 snapshot on `original-mods/Unusual-Prehistory-2-old-main/` (read-only)
 
 This is the developer's requested order for the next content work after the current runtime-fix/removal batch. Do not reorder without an explicit decision.
 
@@ -34,7 +34,7 @@ Audit the donor for the exact structure IDs, placement/biomes, block IDs/states,
 ## Implementation and verification constraints
 
 - Read and compare the pinned donor source for each item before coding.
-- Work only on `up3/forge-1.20.1`; never edit the donor snapshot or `main`.
+- Work only on `main`; never edit the donor snapshot in `original-mods`.
 - Preserve Forge 1.20.1 APIs and the existing UP2 registry/resource namespaces.
 - Do not fabricate species fossils, eggs, loot, recipes or spawn rules. Record "not present in donor" explicitly.
 - Keep code, data providers, generated resources, tags, loot, worldgen, localization and client assets in the same reviewable feature batch.
