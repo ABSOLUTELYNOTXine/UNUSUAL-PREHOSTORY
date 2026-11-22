@@ -77,6 +77,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
 
     public Austroraptor(EntityType<? extends Austroraptor> entityType, Level level) {
         super(entityType, level);
+        this.moveControl = new AustroraptorMoveControl(this);
         this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
     }
 
