@@ -8,7 +8,7 @@ import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricSwimmingMoveC
 import com.barlinc.unusual_prehistory.entity.ai.goals.*;
 import com.barlinc.unusual_prehistory.entity.ai.navigation.SmoothAmphibiousNavigation;
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricAmphibiousMob;
-import com.barlinc.unusual_prehistory.entity.utils.SmoothAnimationState;
+import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
 import com.barlinc.unusual_prehistory.entity.utils.UP2Poses;
 import com.barlinc.unusual_prehistory.registry.UP2Entities;
 import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
@@ -38,7 +38,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -103,13 +103,13 @@ public class Cryptoclidus extends PrehistoricAmphibiousMob {
             this.moveControl = new PrehistoricMoveControl(this);
             this.lookControl = new PrehistoricLookControl(this);
             this.navigation = this.createNavigation(this.level());
-            this.setPathfindingMalus(PathType.WATER, 8.0F);
+            this.setPathfindingMalus(BlockPathTypes.WATER, 8.0F);
             this.isLandNavigator = true;
         } else {
             this.moveControl = new PrehistoricSwimmingMoveControl(this, 1000, 6, 0.55F);
             this.lookControl = new PrehistoricSwimmingLookControl(this, 5);
             this.navigation = new SmoothAmphibiousNavigation(this, this.level());
-            this.setPathfindingMalus(PathType.WATER, 0.0F);
+            this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
             this.isLandNavigator = false;
         }
     }
