@@ -56,9 +56,9 @@ class ModelTexturePairTests(unittest.TestCase):
             pairs.validate_named_layer(layers, events, "arthropleura", "ARTHROPLEURA_HEAD", "body", "ArthropleuraHeadModel", "test/head")
 
     def test_arthropleura_multipart_models_map_to_the_shared_renderers(self):
-        self.assertEqual(verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraHeadModel.java"], "paleozoic/ArthropleuraRenderer.java")
-        self.assertEqual(verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraBodyModel.java"], "paleozoic/ArthropleuraPartRenderer.java")
-        self.assertEqual(verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraTailModel.java"], "paleozoic/ArthropleuraPartRenderer.java")
+        self.assertEqual(pairs.verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraHeadModel.java"], "paleozoic/ArthropleuraRenderer.java")
+        self.assertEqual(pairs.verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraBodyModel.java"], "paleozoic/ArthropleuraPartRenderer.java")
+        self.assertEqual(pairs.verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraTailModel.java"], "paleozoic/ArthropleuraPartRenderer.java")
 
     def test_variant_renderer_cannot_silently_fall_back_to_wrong_static_texture(self):
         good = "return entity.getVariantTexture();"

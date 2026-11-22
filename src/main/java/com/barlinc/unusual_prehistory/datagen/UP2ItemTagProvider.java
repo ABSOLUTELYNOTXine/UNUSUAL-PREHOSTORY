@@ -41,11 +41,11 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 Items.SPIDER_EYE
         );
         this.tag(UP2ItemTags.DIET_INSECTIVORE).add(
-        this.tag(UP2ItemTags.DIET_DETRITIVORE).addTags(ItemTags.DIRT, Tags.Items.MUSHROOMS);
-        this.tag(UP2ItemTags.TEMPTS_ARTHROPLEURA).addTags(UP2ItemTags.DIET_DETRITIVORE).add(BROWN_MUSHROOM_ON_A_STICK.get());
                 Items.SPIDER_EYE,
                 Items.FERMENTED_SPIDER_EYE
         );
+        this.tag(UP2ItemTags.DIET_DETRITIVORE).addTags(ItemTags.DIRT, Tags.Items.MUSHROOMS);
+        this.tag(UP2ItemTags.TEMPTS_ARTHROPLEURA).addTags(UP2ItemTags.DIET_DETRITIVORE).add(BROWN_MUSHROOM_ON_A_STICK.get());
         this.tag(UP2ItemTags.DROMAEOSAURUS_FOOD).add(
                 Items.CHICKEN,
                 Items.COOKED_CHICKEN
