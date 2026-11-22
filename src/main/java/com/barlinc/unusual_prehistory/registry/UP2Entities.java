@@ -4,6 +4,7 @@ import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.misc.UP2Boat;
 import com.barlinc.unusual_prehistory.entity.misc.UP2ChestBoat;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Antarctopelta;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Cryptoclidus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Aquilolamna;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
@@ -104,6 +105,7 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<Hesperornis>> HESPERORNIS = registerLivingEntity("hesperornis", Hesperornis::new, MobCategory.WATER_CREATURE, builder -> builder.sized(0.8F, 1.9F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Hynerpeton>> HYNERPETON = registerLivingEntity("hynerpeton", Hynerpeton::new, MobCategory.CREATURE, builder -> builder.sized(0.8F, 0.5F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Lorrainosaurus>> LORRAINOSAURUS = registerLivingEntity("lorrainosaurus", Lorrainosaurus::new, MobCategory.WATER_CREATURE, builder -> builder.sized(2.6F, 2.2F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Cryptoclidus>> CRYPTOCLIDUS = registerLivingEntity("cryptoclidus", Cryptoclidus::new, MobCategory.WATER_CREATURE, builder -> builder.sized(1.7F, 1.25F).eyeHeight(1.1F).setTrackingRange(10));
 
     public static final RegistryObject<EntityType<Ampyx>> AMPYX = registerLivingEntity("ampyx", Ampyx::new, MobCategory.WATER_AMBIENT, builder -> builder.sized(0.4F, 0.2F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Setapedites>> SETAPEDITES = registerLivingEntity("setapedites", Setapedites::new, MobCategory.WATER_AMBIENT, builder -> builder.sized(0.4F, 0.2F).setTrackingRange(10));

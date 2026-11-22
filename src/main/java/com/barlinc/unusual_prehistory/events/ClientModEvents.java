@@ -8,6 +8,7 @@ import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.Saltopus
 import com.barlinc.unusual_prehistory.client.models.entity.mob.cenozoic.NihohaeModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.HesperornisModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.LorrainosaurusModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.CryptoclidusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.HynerpetonModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.ambient.AmpyxModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.ambient.SetapeditesModel;
@@ -38,6 +39,7 @@ import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.Saltop
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.cenozoic.NihohaeRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.HesperornisRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.LorrainosaurusRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.CryptoclidusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.HynerpetonRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.ambient.AmpyxRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.ambient.SetapeditesRenderer;
@@ -153,6 +155,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.HESPERORNIS.get(), HesperornisRenderer::new);
         event.registerEntityRenderer(UP2Entities.HYNERPETON.get(), HynerpetonRenderer::new);
         event.registerEntityRenderer(UP2Entities.LORRAINOSAURUS.get(), LorrainosaurusRenderer::new);
+        event.registerEntityRenderer(UP2Entities.CRYPTOCLIDUS.get(), CryptoclidusRenderer::new);
         event.registerEntityRenderer(UP2Entities.AMPYX.get(), AmpyxRenderer::new);
         event.registerEntityRenderer(UP2Entities.SETAPEDITES.get(), SetapeditesRenderer::new);
         event.registerEntityRenderer(UP2Entities.SALTOPUS.get(), SaltopusRenderer::new);
@@ -243,6 +246,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(UP2ModelLayers.HESPERORNIS, HesperornisModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.HYNERPETON, HynerpetonModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.LORRAINOSAURUS, LorrainosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.CRYPTOCLIDUS, CryptoclidusModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.AMPYX, AmpyxModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.SETAPEDITES, SetapeditesModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.SALTOPUS, SaltopusModel::createBodyLayer);

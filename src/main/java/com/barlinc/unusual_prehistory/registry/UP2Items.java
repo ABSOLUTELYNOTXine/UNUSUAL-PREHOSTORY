@@ -53,6 +53,7 @@ public class UP2Items {
     public static final RegistryObject<Item> NIHOHAE_SPAWN_EGG = registerSpawnEggItem("nihohae", UP2Entities.NIHOHAE, 0x5a3434, 0xfddb58);
     public static final RegistryObject<Item> HESPERORNIS_SPAWN_EGG = registerSpawnEggItem("hesperornis", UP2Entities.HESPERORNIS, 0x24274c, 0xf09f57);
     public static final RegistryObject<Item> LORRAINOSAURUS_SPAWN_EGG = registerSpawnEggItem("lorrainosaurus", UP2Entities.LORRAINOSAURUS, 0x4b3188, 0xcbdedd);
+    public static final RegistryObject<Item> CRYPTOCLIDUS_SPAWN_EGG = registerSpawnEggItem("cryptoclidus", UP2Entities.CRYPTOCLIDUS, 0x786389, 0xb4d6d6);
     public static final RegistryObject<Item> HYNERPETON_SPAWN_EGG = registerSpawnEggItem("hynerpeton", UP2Entities.HYNERPETON, 0x292623, 0xefa32b);
 
     public static final RegistryObject<Item> AMPYX_SPAWN_EGG = registerSpawnEggItem("ampyx", UP2Entities.AMPYX, 0x5c33d7, 0xf479f9);
@@ -75,6 +76,7 @@ public class UP2Items {
     public static final RegistryObject<Item> AGED_FEATHER = registerItem("aged_feather", () -> new Item(new Item.Properties())); // talpanas
     public static final RegistryObject<Item> PLUMAGE_FOSSIL = registerFossilItem("plumage"); // telecrex
     public static final RegistryObject<Item> CLAMP_JAW_FOSSIL = registerFossilItem("clamp_jaw");
+    public static final RegistryObject<Item> CRYPTIC_FOSSIL = registerFossilItem("cryptic");
     public static final RegistryObject<Item> DOLPHIN_FOSSIL = registerFossilItem("dolphin"); // nihohae
 
     public static final RegistryObject<Item> DROMAEOSAURUS_EGG = registerEggItem("dromaeosaurus", UP2Entities.DROMAEOSAURUS_EGG);
@@ -166,6 +168,7 @@ public class UP2Items {
 
     public static final RegistryObject<Item> LEPTICTIDIUM_EMBRYO = registerEmbryoItem("leptictidium", UP2Entities.LEPTICTIDIUM);
     public static final RegistryObject<Item> LORRAINOSAURUS_EMBRYO = registerEmbryoItem("lorrainosaurus", UP2Entities.LORRAINOSAURUS);
+    public static final RegistryObject<Item> CRYPTOCLIDUS_EMBRYO = registerEmbryoItem("cryptoclidus", UP2Entities.CRYPTOCLIDUS);
     public static final RegistryObject<Item> NIHOHAE_EMBRYO = registerEmbryoItem("nihohae", UP2Entities.NIHOHAE);
     public static final RegistryObject<Item> PRAEPUSA_EMBRYO = registerEmbryoItem("praepusa", UP2Entities.PRAEPUSA);
     public static final RegistryObject<Item> PTERODACTYLUS_EGG = registerEggItem("pterodactylus", UP2Entities.PTERODACTYLUS_EGG);

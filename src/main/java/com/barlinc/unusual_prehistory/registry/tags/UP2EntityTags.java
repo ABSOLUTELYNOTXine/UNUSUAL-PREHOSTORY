@@ -63,6 +63,7 @@ public class UP2EntityTags {
 
     public static final TagKey<EntityType<?>> PALEOZOIC_MOBS = modEntityTag("paleozoic_mobs");
     public static final TagKey<EntityType<?>> LORRAINOSAURUS_TARGETS = modEntityTag("lorrainosaurus_targets");
+    public static final TagKey<EntityType<?>> CRYPTOCLIDUS_TARGETS = modEntityTag("cryptoclidus_targets");
     public static final TagKey<EntityType<?>> LORRAINOSAURUS_CANT_GRAB = modEntityTag("lorrainosaurus_cant_grab");
     public static final TagKey<EntityType<?>> LORRAINOSAURUS_CAN_GRAB = modEntityTag("lorrainosaurus_can_grab");
 
