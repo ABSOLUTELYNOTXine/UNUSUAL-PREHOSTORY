@@ -3,14 +3,28 @@ Upstream repository: https://github.com/platypushasnohat/Unusual-Prehistory-2-ol
 Upstream branch: 1.20.1
 Exact upstream commit: 650280961b9d1c294bb5a2c1d210d977e0be5d09
 
-This marker describes only the Forge 1.20.1 target/template import. It does not identify the donor source for the newer UP2 mobs.
+This marker describes only the Forge 1.20.1 target/template import. It does not identify the donor source for the newer UP2 2.0.0 mobs.
 
 UP2 2.0.0 mob/content donor (read-only snapshot):
-Repository: Xinees/up2-recap
-Branch: main
+Current repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
+Current branch: original-mods
+Current mirror branch commit: 34c67daacb9e93ccbd1aaceec12a53b13e608fda
 Directory: Unusual-Prehistory-2-old-main/
-Commit: 1130eda9daf841486721cdb4c955009e5c3dadb9
-Directory tree: 534107f09cf3b3ade3b0a29057ef3a5b63389e69
+Source directory tree: 534107f09cf3b3ade3b0a29057ef3a5b63389e69
 Platform: Minecraft 1.21.1, NeoForge 21.1.235, Java 21
+Version: 2.0.0
 
-All new UP2 2.0.0 mob implementations and their supporting source/resources are migrated from that donor directory and adapted to the Forge 1.20.1 target. Do not modify the donor snapshot.
+Original source provenance:
+Former repository: Xinees/up2-recap
+Former branch: main
+Original import commit: 1130eda9daf841486721cdb4c955009e5c3dadb9
+The source subtree hash above is unchanged. The old repository reference is provenance only; use the current original-mods snapshot.
+
+AP reference source (read-only):
+Current repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
+Branch: original-mods
+Directory: Average-Prehistory-main/
+Platform: Minecraft 1.20.1, Forge 47.2.0, Java 17
+Status: deferred until UP2 2.0.0 feature parity on Forge 1.20.1
+
+All new UP2 2.0.0 mob implementations and their supporting source/resources are migrated from original-mods/Unusual-Prehistory-2-old-main/ and adapted to the Forge 1.20.1 target. Do not modify the donor snapshot.
