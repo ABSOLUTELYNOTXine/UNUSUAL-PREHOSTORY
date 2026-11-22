@@ -10,16 +10,31 @@ on:
       - .github/workflows/up3-test-build.yml
       - src/main/java/com/barlinc/unusual_prehistory/utils/SmoothAnimationState.java
       - src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/**
+      - src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/**
       - src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/**
       - src/main/java/com/barlinc/unusual_prehistory/entity/mob/**
       - src/main/java/com/barlinc/unusual_prehistory/registry/UP2ModelLayers.java
+      - src/main/java/com/barlinc/unusual_prehistory/registry/UP2Entities.java
+      - src/main/java/com/barlinc/unusual_prehistory/registry/UP2Items.java
+      - src/main/java/com/barlinc/unusual_prehistory/registry/UP2SoundEvents.java
+      - src/main/java/com/barlinc/unusual_prehistory/registry/tags/**
       - src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java
+      - src/main/java/com/barlinc/unusual_prehistory/events/ModEvents.java
+      - src/main/java/com/barlinc/unusual_prehistory/datagen/**
+      - src/main/java/com/barlinc/unusual_prehistory/items/BrownMushroomOnAStickItem.java
+      - src/main/java/com/barlinc/unusual_prehistory/UnusualPrehistory2Tab.java
       - src/main/resources/assets/unusual_prehistory/textures/entity/mob/**
+      - src/main/resources/assets/unusual_prehistory/textures/item/**
+      - src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/**
+      - src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura/**
+      - src/main/resources/assets/unusual_prehistory/patchouli_books/paleopedia/en_us/entries/mobs/arthropleura.json
       - tools/verify_model_texture_pairs.py
       - tools/verify_packaged_model_textures.py
       - tools/model_texture_pair_manifest.json
       - tools/restore_austroraptor_assets.py
       - tools/tests/test_restore_austroraptor_assets.py
+      - tools/restore_arthropleura_assets.py
+      - tools/tests/test_restore_arthropleura_assets.py
       - UP3_AUSTRORAPTOR_PORT_AUDIT.md
       - AI_START_HERE.md
       - UP3_NEXT_PRIORITY.md
@@ -65,10 +80,19 @@ jobs:
           path: up3-pinned-donor
           sparse-checkout: |
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/models/entity/mob
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/animations/entity/mob
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/renderer/entity/mob
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/entity/mob
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/registry/UP2ModelLayers.java
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/events/ClientModEvents.java
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/registry/UP2Entities.java
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/items/BrownMushroomOnAStickItem.java
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/items/UP2FoodOnAStickItem.java
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/arthropleura.png
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/images/mob_renders/arthropleura.png
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/forcipule_fossil.png
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/brown_mushroom_on_a_stick.png
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity/mob
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/austroraptor.png
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/austroraptor_egg.png
@@ -112,8 +136,12 @@ jobs:
         run: |
           set -euo pipefail
           python -m unittest discover -s tools/tests -p 'test_restore_austroraptor_assets.py' -v
+          python -m unittest discover -s tools/tests -p 'test_restore_arthropleura_assets.py' -v
           python tools/restore_austroraptor_assets.py \
             --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \
+            --project-root .
+          python tools/restore_arthropleura_assets.py \\
+            --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \\
             --project-root .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -122,8 +150,13 @@ jobs:
             src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/austroraptor.png \
             src/main/resources/assets/unusual_prehistory/textures/item/austroraptor_egg.png \
             src/main/resources/assets/unusual_prehistory/textures/item/gracile_fossil.png \
-            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/austroraptor
-          if ! git diff --cached --quiet; then
+            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/austroraptor \\
+            src/main/resources/assets/unusual_prehistory/textures/entity/mob/arthropleura \\
+            src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/arthropleura.png \\
+            src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/images/arthropleura.png \\
+            src/main/resources/assets/unusual_prehistory/textures/item/forcipule_fossil.png \\
+            src/main/resources/assets/unusual_prehistory/textures/item/brown_mushroom_on_a_stick.png \\
+            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura          if ! git diff --cached --quiet; then
             git commit -m "Add pinned Austroraptor donor assets [skip ci]"
             git push origin HEAD:main
           fi
