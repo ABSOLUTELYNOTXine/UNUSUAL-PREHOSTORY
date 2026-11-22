@@ -1020,3 +1020,7 @@ The initial source pass is not build-verified yet. The exact current HEAD must p
 A second integration pass found that new registrations were present but three items were not yet listed in the explicit creative tab. Added Cryptoclidus Spawn Egg, Cryptic Fossil and Cryptoclidus Embryo in their corresponding prehistoric sections. Added the donor's advancement title "Creep of the Deep", description "Revive a Cryptoclidus", and idle subtitle "Cryptoclidus bellows". Attribute creation event registration had also been added in the prior source pass.
 
 The earlier build run for the pre-follow-up commit is superseded. A fresh build request is included in the updated test-build flag.
+
+### Cryptic Fossil sprite follow-up (2026-11-22)
+
+A cross-name resource scan found the donor fossil sprite under cryptic_fossil rather than cryptoclidus. Copied the donor asset to textures/item/cryptic_fossil.png; the target ItemModelProvider generates the matching item model. The initial six Cryptoclidus-named PNG assets plus this fossil sprite make seven PNG assets required by the species feature.

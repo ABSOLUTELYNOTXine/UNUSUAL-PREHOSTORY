@@ -50,3 +50,5 @@ Build refresh request (2026-11-22, follow-up integration pass):
 - Re-run the complete downloadable test build against the latest main HEAD, including the creative-tab and language changes.
 - Same Java 17 / Forge 1.20.1, DataGen, strict JSON/model/sound reference validation, UV/model audit, AP compatibility, JAR inspection and checksums.
 - GitHub-hosted `windows-2022` only, Bash shell. No Linux/Ubuntu/WSL/self-hosted.
+
+Build refresh request: include the Cryptic Fossil sprite asset and verify the generated cryptic_fossil item model resolves its texture. Continue to use only windows-2022.
