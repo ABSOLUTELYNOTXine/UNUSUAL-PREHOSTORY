@@ -379,6 +379,7 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
         "client/renderer/entity/mob/paleozoic/ArthropleuraRenderer.java",
         "client/renderer/entity/mob/paleozoic/ArthropleuraPartRenderer.java",
         "client/renderer/entity/mob/paleozoic/layers/ArthropleuraRiderLayer.java",
+        "entity/utils/SaddlelessItemBasedSteering.java",
     ]
     target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
     donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
