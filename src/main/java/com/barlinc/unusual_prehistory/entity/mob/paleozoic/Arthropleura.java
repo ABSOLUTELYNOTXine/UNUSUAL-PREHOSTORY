@@ -61,6 +61,11 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable, Varia
         this.lookControl = new ArthropleuraLookControl(this, 6);
     }
 
+    @Override
+    protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return 0.375F;
+    }
+
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 10.0D)
