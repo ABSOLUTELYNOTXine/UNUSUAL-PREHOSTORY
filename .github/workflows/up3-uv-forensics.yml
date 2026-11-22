@@ -1,0 +1,68 @@
+name: UP3 UV atlas forensics
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/up3-uv-forensics.yml
+
+permissions:
+  contents: read
+
+jobs:
+  extract-reference-atlases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the pinned UP2 2.0.0 release archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/uv-forensics/reference
+          curl --fail --location --retry 3 \
+            'https://cdn.modrinth.com/data/KwCqEdeN/versions/rK3pXSWK/Unusual-Prehistory-2-1.21.1-2.0.0-beta3.jar' \
+            --output build/uv-forensics/UP2-2.0.0-beta3.jar
+          sha256sum build/uv-forensics/UP2-2.0.0-beta3.jar > build/uv-forensics/REFERENCE_SHA256.txt
+      - name: Extract every donor entity atlas and create inventory
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import hashlib
+
+          archive = Path("build/uv-forensics/UP2-2.0.0-beta3.jar")
+          output = Path("build/uv-forensics/reference")
+          output.mkdir(parents=True, exist_ok=True)
+          rows = ["archive_path\tbytes\tsha256"]
+          with ZipFile(archive) as jar:
+              names = sorted(
+                  name for name in jar.namelist()
+                  if name.startswith("assets/unusual_prehistory/textures/entity/mob/")
+                  and name.lower().endswith(".png")
+              )
+              if not names:
+                  raise SystemExit("No UP2 entity texture PNGs found in the official 2.0.0 JAR.")
+              for name in names:
+                  data = jar.read(name)
+                  target = output / name.removeprefix("assets/unusual_prehistory/textures/entity/mob/")
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+                  rows.append(f"{name}\t{len(data)}\t{hashlib.sha256(data).hexdigest()}")
+          (Path("build/uv-forensics") / "DONOR_TEXTURE_INVENTORY.tsv").write_text(
+              "\n".join(rows) + "\n", encoding="utf-8"
+          )
+          print(f"Extracted {len(names)} donor entity atlases.")
+          for row in rows[1:]:
+              if "lorrainosaurus" in row.lower():
+                  print(row)
+          PY
+      - name: Upload donor atlases for local UV analysis
+        uses: actions/upload-artifact@v4
+        with:
+          name: UP3-UP2-2.0.0-donor-atlases
+          path: build/uv-forensics/
+          if-no-files-found: error
+          retention-days: 14
