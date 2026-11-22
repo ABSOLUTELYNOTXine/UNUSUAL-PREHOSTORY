@@ -291,7 +291,7 @@ def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict
         "class": "ArthropleuraHead",
         "target_model": entry["root_model"],
         "layer_constant": entry["root_layer_constant"],
-        "layer_name": entry["root_layer_name"],
+        "layer_id": entry["root_layer_id"],
     }, *entry["part_models"]]
 
     model_reports = []
