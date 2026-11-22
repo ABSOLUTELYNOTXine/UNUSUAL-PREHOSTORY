@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "render_type": "minecraft:cutout",
-  "ambientocclusion": true,
-  "textures": {
-    "cross": "unusual_prehistory:block/large_warty_prototaxites_nub_bottom"
-  }
-}
