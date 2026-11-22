@@ -1,3 +1,5 @@
+> **Detailed historical resource evidence.** The species records below were written at different commits and may describe paths, hashes or pending checks that were later corrected. They are useful as provenance and audit leads, not as a declaration of current resource state. Resolve every path against the live main tree and pinned original-mods donor before editing. The current UV/atlas rules are in UP3_UV_MAPPING_RULES.md; current species/build state is in UP3_PORT_STATUS.md and UP3_CRYPTOCLIDUS_PORT_AUDIT.md.
+
 # UP3 resource audit
 
 Purpose: keep every model, texture, sound, particle, item model, blockstate and generated-data reference connected to a real target resource. A Java class compiling does not prove that a model bakes or that a texture/audio path resolves.
