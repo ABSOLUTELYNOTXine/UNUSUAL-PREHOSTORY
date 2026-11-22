@@ -60,21 +60,23 @@ Ten of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge tar
 - Saltopus
 - Setapedites
 
-**Source-integrated does not mean verified or runtime-accepted.** The exact current branch HEAD has no successful downloadable Forge build.
+**Source-integrated does not mean verified or runtime-accepted.** Cryptoclidus source fixes are committed; its exact-head full test build is in progress and no new JAR is verified yet.
 
 The source baseline reviewed before this documentation cleanup was commit a67862b95a836c582b90e527d05491e246b7eaff (Cryptic Fossil sprite follow-up). The following documentation commits do not change Java code, assets, resources, build scripts or workflows. Always resolve the live main HEAD before starting further work.
 
-### Current Cryptoclidus blocker
+### Current Cryptoclidus build state
 
-The latest downloadable build, run 45015849915, tested exact source HEAD a67862b95a836c582b90e527d05491e246b7eaff and failed at compileJava. No fresh JAR was published.
+The previous downloadable build, run 45015849915, tested pre-fix source HEAD a67862b95a836c582b90e527d05491e246b7eaff and failed at compileJava. Its five unresolved-symbol diagnostics came from three causes, all now corrected:
 
-The compiler reported five unresolved-symbol errors from three causes:
+1. `Cryptoclidus.java` imports `SmoothAnimationState` from the actual target package `com.barlinc.unusual_prehistory.utils`.
+2. `Cryptoclidus.java` uses Forge 1.20.1 `BlockPathTypes.WATER` instead of donor-side `PathType.WATER`.
+3. `CryptoclidusGlowLayer.java` now uses the target model RGBA render overload and no longer imports absent `UP2ColorUtils`.
 
-1. Cryptoclidus.java imports SmoothAnimationState from entity.utils. The existing target class is in com.barlinc.unusual_prehistory.utils.
-2. Cryptoclidus.java imports PathType. The Forge 1.20.1 target uses BlockPathTypes.
-3. CryptoclidusGlowLayer.java imports UP2ColorUtils, which does not exist in the target project. Inspect existing target color/render APIs and use a correct target-side implementation; do not create a speculative shared utility just to preserve the donor import.
+The species was also compared against the pinned donor across AI/targets, controls/navigation, inherited amphibious behavior, model/UV, animations, renderer, sounds, entity/items/attributes, item tags, recipe, advancements and Paleopedia. Detailed results and donor absences are in `UP3_CRYPTOCLIDUS_PORT_AUDIT.md`.
 
-The log is in GitHub Actions run 45015849915. Fix the exact compiler diagnostics, then inspect the remaining Cryptoclidus source for other 1.21.1-only API assumptions before requesting another build. The runData task also stopped because its task graph reached compileJava; this is not a separate DataGen-data error.
+Full downloadable build run 45022664146 is in progress on source commit `1d7f162c05596a771d2de353573a45d1628b75fa`, using GitHub-hosted `windows-2022`. At last check it was executing `runData`; strict resource validation, UV audit, Forge build and release publication had not completed. Do not report a fresh JAR until the run succeeds and its exact Release asset is verified.
+
+Content clarification: the donor has a spawn egg, `cryptic_fossil` and `cryptoclidus_embryo`. The embryo is the revival item classified as an egg; there is no Cryptoclidus placed egg block or throwable egg entity. The four donor Mesozoic fossil archaeology rarity tables do not list `cryptic_fossil`; do not invent a drop weight. Archaeology loot-table work remains deferred to the final archaeology stage.
 
 ### Lorrainosaurus state
 
