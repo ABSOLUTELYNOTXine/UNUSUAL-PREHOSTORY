@@ -293,5 +293,52 @@
         }
       ]
     }
+  ],
+  "multipart_species": [
+    {
+      "id": "arthropleura",
+      "root_class": "Arthropleura",
+      "root_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/paleozoic/ArthropleuraHeadModel.java",
+      "root_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/ArthropleuraRenderer.java",
+      "root_layer_constant": "ARTHROPLEURA_HEAD",
+      "root_layer_name": "head",
+      "part_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/ArthropleuraPartRenderer.java",
+      "part_models": [
+        {
+          "class": "ArthropleuraBody",
+          "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/paleozoic/ArthropleuraBodyModel.java",
+          "layer_constant": "ARTHROPLEURA_BODY",
+          "layer_name": "body"
+        },
+        {
+          "class": "ArthropleuraTail",
+          "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/paleozoic/ArthropleuraTailModel.java",
+          "layer_constant": "ARTHROPLEURA_TAIL",
+          "layer_name": "tail"
+        }
+      ],
+      "variant_textures": [
+        {
+          "target_path": "textures/entity/mob/arthropleura/royal.png",
+          "source_path": "textures/entity/mob/arthropleura/royal.png"
+        },
+        {
+          "target_path": "textures/entity/mob/arthropleura/crimson.png",
+          "source_path": "textures/entity/mob/arthropleura/crimson.png"
+        },
+        {
+          "target_path": "textures/entity/mob/arthropleura/golden.png",
+          "source_path": "textures/entity/mob/arthropleura/golden.png"
+        },
+        {
+          "target_path": "textures/entity/mob/arthropleura/scarab.png",
+          "source_path": "textures/entity/mob/arthropleura/scarab.png"
+        },
+        {
+          "target_path": "textures/entity/mob/arthropleura/trilobite.png",
+          "source_path": "textures/entity/mob/arthropleura/trilobite.png"
+        }
+      ]
+    }
   ]
 }

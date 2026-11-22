@@ -13,6 +13,13 @@ from pathlib import Path
 from PIL import Image
 
 
+MODEL_RENDERER_OVERRIDES = {
+    "paleozoic/ArthropleuraHeadModel.java": "paleozoic/ArthropleuraRenderer.java",
+    "paleozoic/ArthropleuraBodyModel.java": "paleozoic/ArthropleuraPartRenderer.java",
+    "paleozoic/ArthropleuraTailModel.java": "paleozoic/ArthropleuraPartRenderer.java",
+}
+
+
 def matching_paren(text: str, opening: int) -> int:
     depth = 0
     quoted = False
@@ -205,9 +212,10 @@ def audit(models_root: Path, renderers_root: Path, assets_root: Path):
         counts["parsed_models"] += 1
 
         relative = model.relative_to(models_root)
-        renderer = renderers_root / relative.parent / (
-            model.stem.removesuffix("Model") + "Renderer.java"
-        )
+        renderer_relative = MODEL_RENDERER_OVERRIDES.get(relative.as_posix())
+        if renderer_relative is None:
+            renderer_relative = (relative.parent / (model.stem.removesuffix("Model") + "Renderer.java")).as_posix()
+        renderer = renderers_root / renderer_relative
         references = renderer_texture_refs(renderer)
         if not references:
             counts["unresolved_renderers"] += 1

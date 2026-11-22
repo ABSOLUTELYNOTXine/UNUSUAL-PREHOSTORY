@@ -266,16 +266,126 @@ def discovered_models(root: Path, categories: list[str]) -> set[str]:
     return found
 
 
+def validate_named_layer(layers: str, events: str, entity_id: str, constant: str, layer_name: str, model_class: str, label: str) -> None:
+    if not re.search(
+        rf"\b{re.escape(constant)}\s*=\s*registerLayer\s*\(\s*\"{re.escape(entity_id)}\"\s*,\s*\"{re.escape(layer_name)}\"\s*\)",
+        layers,
+    ):
+        raise AssertionError(f"{label}: named ModelLayerLocation is missing or incorrect.")
+    if not re.search(
+        rf"registerLayerDefinition\s*\(\s*UP2ModelLayers\.{re.escape(constant)}\s*,\s*{re.escape(model_class)}::createBodyLayer\s*\)",
+        events,
+    ):
+        raise AssertionError(f"{label}: model-layer registration is missing or points to another model.")
+
+
+def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict) -> dict:
+    label = f"{entry['id']}/multipart"
+    target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
+    donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
+    target_layers = read_text(target_prefix / "registry/UP2ModelLayers.java")
+    target_events = read_text(target_prefix / "events/ClientModEvents.java")
+    donor_layers = read_text(donor_prefix / "registry/UP2ModelLayers.java")
+    donor_events = read_text(donor_prefix / "events/ClientModEvents.java")
+    models = [{
+        "class": "ArthropleuraHead",
+        "target_model": entry["root_model"],
+        "layer_constant": entry["root_layer_constant"],
+        "layer_name": entry["root_layer_name"],
+    }, *entry["part_models"]]
+
+    model_reports = []
+    for model in models:
+        relative_model = Path(model["target_model"]).relative_to("src/main/java/com/barlinc/unusual_prehistory")
+        target_source = read_text(project_root / model["target_model"])
+        donor_source = read_text(donor_prefix / relative_model)
+        if create_body_layer(target_source) != create_body_layer(donor_source):
+            raise AssertionError(f"{label}/{model['class']}: createBodyLayer() differs from pinned donor.")
+        atlas_size = verify_model_uvs.texture_size(target_source)
+        if not atlas_size or verify_model_uvs.texture_size(donor_source) != atlas_size:
+            raise AssertionError(f"{label}/{model['class']}: target and donor LayerDefinition dimensions differ.")
+        boxes, visible = validate_uv_bounds(target_source, atlas_size, f"{label}/{model['class']}")
+        validate_named_layer(target_layers, target_events, entry["id"], model["layer_constant"], model["layer_name"], model["class"] + "Model", f"{label}/{model['class']}/target")
+        validate_named_layer(donor_layers, donor_events, entry["id"], model["layer_constant"], model["layer_name"], model["class"] + "Model", f"{label}/{model['class']}/donor")
+        model_reports.append({
+            "model": model["target_model"],
+            "layer_size": list(atlas_size),
+            "boxes": boxes,
+            "visible_faces": visible,
+            "matches_pinned_donor_createBodyLayer": True,
+        })
+
+    root_renderer = read_text(project_root / entry["root_renderer"])
+    part_renderer = read_text(project_root / entry["part_renderer"])
+    donor_root_renderer = read_text(donor_prefix / Path(entry["root_renderer"]).relative_to("src/main/java/com/barlinc/unusual_prehistory"))
+    donor_part_renderer = read_text(donor_prefix / Path(entry["part_renderer"]).relative_to("src/main/java/com/barlinc/unusual_prehistory"))
+
+    for renderer, label_suffix in ((root_renderer, "target root"), (donor_root_renderer, "donor root")):
+        if not re.search(r"MobRenderer\s*<\s*Arthropleura\s*,\s*ArthropleuraHeadModel\s*>", renderer):
+            raise AssertionError(f"{label}/{label_suffix}: root entity/model renderer type mismatch.")
+        if "this.addLayer(new ArthropleuraRiderLayer(this));" not in renderer:
+            raise AssertionError(f"{label}/{label_suffix}: rider layer is not attached.")
+        if "textures/entity/mob/arthropleura/" not in renderer or "variant.name().toLowerCase(Locale.ROOT)" not in renderer:
+            raise AssertionError(f"{label}/{label_suffix}: root renderer no longer resolves variant textures.")
+
+    for renderer, label_suffix in ((part_renderer, "target part"), (donor_part_renderer, "donor part")):
+        if not re.search(r"EntityRenderer\s*<\s*ArthropleuraPart\s*>", renderer):
+            raise AssertionError(f"{label}/{label_suffix}: multipart renderer entity type mismatch.")
+        if "entity.getBackEntity() == null ? tailModel : bodyModel" not in renderer:
+            raise AssertionError(f"{label}/{label_suffix}: tail/body renderer selection changed.")
+        if "textures/entity/mob/arthropleura/" not in renderer or "variant.name().toLowerCase(Locale.ROOT)" not in renderer:
+            raise AssertionError(f"{label}/{label_suffix}: segment renderer no longer resolves variant textures.")
+
+    for events, label_suffix in ((target_events, "target"), (donor_events, "donor")):
+        if not re.search(r"registerEntityRenderer\s*\(\s*UP2Entities\.ARTHROPLEURA\.get\(\)\s*,\s*ArthropleuraRenderer::new\s*\)", events):
+            raise AssertionError(f"{label}/{label_suffix}: root renderer registration is missing.")
+        if not re.search(r"registerEntityRenderer\s*\(\s*UP2Entities\.ARTHROPLEURA_PART\.get\(\)\s*,\s*ArthropleuraPartRenderer::new\s*\)", events):
+            raise AssertionError(f"{label}/{label_suffix}: multipart renderer registration is missing.")
+
+    target_entities = read_text(target_prefix / "registry/UP2Entities.java")
+    donor_entities = read_text(donor_prefix / "registry/UP2Entities.java")
+    if 'registerLivingEntity("arthropleura"' not in target_entities or 'registerLivingEntity("arthropleura"' not in donor_entities:
+        raise AssertionError(f"{label}: root Arthropleura type registration is missing.")
+    if "ARTHROPLEURA_PART" not in target_entities or "ARTHROPLEURA_PART" not in donor_entities:
+        raise AssertionError(f"{label}: ArthropleuraPart type registration is missing.")
+
+    attributes = read_text(target_prefix / "events/ModEvents.java")
+    if "event.put(UP2Entities.ARTHROPLEURA.get(), Arthropleura.createAttributes().build())" not in attributes:
+        raise AssertionError(f"{label}: root attributes are not registered.")
+
+    asset_reports = []
+    for asset in entry["variant_textures"]:
+        asset_reports.append(validate_asset(
+            project_root, donor_root, Path("/unused-independent-root"),
+            {"target_path": asset["target_path"], "source_path": asset["source_path"], "source": "donor"},
+            (128, 128), f"{label}/variant/{Path(asset['target_path']).stem}"
+        ))
+
+    return {
+        "id": entry["id"],
+        "multipart": True,
+        "models": model_reports,
+        "root_renderer": entry["root_renderer"],
+        "part_renderer": entry["part_renderer"],
+        "variant_assets": asset_reports,
+        "matches_pinned_donor_model_layers": True,
+    }
+
+
 def verify(project_root: Path, donor_root: Path, independent_root: Path, manifest_path: Path) -> dict:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("schema") != 1:
         raise AssertionError("Unsupported manifest schema.")
     entries = manifest.get("species", [])
-    if not entries:
+    multipart_entries = manifest.get("multipart_species", [])
+    if not entries and not multipart_entries:
         raise AssertionError("No transferred species are registered in model texture manifest.")
 
     found = discovered_models(project_root, manifest["tracked_model_categories"])
     declared = {entry["target_model"] for entry in entries}
+    for multipart in multipart_entries:
+        declared.add(multipart["root_model"])
+        declared.update(model["target_model"] for model in multipart["part_models"])
     if found != declared:
         raise AssertionError(
             "A tracked model is absent from or unregistered in the texture manifest. "
@@ -391,6 +501,8 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
             "matches_pinned_donor_createBodyLayer": True,
             "matches_independent_createBodyLayer": bool(independent_model_source),
         })
+
+    reports.extend(validate_multipart_species(project_root, donor_root, entry) for entry in multipart_entries)
 
     return {
         "schema": 1,

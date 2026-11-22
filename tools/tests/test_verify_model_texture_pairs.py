@@ -48,6 +48,18 @@ class ModelTexturePairTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             pairs.validate_uv_bounds(source, (128, 128), "test")
 
+    def test_multipart_model_layer_validation_checks_id_and_factory(self):
+        layers = 'public static final ModelLayerLocation ARTHROPLEURA_HEAD = registerLayer("arthropleura", "head");'
+        events = 'event.registerLayerDefinition(UP2ModelLayers.ARTHROPLEURA_HEAD, ArthropleuraHeadModel::createBodyLayer);'
+        pairs.validate_named_layer(layers, events, "arthropleura", "ARTHROPLEURA_HEAD", "head", "ArthropleuraHeadModel", "test/head")
+        with self.assertRaises(AssertionError):
+            pairs.validate_named_layer(layers, events, "arthropleura", "ARTHROPLEURA_HEAD", "body", "ArthropleuraHeadModel", "test/head")
+
+    def test_arthropleura_multipart_models_map_to_the_shared_renderers(self):
+        self.assertEqual(verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraHeadModel.java"], "paleozoic/ArthropleuraRenderer.java")
+        self.assertEqual(verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraBodyModel.java"], "paleozoic/ArthropleuraPartRenderer.java")
+        self.assertEqual(verify_model_uvs.MODEL_RENDERER_OVERRIDES["paleozoic/ArthropleuraTailModel.java"], "paleozoic/ArthropleuraPartRenderer.java")
+
     def test_variant_renderer_cannot_silently_fall_back_to_wrong_static_texture(self):
         good = "return entity.getVariantTexture();"
         bad = "return TEXTURE;"
