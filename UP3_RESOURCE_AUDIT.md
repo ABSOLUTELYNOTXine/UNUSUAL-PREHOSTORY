@@ -15,7 +15,7 @@ Purpose: keep every model, texture, sound, particle, item model, blockstate and 
 
 ## Verified record: Saltopus
 
-Donor: `Xinees/up2-recap/main/Unusual-Prehistory-2-old-main/`, commit `1130eda9daf841486721cdb4c955009e5c3dadb9`.
+Donor: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/original-mods/Unusual-Prehistory-2-old-main/`, mirror branch commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`, source tree `534107f09cf3b3ade3b0a29057ef3a5b63389e69` (original import commit `1130eda9daf841486721cdb4c955009e5c3dadb9` is provenance).
 
 | Resource / registration | Target path or ID | Verification |
 |---|---|---|
