@@ -156,7 +156,9 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(CROOKED_BEAK_FOSSIL);
         this.item(DOLPHIN_FOSSIL);
         this.item(CLAMP_JAW_FOSSIL);
+        this.item(CRYPTIC_FOSSIL);
         this.item(LORRAINOSAURUS_EMBRYO);
+        this.item(CRYPTOCLIDUS_EMBRYO);
 
         this.item(UP2Blocks.AEGIROCASSIS_EGGS);
         this.item(UP2Blocks.DESMATOSUCHUS_EGG);

@@ -197,7 +197,15 @@ public class UP2EntityTagProvider extends EntityTypeTagsProvider {
                 AQUILOLAMNA.get(),
                 SALTOPUS.get(),
                 HESPERORNIS.get(),
-                LORRAINOSAURUS.get()
+                LORRAINOSAURUS.get(),
+                CRYPTOCLIDUS.get()
+        );
+
+        this.tag(UP2EntityTags.CRYPTOCLIDUS_TARGETS).add(
+                EntityType.SQUID,
+                EntityType.GLOW_SQUID,
+                EntityType.COD,
+                EntityType.TROPICAL_FISH
         );
 
         this.tag(UP2EntityTags.LORRAINOSAURUS_TARGETS).add(

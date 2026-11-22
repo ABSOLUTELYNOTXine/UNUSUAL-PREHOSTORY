@@ -98,6 +98,11 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.sound(UP2SoundEvents.HYNERPETON_DEATH, "Hynerpeton dies");
         this.sound(UP2SoundEvents.HYNERPETON_IDLE, "Hynerpeton croaks");
         this.sound(UP2SoundEvents.HYNERPETON_STEP, "Hynerpeton steps");
+        this.sound(UP2SoundEvents.CRYPTOCLIDUS_HURT, "Cryptoclidus hurts");
+        this.sound(UP2SoundEvents.CRYPTOCLIDUS_DEATH, "Cryptoclidus dies");
+        this.sound(UP2SoundEvents.CRYPTOCLIDUS_IDLE, "Cryptoclidus calls");
+        this.sound(UP2SoundEvents.CRYPTOCLIDUS_ATTACK, "Cryptoclidus bites");
+        this.sound(UP2SoundEvents.CRYPTOCLIDUS_STEP, "Cryptoclidus steps");
 
         this.sound(UP2SoundEvents.DROMAEOSAURUS_HURT, "Dromaeosaurus hurts");
         this.sound(UP2SoundEvents.DROMAEOSAURUS_DEATH, "Dromaeosaurus dies");

@@ -267,6 +267,30 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
                 sound(UnusualPrehistory2.modPrefix("entity/mob/prognathodon/attack2")).pitch(1.13F)
         );
 
+        this.sound(UP2SoundEvents.CRYPTOCLIDUS_HURT,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/cryptoclidus/hurt1")).volume(0.8F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/cryptoclidus/hurt2")).volume(0.8F)
+        );
+        this.sound(UP2SoundEvents.CRYPTOCLIDUS_DEATH,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/cryptoclidus/death1"))
+        );
+        this.sound(UP2SoundEvents.CRYPTOCLIDUS_IDLE,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/cryptoclidus/idle1")).volume(0.8F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/cryptoclidus/idle2")).volume(0.8F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/cryptoclidus/idle3")).volume(0.8F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/cryptoclidus/idle4")).volume(0.8F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/cryptoclidus/idle5")).volume(0.8F)
+        );
+        this.sound(UP2SoundEvents.CRYPTOCLIDUS_ATTACK,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/cryptoclidus/attack1"))
+        );
+        this.sound(UP2SoundEvents.CRYPTOCLIDUS_STEP,
+                sound("mob/frog/step1").pitch(0.8F),
+                sound("mob/frog/step2").pitch(0.8F),
+                sound("mob/frog/step3").pitch(0.8F),
+                sound("mob/frog/step4").pitch(0.8F)
+        );
+
         // Dromaeosaurus
         this.sound(UP2SoundEvents.DROMAEOSAURUS_HURT,
                 sound(UnusualPrehistory2.modPrefix("entity/mob/dromaeosaurus/hurt_0")).volume(0.8F),

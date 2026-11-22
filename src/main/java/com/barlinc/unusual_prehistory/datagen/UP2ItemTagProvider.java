@@ -308,7 +308,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 SAW_FOSSIL.get(),
                 CRANIUM_FOSSIL.get(),
                 DUBIOUS_FOSSIL.get(),
-                CLAMP_JAW_FOSSIL.get()
+                CLAMP_JAW_FOSSIL.get(),
+                CRYPTIC_FOSSIL.get()
         );
         this.tag(UP2ItemTags.CENOZOIC_FOSSILS).add(
                 TRUNK_MOUSE_FOSSIL.get(),
@@ -378,7 +379,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 UP2Blocks.PACHYCEPHALOSAURUS_EGG.get().asItem(),
                 PTERODACTYLUS_EGG.get(),
                 UP2Blocks.ULUGHBEGSAURUS_EGG.get().asItem(),
-                LORRAINOSAURUS_EMBRYO.get()
+                LORRAINOSAURUS_EMBRYO.get(),
+                CRYPTOCLIDUS_EMBRYO.get()
         );
         this.tag(UP2ItemTags.CENOZOIC_EGGS).add(
                 LEPTICTIDIUM_EMBRYO.get(),
@@ -404,6 +406,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         this.tag(UP2ItemTags.HESPERORNIS_RECIPE_MAPPINGS).add(HESPERORNIS_SPAWN_EGG.get());
         this.tag(UP2ItemTags.HYNERPETON_RECIPE_MAPPINGS).add(HYNERPETON_SPAWN_EGG.get(), COMBUSTIBLE_FOSSIL.get(), UP2Blocks.HYNERPETON_EGGS.get().asItem(), HYNERPETON_BUCKET.get());
         this.tag(UP2ItemTags.LORRAINOSAURUS_RECIPE_MAPPINGS).add(LORRAINOSAURUS_SPAWN_EGG.get(), CLAMP_JAW_FOSSIL.get(), LORRAINOSAURUS_EMBRYO.get());
+        this.tag(UP2ItemTags.CRYPTOCLIDUS_RECIPE_MAPPINGS).add(CRYPTOCLIDUS_SPAWN_EGG.get(), CRYPTIC_FOSSIL.get(), CRYPTOCLIDUS_EMBRYO.get());
 
         // minecraft
         this.copy(BlockTags.LEAVES, ItemTags.LEAVES);

@@ -65,6 +65,11 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
                 .requirements(RequirementsStrategy.OR)
                 .save(consumer, UnusualPrehistory2.modPrefix("obtain_lorrainosaurus_embryo"), helper);
 
+        Advancement.Builder.advancement()
+                .addCriterion("obtain_cryptoclidus_embryo", InventoryChangeTrigger.TriggerInstance.hasItems(UP2Items.CRYPTOCLIDUS_EMBRYO.get()))
+                .requirements(RequirementsStrategy.OR)
+                .save(consumer, UnusualPrehistory2.modPrefix("obtain_cryptoclidus_embryo"), helper);
+
         // Progression & misc
         Advancement fossils = createAdvancement("obtain_fossil", root, UP2Items.UNKNOWN_FOSSIL.get(), FrameType.TASK, false)
                 .addCriterion("fossils", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(UP2ItemTags.FOSSILS).build()))
@@ -169,6 +174,7 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
 
         // Jurassic
         Advancement reviveBrachiosaurus = reviveMobAdvancement("revive_brachiosaurus", jurassicRoot, UP2Blocks.BRACHIOSAURUS_EGG.get(), UP2Entities.BRACHIOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_brachiosaurus"), helper);
+        Advancement reviveCryptoclidus = reviveMobAdvancement("revive_cryptoclidus", reviveBrachiosaurus, UP2Items.CRYPTOCLIDUS_EMBRYO.get(), UP2Entities.CRYPTOCLIDUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_cryptoclidus"), helper);
         Advancement reviveKentrosaurus = reviveMobAdvancement("revive_kentrosaurus", reviveBrachiosaurus, UP2Blocks.KENTROSAURUS_EGG.get(), UP2Entities.KENTROSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_kentrosaurus"), helper);
         Advancement reviveKimmeridgebrachypteraeschnidium = reviveMobAdvancement("revive_kimmeridgebrachypteraeschnidium", reviveKentrosaurus, UP2Blocks.KIMMERIDGEBRACHYPTERAESCHNIDIUM_EGGS.get(), UP2Entities.KIMMERIDGEBRACHYPTERAESCHNIDIUM_NYMPH.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_kimmeridgebrachypteraeschnidium"), helper);
         Advancement reviveLorrainosaurus = reviveMobAdvancement("revive_lorrainosaurus", reviveKimmeridgebrachypteraeschnidium, UP2Items.LORRAINOSAURUS_EMBRYO.get(), UP2Entities.LORRAINOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_lorrainosaurus"), helper);
