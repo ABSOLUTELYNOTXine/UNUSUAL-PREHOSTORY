@@ -1,3 +1,5 @@
+> **Historical inventory, not current progress status (reconciled 2026-11-22).** The registry/source-structure analysis below records the initial migration baseline. Its old 6/34, 8/34 and batch-progress statements are historical and must not be reused as current counts. Current source integration is 10 of the 34 new donor species; Dire Wolf is intentionally excluded; the 23 remaining species are listed in UP3_NEXT_PRIORITY.md. For the actual current build/runtime state, read AI_START_HERE.md and UP3_PORT_STATUS.md. The current working branch is main; original-mods is read-only. Do not use old branch names or historical runner instructions from the body below.
+
 # UP3 migration audit: UP2 1.4.3 Forge (target template) <- UP2 2.0.0 NeoForge (mob/content donor)
 
 This is a source-structure audit for the UP3 1.20.1 Forge port. Counts below were collected from the two pinned Git trees, not guessed from package names.
