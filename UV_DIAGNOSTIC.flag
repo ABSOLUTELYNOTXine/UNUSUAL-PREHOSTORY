@@ -1,1 +1,1 @@
-Inspect polygon-level UV vertex ordering in vanilla client bytecode.
+Run the corrected face-direction UV audit, tests and Forge build.
