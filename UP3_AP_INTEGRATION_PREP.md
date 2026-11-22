@@ -1,3 +1,5 @@
+> **Deferred reference only — AP integration is NOT active.** This document records potential future compatibility work. Do not start importing, adapting or merging AP classes, resources or registries until UP2 2.0.0 parity/stability is accepted and the developer explicitly authorizes AP work. Do not modify original-mods/Average-Prehistory-main/. Current UP3 priorities are in UP3_NEXT_PRIORITY.md. Runner policy is GitHub-hosted windows-2022 only; ignore any historical runner notes in linked documents.
+
 # UP3: Average Prehistory integration preparation
 
 This document is a forward-looking integration contract. It does not mean AP has already been merged. AP integration starts only after the UP2 2.0.0 feature port to Forge 1.20.1 is stable and reviewed.
