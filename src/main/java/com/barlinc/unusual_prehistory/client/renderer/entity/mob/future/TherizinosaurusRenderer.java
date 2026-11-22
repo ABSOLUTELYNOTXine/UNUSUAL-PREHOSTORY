@@ -18,8 +18,8 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class TherizinosaurusRenderer extends MobRenderer<Therizinosaurus, UP2Model<Therizinosaurus>> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/therizinosaurus/therizinosaurus.png");
-    private static final ResourceLocation TEXTURE_BABY = UnusualPrehistory2.modPrefix("textures/entity/therizinosaurus/therizinosaurus_baby.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/therizinosaurus/therizinosaurus.png");
+    private static final ResourceLocation TEXTURE_BABY = UnusualPrehistory2.modPrefix("textures/entity/mob/therizinosaurus/therizinosaurus_baby.png");
 
     private final TherizinosaurusModel adultModel;
     private final TherizinosaurusBabyModel babyModel;
