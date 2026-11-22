@@ -933,3 +933,11 @@ The active implementation repository is now `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTOR
 The current target `src/main/java/com/barlinc/unusual_prehistory/utils/SmoothAnimationState.java` uses the donor-equivalent fade-out stop threshold (`factor < 0.001F`). The accidental root-level duplicate `main/java/com/barlinc/unusual_prehistory/utils/SmoothAnimationState.java` was deleted; no such duplicate remains in the current tree.
 
 The new repository's test-build run #1 (`44971451128`) was cancelled. Run #2 (`44971520953`) is queued at source commit `f9cad5581035d065e578359f4b0243732febe907` and has not executed any job steps. This is not a successful build result. Verify that the self-hosted Runner is registered and online for the new repository.
+
+### Corrected vanilla UV face mapping and audit status (2026-11-22)
+
+`UP3_UV_MAPPING_RULES.md` is the authoritative formula record. The previous exploratory audit had `UP` and `DOWN` labels reversed; do not use its face labels for semantic interpretations. The repository tool `tools/verify_model_uvs.py` now uses the exact vanilla 1.20.1 rectangles, tracks builder mirror toggles, excludes zero-area faces and reports atlas bounds.
+
+Source comparison of the nine currently registered new-species models found identical UV/geometry call sequences to the pinned UP2 2.0.0 donor. The client engine versions do not explain a global conversion shift: `ModelPart.Cube`, `Polygon` and `Vertex` UV constructor behaviour was bytecode-compared between vanilla 1.20.1 and 1.21.1.
+
+The Lorrainosaurus pixel-copy atlas modification is a historical, unaccepted repair. Alpha coverage is not semantic verification. The actual mapping of the mouth, tail body/fin and flippers remains open pending a face-by-face atlas assignment and in-client visual acceptance. Do not describe this as fixed until the target atlas and model UVs show the intended parts on the intended surfaces.
