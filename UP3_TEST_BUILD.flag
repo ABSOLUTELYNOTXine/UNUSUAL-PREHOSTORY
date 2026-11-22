@@ -14,3 +14,11 @@ Latest build request (2026-11-22):
 - Include the updated UV quick-reference documentation in the GitHub Release.
 - Preserve the already client-confirmed Lorrainosaurus texture; no atlas, renderer path, model geometry or UV edits are requested.
 - Confirm the build runs on GitHub-hosted windows-2022 with Bash only. No Ubuntu, Linux, WSL2 or self-hosted runners.
+
+
+Latest build request (2026-11-22, Lorrainosaurus render-overload correction; supersedes the earlier movement-controller build request):
+- Compile and package the Lorrainosaurus swim-model partial-tick overload correction in `LorrainosaurusModel.java`.
+- Preserve all texture, atlas, renderer path, model geometry, UV and animation-key data.
+- Run only on GitHub-hosted `windows-2022`, with Bash steps. Do not use Ubuntu, Linux, WSL2 or self-hosted runners.
+- Publish the normal private downloadable test Release and checksums.
+- Build success proves compilation and packaging only. Lorrainosaurus in-client render and in-world swimming verification remain manual gates.

@@ -365,3 +365,19 @@ The target PNG intentionally differs from the pinned donor because transparent a
 - [ ] Client: check jaw/neck/throat, front/rear flippers and tail for visual continuity during idle, walk, swim and bite/grab.
 
 These checks are still runtime gates; source/static validation is not a substitute for the Forge client test.
+
+
+### Lorrainosaurus swim-model vertical jitter: partial-tick overload correction (2026-11-22)
+
+- [x] Compare the target `LorrainosaurusModel.setupAnim()` call against the pinned donor and the target/donor `UP2Model` helper signatures.
+- [x] Identify the compile-valid overload mismatch in the target's `SWIM_IDLE` call.
+- [x] Pass the donor's explicit default animation scale (`1.5F`) so the call selects the partial-tick overload.
+- [ ] Build the exact resulting HEAD and inspect the packaged JAR.
+- [ ] In the Forge client, verify that the rendered Lorrainosaurus model no longer oscillates vertically while stationary in water and while swimming slowly/quickly; confirm entity position and hitbox remain unchanged.
+- [ ] Recheck body, head, flippers and tail during swim-idle, swim, fast swim, and transitions.
+
+**Root cause:** the donor has an `animateIdleSmooth(state, definition, ageInTicks, partialTicks, limbSwingAmount)` overload whose default movement-animation scale is `1.5F`. The Forge target's `UP2Model` instead has a same-arity, non-partial overload `animateIdleSmooth(state, definition, ageInTicks, limbSwingAmount, animationScaleFactor)`, and lacks the donor's partial-tick overload with the default scale. The unchanged five-argument model call therefore compiled but bound to the wrong overload: `partialTicks` was interpreted as `limbSwingAmount`, while the actual `limbSwingAmount` was interpreted as `animationScaleFactor`. That made the `SWIM_IDLE` POSITION channel's blend weight vary with the render partial tick, producing a render-only vertical shift.
+
+**Correction:** the call now explicitly supplies `1.5F`, selecting the target's existing partial-tick overload `(ageInTicks, partialTicks, limbSwingAmount, animationScaleFactor)`. This restores the donor's intended factor calculation. No entity travel, physics, navigation, hitbox, renderer, geometry, UV, or animation-key data is changed by this fix. The earlier constant-Y-key edit remains in place, but was not sufficient to fix the overload error.
+
+This is a source-level root-cause correction. Build success will verify compilation and packaging only; client/in-world visual acceptance remains pending.

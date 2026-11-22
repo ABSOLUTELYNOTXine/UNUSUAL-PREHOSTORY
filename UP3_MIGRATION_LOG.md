@@ -941,3 +941,16 @@ The new repository's test-build run #1 (`44971451128`) was cancelled. Run #2 (`4
 Source comparison of the nine currently registered new-species models found identical UV/geometry call sequences to the pinned UP2 2.0.0 donor. The client engine versions do not explain a global conversion shift: `ModelPart.Cube`, `Polygon` and `Vertex` UV constructor behaviour was bytecode-compared between vanilla 1.20.1 and 1.21.1.
 
 The Lorrainosaurus pixel-copy atlas modification is a historical, unaccepted repair. Alpha coverage is not semantic verification. The actual mapping of the mouth, tail body/fin and flippers remains open pending a face-by-face atlas assignment and in-client visual acceptance. Do not describe this as fixed until the target atlas and model UVs show the intended parts on the intended surfaces.
+
+### Lorrainosaurus render-only vertical jitter: partial-tick overload parity (2026-11-22)
+
+The remaining report is specifically a small up/down displacement of the rendered model relative to the entity; movement and hitbox are normal. The earlier static correction that held the `body_main` Y keys at `1.0F` in `SWIM`, `SWIM_FAST` and `SWIM_IDLE` did not identify the cause of the remaining jitter.
+
+A target/donor helper comparison found a concrete overload mismatch:
+
+- The pinned donor `UP2Model` provides the three-float partial-tick convenience overload `animateIdleSmooth(state, definition, ageInTicks, partialTicks, limbSwingAmount)` and forwards to its partial-tick `SmoothAnimationState.animateIdle(..., partialTicks, limbSwingAmount, 1.5F, 1.0F)`.
+- The Forge target `UP2Model` does not provide that overload. It has a same-arity non-partial overload whose last two parameters mean `limbSwingAmount` and `animationScaleFactor`.
+- The unchanged five-argument call in target `LorrainosaurusModel.setupAnim()` consequently compiled against the wrong helper. It passed render `partialTicks` as the movement amount and the real movement amount as the animation scale. The `SWIM_IDLE` animation weight therefore depended on the changing render partial tick, which could make its POSITION channel move the model up/down even when entity motion remained smooth.
+- The call now passes `1.5F` explicitly. That selects the existing target partial-tick overload and restores the donor's intended default scale and parameter meanings.
+
+Only the `SWIM_IDLE` helper call changes. Existing animation keyframes (including the constant `body_main` Y values), model geometry, texture/UV data, renderer, movement controllers, travel and hitbox are untouched. Exact-HEAD build and in-client stationary/slow-swim/fast-swim checks remain required; this source correction is not yet runtime-accepted.

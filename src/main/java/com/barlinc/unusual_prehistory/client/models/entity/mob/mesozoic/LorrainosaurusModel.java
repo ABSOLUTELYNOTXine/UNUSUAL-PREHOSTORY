@@ -123,7 +123,7 @@ public class LorrainosaurusModel extends UP2Model<Lorrainosaurus> {
             this.applyStatic(LorrainosaurusAnimations.BABY_TRANSFORM);
         }
 
-        this.animateIdleSmooth(entity.swimIdleAnimationState, LorrainosaurusAnimations.SWIM_IDLE, ageInTicks, partialTicks, limbSwingAmount);
+        this.animateIdleSmooth(entity.swimIdleAnimationState, LorrainosaurusAnimations.SWIM_IDLE, ageInTicks, partialTicks, limbSwingAmount, 1.5F);
         this.animateIdleSmooth(entity.idleAnimationState, LorrainosaurusAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 4);
         this.animateSmoothWithPartialTicks(entity.attack1AnimationState, LorrainosaurusAnimations.BITE_BLEND1, ageInTicks, partialTicks);
         this.animateSmoothWithPartialTicks(entity.attack2AnimationState, LorrainosaurusAnimations.BITE_BLEND2, ageInTicks, partialTicks);
