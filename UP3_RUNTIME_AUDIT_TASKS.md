@@ -88,6 +88,7 @@ Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed dono
 - [ ] Forge client startup, Austroraptor model-layer bake, 128x128 atlas lookup, held-item layer and item model registration.
 - [ ] Compare body/neck/head/jaw/crest/eyes/arms/wings/tail/legs texture regions against the source atlas; model geometry and UVs must remain donor-identical.
 - [ ] Verify walk/run/swim/fall/bite/fishing/preen/shake/eat/sleep animations, including baby scale and sheared overlay.
+- [ ] Verify Austroraptor head/body rotation and yaw stability during idle player-look, random wandering, target acquisition, moving-player chase, attack wind-up and turning around obstacles; confirm the vanilla donor-equivalent body controller no longer fights `LookControl`.
 - [ ] Verify piscivore food temptation, main-hand eating, healing, breeding and variant inheritance.
 - [ ] Verify bite wind-up, strike timing/range/damage, sound and attack cooldown.
 - [ ] Verify fishing cooldown, in-water fishing position, splash event/sound, vanilla fishing loot, hand placement for piscivore food and ground drops for other loot. Preserve the donor `findWater()` behavior: it returns null outside water.
