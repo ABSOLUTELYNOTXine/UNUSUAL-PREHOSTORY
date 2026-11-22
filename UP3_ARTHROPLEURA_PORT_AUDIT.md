@@ -89,7 +89,7 @@ The donor contains `arthropleura_eggs.png` as orphaned item/block artwork. It is
 
 ## Build and package verification
 
-<badge>CI passed</badge>
+**Build #79 CI: passed.**
 
 Build #79 (run `45079994139`) completed successfully on GitHub-hosted `windows-2022`, Java 17, exact source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add`.
 
