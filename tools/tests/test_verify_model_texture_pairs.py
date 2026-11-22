@@ -135,6 +135,7 @@ public class Arthropleura {
             }
         }
     }
+
 }
 """
         normalized = pairs.normalize_arthropleura_target_source(target, "entity/mob/paleozoic/Arthropleura.java")
