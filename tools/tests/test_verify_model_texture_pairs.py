@@ -159,6 +159,7 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
         self.assertIn("Attributes.STEP_HEIGHT, 1.15D", normalized)
         self.assertIn("floatWhileRidden(this, travelVector)", normalized)
         self.assertIn("implements ItemSteerable, VariantHolder<Arthropleura.ArthropleuraVariant>", normalized)
+        self.assertIn("@Override", normalized)
         self.assertIn("getVariant()", normalized)
         self.assertIn("setVariant(ArthropleuraVariant variant)", normalized)
         self.assertIn("passenger.getRandom().nextDouble()", normalized)
