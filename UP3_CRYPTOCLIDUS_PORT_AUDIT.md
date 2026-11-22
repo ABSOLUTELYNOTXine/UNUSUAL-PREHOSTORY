@@ -3,53 +3,66 @@
 Last reconciled: 2026-11-22  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Donor: UP2 2.0.0 / Minecraft 1.21.1 / NeoForge 21.1.235  
-Pinned donor source: original-mods/Unusual-Prehistory-2-old-main/ (read-only), subtree SHA 534107f09cf3b3ade3b0a29057ef3a5b63389e69.
+Pinned donor source: `original-mods/Unusual-Prehistory-2-old-main/` (read-only), subtree SHA `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
 
 ## Current status
 
-**Source integration is present. Build acceptance is failed/pending. Runtime acceptance has not started.**
+**Source integration and the three known compile-source corrections are present. The exact updated HEAD has not yet passed CI. Runtime acceptance has not started.**
 
-The entity, AI/land-water behavior, model, animation definitions, renderer and emissive glow layer are in the Forge target. The target also contains entity/attribute/model-layer/client renderer/sound registrations, spawn egg, Cryptic Fossil, embryo, tags, transmogrification recipe, advancements, Paleopedia, language and donor-derived sound/texture assets.
+The two correction commits are `becd958d5d81b7b1a5cb5a4e984d9b13b82a1d8a` (entity imports/path type) and `e75f3f812fd1a8e147c2b5aeefcd6c9435a3d692` (glow render call). They are narrow Forge 1.20.1 adaptations; no donor gameplay constants or goal logic were intentionally changed.
 
-The latest downloadable test build is run 45015849915 on source HEAD a67862b95a836c582b90e527d05491e246b7eaff. It failed at compileJava. No JAR or private test Release was published. The full compiler log is available from the Actions run.
+## Compile corrections applied
 
-## Confirmed compiler diagnostics
+1. `Cryptoclidus.java` now imports `com.barlinc.unusual_prehistory.utils.SmoothAnimationState`, the actual target package used by the Forge-side base/model APIs.
+2. `Cryptoclidus.java` now uses `BlockPathTypes.WATER` instead of the donor-side `PathType.WATER` spelling.
+3. `CryptoclidusGlowLayer.java` no longer imports the absent `UP2ColorUtils`. It uses the target `UP2Model.renderToBuffer` overload with explicit white RGBA values `(1, 1, 1, 1)` while retaining `RenderType.eyes`, the same glow texture and the same overlay/light values.
 
-Five unresolved-symbol errors came from three causes:
+The fixes directly address the five unresolved-symbol diagnostics from run `45015849915`. The old failed run tested source HEAD `a67862b95a836c582b90e527d05491e246b7eaff`, not the corrected source. The new full workflow is required to confirm that these were the only compile blockers and that DataGen/resource validation complete.
 
-1. Cryptoclidus.java imports com.barlinc.unusual_prehistory.entity.utils.SmoothAnimationState. That package does not contain the class. The existing Forge target class is com.barlinc.unusual_prehistory.utils.SmoothAnimationState, as used by the target mob bases.
-2. Cryptoclidus.java imports net.minecraft.world.level.pathfinder.PathType. That is the donor-side type name; the Forge 1.20.1 target uses BlockPathTypes.
-3. CryptoclidusGlowLayer.java imports com.barlinc.unusual_prehistory.utils.UP2ColorUtils. That utility does not exist in the target source tree. Inspect available target color/render conventions and use an appropriate target-side equivalent; do not add a broad utility solely to retain the donor call.
+## Donor behavior parity audit
 
-The wrong SmoothAnimationState import also causes unresolved symbols for both animation-state fields. That accounts for the five diagnostics.
+- Entity ID `unusual_prehistory:cryptoclidus`; `WATER_CREATURE`; dimensions `1.7 x 1.25`; eye height `1.1`; tracking range `10`.
+- Attributes: health `20`, movement speed `0.15`, attack damage `6`, step height `1.1`.
+- Land navigation: `PrehistoricMoveControl` + `PrehistoricLookControl`, ground navigation and WATER malus `8`. Water navigation: `PrehistoricSwimmingMoveControl(1000, 6, 0.55F)`, `PrehistoricSwimmingLookControl(5)`, `SmoothAmphibiousNavigation` and WATER malus `0`.
+- The target's inline `travelInWater` method preserves the donor `UP2MobUtils.travelInWater` operations: relative movement, self move, `0.9` velocity damping and the `0.005` upward collision correction. The target's inherited depth/surface path-favor methods use the same donor formulas.
+- Goal priorities and parameters remain donor-backed: baby panic `(2.0, 16, 8)`; species attack; piscivore temptation `(1.2)`; day/night enter/leave water goals `(1.0, 100 ticks)`; amphibious wander `(1.0)`; swim wander `(1.0, 50, 30, 15, 3, true)`; player look and random look.
+- Targeting retains `HurtByTargetGoal`, daylight player targeting with interval `100`, and `CRYPTOCLIDUS_TARGETS` with interval `100`. The pinned tag contains exactly squid, glow squid, cod and tropical fish.
+- The attack sequence retains navigation speed `1.5`, attack wind-up at timer `1`, strike check at timer `10`, donor attack reach `2.0`, sequence reset after timer `20` and cooldown `5`.
+- Day/night navigation and hunting conditions, sand-preferred land path value, water depth/surface preference and water head-rotation limits remain donor-derived.
+- Breeding uses `getBreedOffspring`, creating another Cryptoclidus and inheriting the donor variant. The fallback texture and culling-box inflation remain unchanged.
+- Shared controls/goals were compared with the pinned donor. Differences found are namespace/mapping changes, Forge 1.20.1 API adaptations and small target-interface compatibility adjustments; no Cryptoclidus-specific behavior fork was introduced.
 
-The runData task did not complete because compileJava failed in its task graph. Do not treat this as a generated JSON/data issue.
+## Model, animation, renderer and sound parity
 
-## Donor behavior and content inventory
+- The model atlas remains `128 x 128`. The target model geometry, part hierarchy and UV rectangles match the donor; do not redraw or remap them.
+- Animation definitions/keyframes match the donor apart from package and Forge `Dist` annotations. The target model uses `animateSmoothWithPartialTicks` for the bite blend because that is the corresponding API in the target `UP2Model`/`SmoothAnimationState` implementation.
+- Renderer model layer, texture resource path and render scale remain donor-derived. The glow pass uses the same emissive texture and `RenderType.eyes`; only the target's RGBA render signature differs.
+- All nine custom OGG files (attack1, death1, hurt1, hurt2, idle1-idle5) are present and their Git blob IDs match the pinned donor assets. There is no dedicated step OGG.
+- The step sound event uses vanilla frog step1-step4 at pitch `0.8`; the entity plays it on land at volume `0.25`. Water suppresses step sounds.
+- The body texture, glow texture, Paleopedia icon/render/unknown-render images, embryo sprite and Cryptic Fossil sprite are present under the expected target paths and match the donor asset blobs.
 
-- Entity: unusual_prehistory:cryptoclidus; MobCategory.WATER_CREATURE; donor dimensions 1.7 x 1.25; eye height 1.1; tracking range 10.
-- Attributes: 20 health, 0.15 movement speed, 6 attack damage, donor step height 1.1 (verify the target Forge attribute mapping during the source fix).
-- Amphibious navigation/control switching: land ground navigation with WATER malus 8; water smooth amphibious navigation with WATER malus 0; donor swimming controls and water travel behavior.
-- Day/night water entry/exit preferences and player aggression; inspect the actual donor goal conditions rather than relying on Paleopedia wording.
-- Aquatic target filter: squid, glow squid, cod and tropical fish. Player targeting is conditional on daylight and attackability.
-- Piscivore diet/temptation; breeding with donor variant inheritance.
-- Species attack sequence: movement speed 1.5, attack sound at tick 1, strike check at tick 10 and 2.0 range, 20-tick sequence and cooldown 5. Preserve exact donor semantics.
-- Model atlas is 128 x 128. Model parts and animations cover land idle/walk, swim idle/swim/fast swim and bite.
-- Renderer has an emissive glow layer.
-- Nine custom OGGs: attack1, death1, hurt1, hurt2 and idle1-idle5. Step sound reuses vanilla frog step sounds at pitch 0.8; no dedicated step OGG.
-- Seven target PNG resources: body/glow textures, Paleopedia icon/render/unknown-render images, embryo icon and Cryptic Fossil sprite. Verify every exact path from the renderer/item models.
-- Spawn egg, Cryptic Fossil, embryo and recipe: fossil -> one embryo, 1.0 XP, 1,200 ticks.
-- Target/recipe mapping tags, Mesozoic egg/fossil/mob categories, obtain/revive advancements, creative-tab placement, translations and Paleopedia page are present in source.
-- The pinned donor has no Cryptoclidus biome spawn placement rule. Do not invent one.
-- Donor Paleopedia entry points to obtain_cryptoclidus_egg, while the actual donor advancement is obtain_cryptoclidus_embryo. The target corrects the dangling reference to the real embryo advancement; do not restore the broken ID.
+## Fossil, embryo and egg content
 
-## Required next steps
+These are three distinct things; do not conflate them:
 
-1. Fix the three compiler causes above.
-2. Re-audit the whole Cryptoclidus source for 1.21.1-only APIs and compare each adaptation with working Forge 1.20.1 examples in the current target. Do not assume the five reported diagnostics are the only possible next issues.
-3. Run the full downloadable test build on the exact current main HEAD, windows-2022 only.
-4. Inspect the published JAR contents and checksums; verify the direct downloadable Release asset.
-5. Run dedicated-server startup and Forge client/model-layer bake.
-6. Complete every Cryptoclidus runtime item in UP3_RUNTIME_AUDIT_TASKS.md.
+- `cryptoclidus_spawn_egg`: the ordinary spawn-egg item.
+- `cryptic_fossil`: the Cryptic Fossil item. It is registered, has its item model/texture, creative-tab entry, fossil/mob tags and Cryptoclidus recipe mapping.
+- `cryptoclidus_embryo`: the donor's EmbryoItem. This is the revival output and is classified by the donor in the Mesozoic/general egg tags. It is not a placed egg block.
 
-Do not call Cryptoclidus complete after source integration or compilation alone.
+The pinned donor does **not** register a Cryptoclidus egg block, a laid-egg lifecycle or a Cryptoclidus throwable-egg entity. Do not invent one. The target's transmogrification recipe is donor-backed: one Cryptic Fossil -> one Cryptoclidus Embryo, `1.0` XP and `1200` ticks. Obtain-embryo and revive-Cryptoclidus advancements, recipe-mapping tag, creative-tab entries and Paleopedia item references are present.
+
+**Fossil acquisition caveat:** the donor's four standard Mesozoic archaeology fossil rarity tables (`common`, `uncommon`, `rare`, `epic`) do not list `cryptic_fossil`. The item and recipe exist in the donor, but those tables do not currently provide a world-loot source for it. Do not fabricate a weight or add an archaeology drop during this species pass; the project explicitly reserves archaeology loot-table edits for the later archaeology stage. The item remains registered and visible in the relevant creative/item-tag paths.
+
+The target Paleopedia entry correctly references `obtain_cryptoclidus_embryo`. The donor's entry refers to `obtain_cryptoclidus_egg`, but the actual donor advancement is named `obtain_cryptoclidus_embryo`; do not reintroduce that dangling donor reference.
+
+The pinned donor has no Cryptoclidus biome spawn placement rule. Do not invent one.
+
+## Remaining acceptance gates
+
+1. Pass the exact-HEAD `windows-2022` Java 17 Forge build, DataGen completion checks, generated-resource verification, strict JSON/model/sound-reference validation, UV regression/model audit, AP compatibility compile, JAR inspection and checksums.
+2. Verify the published private Release contains the JAR and checksum assets; do not treat a green compile without a verified artifact as a downloadable build.
+3. Start a dedicated server and verify entity/attribute/registration loading.
+4. Launch Forge client and verify model-layer bake, texture atlas path, model geometry, bite/swim/land animations, and the emissive glow pass.
+5. Run the full in-world matrix in `UP3_RUNTIME_AUDIT_TASKS.md`: adult/baby, land/water/day/night, player and prey targeting, pathing, piscivore feeding, breeding/variant inheritance, attack timing/damage, sounds, Transmogrifier, advancement unlock chain and Paleopedia.
+
+Do not mark Cryptoclidus complete after source integration or compilation alone.
