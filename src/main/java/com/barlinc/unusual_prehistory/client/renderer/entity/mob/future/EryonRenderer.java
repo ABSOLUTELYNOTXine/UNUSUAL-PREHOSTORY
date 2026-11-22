@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class EryonRenderer extends MobRenderer<Eryon, EryonModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/eryon.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/eryon.png");
 
     public EryonRenderer(EntityRendererProvider.Context context) {
         super(context, new EryonModel(context.bakeLayer(UP2ModelLayers.ERYON)), 0.1F);
