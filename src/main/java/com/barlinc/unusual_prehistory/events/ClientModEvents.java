@@ -11,6 +11,9 @@ import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.Hesperor
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.LorrainosaurusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.CryptoclidusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.HynerpetonModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.ArthropleuraHeadModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.ArthropleuraBodyModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.ArthropleuraTailModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.ambient.AmpyxModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.ambient.SetapeditesModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.update_1.diplocaulus.DiplocaulusDwarfModel;
@@ -43,6 +46,8 @@ import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.Hesper
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.LorrainosaurusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.CryptoclidusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.HynerpetonRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.ArthropleuraRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.ArthropleuraPartRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.ambient.AmpyxRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.ambient.SetapeditesRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.update_2.OnchopristisRenderer;
@@ -158,6 +163,8 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.NIHOHAE.get(), NihohaeRenderer::new);
         event.registerEntityRenderer(UP2Entities.HESPERORNIS.get(), HesperornisRenderer::new);
         event.registerEntityRenderer(UP2Entities.HYNERPETON.get(), HynerpetonRenderer::new);
+        event.registerEntityRenderer(UP2Entities.ARTHROPLEURA.get(), ArthropleuraRenderer::new);
+        event.registerEntityRenderer(UP2Entities.ARTHROPLEURA_PART.get(), ArthropleuraPartRenderer::new);
         event.registerEntityRenderer(UP2Entities.LORRAINOSAURUS.get(), LorrainosaurusRenderer::new);
         event.registerEntityRenderer(UP2Entities.CRYPTOCLIDUS.get(), CryptoclidusRenderer::new);
         event.registerEntityRenderer(UP2Entities.AMPYX.get(), AmpyxRenderer::new);
@@ -250,6 +257,9 @@ public class ClientModEvents {
         event.registerLayerDefinition(UP2ModelLayers.NIHOHAE, NihohaeModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.HESPERORNIS, HesperornisModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.HYNERPETON, HynerpetonModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.ARTHROPLEURA_HEAD, ArthropleuraHeadModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.ARTHROPLEURA_BODY, ArthropleuraBodyModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.ARTHROPLEURA_TAIL, ArthropleuraTailModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.LORRAINOSAURUS, LorrainosaurusModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.CRYPTOCLIDUS, CryptoclidusModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.AMPYX, AmpyxModel::createBodyLayer);

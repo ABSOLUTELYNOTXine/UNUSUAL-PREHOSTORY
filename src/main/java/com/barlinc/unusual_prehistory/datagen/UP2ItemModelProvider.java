@@ -75,6 +75,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(PALEOPEDIA);
 
         this.handheldRodItem(DIRT_ON_A_STICK);
+        this.handheldRodItem(BROWN_MUSHROOM_ON_A_STICK);
 
         this.item(UP2Blocks.CYCAD_SEEDLING);
 
@@ -83,6 +84,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         // Update 1
         this.item(SNOW_SHOVEL_FOSSIL);
         this.item(GRACILE_FOSSIL);
+        this.item(FORCIPULE_FOSSIL);
         this.item(FURY_FOSSIL);
         this.item(BOOMERANG_FOSSIL);
         this.item(RUNNER_FOSSIL);

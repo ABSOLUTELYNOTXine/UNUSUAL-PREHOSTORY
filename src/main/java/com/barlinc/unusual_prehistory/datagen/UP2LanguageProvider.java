@@ -421,6 +421,11 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.sound(UP2SoundEvents.PSILOPTERUS_BITE, "Psilopterus bites");
         this.sound(UP2SoundEvents.PSILOPTERUS_CALL, "Psilopterus calls");
 
+        this.sound(UP2SoundEvents.ARTHROPLEURA_HURT, "Arthropleura hurts");
+        this.sound(UP2SoundEvents.ARTHROPLEURA_DEATH, "Arthropleura dies");
+        this.sound(UP2SoundEvents.ARTHROPLEURA_IDLE, "Arthropleura whistles");
+        this.sound(UP2SoundEvents.ARTHROPLEURA_STEP, "Arthropleura steps");
+
         this.sound(UP2SoundEvents.AUSTRORAPTOR_HURT, "Austroraptor hurts");
         this.sound(UP2SoundEvents.AUSTRORAPTOR_DEATH, "Austroraptor dies");
         this.sound(UP2SoundEvents.AUSTRORAPTOR_HISS, "Austroraptor hisses");
