@@ -87,6 +87,11 @@ jobs:
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/registry/UP2ModelLayers.java
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/events/ClientModEvents.java
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/registry/UP2Entities.java
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/registry/UP2Items.java
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/tags/UP2ItemTags.java
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/datagen/server/UP2ItemTagProvider.java
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/tags/UP2EntityTags.java
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/datagen/server/UP2EntityTagProvider.java
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/items/BrownMushroomOnAStickItem.java
             Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/items/UP2FoodOnAStickItem.java
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/arthropleura.png
