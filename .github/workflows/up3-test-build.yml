@@ -4,9 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - up3/forge-1.20.1
+      - main
     paths:
       - UP3_TEST_BUILD.flag
+      - .github/workflows/up3-test-build.yml
 
 permissions:
   contents: write
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   build:
     name: Build and attach private test JAR
-    if: github.repository == 'Xinees/up2-recap' && github.ref == 'refs/heads/up3/forge-1.20.1'
+    if: github.repository == 'ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY' && github.ref == 'refs/heads/main'
     runs-on: [self-hosted, linux, x64]
     timeout-minutes: 45
 
