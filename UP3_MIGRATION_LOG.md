@@ -974,3 +974,31 @@ The exact-HEAD Forge build, JAR verification and in-world pursuit/attack tests r
 ### Lorrainosaurus land-controller compile correction (2026-11-22)
 
 The first pursuit test build, run `45012573652` on commit `dd135f50a6744a8258779437a9f85eea858e7c31`, failed at `:compileJava` with one error: `Mth.wrapDegrees(...)` produced a `double` assigned to the `float movementAngle` without an explicit conversion in `LorrainosaurusLandMoveControl.java`. The fix adds the explicit `(float)` cast, matching the existing target movement-control convention. No behavior constants or control flow changed. Re-run the exact-HEAD build before publishing or asking for an in-game test.
+### User priority change: Cryptoclidus starts before Lorrainosaurus runtime closure (2026-11-22)
+
+The user explicitly changed the work order: begin Cryptoclidus immediately. The earlier priority note that prohibited starting Cryptoclidus before Lorrainosaurus build/runtime gates are resolved is superseded. The Lorrainosaurus run #12 on commit 43efb0cb23d8504f489c7aa33ac4861e366e082d completed successfully, but in-world tests remain pending; those checks must not be recorded as accepted, and they no longer block source work on Cryptoclidus.
+
+Updated order:
+1. Cryptoclidus.
+2. Austroraptor.
+3. Every other still-unported UP2 2.0.0 active mob species.
+4. Archaeology loot tables only, after all mobs.
+
+Archaeology scope is narrowed to adding loot-table entries for the existing archaeology content, with rarity/weighting and the new fossil item pool. The previously described archaeology structure/brushable-block/reveal-block port is postponed and is not current scope.
+
+### Antarctopelta unused egg-resource audit (2026-11-22)
+
+Compared the target main branch and the pinned UP2 2.0.0 donor (original-mods, commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda).
+
+Antarctopelta's active donor/target feature has a registered mob entity, a registered spawn egg, a model layer, Java model, renderer, animation class, entity texture, sound events and its Snow Shovel Fossil recipe-mapping entry. The mob is bred through getBreedOffspring; it does not use an egg-laying/placed-egg lifecycle. Its recipe-mapping tag contains the spawn egg and Snow Shovel Fossil only.
+
+The donor also contains five egg-texture files that have no matching egg registration or resource/model chain:
+- textures/block/antarctopelta_egg.png
+- textures/block/antarctopelta_egg _cracked.png (the filename includes a space before _cracked)
+- textures/block/antarctopelta_egg_particle.png
+- textures/block/antarctopelta_very_cracked.png
+- textures/item/antarctopelta_egg.png
+
+The pinned donor has no Antarctopelta egg block/item/entity registration, no egg item registration, no corresponding egg blockstate/model/standalone item model, no egg loot table and no egg transmogrification recipe. The current target main likewise has no Antarctopelta egg item/block or these egg textures; it has only the generated spawn-egg item model. These donor textures are orphaned remnants, not missing live gameplay content. Do not port them as an egg feature and do not modify the read-only donor snapshot.
+
+The Java mob model/renderer/animation chain is not orphaned: it is the actual registered Antarctopelta client model. The spawn egg model is generated from the generic spawn-egg template.

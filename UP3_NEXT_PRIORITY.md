@@ -6,30 +6,35 @@ Behavior donor: pinned UP2 2.0.0 snapshot on `original-mods/Unusual-Prehistory-2
 
 This is the developer's requested order for the next content work after the current runtime-fix/removal batch. Do not reorder without an explicit decision.
 
-## 1. Lorrainosaurus
+## 1. Cryptoclidus — active work
 
-**Current status:** the complete source/resource package and donor comparison are now in the target branch. Exact-final-HEAD DataGen, strict resource validation, Forge/JAR checks, dedicated-server smoke and client/in-world tests remain acceptance gates. The final inherited-base audit now also covers donor manual feeding, pacification, kill-heal, Eepy cooldown, baby animation speed and cooldown ticking. The final source pass also adds Lorrainosaurus-specific parity for inherited aquatic MobType and persistence; the inherited flop branch is disabled in both amphibious bases. Recipe-unlock criterion naming now follows the donor input item path. Do not begin Cryptoclidus until these gates are resolved.
+**Status:** begin immediately. This explicit user decision supersedes the earlier instruction to wait for all Lorrainosaurus acceptance gates before starting Cryptoclidus.
 
-Port the complete species from the pinned UP2 2.0.0 donor to Forge 1.20.1. Treat the entity as a whole feature: base class dependencies, goals/AI, controls/navigation, attributes, spawn rules, breeding/offspring/variants if present, drops/loot, summon egg/fossil/egg content if present, tags, recipe mappings, advancements/Paleopedia, translations, model/renderer/animation resources, textures, sounds and every associated registration. Record any donor-absent feature instead of inventing it.
+Port the complete UP2 2.0.0 donor-backed species to Forge 1.20.1. Treat it as a full feature, not just an entity class. Read the whole donor package and dependency/resource closure before implementation. Include:
+- Entity behavior, attributes, breeding/variants, land/water switching, movement/look controls, navigation, target selection, day/night behavior and attack timing.
+- Every required AI goal/helper and any existing shared dependency that differs between donor and target.
+- Entity, model-layer, sound and item registrations.
+- Spawn egg, Cryptic Fossil, Cryptoclidus Embryo, transmogrification recipe, recipe-mapping tag, target tag and all other donor-backed tags.
+- Paleopedia entry, obtain/revive advancements, translations, item models, entity model/animation, renderer/glow layer, textures and all eight donor sound files.
+- Spawn/biome data and any other registry/data/resource references used by the donor.
 
-## 2. Cryptoclidus
+Preserve donor behavior and values unless a 1.20.1 Forge adaptation or a confirmed donor data defect requires a documented correction. Do not import NeoForge APIs. Do not silently change shared behavior for other species. Resolve the donor Paleopedia advancement reference mismatch before copying it: the entry points to obtain_cryptoclidus_egg, while the pinned donor tree contains obtain_cryptoclidus_embryo and no obtain_cryptoclidus_egg resource.
 
-Port after Lorrainosaurus is source-checked and build-checked. Preserve its full donor-backed aquatic behavior and required support classes/data/assets. Audit all acquisition content and all registries/resources; do not implement just the entity class or a partial renderer.
+The previous Lorrainosaurus build/runtime checks remain pending and must not be marked accepted. They no longer block beginning Cryptoclidus; continue tracking them separately.
 
-## 3. Austroraptor
+## 2. Austroraptor
 
-Port after Cryptoclidus. Use the donor's actual mechanics and content. Include all donor-backed fossils, summon egg and any placed egg/embryo/drop/recipe/loot/spawn/advancement/translation/model/animation/sound resources. Anything absent from the donor remains absent.
+Port after Cryptoclidus. Use the donor's actual mechanics and complete feature package. Include the entity, AI/support classes, spawn behavior, fossils, summon egg and any placed egg/embryo/drop/recipe/loot/spawn/advancement/translation/model/animation/sound resources. Anything absent from the donor remains absent.
 
-## 4. Archaeology system
+## 3. Remaining UP2 2.0.0 mob species
 
-Port the new archaeology feature after the three species. The requested gameplay flow is:
+After Cryptoclidus and Austroraptor, finish every other still-unported mob species in the active UP2 2.0.0 donor registry/migration inventory. Use the pinned donor registry as the source of the remaining list; do not assume that completing the three currently highlighted mobs means the full mob migration is complete. Keep multipart helper entities and supporting egg entities distinct from species counts.
 
-1. Add the three archaeology structures.
-2. Add the new brushable block with suspicious-sand-style brush interaction.
-3. When the block is fully brushed, replace it with a second/revealed block.
-4. The player must break that revealed block to receive its fossil drops.
+## 4. Archaeology loot tables — strictly after all mobs
 
-Audit the donor for the exact structure IDs, placement/biomes, block IDs/states, brush-progress and block-entity behavior, loot tables, fossil pools, tags, model/texture resources, language and worldgen data. Preserve the two-stage interaction: brushing reveals the secondary block; breaking the secondary block yields the fossil. Do not shortcut it into direct fossil drops from the brush interaction.
+Archaeology is moved to the very end, after every mob species has been ported and checked. The current requested scope is **loot tables only** for the existing archaeology content: define the rarity/weighting and the list/pool of newly added fossil items for the appropriate archaeology loot sources.
+
+The earlier proposal to port or rebuild archaeology structures, brushable blocks, reveal-stage blocks or brush interaction is superseded. Do not start that broader system work unless the user explicitly changes the scope. Do not invent fossil entries or rarity values; derive the eligible items and weights from the donor or an explicit user-supplied list.
 
 ## Implementation and verification constraints
 
