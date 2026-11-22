@@ -2,17 +2,18 @@
 
 ## Target and pinned source baselines
 
-- Working branch: `up3/forge-1.20.1`
+- Working branch: `main` (post-migration active implementation branch)
 - Target: Minecraft 1.20.1, Forge 47.2.x, Java 17
 - Primary mod ID: `unusual_prehistory`
 - **Target/template:** official UP2 1.4.3 Forge source, https://github.com/platypushasnohat/Unusual-Prehistory-2-old/tree/1.20.1
 - **Target template commit:** `650280961b9d1c294bb5a2c1d210d977e0be5d09`
-- **UP2 2.0.0 mob/content donor:** `Xinees/up2-recap` branch `main`, exact directory [ `Unusual-Prehistory-2-old-main/` ](https://github.com/Xinees/up2-recap/tree/main/Unusual-Prehistory-2-old-main)
-- **Donor commit/tree:** `${donorCommit}` / `${donorTree}`
+- **UP2 2.0.0 mob/content donor:** `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY` branch `original-mods` (read-only), exact directory [ `Unusual-Prehistory-2-old-main/` ](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main)
+- **Mirror branch commit / donor source tree:** `34c67daacb9e93ccbd1aaceec12a53b13e608fda` / `534107f09cf3b3ade3b0a29057ef3a5b63389e69`
+- **Original donor import commit:** `1130eda9daf841486721cdb4c955009e5c3dadb9` (historical provenance)
 - **Donor platform:** UP2 2.0.0, Minecraft 1.21.1, NeoForge 21.1.235, Java 21
-- **AP reference:** `Average-Prehistory-main/`, intentionally deferred.
+- **AP reference:** `original-mods/Average-Prehistory-main/`, intentionally deferred.
 
-The roles are strict: the official 1.20.1 branch is the Forge target/template; `Unusual-Prehistory-2-old-main/` inside this repository's `main` branch is the read-only source from which UP2 2.0.0 mobs, supporting systems and resources are migrated. Do not treat the donor snapshot as the target project or the old Forge branch as the source of new 2.0.0 mobs.
+The roles are strict: the official 1.20.1 branch is the Forge target/template; `original-mods/Unusual-Prehistory-2-old-main/` is the read-only source from which UP2 2.0.0 mobs, supporting systems and resources are migrated. The active Forge target is `main`. Do not treat the donor snapshot as the target project or the old Forge template as the source of new 2.0.0 mobs.
 
 ## Imported baseline
 
@@ -435,7 +436,7 @@ The active entity-period provider now includes Antarctopelta and Aquilolamna in 
 The latest code HEAD for this batch is `c066eabef9cc16d39404d8969bf891ccee703114`.
 
 - Full UP3 verification run `44837031173` passed: ForgeGradle runData, generated-output verification, strict target JSON/model/sound validation, Forge 1.20.1 build, JAR archive verification and source/reference resource audit.
-- Verified private Release: [`up3-verified-44837031173-attempt-1`](https://github.com/Xinees/up2-recap/releases/tag/up3-verified-44837031173-attempt-1) (normal and `-all` JARs plus SHA256 and resource audit files).
+- Verified private Release: [`up3-verified-44837031173-attempt-1`](https://github.com/Xinees/up2-recap/releases/tag/up3-verified-44837031173-attempt-1 (historical release from the predecessor repository; not a build of the migrated repository)) (normal and `-all` JARs plus SHA256 and resource audit files).
 - Separate normal Forge workflow `44837031175` has passed compilation and JAR existence checks. Its dedicated-server startup/common-Mixin smoke test was still running at the time of this document update; do not mark that step passed until its completed conclusion is available.
 - Client-side Transmogrifier render/GUI and Aquilolamna swim appearance/path-following tests remain user-world checks. CI static validation is not visual/runtime proof.
 
@@ -502,3 +503,12 @@ Build #204 on the WSL2 self-hosted runner was cancelled at the 45-minute job tim
 The target no longer downloads the optional Parchment Librarian plugin or Parchment parameter/Javadoc layer. It uses ForgeGradle's official Mojang mappings for Minecraft 1.20.1 instead. Parchment only augments official mappings with parameter names and Javadocs; class, field and method names remain the official Mojang names. The ForgeGradle 5.1 and MixinGradle versions are now pinned to the versions used by the supported 1.20.1 toolchain. This removes dynamic plugin-version lookups and an optional remote mapping service from the initial configuration path; it does not change mob code, resources, or runtime mechanics.
 
 All three build workflows now use Gradle `--info --stacktrace --console=plain` with explicit 30-second connection and 120-second socket timeouts for Gradle HTTP dependency resolution. This should replace a silent long wait with the exact repository/request or a bounded resolution error if another endpoint stalls. Exact-HEAD compilation, JAR inspection and the normal dedicated-server smoke test are required before this build configuration is accepted.
+
+
+## Repository migration and current CI status (2026-11-22)
+
+- Active repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`, branch `main`, HEAD `9cf8b7fcb320044b6d17360ef6e0a043e0839f6f`.
+- Read-only donor/reference branch: `original-mods`, branch commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; UP2 2.0.0 source subtree `534107f09cf3b3ade3b0a29057ef3a5b63389e69`.
+- The current main tree has 556 Java source files and 2,309 non-Java files under `src/main/resources`; there is no leftover `up2-recap-main/` nested project copy and no accidental root-level `main/java/` source tree.
+- The three active build workflows target the self-hosted Runner with labels `self-hosted, linux, x64`. The Runner environment is WSL2 on Windows 10, Java 17; those Linux labels describe the runner host, not the mod's target platform.
+- New-repository test-build run [#1](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/44971451128) was cancelled. Run [#2](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/44971520953) remains queued at `f9cad5581035d065e578359f4b0243732febe907` with no steps executed. No successful build on the migrated repository is recorded yet.
