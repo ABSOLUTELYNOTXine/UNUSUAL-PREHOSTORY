@@ -1,5 +1,8 @@
 # UP3 next priority — authoritative task order
 
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains an unresolved runtime defect. Build #133 passed compilation/package gates, but the user reports ordinary wandering is still faulty. The earlier MoveControl removal was not a demonstrated fix for no-target wandering; see the corrected explanation in `UP3_AUSTRORAPTOR_PORT_AUDIT.md`. Do not mark it complete or add more speculative yaw locks/clamps. Also, the Anurognathus finding applies only to the public pinned donor; the user's separate unpublished older file has not yet been inspected.
+
+
 Last reconciled: 2026-11-23  
 Working branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
