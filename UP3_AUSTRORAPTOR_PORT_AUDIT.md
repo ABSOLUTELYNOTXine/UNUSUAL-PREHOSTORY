@@ -1,5 +1,8 @@
 # Austroraptor UP3 port audit
 
+**CURRENT CORRECTION — 2026-11-24:** Do not treat the removal of `AustroraptorMoveControl` as the fix for ordinary wandering. Historical source at commit `c643f39` shows its direct-target yaw branch ran only when `getTarget() != null`; when no target existed, it called `super.rotateBody()`, which already used the navigation waypoint. The earlier `WANDER_DIRECTION_LOCKED` behavior did suppress waypoint turns, but it had already been removed in `c643f39`. The later controller deletion was a cleanup/parity change, not a demonstrated fix for free wander. The user tested Build #133 and says the ordinary-wander defect remains. Build #133 proves source/build/package acceptance only. Root cause is unresolved. Static source comparison currently shows `PrehistoricWanderGoal`, `PrehistoricMoveControl`, `PrehistoricAmphibiousMob`, `SmoothAmphibiousNavigation` and `ExtendedNavigator` substantially match the pinned donor after API mapping. Next diagnosis must compare runtime path nodes/index/replanning and entity/body/head yaw on matched donor/target tests before any further code edit.
+
+
 Baseline: pinned UP2 2.0.0 source subtree in `original-mods/Unusual-Prehistory-2-old-main`, commit `aaa81c13796a0754745de3c67489fac787cb0e47`. Target: Minecraft 1.20.1 / Forge 47.x / Java 17. The donor remains read-only.
 
 ## Source integration
