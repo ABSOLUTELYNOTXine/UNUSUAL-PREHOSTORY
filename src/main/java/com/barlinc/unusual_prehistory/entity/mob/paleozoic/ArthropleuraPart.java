@@ -230,7 +230,7 @@ public class ArthropleuraPart extends Entity {
         float wiggle = 0.0F;
         if (this.isHeadMoving()) {
             float speedScale = (float) Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D);
-            float indexScale = 1.0F + (this.getIndex() * 0.08F);
+            float indexScale = 1.0F + (Math.max(this.getIndex(), 1) * 0.08F);
             offset -= speedScale * 0.25F * scale * indexScale;
             wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());
         }
