@@ -708,7 +708,7 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
         raise AssertionError("Arthropleura Forge 1.20.1 root-entity compatibility adapters are incomplete.")
 
     target_part = read_text(target_prefix / relative_paths[1])
-    validate_arthropleura_up3_gameplay_adjustments(target_root, target_part)
+    validate_arthropleura_build79_runtime_baseline(target_root, target_part)
     if "arthropleura.getScale()" not in target_part or "arthropleura.getAgeScale()" in target_part:
         raise AssertionError("ArthropleuraPart must use the target 1.20.1 living scale API.")
     if "public void lerpTo(double x, double y, double z, float yr, float xr, int steps, boolean teleport)" not in target_part:
