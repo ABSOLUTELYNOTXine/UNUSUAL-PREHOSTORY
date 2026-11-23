@@ -71,6 +71,10 @@ Donor boundary: Cryptoclidus has a spawn egg and `cryptoclidus_embryo` revival i
 - [ ] Test natural AI: wandering path shape, panic response, temptation using Dirt/Mushrooms and rider-control item, feeding/healing, baby growth and Eepy/sitting transitions.
 - [ ] Test mounting and steering: Brown Mushroom on a Stick in main hand and offhand, forward/look steering, boost start/duration/cooldown, speed/turn easing, item damage and conversion to Fishing Rod on break, dismount and remount.
 - [ ] Verify rider pose/position, player head-look while mounted and smooth segment passenger positioning; ensure target's generic rider clamp does not restrict the donor's view.
+- [ ] Turn continuity: test sharp 90-degree turns, tight reversals and turning in place; confirm the first body part stays aligned with the head on the client while later parts retain smooth following, adult and baby.
+- [ ] Half-slab entity collision: walk onto the head and every body/tail segment from ground level, then cross the connected body on straight and curved poses. Confirm the 0.5-block top supports the player, has no gaps and does not cause clipping.
+- [ ] Collision side effects: verify other mobs do not displace the multipart chain, the player is not shoved sideways when stepping onto it, and segment/root self-collision remains disabled.
+- [ ] Recheck rider attachment, steering, dismount and baby/adult passenger heights after the shorter collision boxes.
 - [ ] Verify collision, damage forwarding from segments to root, no self-collision, invulnerability to fall/in-wall damage, water floating and step/jump behavior.
 - [ ] Verify ambient/hurt/death/step sounds, all donor audio variants, Forcipule Fossil classification, Spawn Egg and Brown Mushroom item models, creative tab and Paleopedia mapping/page.
 

@@ -347,6 +347,30 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
         elif source.count(donor_eye_height) != 1:
             raise AssertionError("Arthropleura eye-height target adaptation is missing or duplicated.")
 
+        target_collision_adjustments = """    @Override
+    public EntityDimensions getDimensions(Pose pose) {
+        return super.getDimensions(pose).scale(1.0F, 2.0F / 3.0F);
+    }
+
+    @Override
+    public double getPassengersRidingOffset() {
+        return super.getPassengersRidingOffset() * 1.5D;
+    }
+
+"""
+        if source.count(target_collision_adjustments) == 1:
+            source = source.replace(target_collision_adjustments, "", 1)
+        elif "public EntityDimensions getDimensions(Pose pose)" in source or "public double getPassengersRidingOffset()" in source:
+            raise AssertionError("Arthropleura root half-slab collision adapter changed.")
+
+        target_dismount = "return new Vec3(this.getX(), this.getBoundingBox().maxY + 0.1F + (0.25D * this.getScale()), this.getZ());"
+        donor_dismount = "return new Vec3(this.getX(), this.getBoundingBox().maxY + 0.1F, this.getZ());"
+        if source.count(target_dismount) == 1:
+            source = source.replace(target_dismount, donor_dismount, 1)
+        elif "0.25D * this.getScale()" in source:
+            raise AssertionError("Arthropleura root dismount-height compensation changed.")
+
+
         target_travel_ridden = (
             "    protected void travelRidden(Player player, Vec3 travelVector) {" + newline
             + "    }"
@@ -384,6 +408,18 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
             "super.finalizeSpawn(level, difficulty, spawnType, spawnData, compoundTag)",
             "super.finalizeSpawn(level, difficulty, spawnType, spawnData)",
         )
+        target_pushable = """    @Override
+    public boolean isPushable() {
+        return this.isAlive();
+    }"""
+        donor_pushable = """    @Override
+    public boolean isPushable() {
+        return false;
+    }"""
+        if source.count(target_pushable) == 1:
+            source = source.replace(target_pushable, donor_pushable, 1)
+        elif source.count(donor_pushable) != 1:
+            raise AssertionError("Arthropleura root collision-participation adapter changed.")
 
         compatibility_blocks = (
             """    @Override
@@ -467,6 +503,51 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
 
     if relative_path.endswith("/ArthropleuraPart.java"):
         source = source.replace("arthropleura.getScale()", "arthropleura.getAgeScale()")
+        source = source.replace(
+            "return super.getDimensions(pose).scale(scale).scale(1.0F, 2.0F / 3.0F);",
+            "return super.getDimensions(pose).scale(scale);",
+        )
+
+        target_part_passenger_offset = """    @Override
+    public double getPassengersRidingOffset() {
+        return super.getPassengersRidingOffset() * 1.5D;
+    }
+
+"""
+        if source.count(target_part_passenger_offset) == 1:
+            source = source.replace(target_part_passenger_offset, "", 1)
+        elif "public double getPassengersRidingOffset()" in source:
+            raise AssertionError("ArthropleuraPart passenger-height compensation changed.")
+
+        target_part_pushable = """    @Override
+    public boolean isPushable() {
+        return this.isAlive();
+    }"""
+        donor_part_pushable = """    @Override
+    public boolean isPushable() {
+        return false;
+    }"""
+        if source.count(target_part_pushable) == 1:
+            source = source.replace(target_part_pushable, donor_part_pushable, 1)
+        elif source.count(donor_part_pushable) != 1:
+            raise AssertionError("ArthropleuraPart collision-participation adapter changed.")
+
+        target_first_part_rotation = """                this.tickPartPosition(head, front, back);
+                if (this.getIndex() == 0) {
+                    this.setXRot(front.getXRot());
+                    this.setYRot(front.getYRot());
+                } else if (this.isHeadMoving()) {
+                    this.tickPartRotation(front, Math.max(0.1F, 0.18F - (this.getIndex() * 0.001F)));
+                }"""
+        donor_part_rotation = """                this.tickPartPosition(head, front, back);
+                if (this.isHeadMoving()) {
+                    this.tickPartRotation(front, Math.max(0.1F, 0.18F - (this.getIndex() * 0.001F)));
+                }"""
+        if source.count(target_first_part_rotation) == 1:
+            source = source.replace(target_first_part_rotation, donor_part_rotation, 1)
+        elif "this.getIndex() == 0" in source:
+            raise AssertionError("Arthropleura first-segment turn adapter changed.")
+
         target_synced = """    @Override
     protected void defineSynchedData() {
         this.entityData.define(HEAD_ENTITY_UUID, Optional.empty());
@@ -554,6 +635,34 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     return source
 
 
+def validate_arthropleura_up3_gameplay_adjustments(root_source: str, part_source: str) -> None:
+    root_required = (
+        "public EntityDimensions getDimensions(Pose pose)",
+        "super.getDimensions(pose).scale(1.0F, 2.0F / 3.0F)",
+        "return super.getPassengersRidingOffset() * 1.5D;",
+        "this.getBoundingBox().maxY + 0.1F + (0.25D * this.getScale())",
+        "public boolean isPushable()",
+        "return this.isAlive();",
+    )
+    part_required = (
+        "super.getDimensions(pose).scale(scale).scale(1.0F, 2.0F / 3.0F)",
+        "return super.getPassengersRidingOffset() * 1.5D;",
+        "public boolean isPushable()",
+        "return this.isAlive();",
+        "if (this.getIndex() == 0)",
+        "this.setXRot(front.getXRot());",
+        "this.setYRot(front.getYRot());",
+    )
+    if any(fragment not in root_source for fragment in root_required):
+        raise AssertionError("Arthropleura root half-slab collision or rider-height adapter changed.")
+    if any(fragment not in part_source for fragment in part_required):
+        raise AssertionError("ArthropleuraPart half-slab collision or first-segment turn lock changed.")
+    if root_source.count("public EntityDimensions getDimensions(Pose pose)") != 1:
+        raise AssertionError("Arthropleura root collision dimensions override is duplicated.")
+    if part_source.count("public double getPassengersRidingOffset()") != 1:
+        raise AssertionError("ArthropleuraPart passenger-height override is duplicated.")
+
+
 def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) -> list[dict]:
     relative_paths = [
         "entity/mob/paleozoic/Arthropleura.java",
@@ -591,6 +700,7 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
         raise AssertionError("Arthropleura Forge 1.20.1 root-entity compatibility adapters are incomplete.")
 
     target_part = read_text(target_prefix / relative_paths[1])
+    validate_arthropleura_up3_gameplay_adjustments(target_root, target_part)
     if "arthropleura.getScale()" not in target_part or "arthropleura.getAgeScale()" in target_part:
         raise AssertionError("ArthropleuraPart must use the target 1.20.1 living scale API.")
     if "public void lerpTo(double x, double y, double z, float yr, float xr, int steps, boolean teleport)" not in target_part:
@@ -625,7 +735,24 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
                 f"Arthropleura donor parity failed for {relative} at normalized line {first} "
                 f"(target lines={len(target_lines)}, donor lines={len(donor_lines)})."
             )
-        reports.append({"source": relative, "matches_pinned_donor_after_1_20_1_api_normalization": True})
+        approved_adjustments = {
+            "entity/mob/paleozoic/Arthropleura.java": [
+                "0.5-block entity collision height",
+                "half-slab entity collision participation",
+                "passenger and dismount height compensation",
+            ],
+            "entity/mob/paleozoic/ArthropleuraPart.java": [
+                "0.5-block entity collision height",
+                "half-slab entity collision participation",
+                "passenger height compensation",
+                "first segment copies head rotation",
+            ],
+        }
+        reports.append({
+            "source": relative,
+            "matches_pinned_donor_after_1_20_1_api_normalization": True,
+            "approved_up3_gameplay_adjustments": approved_adjustments.get(relative, []),
+        })
     return reports
 
 
