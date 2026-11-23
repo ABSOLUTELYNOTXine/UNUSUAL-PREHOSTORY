@@ -11,9 +11,9 @@ Behavior donor: pinned UP2 2.0.0 snapshot in original-mods/Unusual-Prehistory-2-
 
 This note records a repository-wide check of the available main, up3/austroraptor-port, up3/austroraptor-asset-lock-fix and original-mods trees. It distinguishes files actually present in the repository from the separate older asset archive mentioned by the user.
 
-No ZIP/JAR/source archive containing additional old assets was attached in the current conversation. The available conversation uploads were image screenshots, not a source/resource bundle. Consequently, no content from that unprovided archive is claimed as imported or processed. The original-mods donor snapshot remains read-only.
+The user clarified that a separate older file containing potentially relevant Anurognathus material exists but is unpublished and has not been attached or inspected in this conversation. The repository findings below apply only to the pinned public UP2 2.0.0 donor and current UP3 branches; they do not establish what the separate file contains. The `original-mods` donor snapshot remains read-only.
 
-## Anurognathus — asset-only in the pinned 2.0.0 donor
+## Anurognathus — published donor contents only; separate file uninspected
 
 The pinned UP2 2.0.0 source tree contains the following Anurognathus assets:
 
@@ -24,9 +24,9 @@ The pinned UP2 2.0.0 source tree contains the following Anurognathus assets:
   - idle1.ogg through idle5.ogg
 - Paleopedia icon: src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/anurognathus.png
 
-That is 11 sound files and one 188-byte icon. The donor source tree has no Anurognathus Java entity, model, animation class, renderer, main entity texture or registration. Searches of the currently available target branches also found no Anurognathus path.
+That is 11 sound files and one 188-byte icon **in the pinned public UP2 2.0.0 donor snapshot**. That donor tree has no Anurognathus Java entity, model, animation class, renderer, main entity texture or registration. This result does not apply to the separate older file the user has found.
 
-**Decision:** do not create or register an Anurognathus mob from these orphan assets. Keep it as an asset-only research candidate. When the separate oldest archive is supplied, inspect it for Java sources, model geometry, animations, texture atlases, registry/data files and dependencies before deciding whether it contains a complete implementation or only more loose assets.
+**Decision for the public donor only:** do not create or register an Anurognathus mob from these orphan assets. The separate unpublished file remains unknown until its actual bytes are attached and inspected for Java sources, model geometry, animations, texture atlases, registry/data files and dependencies.
 
 ## Pachyrhinosaurus — complete donor-backed port candidate
 
