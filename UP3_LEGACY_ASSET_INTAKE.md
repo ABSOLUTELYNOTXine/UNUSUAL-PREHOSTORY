@@ -1,5 +1,8 @@
 # UP3 legacy asset intake — Anurognathus, Pachyrhinosaurus and Woolly Mammoth
 
+**CURRENT EVIDENCE BOUNDARY — 2026-11-24:** The user clarified that a separate older file with potentially relevant Anurognathus content exists but is unpublished and has not been attached or inspected in this conversation. The 11 sounds and icon described below are findings from the pinned public UP2 2.0.0 donor only. They do **not** establish whether the separate file contains Anurognathus Java code, models, animations or other assets. Do not conclude that the user's separate file lacks code. Inspect that exact file once attached; it does not need to be publicly published first.
+
+
 Last reconciled: 2026-11-24
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 Behavior donor: pinned UP2 2.0.0 snapshot in original-mods/Unusual-Prehistory-2-old-main/ (read-only)
