@@ -16,7 +16,7 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Source integrated; walking head-lock and donor-default 90-degree turn caps committed; exact-HEAD build and in-game verification pending | Head follows movement heading while walking; stationary look control remains active. Both wandering and target-pursuit turn caps are 90 degrees; the 1.25-block path look-ahead remains. Separate server/client/full behavior QA remains open |
+| Austroraptor | Source integrated; custom walking head-lock and path-look-ahead removed; inherited donor-equivalent movement/look controls restored; exact-HEAD build and in-game verification pending | Species inherits the target base movement/look controllers, as the pinned donor does. The local vanilla body-rotation override remains donor-equivalent. Separate server/client/full behavior QA remains open |
 | Arthropleura | Source-integrated; exact-HEAD Build #79 and package/resource gates passed | Strict multipart/source parity and all 17 donor asset locks passed; dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
@@ -27,7 +27,7 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
-This is a **source-integrated count**, not a count of species with every runtime gate complete. Build #41's 30-degree revision was runtime-confirmed, but the current head-lock/90-degree revision is a new change and still needs an exact-HEAD build and in-game verification; Austroraptor's separate server, rendering, animation and full interaction checks also remain incomplete.
+This is a **source-integrated count**, not a count of species with every runtime gate complete. Build #41's custom-control revision was runtime-confirmed, but the current restoration of donor-equivalent inherited movement/look controls is a new change and still needs an exact-HEAD build and in-game verification; Austroraptor's separate server, rendering, animation and full interaction checks also remain incomplete.
 
 The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austroraptor has moved into source integration and is no longer counted among the remaining species. arthropleura_part and austroraptor_egg are supporting entities, not species. Dire Wolf and Grug are intentionally removed and must not be restored.
 
@@ -47,7 +47,7 @@ The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 Build #85 predates the Arthropleura egg extension and is not suitable for testing the new clutch.
 
-Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's current source locks head yaw to movement heading while walking, restores stationary look control and uses 90-degree turn caps for both wandering and pursuit; exact-HEAD build and in-game verification are pending. Its separate dedicated-server, client rendering, animation and full interaction checks also remain incomplete. Cryptoclidus client/server runtime acceptance also remains open.
+Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's current source removes the species-local path-look-ahead and walking head-lock, restoring inherited donor-equivalent movement/look controls; exact-HEAD build and in-game verification are pending. Its separate dedicated-server, client rendering, animation and full interaction checks also remain incomplete. Cryptoclidus client/server runtime acceptance also remains open.
 
 ## Arthropleura
 

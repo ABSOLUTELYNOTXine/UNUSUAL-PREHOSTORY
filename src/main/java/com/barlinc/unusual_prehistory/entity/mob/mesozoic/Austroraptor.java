@@ -2,7 +2,6 @@ package com.barlinc.unusual_prehistory.entity.mob.mesozoic;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.ai.goals.*;
-import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricLookControl;
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricAmphibiousMob;
 import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
 import com.barlinc.unusual_prehistory.entity.utils.UP2Poses;
@@ -78,17 +77,6 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
 
     public Austroraptor(EntityType<? extends Austroraptor> entityType, Level level) {
         super(entityType, level);
-        this.lookControl = new PrehistoricLookControl(this) {
-            @Override
-            public void tick() {
-                if (Austroraptor.this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-4D) {
-                    Austroraptor.this.setYHeadRot(Austroraptor.this.getYRot());
-                } else {
-                    super.tick();
-                }
-            }
-        };
-        this.moveControl = new AustroraptorMoveControl(this);
         this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
     }
 
