@@ -44,6 +44,8 @@ public class ArthropleuraPart extends Entity {
 
     private static final EntityDataAccessor<Integer> INDEX = SynchedEntityData.defineId(ArthropleuraPart.class, EntityDataSerializers.INT);
 
+    private double prevHeadSpeed;
+
     public boolean renderHurtFlag = false;
     private boolean wasPreviouslyBaby;
 
@@ -213,8 +215,13 @@ public class ArthropleuraPart extends Entity {
     }
 
     private void tickPartPosition(Entity head, Entity front, Entity back) {
-        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getScale() : 1.0F;
+        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getAgeScale() : 1.0F;
         float offset = 1.35F * scale;
+
+        double headSpeed = head.getDeltaMovement().horizontalDistance();
+        double speed = Mth.lerp(0.5D, prevHeadSpeed, headSpeed);
+        double speedDelta = speed - prevHeadSpeed;
+        this.prevHeadSpeed = speed;
 
         if (this.getBackEntity() == null) {
             offset -= 0.19F * scale;
@@ -222,14 +229,13 @@ public class ArthropleuraPart extends Entity {
 
         float wiggle = 0.0F;
         if (this.isHeadMoving()) {
+            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D);
+            float indexScale = 1.0F + (this.getIndex() * 0.08F);
+            offset -= speedScale * 0.25F * scale * indexScale;
             wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());
         }
 
-        Vec3 localOffset = new Vec3(wiggle, 0.0D, -offset);
-        if (wiggle != 0.0F) {
-            localOffset = localOffset.normalize().scale(offset);
-        }
-        Vec3 target = front.position().add(localOffset.xRot(-(float)Math.toRadians(front.getXRot())).yRot(-(float)Math.toRadians(front.getYRot())));
+        Vec3 target = front.position().add(new Vec3(wiggle, 0, -offset).xRot(-(float)Math.toRadians(front.getXRot())).yRot(-(float)Math.toRadians(front.getYRot())));
 
         if (head.isInFluidType()) {
             this.setPos(target.x, target.y, target.z);
@@ -367,10 +373,7 @@ public class ArthropleuraPart extends Entity {
             current.setIndex(i);
             Entity front = prev == null ? arthropleura : prev;
             float scale = arthropleura.getScale();
-            float offset = 1.35F * scale;
-            if (i == count - 1) {
-                offset -= 0.19F * scale;
-            }
+            float offset = 0.9F * scale;
             Vec3 pos = front.position().add(new Vec3(0.0F, 0.0F, -offset).xRot(-(float) Math.toRadians(front.getXRot())).yRot(-(float) Math.toRadians(front.getYRot())));
             current.setPos(pos);
             current.setYRot(arthropleura.getYRot());

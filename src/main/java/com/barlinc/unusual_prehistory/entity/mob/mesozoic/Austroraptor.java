@@ -494,23 +494,6 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
             this.austroraptor = austroraptor;
         }
 
-        private int ticksUntilNextPathRecalculation;
-        private Vec3 lastPathTargetPosition;
-
-        @Override
-        public void start() {
-            super.start();
-            this.ticksUntilNextPathRecalculation = 0;
-            this.lastPathTargetPosition = null;
-        }
-
-        @Override
-        public void stop() {
-            super.stop();
-            this.ticksUntilNextPathRecalculation = 0;
-            this.lastPathTargetPosition = null;
-        }
-
         @Override
         public void tick() {
             LivingEntity target = austroraptor.getTarget();
@@ -522,13 +505,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
                     this.austroraptor.getNavigation().stop();
                     this.tickAttack(target);
                 } else {
-                    boolean targetMoved = this.lastPathTargetPosition == null
-                            || target.distanceToSqr(this.lastPathTargetPosition) >= 1.0D;
-                    if (targetMoved || --this.ticksUntilNextPathRecalculation <= 0) {
-                        this.ticksUntilNextPathRecalculation = 4 + this.austroraptor.getRandom().nextInt(7);
-                        this.lastPathTargetPosition = target.position();
-                        this.austroraptor.getNavigation().moveTo(target, 1.8D);
-                    }
+                    this.austroraptor.getNavigation().moveTo(target, 1.8D);
                     if (distance <= this.getAttackReachSqr(target) && austroraptor.attackCooldown == 0) {
                         this.austroraptor.setAttackState(1);
                     }
@@ -552,8 +529,6 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
                 this.austroraptor.attackCooldown = 6;
                 this.austroraptor.setPose(Pose.STANDING);
                 this.austroraptor.setAttackState(0);
-                this.ticksUntilNextPathRecalculation = 0;
-                this.lastPathTargetPosition = null;
             }
         }
     }

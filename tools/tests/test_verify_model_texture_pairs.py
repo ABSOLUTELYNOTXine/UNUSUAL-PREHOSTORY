@@ -361,18 +361,29 @@ public class ArthropleuraBodyModel {
             )
 
 
-    def test_arthropleura_uses_fixed_spacing_from_spawn_through_movement(self):
+    def test_arthropleura_restores_donor_multipart_spacing(self):
         project_root = Path(__file__).resolve().parents[2]
         source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/paleozoic/ArthropleuraPart.java").read_text(encoding="utf-8")
 
-        pairs.validate_arthropleura_fixed_segment_spacing(source)
-        self.assertNotIn("prevHeadSpeed", source)
-        self.assertNotIn("speedDelta", source)
-        self.assertNotIn("indexScale", source)
+        pairs.validate_arthropleura_donor_segment_spacing(source)
+        self.assertIn("private double prevHeadSpeed;", source)
+        self.assertIn("Mth.lerp(0.5D, prevHeadSpeed, headSpeed)", source)
+        self.assertIn("speedDelta * 6.0D", source)
+        self.assertIn("1.0F + (this.getIndex() * 0.08F)", source)
+        self.assertIn("float offset = 0.9F * scale;", source)
         normalized = pairs.normalize_arthropleura_target_source(source, "entity/mob/paleozoic/ArthropleuraPart.java")
-        self.assertIn("float offset = 1.35F * scale;", source)
         self.assertIn("float offset = 1.35F * scale;", normalized)
-        self.assertNotIn("Math.max(this.getIndex(), 1)", normalized)
+        self.assertIn("float offset = 0.9F * scale;", normalized)
+        self.assertNotIn("localOffset.normalize()", source)
+
+
+    def test_austroraptor_attack_goal_uses_donor_path_cadence(self):
+        project_root = Path(__file__).resolve().parents[2]
+        source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Austroraptor.java").read_text(encoding="utf-8")
+
+        self.assertIn("this.austroraptor.getNavigation().moveTo(target, 1.8D);", source)
+        self.assertNotIn("ticksUntilNextPathRecalculation", source)
+        self.assertNotIn("lastPathTargetPosition", source)
 
 
     def test_austroraptor_inherits_donor_movement_and_look_controls(self):

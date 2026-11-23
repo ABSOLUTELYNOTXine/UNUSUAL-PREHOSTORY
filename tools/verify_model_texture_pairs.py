@@ -515,19 +515,55 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
         elif source.count(donor_index_field) != 1 and "private static final EntityDataAccessor<Integer> INDEX =" in source:
             raise AssertionError("ArthropleuraPart speed-history field normalization changed.")
 
-        target_position_method = "    private void tickPartPosition(Entity head, Entity front, Entity back) {\n        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getScale() : 1.0F;\n        float offset = 1.35F * scale;\n\n        if (this.getBackEntity() == null) {\n            offset -= 0.19F * scale;\n        }\n\n        float wiggle = 0.0F;\n        if (this.isHeadMoving()) {\n            wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());\n        }\n\n        Vec3 localOffset = new Vec3(wiggle, 0.0D, -offset);\n        if (wiggle != 0.0F) {\n            localOffset = localOffset.normalize().scale(offset);\n        }\n        Vec3 target = front.position().add(localOffset.xRot(-(float)Math.toRadians(front.getXRot())).yRot(-(float)Math.toRadians(front.getYRot())));\n\n        if (head.isInFluidType()) {\n            this.setPos(target.x, target.y, target.z);\n        } else {\n            double currentY = this.getY();\n            double targetY = this.calculateSurfaceY(target, head, front, back);\n            if (Math.abs(targetY - this.getY()) >= 0.03D) {\n                currentY = targetY;\n            }\n            this.setPos(target.x, currentY, target.z);\n        }\n        this.move(MoverType.SELF, this.getDeltaMovement());\n    }\n\n"
-        donor_position_method = "    private void tickPartPosition(Entity head, Entity front, Entity back) {\n        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getAgeScale() : 1.0F;\n        float offset = 1.35F * scale;\n\n        double headSpeed = head.getDeltaMovement().horizontalDistance();\n        double speed = Mth.lerp(0.5D, prevHeadSpeed, headSpeed);\n        double speedDelta = speed - prevHeadSpeed;\n        this.prevHeadSpeed = speed;\n\n        if (this.getBackEntity() == null) {\n            offset -= 0.19F * scale;\n        }\n\n        float wiggle = 0.0F;\n        if (this.isHeadMoving()) {\n            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D);\n            float indexScale = 1.0F + (this.getIndex() * 0.08F);\n            offset -= speedScale * 0.25F * scale * indexScale;\n            wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());\n        }\n\n        Vec3 target = front.position().add(new Vec3(wiggle, 0, -offset).xRot(-(float)Math.toRadians(front.getXRot())).yRot(-(float)Math.toRadians(front.getYRot())));\n\n        if (head.isInFluidType()) {\n            this.setPos(target.x, target.y, target.z);\n        } else {\n            double currentY = this.getY();\n            double targetY = this.calculateSurfaceY(target, head, front, back);\n            if (Math.abs(targetY - this.getY()) >= 0.03D) {\n                currentY = targetY;\n            }\n            this.setPos(target.x, currentY, target.z);\n        }\n        this.move(MoverType.SELF, this.getDeltaMovement());\n    }\n\n"
+        target_position_method = """    private void tickPartPosition(Entity head, Entity front, Entity back) {
+        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getScale() : 1.0F;
+        float offset = 1.35F * scale;
+
+        double headSpeed = head.getDeltaMovement().horizontalDistance();
+        double speed = Mth.lerp(0.5D, prevHeadSpeed, headSpeed);
+        double speedDelta = speed - prevHeadSpeed;
+        this.prevHeadSpeed = speed;
+
+        if (this.getBackEntity() == null) {
+            offset -= 0.19F * scale;
+        }
+
+        float wiggle = 0.0F;
+        if (this.isHeadMoving()) {
+            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D);
+            float indexScale = 1.0F + (this.getIndex() * 0.08F);
+            offset -= speedScale * 0.25F * scale * indexScale;
+            wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());
+        }
+
+        Vec3 target = front.position().add(new Vec3(wiggle, 0, -offset).xRot(-(float)Math.toRadians(front.getXRot())).yRot(-(float)Math.toRadians(front.getYRot())));
+
+        if (head.isInFluidType()) {
+            this.setPos(target.x, target.y, target.z);
+        } else {
+            double currentY = this.getY();
+            double targetY = this.calculateSurfaceY(target, head, front, back);
+            if (Math.abs(targetY - this.getY()) >= 0.03D) {
+                currentY = targetY;
+            }
+            this.setPos(target.x, currentY, target.z);
+        }
+        this.move(MoverType.SELF, this.getDeltaMovement());
+    }"""
+        donor_position_method = target_position_method.replace("getScale()", "getAgeScale()")
         if source.count(target_position_method) == 1:
             source = source.replace(target_position_method, donor_position_method, 1)
         elif source.count(donor_position_method) != 1 and "private void tickPartPosition(" in source:
-            raise AssertionError("ArthropleuraPart fixed-spacing movement correction changed.")
+            raise AssertionError("ArthropleuraPart donor movement normalization changed.")
 
-        target_spawn_spacing = "            float scale = arthropleura.getScale();\n            float offset = 1.35F * scale;\n            if (i == count - 1) {\n                offset -= 0.19F * scale;\n            }\n            Vec3 pos = front.position().add(new Vec3(0.0F, 0.0F, -offset).xRot(-(float) Math.toRadians(front.getXRot())).yRot(-(float) Math.toRadians(front.getYRot())));"
-        donor_spawn_spacing = "            float scale = arthropleura.getAgeScale();\n            float offset = 0.9F * scale;\n            Vec3 pos = front.position().add(new Vec3(0.0F, 0.0F, -offset).xRot(-(float) Math.toRadians(front.getXRot())).yRot(-(float) Math.toRadians(front.getYRot())));"
+        target_spawn_spacing = """            float scale = arthropleura.getScale();
+            float offset = 0.9F * scale;
+            Vec3 pos = front.position().add(new Vec3(0.0F, 0.0F, -offset).xRot(-(float) Math.toRadians(front.getXRot())).yRot(-(float) Math.toRadians(front.getYRot())));"""
+        donor_spawn_spacing = target_spawn_spacing.replace("getScale()", "getAgeScale()")
         if source.count(target_spawn_spacing) == 1:
             source = source.replace(target_spawn_spacing, donor_spawn_spacing, 1)
         elif source.count(donor_spawn_spacing) != 1 and "public static void createArthropleuraSegments(" in source:
-            raise AssertionError("ArthropleuraPart initial spawn-spacing correction changed.")
+            raise AssertionError("ArthropleuraPart donor initial-spacing normalization changed.")
 
         source = source.replace("arthropleura.getScale()", "arthropleura.getAgeScale()")
         source = source.replace(
@@ -662,17 +698,57 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     return source
 
 
-def validate_arthropleura_fixed_segment_spacing(part_source: str) -> None:
-    expected_position_method = "    private void tickPartPosition(Entity head, Entity front, Entity back) {\n        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getScale() : 1.0F;\n        float offset = 1.35F * scale;\n\n        if (this.getBackEntity() == null) {\n            offset -= 0.19F * scale;\n        }\n\n        float wiggle = 0.0F;\n        if (this.isHeadMoving()) {\n            wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());\n        }\n\n        Vec3 localOffset = new Vec3(wiggle, 0.0D, -offset);\n        if (wiggle != 0.0F) {\n            localOffset = localOffset.normalize().scale(offset);\n        }\n        Vec3 target = front.position().add(localOffset.xRot(-(float)Math.toRadians(front.getXRot())).yRot(-(float)Math.toRadians(front.getYRot())));\n\n        if (head.isInFluidType()) {\n            this.setPos(target.x, target.y, target.z);\n        } else {\n            double currentY = this.getY();\n            double targetY = this.calculateSurfaceY(target, head, front, back);\n            if (Math.abs(targetY - this.getY()) >= 0.03D) {\n                currentY = targetY;\n            }\n            this.setPos(target.x, currentY, target.z);\n        }\n        this.move(MoverType.SELF, this.getDeltaMovement());\n    }\n\n"
-    expected_spawn_spacing = "            float scale = arthropleura.getScale();\n            float offset = 1.35F * scale;\n            if (i == count - 1) {\n                offset -= 0.19F * scale;\n            }\n            Vec3 pos = front.position().add(new Vec3(0.0F, 0.0F, -offset).xRot(-(float) Math.toRadians(front.getXRot())).yRot(-(float) Math.toRadians(front.getYRot())));"
+def validate_arthropleura_donor_segment_spacing(part_source: str) -> None:
+    expected_position_method = """    private void tickPartPosition(Entity head, Entity front, Entity back) {
+        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getScale() : 1.0F;
+        float offset = 1.35F * scale;
+
+        double headSpeed = head.getDeltaMovement().horizontalDistance();
+        double speed = Mth.lerp(0.5D, prevHeadSpeed, headSpeed);
+        double speedDelta = speed - prevHeadSpeed;
+        this.prevHeadSpeed = speed;
+
+        if (this.getBackEntity() == null) {
+            offset -= 0.19F * scale;
+        }
+
+        float wiggle = 0.0F;
+        if (this.isHeadMoving()) {
+            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D);
+            float indexScale = 1.0F + (this.getIndex() * 0.08F);
+            offset -= speedScale * 0.25F * scale * indexScale;
+            wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());
+        }
+
+        Vec3 target = front.position().add(new Vec3(wiggle, 0, -offset).xRot(-(float)Math.toRadians(front.getXRot())).yRot(-(float)Math.toRadians(front.getYRot())));
+
+        if (head.isInFluidType()) {
+            this.setPos(target.x, target.y, target.z);
+        } else {
+            double currentY = this.getY();
+            double targetY = this.calculateSurfaceY(target, head, front, back);
+            if (Math.abs(targetY - this.getY()) >= 0.03D) {
+                currentY = targetY;
+            }
+            this.setPos(target.x, currentY, target.z);
+        }
+        this.move(MoverType.SELF, this.getDeltaMovement());
+    }"""
+    expected_spawn_spacing = """            float scale = arthropleura.getScale();
+            float offset = 0.9F * scale;
+            Vec3 pos = front.position().add(new Vec3(0.0F, 0.0F, -offset).xRot(-(float) Math.toRadians(front.getXRot())).yRot(-(float) Math.toRadians(front.getYRot())));"""
     if part_source.count(expected_position_method) != 1:
-        raise AssertionError("ArthropleuraPart must maintain a constant 1.35x-scaled centre spacing while following.")
+        raise AssertionError("ArthropleuraPart movement must preserve the donor's smoothed-speed and index-based offset.")
     if part_source.count(expected_spawn_spacing) != 1:
-        raise AssertionError("ArthropleuraPart spawn positions must use the same spacing as runtime following.")
-    if "private double prevHeadSpeed;" in part_source:
-        raise AssertionError("ArthropleuraPart must not retain per-segment acceleration history for spacing.")
-    if any(token in part_source for token in ("speedDelta", "speedScale", "indexScale", "offset -= speedScale")):
-        raise AssertionError("ArthropleuraPart spacing must not stretch by acceleration or segment index.")
+        raise AssertionError("ArthropleuraPart must create each segment at the donor's 0.9x-scaled initial offset.")
+    if "private double prevHeadSpeed;" not in part_source:
+        raise AssertionError("ArthropleuraPart is missing the donor's per-segment speed history.")
+    for token in ("Mth.lerp(0.5D, prevHeadSpeed, headSpeed)", "speedDelta * 6.0D", "1.0F + (this.getIndex() * 0.08F)", "offset -= speedScale * 0.25F * scale * indexScale"):
+        if token not in part_source:
+            raise AssertionError(f"ArthropleuraPart donor spacing term is missing: {token}")
+    if "localOffset.normalize()" in part_source:
+        raise AssertionError("ArthropleuraPart contains the removed fixed-spacing correction.")
+
 
 
 def validate_arthropleura_build79_runtime_baseline(root_source: str, part_source: str) -> None:
@@ -748,7 +824,7 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
         raise AssertionError("Arthropleura Forge 1.20.1 root-entity compatibility adapters are incomplete.")
 
     target_part = read_text(target_prefix / relative_paths[1])
-    validate_arthropleura_fixed_segment_spacing(target_part)
+    validate_arthropleura_donor_segment_spacing(target_part)
     validate_arthropleura_build79_runtime_baseline(target_root, target_part)
     if "arthropleura.getScale()" not in target_part or "arthropleura.getAgeScale()" in target_part:
         raise AssertionError("ArthropleuraPart must use the target 1.20.1 living scale API.")
@@ -1055,6 +1131,47 @@ def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict
     }
 
 
+def extract_braced_declaration(source: str, marker: str) -> str:
+    start = source.find(marker)
+    if start < 0:
+        raise AssertionError(f"Missing donor declaration: {marker}")
+    opening = source.find("{", start)
+    if opening < 0:
+        raise AssertionError(f"Missing declaration body: {marker}")
+    depth = 1
+    index = opening + 1
+    while index < len(source) and depth:
+        if source[index] == "{":
+            depth += 1
+        elif source[index] == "}":
+            depth -= 1
+        index += 1
+    if depth:
+        raise AssertionError(f"Unbalanced declaration body: {marker}")
+    return source[start:index]
+
+
+def validate_austroraptor_attack_goal(project_root: Path, donor_root: Path) -> dict:
+    relative = Path("entity/mob/mesozoic/Austroraptor.java")
+    target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
+    donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
+    target_source = read_text(target_prefix / relative)
+    donor_source = read_text(donor_prefix / relative)
+    marker = "private static class AustroraptorAttackGoal extends AttackGoal"
+    target_goal = extract_braced_declaration(target_source, marker)
+    donor_goal = extract_braced_declaration(donor_source, marker)
+    if target_goal != donor_goal:
+        raise AssertionError("Austroraptor attack/chase goal differs from the pinned donor; path requests must occur every AI tick.")
+    if "ticksUntilNextPathRecalculation" in target_goal or "lastPathTargetPosition" in target_goal:
+        raise AssertionError("Austroraptor contains the removed target-only path-throttling behavior.")
+    if "this.austroraptor.getNavigation().moveTo(target, 1.8D);" not in target_goal:
+        raise AssertionError("Austroraptor donor chase-speed/path request is missing.")
+    return {
+        "matches_pinned_donor_attack_goal": True,
+        "chase_path_request": "every AI tick",
+    }
+
+
 def verify(project_root: Path, donor_root: Path, independent_root: Path, manifest_path: Path) -> dict:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("schema") != 1:
@@ -1063,6 +1180,7 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
     multipart_entries = manifest.get("multipart_species", [])
     if not entries and not multipart_entries:
         raise AssertionError("No transferred species are registered in model texture manifest.")
+    austroraptor_attack_report = validate_austroraptor_attack_goal(project_root, donor_root)
 
     found = discovered_models(project_root, manifest["tracked_model_categories"])
     declared = {entry["target_model"] for entry in entries}
@@ -1192,6 +1310,7 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
         "acceptance": "PASS",
         "tracked_model_count": len(found),
         "verified_pair_count": len(reports),
+        "austroraptor_attack_goal": austroraptor_attack_report,
         "species": reports,
     }
 
