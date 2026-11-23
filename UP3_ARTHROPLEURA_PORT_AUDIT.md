@@ -57,17 +57,17 @@ The source-parity check intentionally retains the donor root entity's `addAdditi
 
 This omission matters in the target because `PrehistoricMob`'s `UP2VariantMob` path uses the same `Variant` key for a string registry ID. Adding `super` to the root methods without a deliberate migration would introduce a type/key collision and diverge from the donor. Keep the current methods unchanged for source parity. If runtime testing demonstrates an unacceptable persistence defect, track it as an explicit donor-behavior exception before changing the serialization format.
 
-## Turn continuity and slab-like collision adjustment
+## Build #79 runtime baseline: dimensions, movement and collision
 
-The user requested two gameplay changes beyond donor parity:
+Build #79 is the accepted gameplay baseline for Arthropleura. The root and multipart source files on the current branch are restored byte-for-byte to Build #79:
 
-- The first body part now copies the head's pitch and yaw every server tick. This removes first-segment turn lag at the head/body joint; later parts keep the donor's original smoothing.
-- The root and every body part use a 0.5-block-high entity collision box instead of the donor's 0.75-block height. Their living scale is retained for babies. Both now participate in entity collision through `isPushable() == isAlive()`, while the existing same-species collision exclusions remain. This is intended to make the head/body/tail behave like connected half-slab-height surfaces for player movement.
-- Passenger attachment offsets are scaled back to their former world height, and the root's dismount position is compensated for the shorter box.
+- The root keeps the donor's original 1.5 x 0.75 entity dimensions; there is no target-only vertical scaling override.
+- Every segment keeps the donor's own dimensions calculation, including only its normal living-scale factor. The extra 2/3 vertical scaling has been removed from every part, not just the head.
+- Root and parts retain donor `isPushable() == false`. No half-slab collision participation is added.
+- Every body segment uses the donor's smooth `tickPartPosition` / `tickPartRotation` following. There is no special first-segment pitch/yaw copy or turn lock.
+- Passenger offsets and dismount placement are restored to the Build #79 values; no 1.5x passenger-height multiplier or extra dismount-height compensation remains.
 
-This is an explicit UP3 gameplay divergence. The donor registers both root and part at 1.5 x 0.75 blocks and sets `isPushable() == false`; do not describe the new collision behavior as donor parity.
-
-Runtime acceptance must verify tight turns and stationary rotation, walking onto and across the head/body/tail from the ground, continuous support around curves, no unwanted lateral shoving or entity-chain displacement, and adult/baby mounting and dismounting.
+The pinned donor comparison and the Build #79 source baseline are both enforced by CI. Do not reintroduce shortened hitboxes, forced first-segment rotation, or altered rider-height adapters as part of Arthropleura work.
 
 ## Content and registration closure
 

@@ -302,45 +302,50 @@ public class ArthropleuraBodyModel {
         self.assertNotIn("Blocks.STONE", support)
         self.assertNotIn("Blocks.COBBLESTONE", support)
 
-    def test_arthropleura_half_slab_collision_and_first_segment_turn_lock(self):
+    def test_arthropleura_build79_dimensions_movement_and_collision_baseline(self):
         root = """
-        public EntityDimensions getDimensions(Pose pose) {
-            return super.getDimensions(pose).scale(1.0F, 2.0F / 3.0F);
-        }
-        public double getPassengersRidingOffset() {
-            return super.getPassengersRidingOffset() * 1.5D;
-        }
         public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
-            return new Vec3(this.getX(), this.getBoundingBox().maxY + 0.1F + (0.25D * this.getScale()), this.getZ());
+            return new Vec3(this.getX(), this.getBoundingBox().maxY + 0.1F, this.getZ());
         }
+        @Override
         public boolean isPushable() {
-            return this.isAlive();
+            return false;
         }
         """
         part = """
         public EntityDimensions getDimensions(Pose pose) {
-            return super.getDimensions(pose).scale(scale).scale(1.0F, 2.0F / 3.0F);
+            return super.getDimensions(pose).scale(scale);
         }
-        public double getPassengersRidingOffset() {
-            return super.getPassengersRidingOffset() * 1.5D;
-        }
+        @Override
         public boolean isPushable() {
-            return this.isAlive();
+            return false;
         }
         public void tick() {
                 this.tickPartPosition(head, front, back);
-                if (this.getIndex() == 0) {
-                    this.setXRot(front.getXRot());
-                    this.setYRot(front.getYRot());
-                } else if (this.isHeadMoving()) {
+                if (this.isHeadMoving()) {
                     this.tickPartRotation(front, Math.max(0.1F, 0.18F - (this.getIndex() * 0.001F)));
                 }
         }
         """
-        pairs.validate_arthropleura_up3_gameplay_adjustments(root, part)
+        pairs.validate_arthropleura_build79_runtime_baseline(root, part)
+
         with self.assertRaises(AssertionError):
-            pairs.validate_arthropleura_up3_gameplay_adjustments(
-                root.replace("2.0F / 3.0F", "0.75F", 1), part
+            pairs.validate_arthropleura_build79_runtime_baseline(
+                root.replace("return false;", "return this.isAlive();", 1), part
+            )
+        with self.assertRaises(AssertionError):
+            pairs.validate_arthropleura_build79_runtime_baseline(
+                root,
+                part.replace("scale(scale);", "scale(scale).scale(1.0F, 2.0F / 3.0F);", 1),
+            )
+        with self.assertRaises(AssertionError):
+            pairs.validate_arthropleura_build79_runtime_baseline(
+                root,
+                part.replace(
+                    "if (this.isHeadMoving()) {",
+                    "if (this.getIndex() == 0) { this.setXRot(front.getXRot()); } else if (this.isHeadMoving()) {",
+                    1,
+                ),
             )
 
 

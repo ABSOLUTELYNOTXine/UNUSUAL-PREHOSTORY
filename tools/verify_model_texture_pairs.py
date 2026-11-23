@@ -635,32 +635,40 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     return source
 
 
-def validate_arthropleura_up3_gameplay_adjustments(root_source: str, part_source: str) -> None:
-    root_required = (
-        "public EntityDimensions getDimensions(Pose pose)",
-        "super.getDimensions(pose).scale(1.0F, 2.0F / 3.0F)",
-        "return super.getPassengersRidingOffset() * 1.5D;",
-        "this.getBoundingBox().maxY + 0.1F + (0.25D * this.getScale())",
-        "public boolean isPushable()",
-        "return this.isAlive();",
-    )
-    part_required = (
-        "super.getDimensions(pose).scale(scale).scale(1.0F, 2.0F / 3.0F)",
-        "return super.getPassengersRidingOffset() * 1.5D;",
-        "public boolean isPushable()",
-        "return this.isAlive();",
-        "if (this.getIndex() == 0)",
-        "this.setXRot(front.getXRot());",
-        "this.setYRot(front.getYRot());",
-    )
-    if any(fragment not in root_source for fragment in root_required):
-        raise AssertionError("Arthropleura root half-slab collision or rider-height adapter changed.")
-    if any(fragment not in part_source for fragment in part_required):
-        raise AssertionError("ArthropleuraPart half-slab collision or first-segment turn lock changed.")
-    if root_source.count("public EntityDimensions getDimensions(Pose pose)") != 1:
-        raise AssertionError("Arthropleura root collision dimensions override is duplicated.")
-    if part_source.count("public double getPassengersRidingOffset()") != 1:
-        raise AssertionError("ArthropleuraPart passenger-height override is duplicated.")
+def validate_arthropleura_build79_runtime_baseline(root_source: str, part_source: str) -> None:
+    root_pushable = """    @Override
+    public boolean isPushable() {
+        return false;
+    }"""
+    part_pushable = """    @Override
+    public boolean isPushable() {
+        return false;
+    }"""
+    donor_part_follow = """                this.tickPartPosition(head, front, back);
+                if (this.isHeadMoving()) {
+                    this.tickPartRotation(front, Math.max(0.1F, 0.18F - (this.getIndex() * 0.001F)));
+                }"""
+    donor_dismount = "return new Vec3(this.getX(), this.getBoundingBox().maxY + 0.1F, this.getZ());"
+
+    if root_source.count(root_pushable) != 1 or donor_dismount not in root_source:
+        raise AssertionError("Arthropleura root no longer matches the Build #79 collision/dismount baseline.")
+    if "public EntityDimensions getDimensions(Pose pose)" in root_source:
+        raise AssertionError("Arthropleura root has a non-donor collision-dimensions override.")
+    if "public double getPassengersRidingOffset()" in root_source:
+        raise AssertionError("Arthropleura root has a non-donor passenger-height override.")
+    if "2.0F / 3.0F" in root_source or "0.25D * this.getScale()" in root_source:
+        raise AssertionError("Arthropleura root contains the removed hitbox/rider-height scaling.")
+
+    if part_source.count(part_pushable) != 1 or "return super.getDimensions(pose).scale(scale);" not in part_source:
+        raise AssertionError("ArthropleuraPart no longer uses the Build #79 segment dimensions/collision baseline.")
+    if "scale(1.0F, 2.0F / 3.0F)" in part_source:
+        raise AssertionError("ArthropleuraPart contains the removed vertical hitbox scaling.")
+    if "public double getPassengersRidingOffset()" in part_source:
+        raise AssertionError("ArthropleuraPart has a non-donor passenger-height override.")
+    if any(fragment in part_source for fragment in ("if (this.getIndex() == 0)", "this.setXRot(front.getXRot());", "this.setYRot(front.getYRot());")):
+        raise AssertionError("ArthropleuraPart contains the removed first-segment rotation lock.")
+    if donor_part_follow not in part_source:
+        raise AssertionError("ArthropleuraPart no longer uses the donor's smooth segment-following rotation.")
 
 
 def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) -> list[dict]:
@@ -735,23 +743,14 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
                 f"Arthropleura donor parity failed for {relative} at normalized line {first} "
                 f"(target lines={len(target_lines)}, donor lines={len(donor_lines)})."
             )
-        approved_adjustments = {
-            "entity/mob/paleozoic/Arthropleura.java": [
-                "0.5-block entity collision height",
-                "half-slab entity collision participation",
-                "passenger and dismount height compensation",
-            ],
-            "entity/mob/paleozoic/ArthropleuraPart.java": [
-                "0.5-block entity collision height",
-                "half-slab entity collision participation",
-                "passenger height compensation",
-                "first segment copies head rotation",
-            ],
-        }
         reports.append({
             "source": relative,
             "matches_pinned_donor_after_1_20_1_api_normalization": True,
-            "approved_up3_gameplay_adjustments": approved_adjustments.get(relative, []),
+            "matches_build_79_runtime_baseline": relative in (
+                "entity/mob/paleozoic/Arthropleura.java",
+                "entity/mob/paleozoic/ArthropleuraPart.java",
+            ),
+            "approved_up3_gameplay_adjustments": [],
         })
     return reports
 
