@@ -126,6 +126,11 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
     }
 
     @Override
+    public boolean isPushable() {
+        return this.isAlive();
+    }
+
+    @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(VARIANT, 0);
@@ -181,6 +186,11 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
 package com.barlinc.unusual_prehistory.entity.mob.paleozoic;
 
 public class ArthropleuraPart {
+    @Override
+    public boolean isPushable() {
+        return this.isAlive();
+    }
+
     @Override
     protected void defineSynchedData() {
         this.entityData.define(HEAD_ENTITY_UUID, Optional.empty());
