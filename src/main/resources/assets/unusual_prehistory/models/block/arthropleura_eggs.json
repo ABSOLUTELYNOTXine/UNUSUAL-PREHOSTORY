@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "cutout",
+  "textures": {
+    "particle": "unusual_prehistory:block/arthropleura_eggs",
+    "egg": "unusual_prehistory:block/arthropleura_eggs"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 1],
+      "to": [15, 6, 15],
+      "faces": {
+        "north": {"uv": [0, 10, 16, 16], "texture": "#egg"},
+        "east": {"uv": [0, 10, 16, 16], "texture": "#egg"},
+        "south": {"uv": [0, 10, 16, 16], "texture": "#egg"},
+        "west": {"uv": [0, 10, 16, 16], "texture": "#egg"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#egg"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#egg"}
+      }
+    }
+  ]
+}

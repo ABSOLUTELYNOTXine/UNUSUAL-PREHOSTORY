@@ -161,6 +161,7 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
         Advancement reviveTartuosteus = reviveMobAdvancement("revive_tartuosteus", reviveStethacanthus, UP2Blocks.TARTUOSTEUS_ROE.get(), UP2Entities.TARTUOSTEUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_tartuosteus"), helper);
 
         // Carboniferous
+        Advancement reviveArthropleura = reviveMobAdvancement("revive_arthropleura", carboniferousRoot, UP2Blocks.ARTHROPLEURA_EGGS.get(), UP2Entities.ARTHROPLEURA.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_arthropleura"), helper);
         Advancement reviveDiplocaulus = reviveMobAdvancement("revive_diplocaulus", carboniferousRoot, UP2Blocks.DIPLOCAULUS_EGGS.get(), UP2Entities.DIPLOCAULUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_diplocaulus"), helper);
         Advancement reviveHibbertopterus = reviveMobAdvancement("revive_hibbertopterus", reviveDiplocaulus, UP2Blocks.HIBBERTOPTERUS_EGGS.get(), UP2Entities.HIBBERTOPTERUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_hibbertopterus"), helper);
         Advancement reviveLobeFinnedFish = reviveMobAdvancement("revive_lobe_finned_fish", reviveHibbertopterus, UP2Blocks.LOBE_FINNED_FISH_ROE.get(), UP2Entities.LOBE_FINNED_FISH.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_lobe_finned_fish"), helper);

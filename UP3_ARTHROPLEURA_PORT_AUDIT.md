@@ -103,16 +103,18 @@ The pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**. 
 - A dedicated Arthropleura revival advancement.
 - A natural-spawn placement/biome registration.
 
-The donor contains `arthropleura_eggs.png` as orphaned item/block artwork. It is not backed by an item/block registration or an egg lifecycle, so it is deliberately not turned into gameplay. No fossil transmogrification recipe, drop table or natural spawn has been invented.
+The donor contains `arthropleura_eggs.png` as orphaned item/block artwork. It is not backed by an item/block registration or an egg lifecycle. This donor absence remains factual and is not represented as donor parity.
+
+**Explicit UP3 gameplay extension requested by the user:** the target now registers `arthropleura_eggs` as a ground clutch and uses the existing `forcipule_fossil` to produce it in the Transmogrifier. This is a deliberate UP3-only mechanic, not a recovered donor recipe. The egg uses the donor's exact orphaned item/block PNGs, the shared EggBlock lifecycle (24,000 ticks normally; 12,000 ticks on the mod's existing egg-accelerating surfaces), and a support whitelist based on the Dirt tag plus grass, moss, mud and the mod's Mossy Dirt. Stone is excluded. The new clutch is part of the Paleozoic egg tag, revival advancement and revivable Paleopedia entry. No new Fossil ID is introduced, and no natural-spawn rule is added.
 
 ## Build and package verification
 
-**Build #79 CI: passed.**
+**Build #85 CI: passed before this egg extension.**
 
-Build #79 (run `45079994139`) completed successfully on GitHub-hosted `windows-2022`, Java 17, exact source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add`.
+Build #85 (run `45179100900`) completed successfully on GitHub-hosted `windows-2022`, Java 17, exact source HEAD `d0e6da1ec469b405c2d5672a369afb1d12d99e82`. The egg extension is a later target change and needs its own exact-HEAD build.
 
 Passed gates:
-- Pinned donor subtree identity and 17 exact resource restores/unit tests.
+- Pinned donor subtree identity and 19 exact resource restores/unit tests.
 - Strict model/renderer/atlas/UV and multipart source-parity gate.
 - Forge DataGen and generated-resource verification.
 - Strict JSON/model/sound-reference validation.

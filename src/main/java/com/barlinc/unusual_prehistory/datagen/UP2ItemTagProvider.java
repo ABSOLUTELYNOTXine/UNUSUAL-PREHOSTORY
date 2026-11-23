@@ -357,6 +357,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
 
         this.tag(UP2ItemTags.PALEOZOIC_EGGS).add(
                 UP2Blocks.AEGIROCASSIS_EGGS.get().asItem(),
+                UP2Blocks.ARTHROPLEURA_EGGS.get().asItem(),
                 UP2Blocks.COELACANTHUS_ROE.get().asItem(),
                 UP2Blocks.DIPLOCAULUS_EGGS.get().asItem(),
                 UP2Blocks.DUNKLEOSTEUS_SAC.get().asItem(),
@@ -405,7 +406,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         this.copy(UP2BlockTags.PREVENTS_EGG_HATCHING, UP2ItemTags.PREVENTS_EGG_HATCHING);
 
         this.tag(UP2ItemTags.ANTARCTOPELTA_RECIPE_MAPPINGS).add(ANTARCTOPELTA_SPAWN_EGG.get(), SNOW_SHOVEL_FOSSIL.get());
-        this.tag(UP2ItemTags.ARTHROPLEURA_RECIPE_MAPPINGS).add(ARTHROPLEURA_SPAWN_EGG.get(), FORCIPULE_FOSSIL.get());
+        this.tag(UP2ItemTags.ARTHROPLEURA_RECIPE_MAPPINGS).add(ARTHROPLEURA_SPAWN_EGG.get(), FORCIPULE_FOSSIL.get(), UP2Blocks.ARTHROPLEURA_EGGS.get().asItem());
         this.tag(UP2ItemTags.AUSTRORAPTOR_RECIPE_MAPPINGS).add(AUSTRORAPTOR_SPAWN_EGG.get(), GRACILE_FOSSIL.get(), AUSTRORAPTOR_EGG.get());
         this.tag(UP2ItemTags.AQUILOLAMNA_RECIPE_MAPPINGS).add(AQUILOLAMNA_SPAWN_EGG.get());
         this.tag(UP2ItemTags.SALTOPUS_RECIPE_MAPPINGS).add(SALTOPUS_SPAWN_EGG.get());

@@ -53,9 +53,9 @@ The root entity and all segment sources are integrated against the pinned UP2 2.
 
 - Five variant textures, all three donor model layers, separate root/part renderers, rider overlay and segment texture selection are present.
 - The Forge target registers the root and segment entity types, attributes, model layers/renderers, Spawn Egg, Forcipule Fossil and Brown Mushroom on a Stick. Detritivore diet, temptation, carry-exclusion and Paleozoic entity tags are connected.
-- All 17 donor-backed visual/audio resources are locked by Git blob ID/size and restored through the Windows CI helper.
-- Paleopedia entry uses the donor's non-revivable presentation, with fossil and rider-control feature callouts.
-- Donor boundary: only a Spawn Egg is registered. `arthropleura_eggs.png` exists as unregistered item/block textures; there is no laid-egg item/block, throwable egg, embryo, revival recipe/advancement or natural-spawn registration. Forcipule recipe mapping unlocks the Paleopedia entry; it is not a Transmogrifier recipe.
+- All 19 donor visual/audio/egg-art resources are locked by Git blob ID/size and restored through the Windows CI helper.
+- Paleopedia entry now uses a revivable presentation with the existing Forcipule Fossil, new egg item and rider-control feature callouts.
+- Donor boundary: the pinned UP2 2.0.0 source still only registers a Spawn Egg and Forcipule Fossil; the two `arthropleura_eggs.png` files are orphan artwork there. UP3 now has an explicit, separately documented extension: existing `forcipule_fossil` -> `arthropleura_eggs` in the Transmogrifier, a normal ground EggBlock on soil/grass/moss/Mossy Dirt (not stone), Paleozoic egg tag, revival advancement and revivable Paleopedia. No existing Fossil ID was renamed; no natural-spawn registration was added.
 - **Exact-HEAD CI and packaged JAR verification passed in Build #79** (run `45079994139`, source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add`). Dedicated-server startup, client layer bake/rendering and in-world behavior remain pending. No runtime acceptance is inferred.
 
 See `UP3_ARTHROPLEURA_PORT_AUDIT.md` for the complete source/content comparison and `UP3_RUNTIME_AUDIT_TASKS.md` for acceptance tests.

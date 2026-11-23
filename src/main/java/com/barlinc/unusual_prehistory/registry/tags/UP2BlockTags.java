@@ -38,6 +38,7 @@ public class UP2BlockTags {
 
     public static final TagKey<Block> ACCELERATES_EGG_HATCHING = modBlockTag("accelerates_egg_hatching");
     public static final TagKey<Block> PREVENTS_EGG_HATCHING = modBlockTag("prevents_egg_hatching");
+    public static final TagKey<Block> ARTHROPLEURA_EGG_PLANTABLE_ON = modBlockTag("arthropleura_egg_plantable_on");
 
     public static final TagKey<Block> ANCIENT_PLANT_PLACEABLE = modBlockTag("ancient_plant_placeable");
     public static final TagKey<Block> ZOMBIE_EGG_TARGETS = modBlockTag("zombie_egg_targets");

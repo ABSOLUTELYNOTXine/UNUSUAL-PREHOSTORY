@@ -62,6 +62,15 @@ public class UP2BlockTagProvider extends BlockTagsProvider {
         );
         this.tag(UP2BlockTags.PREVENTS_EGG_HATCHING).add(Blocks.ICE, Blocks.PACKED_ICE, Blocks.BLUE_ICE);
 
+        this.tag(UP2BlockTags.ARTHROPLEURA_EGG_PLANTABLE_ON).addTag(BlockTags.DIRT).add(
+                Blocks.PODZOL,
+                Blocks.GRASS_BLOCK,
+                Blocks.MOSS_BLOCK,
+                Blocks.MUD,
+                Blocks.PACKED_MUD,
+                MOSSY_DIRT.get()
+        );
+
         this.tag(UP2BlockTags.FOSSIL_REPLACEABLE).addTag(BlockTags.DIRT).add(
                 Blocks.GRAVEL
         );

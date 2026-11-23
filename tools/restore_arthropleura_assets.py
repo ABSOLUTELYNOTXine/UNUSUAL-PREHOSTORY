@@ -25,6 +25,8 @@ ASSETS = {
     ],
     "textures/item/forcipule_fossil.png": ["fc6393717219fd4a043ec26232c152e911b8cbb0", 511],
     "textures/item/brown_mushroom_on_a_stick.png": ["0c3693af20c3fe46d8d08f0bfbcefb061417e891", 359],
+    "textures/block/arthropleura_eggs.png": ["a4b885ecba7e29941c03c2f4699e914aad645079", 525],
+    "textures/item/arthropleura_eggs.png": ["a32abececca9ad3f2c80397105989c6dd9f9b462", 716],
     "sounds/entity/mob/arthropleura/death1.ogg": ["bf78db875f2b91982f317dd07e8df880a729e6eb", 22601],
     "sounds/entity/mob/arthropleura/hurt1.ogg": ["db5880d74f497884f1dfef8969f7854a0d41e339", 13439],
     "sounds/entity/mob/arthropleura/hurt2.ogg": ["1e87f6dc8ab9786eb7d9cbd5533c9a11080d0596", 11617],

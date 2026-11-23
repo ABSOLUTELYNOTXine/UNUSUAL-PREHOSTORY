@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "hatch=0": {
+      "model": "unusual_prehistory:block/arthropleura_eggs"
+    },
+    "hatch=1": {
+      "model": "unusual_prehistory:block/arthropleura_eggs"
+    },
+    "hatch=2": {
+      "model": "unusual_prehistory:block/arthropleura_eggs"
+    }
+  }
+}

@@ -11,13 +11,15 @@ import restore_arthropleura_assets
 
 class RestoreArthropleuraAssetsTests(unittest.TestCase):
     def test_all_locked_git_blob_ids_and_sizes_are_valid(self):
-        self.assertEqual(len(restore_arthropleura_assets.ASSETS), 17)
+        self.assertEqual(len(restore_arthropleura_assets.ASSETS), 19)
         for target_path, value in restore_arthropleura_assets.ASSETS.items():
             with self.subTest(target_path=target_path):
                 blob_sha, source_path, size = restore_arthropleura_assets.lock_entry(target_path, value)
                 self.assertRegex(blob_sha, r"^[0-9a-f]{40}$")
                 self.assertGreater(size, 0)
                 self.assertTrue(source_path.startswith("textures/") or source_path.startswith("sounds/"))
+        self.assertEqual(restore_arthropleura_assets.ASSETS["textures/block/arthropleura_eggs.png"], ["a4b885ecba7e29941c03c2f4699e914aad645079", 525])
+        self.assertEqual(restore_arthropleura_assets.ASSETS["textures/item/arthropleura_eggs.png"], ["a32abececca9ad3f2c80397105989c6dd9f9b462", 716])
 
     def test_restores_locked_bytes_and_relocates_paleopedia_render(self):
         with tempfile.TemporaryDirectory() as temp:

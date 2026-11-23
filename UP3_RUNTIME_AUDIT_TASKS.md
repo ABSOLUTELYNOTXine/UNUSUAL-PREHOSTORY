@@ -59,9 +59,9 @@ Donor boundary: Cryptoclidus has a spawn egg and `cryptoclidus_embryo` revival i
 - [x] Preserve Arthropleura's own donor `isPushable() == false` override; no conflicting compatibility override remains.
 - [x] Restore missing `SaddlelessItemBasedSteering.getBoostProgress()` from donor; preserve the helper's existing boost timing/math.
 - [x] Integrate Spawn Egg, Forcipule Fossil, Brown Mushroom on a Stick, item/entity tags, sounds, model layers, renderers, creative-tab entries and Paleopedia page.
-- [x] Lock 17 actual donor resources by Git blob SHA-1 and size for Windows CI restoration.
-- [x] Exact-HEAD Build #79 (run `45079994139`, source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add`) passed on GitHub-hosted `windows-2022`, Java 17: pinned donor identity, restore tests, strict multipart model/renderer/atlas/UV and source-parity gates, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compilation, JAR inspection/checksums, Actions artifact upload and private Release publication.
-- [x] Packaged artifacts and distribution checksums verified. [Build #79 Release](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45079994139-attempt-1); [main JAR](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar); SHA-256: `74a6a4313183b9c43099a89ff3c9be1511efd6a38076c396aa9434c98756f49c`.
+- [x] Lock 19 actual donor resources by Git blob SHA-1 and size for Windows CI restoration.
+- [x] Exact-HEAD Build #85 (run `45179100900`, source HEAD `d0e6da1ec469b405c2d5672a369afb1d12d99e82`) passed before the target egg extension on GitHub-hosted `windows-2022`, Java 17: pinned donor identity, asset restores, strict multipart model/renderer/atlas/UV and source-parity gates, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compilation, JAR inspection/checksums, Actions artifact upload and private Release publication.
+- [ ] The egg extension is newer than Build #85 and still needs an exact-HEAD build and runtime acceptance.
 
 - [ ] Dedicated-server startup and common Mixin smoke; spawn from Spawn Egg and verify root entity attributes/size/health.
 - [ ] Verify 3–7 multipart body segments spawn, remain linked to the correct head, maintain order and synchronize IDs/UUIDs.
@@ -78,7 +78,14 @@ Donor boundary: Cryptoclidus has a spawn egg and `cryptoclidus_embryo` revival i
 - [ ] Verify collision, damage forwarding from segments to root, no self-collision, invulnerability to fall/in-wall damage, water floating and step/jump behavior.
 - [ ] Verify ambient/hurt/death/step sounds, all donor audio variants, Forcipule Fossil classification, Spawn Egg and Brown Mushroom item models, creative tab and Paleopedia mapping/page.
 
-Donor boundary: the pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**, not a laid-egg item/block, throwable egg, embryo or revival recipe. It contains `textures/block/arthropleura_eggs.png` and `textures/item/arthropleura_eggs.png`, but neither is backed by an item/block registration or egg lifecycle. Do not turn these orphan textures into mechanics. The `recipe_mappings/arthropleura` tag contains the Spawn Egg and Forcipule Fossil for Paleopedia unlock only; it is not a Transmogrifier recipe. There is no donor natural-spawn registration or Arthropleura revival advancement.
+Target-only Arthropleura egg extension (separate from donor parity):
+- [ ] Confirm `forcipule_fossil` produces one `arthropleura_eggs` item in the Transmogrifier, with the recipe registered as 1.0 XP / 1,200 processing ticks.
+- [ ] Place the egg on dirt-family blocks, podzol, grass block, moss block, mud/packed mud and the mod's `MOSSY_DIRT`; confirm placement is rejected on stone and other non-whitelisted surfaces.
+- [ ] Break/replace the supporting block and confirm the egg is removed rather than left floating.
+- [ ] Confirm the normal shared hatch cycle (~24,000 ticks total, 12,000 on existing egg accelerators such as moss, hay or wool) advances and spawns baby Arthropleura with the normal egg/owner handling.
+- [ ] Confirm the clutch drops itself, appears in the creative tab, Paleozoic egg tag and Paleopedia, and unlocks the new `revive_arthropleura` advancement.
+
+Donor boundary: the pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**, not a laid-egg item/block, throwable egg, embryo or revival recipe. The two egg PNGs are unregistered donor artwork there. The `recipe_mappings/arthropleura` tag contains the Spawn Egg and Forcipule Fossil for Paleopedia unlock only; it is not a Transmogrifier recipe. There is no donor natural-spawn registration or Arthropleura revival advancement. The egg workflow above is an explicit UP3 target extension and must not be counted as donor parity.
 
 ## P1 — prior source-integrated species runtime QA
 

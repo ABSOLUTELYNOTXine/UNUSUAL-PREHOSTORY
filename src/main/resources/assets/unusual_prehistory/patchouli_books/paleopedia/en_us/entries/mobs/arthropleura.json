@@ -2,14 +2,22 @@
   "name": "Arthropleura",
   "icon": "unusual_prehistory:textures/gui/paleopedia/icons/arthropleura.png",
   "category": "unusual_prehistory:mobs",
+  "advancement": "unusual_prehistory:revive_arthropleura",
   "extra_recipe_mappings": {
+    "unusual_prehistory:forcipule_fossil": 0,
+    "unusual_prehistory:arthropleura_eggs": 0,
+    "unusual_prehistory:arthropleura_spawn_egg": 0,
     "tag:unusual_prehistory:recipe_mappings/arthropleura": 0
   },
   "pages": [
     {
-      "type": "unusual_prehistory:nonrevivable_mob_entry_1",
+      "type": "unusual_prehistory:mob_entry_1",
       "display_name": "Arthropleura",
       "id": "arthropleura",
+      "flavor_text": "armored-millipede",
+      "fossil_item": "unusual_prehistory:forcipule_fossil",
+      "egg_item": "unusual_prehistory:arthropleura_eggs",
+      "variant_key": "",
       "image_tooltip": "A giant millipede with a long, articulated body. Its body segments follow the head as it moves."
     },
     {

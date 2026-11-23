@@ -221,6 +221,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(METASEQUOIA_FOSSIL.get());
 
                         output.accept(UP2Blocks.AEGIROCASSIS_EGGS.get());
+                        output.accept(UP2Blocks.ARTHROPLEURA_EGGS.get());
                         output.accept(AUSTRORAPTOR_EGG.get());
                         output.accept(UP2Blocks.BRACHIOSAURUS_EGG.get());
                         output.accept(UP2Blocks.CARNOTAURUS_EGG.get());

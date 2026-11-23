@@ -16,6 +16,8 @@ on:
       - src/main/java/com/barlinc/unusual_prehistory/registry/UP2ModelLayers.java
       - src/main/java/com/barlinc/unusual_prehistory/registry/UP2Entities.java
       - src/main/java/com/barlinc/unusual_prehistory/registry/UP2Items.java
+      - src/main/java/com/barlinc/unusual_prehistory/registry/UP2Blocks.java
+      - src/main/java/com/barlinc/unusual_prehistory/blocks/egg/**
       - src/main/java/com/barlinc/unusual_prehistory/registry/UP2SoundEvents.java
       - src/main/java/com/barlinc/unusual_prehistory/registry/tags/**
       - src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java
@@ -25,6 +27,9 @@ on:
       - src/main/java/com/barlinc/unusual_prehistory/UnusualPrehistory2Tab.java
       - src/main/resources/assets/unusual_prehistory/textures/entity/mob/**
       - src/main/resources/assets/unusual_prehistory/textures/item/**
+      - src/main/resources/assets/unusual_prehistory/textures/block/arthropleura_eggs.png
+      - src/main/resources/assets/unusual_prehistory/blockstates/arthropleura_eggs.json
+      - src/main/resources/assets/unusual_prehistory/models/block/arthropleura_eggs.json
       - src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/**
       - src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura/**
       - src/main/resources/assets/unusual_prehistory/patchouli_books/paleopedia/en_us/entries/mobs/arthropleura.json
@@ -98,6 +103,8 @@ jobs:
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/images/mob_renders/arthropleura.png
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/forcipule_fossil.png
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/brown_mushroom_on_a_stick.png
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/block/arthropleura_eggs.png
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/arthropleura_eggs.png
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity/mob
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/austroraptor.png
@@ -162,6 +169,8 @@ jobs:
             src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/images/arthropleura.png \
             src/main/resources/assets/unusual_prehistory/textures/item/forcipule_fossil.png \
             src/main/resources/assets/unusual_prehistory/textures/item/brown_mushroom_on_a_stick.png \
+            src/main/resources/assets/unusual_prehistory/textures/block/arthropleura_eggs.png \
+            src/main/resources/assets/unusual_prehistory/textures/item/arthropleura_eggs.png \
             src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura
           if ! git diff --cached --quiet; then
 

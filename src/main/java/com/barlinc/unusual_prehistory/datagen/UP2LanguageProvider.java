@@ -55,6 +55,7 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.addItem(UP2Items.KIMMERIDGEBRACHYPTERAESCHNIDIUM_NYMPH_BUCKET, "Bucket of Kimmeridgebrachypteraeschnidium Nymph");
         this.addItem(UP2Items.STETHACANTHUS_BUCKET, "Bucket of Stethacanthus");
         this.addItem(UP2Items.HYNERPETON_BUCKET, "Bucket of Hynerpeton");
+        this.addItem(UP2Items.BROWN_MUSHROOM_ON_A_STICK, "Brown Mushroom on a Stick");
 
         this.addItem(UP2Items.GINKGO_CHEST_BOAT, "Ginkgo Boat with Chest");
         this.addItem(UP2Items.LEPIDODENDRON_CHEST_BOAT, "Lepidodendron Boat with Chest");
@@ -501,6 +502,7 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.translateAdvancement("quaternary_root", "Quaternary Period", "Quaternary period creatures");
         this.translateAdvancement("holocene_root", "Holocene Epoch", "Holocene epoch creatures");
 
+        this.translateAdvancement("revive_arthropleura", "Ancient Armor", "Revive an Arthropleura");
         this.translateAdvancement("revive_aegirocassis", "Vessel of God", "Revive an Aegirocassis");
         this.translateAdvancement("revive_barinasuchus", "Croc and Roll", "Revive a Barinasuchus");
         this.translateAdvancement("revive_brachiosaurus", "Time of the Titans", "Revive a Brachiosaurus");
