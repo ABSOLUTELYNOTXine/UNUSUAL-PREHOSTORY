@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right_open",
+  "textures": {
+    "bottom": "unusual_prehistory:block/metasequoia_door_bottom",
+    "top": "unusual_prehistory:block/metasequoia_door_top"
+  }
+}

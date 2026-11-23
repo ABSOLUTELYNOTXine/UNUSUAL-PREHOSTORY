@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_right",
+  "textures": {
+    "bottom": "unusual_prehistory:block/ginkgo_door_bottom",
+    "top": "unusual_prehistory:block/ginkgo_door_top"
+  }
+}

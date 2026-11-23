@@ -1,0 +1,35 @@
+{
+  "parent": "unusual_prehistory:cenozoic_root",
+  "criteria": {
+    "eggs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#unusual_prehistory:cenozoic_eggs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.unusual_prehistory.holocene_root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "unusual_prehistory:period_holocene"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.unusual_prehistory.holocene_root.title"
+    }
+  },
+  "requirements": [
+    [
+      "eggs"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "unusual_prehistory:item/diplocaulus_tiger_bucket"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "unusual_prehistory:variant": 0
+      },
+      "model": "unusual_prehistory:item/diplocaulus_bucket"
+    },
+    {
+      "predicate": {
+        "unusual_prehistory:variant": 1
+      },
+      "model": "unusual_prehistory:item/diplocaulus_swampy_bucket"
+    },
+    {
+      "predicate": {
+        "unusual_prehistory:variant": 2
+      },
+      "model": "unusual_prehistory:item/diplocaulus_muddy_bucket"
+    },
+    {
+      "predicate": {
+        "unusual_prehistory:variant": 3
+      },
+      "model": "unusual_prehistory:item/diplocaulus_dwarf_bucket"
+    }
+  ]
+}
