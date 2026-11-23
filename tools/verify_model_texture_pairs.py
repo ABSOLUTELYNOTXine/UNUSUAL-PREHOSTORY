@@ -563,8 +563,11 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
         }""",
             "        this.move(MoverType.SELF, this.getDeltaMovement());",
         )
+        donor_position_target_api_method = donor_position_method.replace("getAgeScale()", "getScale()")
         if source.count(target_position_method) == 1:
             source = source.replace(target_position_method, donor_position_method, 1)
+        elif source.count(donor_position_target_api_method) == 1:
+            pass
         elif source.count(donor_position_method) != 1 and "private void tickPartPosition(" in source:
             raise AssertionError("ArthropleuraPart donor movement normalization changed.")
 
