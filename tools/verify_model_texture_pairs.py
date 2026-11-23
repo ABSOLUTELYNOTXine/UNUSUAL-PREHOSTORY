@@ -530,7 +530,7 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
 
         float wiggle = 0.0F;
         if (this.isHeadMoving()) {
-            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D);
+            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, 0.0D, 1.0D);
             float indexScale = 1.0F + (this.getIndex() * 0.08F);
             offset -= speedScale * 0.25F * scale * indexScale;
             wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());
@@ -548,13 +548,22 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
             }
             this.setPos(target.x, currentY, target.z);
         }
-        this.move(MoverType.SELF, this.getDeltaMovement());
+        if (!this.level().isClientSide) {
+            this.move(MoverType.SELF, this.getDeltaMovement());
+        }
     }"""
         donor_position_method = target_position_method.replace("getScale()", "getAgeScale()")
         if source.count(target_position_method) == 1:
             source = source.replace(target_position_method, donor_position_method, 1)
         elif source.count(donor_position_method) != 1 and "private void tickPartPosition(" in source:
             raise AssertionError("ArthropleuraPart donor movement normalization changed.")
+
+        target_client_reanchor = """            if (head != null && front != null) {
+                this.tickPartPosition(head, front, back);
+            }"""
+        if source.count(target_client_reanchor) != 1:
+            raise AssertionError("Arthropleura client follower re-anchoring changed or is missing.")
+        source = source.replace(target_client_reanchor, "", 1)
 
         target_spawn_spacing = """            float scale = arthropleura.getScale();
             float offset = 0.9F * scale;
@@ -714,7 +723,7 @@ def validate_arthropleura_donor_segment_spacing(part_source: str) -> None:
 
         float wiggle = 0.0F;
         if (this.isHeadMoving()) {
-            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D);
+            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, 0.0D, 1.0D);
             float indexScale = 1.0F + (this.getIndex() * 0.08F);
             offset -= speedScale * 0.25F * scale * indexScale;
             wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());
@@ -732,7 +741,9 @@ def validate_arthropleura_donor_segment_spacing(part_source: str) -> None:
             }
             this.setPos(target.x, currentY, target.z);
         }
-        this.move(MoverType.SELF, this.getDeltaMovement());
+        if (!this.level().isClientSide) {
+            this.move(MoverType.SELF, this.getDeltaMovement());
+        }
     }"""
     expected_spawn_spacing = """            float scale = arthropleura.getScale();
             float offset = 0.9F * scale;
@@ -743,6 +754,10 @@ def validate_arthropleura_donor_segment_spacing(part_source: str) -> None:
         raise AssertionError("ArthropleuraPart must create each segment at the donor's 0.9x-scaled initial offset.")
     if "private double prevHeadSpeed;" not in part_source:
         raise AssertionError("ArthropleuraPart is missing the donor's per-segment speed history.")
+    if part_source.count("""            if (head != null && front != null) {
+                this.tickPartPosition(head, front, back);
+            }""") != 1:
+        raise AssertionError("Arthropleura client-side follower must re-anchor to its interpolated front entity.")
     for token in ("Mth.lerp(0.5D, prevHeadSpeed, headSpeed)", "speedDelta * 6.0D", "1.0F + (this.getIndex() * 0.08F)", "offset -= speedScale * 0.25F * scale * indexScale"):
         if token not in part_source:
             raise AssertionError(f"ArthropleuraPart donor spacing term is missing: {token}")
@@ -862,7 +877,7 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
             )
         approved_adjustments = []
         if relative == "entity/mob/paleozoic/ArthropleuraPart.java":
-            approved_adjustments.append("fixed 1.35x-scaled head/body and inter-segment spacing; spawn spacing matches runtime spacing; final tail link retains its 0.19x-scaled shortening")
+            approved_adjustments.append("donor-based spacing with no deceleration stretch beyond the 1.35x-scaled base interval; client links re-anchor to their interpolated front entity; spawn spacing and final 0.19x-scaled tail shortening remain donor-based")
         reports.append({
             "source": relative,
             "matches_pinned_donor_after_1_20_1_api_normalization": True,
