@@ -553,6 +553,16 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
         }
     }"""
         donor_position_method = target_position_method.replace("getScale()", "getAgeScale()")
+        donor_position_method = donor_position_method.replace(
+            "Mth.clamp(speedDelta * 6.0D, 0.0D, 1.0D)",
+            "Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D)",
+        )
+        donor_position_method = donor_position_method.replace(
+            """        if (!this.level().isClientSide) {
+            this.move(MoverType.SELF, this.getDeltaMovement());
+        }""",
+            "        this.move(MoverType.SELF, this.getDeltaMovement());",
+        )
         if source.count(target_position_method) == 1:
             source = source.replace(target_position_method, donor_position_method, 1)
         elif source.count(donor_position_method) != 1 and "private void tickPartPosition(" in source:
