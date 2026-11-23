@@ -304,11 +304,16 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
 
     if relative_path.endswith("/Arthropleura.java"):
         pending_field = "    private int pendingSegmentAmount;" + newline
-        if source.count(pending_field) != 1:
-            raise AssertionError("Arthropleura deferred segment-spawn field is missing or duplicated.")
-        source = source.replace(pending_field, "", 1)
+        has_pending_field = pending_field in source
+        has_added_hook = "public void onAddedToWorld()" in source
+        if has_pending_field != has_added_hook:
+            raise AssertionError("Arthropleura deferred segment-spawn lifecycle adapter is incomplete.")
+        if has_pending_field:
+            if source.count(pending_field) != 1:
+                raise AssertionError("Arthropleura deferred segment-spawn field is duplicated.")
+            source = source.replace(pending_field, "", 1)
 
-        target_added_hook = """    @Override
+            target_added_hook = """    @Override
     public void onAddedToWorld() {
         super.onAddedToWorld();
         if (!this.level().isClientSide && this.pendingSegmentAmount > 0) {
@@ -319,16 +324,16 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     }
 
 """
-        if source.count(target_added_hook) != 1:
-            raise AssertionError("Arthropleura add-to-world segment lifecycle adapter changed.")
-        source = source.replace(target_added_hook, "", 1)
-        if source.count("this.pendingSegmentAmount = segmentAmount;") != 1:
-            raise AssertionError("Arthropleura pending segment assignment is missing or duplicated.")
-        source = source.replace(
-            "this.pendingSegmentAmount = segmentAmount;",
-            "ArthropleuraPart.createArthropleuraSegments(this, segmentAmount);",
-            1,
-        )
+            if source.count(target_added_hook) != 1:
+                raise AssertionError("Arthropleura add-to-world segment lifecycle adapter changed.")
+            source = source.replace(target_added_hook, "", 1)
+            if source.count("this.pendingSegmentAmount = segmentAmount;") != 1:
+                raise AssertionError("Arthropleura pending segment assignment is missing or duplicated.")
+            source = source.replace(
+                "this.pendingSegmentAmount = segmentAmount;",
+                "ArthropleuraPart.createArthropleuraSegments(this, segmentAmount);",
+                1,
+            )
 
         source = source.replace("import net.minecraftforge.common.ForgeMod;" + newline, "")
         source = source.replace(
