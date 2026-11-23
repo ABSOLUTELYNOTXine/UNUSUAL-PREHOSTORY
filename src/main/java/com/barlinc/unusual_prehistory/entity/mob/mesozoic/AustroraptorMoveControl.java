@@ -7,12 +7,13 @@ import net.minecraft.world.phys.Vec3;
 
 final class AustroraptorMoveControl extends PrehistoricMoveControl {
 
-    private static final float MAX_YAW_CHANGE = 30.0F;
+    private static final float WANDER_MAX_YAW_CHANGE = 90.0F;
+    private static final float TARGET_CHASE_MAX_YAW_CHANGE = 30.0F;
     private static final double LOOKAHEAD_DISTANCE = 1.25D;
     private static final double MIN_HORIZONTAL_TARGET_DISTANCE_SQUARED = 1.0E-4D;
 
     AustroraptorMoveControl(Austroraptor mob) {
-        super(mob, MAX_YAW_CHANGE);
+        super(mob, WANDER_MAX_YAW_CHANGE);
     }
 
     @Override
@@ -43,7 +44,7 @@ final class AustroraptorMoveControl extends PrehistoricMoveControl {
         }
 
         float targetAngle = (float) (Mth.atan2(zDiff, xDiff) * Mth.RAD_TO_DEG - 90.0F);
-        this.mob.setYRot(this.rotlerp(this.mob.getYRot(), targetAngle, this.maxYRotChange));
+        this.mob.setYRot(this.rotlerp(this.mob.getYRot(), targetAngle, TARGET_CHASE_MAX_YAW_CHANGE));
     }
 
     private Vec3 getSteeringTarget(Path path) {

@@ -35,7 +35,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Austroraptor's reported in-place rotation during ordinary wandering is fixed and runtime-confirmed on exact-HEAD Build #41. The user confirmed that wandering now works normally and player pursuit remains smooth. Do not reopen this issue without a new regression.
+1. Build #41 fixed the previously reported in-place spin, and that revision was runtime-confirmed. A later source re-audit found a separate donor mismatch: the custom controller also limited ordinary no-target wandering to 30 degrees per tick, while UP2 uses 90. The source now separates donor-speed wandering (90) from smoothed target pursuit (30); a fresh exact-HEAD build and in-game recheck are pending.
 2. Arthropleura is source-integrated and exact-HEAD Build #79 passed all CI/source/resource/package gates against the pinned donor. Dedicated-server startup, Forge client/model-layer bake and in-world multipart/riding/AI/render acceptance remain open; do not count it as runtime-accepted.
 3. After Arthropleura's runtime acceptance, continue with Ammonite, then follow UP3_NEXT_PRIORITY.md. Do not invent or replace donor mechanics.
 4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item. Its source/build/resource gates have passed; do not restart its port, and do not let this separate checklist silently disappear.
@@ -55,7 +55,7 @@ Twelve of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge 
 - Nihohae
 - Saltopus
 - Setapedites
-- Austroraptor (source integration and movement/rotation runtime acceptance verified on Build #41; dedicated-server, client-rendering and remaining species QA are still separate)
+- Austroraptor (source integrated; Build #41 fixed the reported spin, but a later source audit found and corrected a 30-degree wandering-turn cap that differed from donor 90; fresh build/runtime confirmation pending; dedicated-server, client-rendering and other species QA remain separate)
 - Arthropleura (manual donor parity and exact-HEAD Build #79 CI/JAR acceptance complete; dedicated-server, client and in-world runtime checks remain open)
 
 **Source-integrated does not mean runtime-accepted.** Cryptoclidus body/glow atlas correction and strict glow-layer/package checks passed in builds #19 and #21; its client/server runtime checklist remains open. Austroraptor's movement/rotation behavior has now been separately accepted in game on Build #41, while dedicated-server startup, client model/render/animation checks and the rest of its behavior matrix remain open.
@@ -104,7 +104,7 @@ Exact-HEAD Build #41 (run `45066376570`) passed on GitHub-hosted `windows-2022`,
 
 Private test Release: [UP3 Forge 1.20.1 test build #41](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45066376570-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45066376570-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). SHA-256: `b688703807de1475ae5cda7337cc9b2e0699079879a9a55a64153a6622ca029e`.
 
-The user tested Build #41 in game and confirmed the target issue is resolved: Austroraptor walks its ordinary wandering routes without the previous in-place spin, and player pursuit remains smooth. The source keeps donor-equivalent `super.rotateBody()` waypoint steering for active paths without a combat target, retains the 1.25-block look-ahead for active target pursuit, and skips stale wanted-position steering when navigation is null/completed and there is no target.
+Build #41 was tested in game and fixed the earlier in-place spin while preserving smooth player pursuit. A later independent source audit found that the custom movement controller passed a 30-degree cap into `super.rotateBody()`, so ordinary no-target wandering did not actually use the donor's 90-degree default. The current source now gives active no-target paths 90 degrees and keeps the 30-degree cap plus 1.25-block look-ahead exclusively for target pursuit. The stale-target guard remains. The new source correction still needs an exact-HEAD build and in-game verification.
 
 **Accepted:** the reported wandering-versus-pursuit rotation regression. **Still open separately:** dedicated-server startup, Forge client startup/model-layer bake, atlas/render/animation checks, and the rest of the Austroraptor interaction matrix. Do not infer those gates from the movement test or successful build.
 
@@ -127,6 +127,8 @@ When a fresh build succeeds, give the user the direct downloadable JAR asset lin
 - Read the complete donor species implementation and all dependencies before changing code.
 - Audit its AI goals, target filters, attack transitions, movement/navigation, state synchronization, attributes, dimensions, breeding/variants, sounds, model/animations and all acquisition/content links.
 - Treat registrations, class names, method names and resource filenames as navigation aids, not proof of behavior.
+- Treat user observations and diagnoses as investigation leads, not as proven root causes or acceptance evidence. Do not automatically agree with, dismiss or repeat a user's conclusion. Independently inspect the exact live source, compare it with the pinned donor, trace inherited behavior and distinguish confirmed code differences from hypotheses and runtime-confirmed results.
+- Do not claim source parity from method-name or API-name normalization alone. Check the effective values, call paths, control flow and which conditions actually execute each branch.
 - Compare inherited base behavior, not only the species subclass.
 - Preserve donor behavior and constants except for necessary Forge 1.20.1 API adaptation or a confirmed/documented donor defect.
 - Keep compatibility changes species-local unless a shared change has been audited against every dependent species.

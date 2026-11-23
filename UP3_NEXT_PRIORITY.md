@@ -7,7 +7,7 @@ Behavior donor: pinned UP2 2.0.0 source subtree in original-mods/Unusual-Prehist
 
 This file contains the current requested order only. It supersedes all older priority lists and "next task" statements in historical documents.
 
-## 1. Austroraptor movement fix — runtime-confirmed
+## 1. Austroraptor movement AI re-audit — source correction committed; runtime confirmation pending
 
 Exact-HEAD Build #41 (run `45066376570`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `1410516431b7a6319f8223b2e6dd30693fd06717`. It passed the donor identity/assets, strict model/renderer/atlas/UV, DataGen/generated-resource, strict resource, Forge build, packaged JAR, checksum and private Release gates.
 
@@ -15,7 +15,7 @@ Exact-HEAD Build #41 (run `45066376570`) passed on GitHub-hosted `windows-2022`,
 - Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45066376570-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
 - SHA-256: `b688703807de1475ae5cda7337cc9b2e0699079879a9a55a64153a6622ca029e`.
 
-The user tested Build #41 in game and confirmed that ordinary wandering now works without in-place spinning and player pursuit remains smooth. This accepts the reported movement/rotation issue. Dedicated-server startup, client model bake/rendering, animation and the rest of the Austroraptor behavior matrix remain separate open QA gates in `UP3_RUNTIME_AUDIT_TASKS.md`.
+Build #41 was tested in game and fixed the earlier in-place spin while preserving smooth pursuit. A later donor comparison found a separate source mismatch: the target-only `AustroraptorMoveControl` passed 30 degrees to its superclass, so the no-target wandering branch turned more slowly than the donor's default 90 degrees. The current source has separated the limits: 90 degrees for ordinary path following, 30 degrees only for smoothed target pursuit. The new correction still needs an exact-HEAD build and in-game confirmation. Dedicated-server startup, client model bake/rendering, animation and the rest of the Austroraptor behavior matrix remain separate open QA gates in `UP3_RUNTIME_AUDIT_TASKS.md`.
 
 ## 2. Arthropleura — Build #79 passed; runtime acceptance pending
 

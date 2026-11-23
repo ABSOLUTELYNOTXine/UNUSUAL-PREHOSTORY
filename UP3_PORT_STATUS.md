@@ -16,7 +16,7 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Source integrated; wandering/pursuit rotation behavior accepted in game on Build #41 | User confirms ordinary wandering no longer spins in place and player pursuit remains smooth. Dedicated-server, client model/render/animation and remaining behavior QA are still open |
+| Austroraptor | Source integrated; donor movement re-audit correction committed, fresh runtime verification pending | Build #41 fixed the earlier spin, but a later code audit found that 30-degree target smoothing leaked into ordinary wandering instead of the donor's 90-degree turn cap. The source now separates these modes; fresh exact-HEAD build/game test, dedicated-server, client model/render/animation and remaining behavior QA remain open |
 | Arthropleura | Source-integrated; exact-HEAD Build #79 and package/resource gates passed | Strict multipart/source parity and all 17 donor asset locks passed; dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
@@ -27,7 +27,7 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
-This is a **source-integrated count**, not a count of species with every runtime gate complete. Austroraptor's wandering/pursuit rotation behavior is specifically runtime-confirmed on Build #41; do not infer that its separate server, rendering, animation or full interaction checks are complete.
+This is a **source-integrated count**, not a count of species with every runtime gate complete. Austroraptor's earlier in-place-spin fix was runtime-confirmed on Build #41, but the subsequent donor-parity correction to its ordinary-wander yaw limit still requires a fresh in-game check; its separate server, rendering, animation and full interaction checks also remain incomplete.
 
 The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austroraptor has moved into source integration and is no longer counted among the remaining species. arthropleura_part and austroraptor_egg are supporting entities, not species. Dire Wolf and Grug are intentionally removed and must not be restored.
 
@@ -47,7 +47,7 @@ The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 Build #85 predates the Arthropleura egg extension and is not suitable for testing the new clutch.
 
-Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's previously reported wandering/pursuit rotation issue remains accepted on Build #41; its separate server/client/full behavior QA remains open. Cryptoclidus client/server runtime acceptance also remains open.
+Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's Build #41 in-place-spin fix was previously accepted, but the later donor yaw-cap correction now needs fresh runtime confirmation; its separate server/client/full behavior QA remains open. Cryptoclidus client/server runtime acceptance also remains open.
 
 ## Arthropleura
 
