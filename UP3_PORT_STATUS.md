@@ -1,5 +1,8 @@
 # UP3 current port status
 
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor's Build #133 passed compilation/package checks, but the user reports ordinary wandering remains faulty in game. The earlier removal of `AustroraptorMoveControl` was not a demonstrated fix for wandering without a target: its previous no-target branch already called `super.rotateBody()`. Keep runtime acceptance open and root cause unresolved. Anurognathus findings in the intake document apply only to the published pinned donor; a separate unpublished file exists according to the user and remains uninspected.
+
+
 Last reconciled: 2026-11-23  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main  
