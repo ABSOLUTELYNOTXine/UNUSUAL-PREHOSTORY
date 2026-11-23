@@ -377,7 +377,7 @@ public class ArthropleuraBodyModel {
         self.assertIn("float offset = 0.9F * scale;", normalized)
         self.assertNotIn("localOffset.normalize()", source)
         tick_method = pairs.extract_braced_declaration(source, "public void tick()")
-        client_tick = tick_method.split("if (this.level().isClientSide) {", 1)[1].split("\\n        }\\n        else", 1)[0]
+        client_tick = tick_method.split("if (this.level().isClientSide) {", 1)[1].split("\n        }\n        else", 1)[0]
         self.assertIn("this.reapplyPosition();", client_tick)
         self.assertNotIn("tickPartPosition", client_tick)
 
