@@ -61,7 +61,6 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
     private static final EntityDataAccessor<Integer> SHEARED_TICKS = SynchedEntityData.defineId(Austroraptor.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Optional<UUID>> HATED_UUID = SynchedEntityData.defineId(Austroraptor.class, EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<Integer> EAT_TICKS = SynchedEntityData.defineId(Austroraptor.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Boolean> WANDER_DIRECTION_LOCKED = SynchedEntityData.defineId(Austroraptor.class, EntityDataSerializers.BOOLEAN);
 
     private int attackCooldown = 0;
     private int fishingCooldown = 2000 + this.getRandom().nextInt(2000);
@@ -97,11 +96,6 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
 
 
     @Override
-    public boolean refuseToLook() {
-        return super.refuseToLook() || (this.isWanderingDirectionLocked() && this.getTarget() == null);
-    }
-
-    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(0, new SurfaceSwimGoal(this, 0.65D));
@@ -110,7 +104,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.2D, Ingredient.of(UP2ItemTags.DIET_PISCIVORE), false));
         this.goalSelector.addGoal(4, new AustroraptorFishGoal(this));
         this.goalSelector.addGoal(5, new LeaveWaterGoal(this, 1.0D));
-        this.goalSelector.addGoal(6, new AustroraptorWanderGoal(this, 1.0D, false));
+        this.goalSelector.addGoal(6, new PrehistoricWanderGoal(this, 1.0D, 18, 7, 120, false));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(8, new EepyGoal(this));
@@ -323,15 +317,6 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
         this.entityData.define(SHEARED_TICKS, 0);
         this.entityData.define(HATED_UUID, Optional.empty());
         this.entityData.define(EAT_TICKS, 0);
-        this.entityData.define(WANDER_DIRECTION_LOCKED, false);
-    }
-
-    public boolean isWanderingDirectionLocked() {
-        return this.entityData.get(WANDER_DIRECTION_LOCKED);
-    }
-
-    private void setWanderingDirectionLocked(boolean locked) {
-        this.entityData.set(WANDER_DIRECTION_LOCKED, locked);
     }
 
     @Override
@@ -444,39 +429,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
                 }
                 return;
             }
-            if (!this.austroraptor.isWanderingDirectionLocked()) {
-                super.rotateBody();
-            }
-        }
-    }
-
-    private static class AustroraptorWanderGoal extends PrehistoricWanderGoal {
-
-        private final Austroraptor austroraptor;
-
-        private AustroraptorWanderGoal(Austroraptor austroraptor, double speedModifier, boolean shouldAvoidWater) {
-            super(austroraptor, speedModifier, shouldAvoidWater);
-            this.austroraptor = austroraptor;
-        }
-
-        @Override
-        public void start() {
-            this.austroraptor.setWanderingDirectionLocked(true);
-            double x = this.wantedX - this.austroraptor.getX();
-            double z = this.wantedZ - this.austroraptor.getZ();
-            if (x * x + z * z > 1.0E-6D) {
-                float yaw = (float) (Mth.atan2(z, x) * Mth.RAD_TO_DEG - 90.0F);
-                this.austroraptor.setYRot(yaw);
-                this.austroraptor.setYHeadRot(yaw);
-                this.austroraptor.setYBodyRot(yaw);
-            }
-            super.start();
-        }
-
-        @Override
-        public void stop() {
-            super.stop();
-            this.austroraptor.setWanderingDirectionLocked(false);
+            super.rotateBody();
         }
     }
 

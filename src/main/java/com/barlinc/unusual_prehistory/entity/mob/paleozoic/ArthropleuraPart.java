@@ -192,9 +192,6 @@ public class ArthropleuraPart extends Entity {
             } else {
                 this.reapplyPosition();
             }
-            if (head != null && front != null) {
-                this.tickPartPosition(head, front, back);
-            }
         }
         else {
             this.entityData.set(HEAD_ENTITY_ID, head != null ? head.getId() : -1);
@@ -232,7 +229,7 @@ public class ArthropleuraPart extends Entity {
 
         float wiggle = 0.0F;
         if (this.isHeadMoving()) {
-            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, 0.0D, 1.0D);
+            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D);
             float indexScale = 1.0F + (this.getIndex() * 0.08F);
             offset -= speedScale * 0.25F * scale * indexScale;
             wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());
@@ -250,9 +247,7 @@ public class ArthropleuraPart extends Entity {
             }
             this.setPos(target.x, currentY, target.z);
         }
-        if (!this.level().isClientSide) {
-            this.move(MoverType.SELF, this.getDeltaMovement());
-        }
+        this.move(MoverType.SELF, this.getDeltaMovement());
     }
 
     private void tickPartRotation(Entity front, float speed) {
