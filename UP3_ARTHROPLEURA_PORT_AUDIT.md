@@ -12,7 +12,7 @@ The UP2 2.0.0 donor is read-only. The port was compared directly against its pin
 
 The target integrates the root and multipart entity, the head/body/tail models, the full animation file, root and segment renderers, rider layer and `SaddlelessItemBasedSteering`.
 
-The source review uses ten donor files as the UP2 2.0.0 baseline after required Forge 1.20.1/base-class compatibility mapping. The current `ArthropleuraPart` deliberately includes two narrow UP3 continuity corrections requested after runtime inspection: it does not expand link spacing during deceleration, and client-side segments are re-anchored to their interpolated front entity every tick. All other donor multipart movement terms remain in place, with `getAgeScale()` mapped to target `getScale()`.
+The source review uses ten donor files as the UP2 2.0.0 baseline after required Forge 1.20.1/base-class compatibility mapping. The target retains the donor's multipart spacing and interpolation formulas. One Forge lifecycle adaptation defers segment creation requested during `finalizeSpawn` until `onAddedToWorld`, after the root has entered the world's ticking list. This prevents linked parts from being registered ahead of their head during 1.20.1 entity insertion. `getAgeScale()` maps to target `getScale()`.
 - `Arthropleura.java`
 - `ArthropleuraPart.java`
 - `ArthropleuraHeadModel.java`
@@ -114,12 +114,12 @@ The previous UP3-only fixed-spacing implementation has been removed. The part en
 
 - Segment creation initializes each link at `0.9 × scale` from its front entity, exactly as the donor does.
 - During server ticks, the offset starts at `1.35 × scale`. The final link is shortened by `0.19 × scale` when `getBackEntity() == null`.
-- Every segment stores `prevHeadSpeed`. Root horizontal velocity is smoothed with `Mth.lerp(0.5D, prevHeadSpeed, headSpeed)`; the velocity delta adjusts spacing with `1.0F + (index * 0.08F)`. The speed correction's lower clamp is deliberately zero so deceleration cannot lengthen a link beyond the base interval.
+- Every segment stores `prevHeadSpeed`. Root horizontal velocity is smoothed with `Mth.lerp(0.5D, prevHeadSpeed, headSpeed)`; the velocity delta adjusts spacing with `1.0F + (index * 0.08F)`. The donor speed correction uses `Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D)`, preserving the original response during both acceleration and deceleration.
 - The donor's lateral `0.07 * sin(...)` wiggle is unchanged and is not normalized.
 - Smooth segment pitch/yaw following, 1.5 × 0.75 base dimensions, per-part living-scale dimensions and `isPushable() == false` remain on the donor baseline.
-- The client re-computes each link position from the already-interpolated front entity on every tick, keeping the visible chain connected between server position packets.
+- The client retains the donor's per-entity interpolation. Root-before-parts insertion order ensures that the head is registered before its linked segments begin ticking; no client-side position re-anchoring is added.
 
-The regression tests check the no-stretch deceleration clamp and client-side front-link re-anchoring. Runtime acceptance must still compare newly spawned links, acceleration/deceleration, constant speed, stopping, sharp turns and adult/baby behavior in Minecraft; the donor itself does not promise a constant centre interval.
+Regression tests cover the donor `[-1, 1]` speed-delta clamp, normal per-entity client interpolation and Forge's root-before-parts addition order. Runtime acceptance must still compare newly spawned links, acceleration/deceleration, constant speed, stopping, sharp turns and adult/baby behavior in Minecraft; the donor itself does not promise a constant centre interval.
 
 ## Build and package verification
 

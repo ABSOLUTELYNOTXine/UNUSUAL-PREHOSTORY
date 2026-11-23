@@ -55,6 +55,7 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
     private static final EntityDataAccessor<Integer> SEGMENTS = SynchedEntityData.defineId(Arthropleura.class, EntityDataSerializers.INT);
 
     private final SaddlelessItemBasedSteering steering = new SaddlelessItemBasedSteering(this.entityData, BOOST_TIME);
+    private int pendingSegmentAmount;
 
     public Arthropleura(EntityType<? extends PrehistoricMob> type, Level level) {
         super(type, level);
@@ -297,6 +298,16 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
     }
 
     @Override
+    public void onAddedToWorld() {
+        super.onAddedToWorld();
+        if (!this.level().isClientSide && this.pendingSegmentAmount > 0) {
+            int segmentAmount = this.pendingSegmentAmount;
+            this.pendingSegmentAmount = 0;
+            ArthropleuraPart.createArthropleuraSegments(this, segmentAmount);
+        }
+    }
+
+    @Override
     public void tick() {
         super.tick();
         this.yBodyRot = this.getYRot();
@@ -450,7 +461,7 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag compoundTag) {
         int segmentAmount = 3 + level.getRandom().nextInt(5);
         this.setArthropleuraVariant(ArthropleuraVariant.byId(level.getRandom().nextInt(ArthropleuraVariant.values().length)));
-        ArthropleuraPart.createArthropleuraSegments(this, segmentAmount);
+        this.pendingSegmentAmount = segmentAmount;
         return super.finalizeSpawn(level, difficulty, spawnType, spawnData, compoundTag);
     }
 

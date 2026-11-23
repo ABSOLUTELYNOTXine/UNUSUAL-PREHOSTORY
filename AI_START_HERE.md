@@ -36,7 +36,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 ## 3. Current work order
 
 1. Austroraptor's custom path-look-ahead movement controller and velocity-driven walking head-lock have been removed. It now inherits the same base movement/look controllers as the pinned donor; only the donor-equivalent vanilla body-rotation override remains. Exact-HEAD Windows build and in-game verification are pending.
-2. Arthropleura is source-integrated and exact-HEAD Build #79 passed all CI/source/resource/package gates against the pinned donor. Dedicated-server startup, Forge client/model-layer bake and in-world multipart/riding/AI/render acceptance remain open; do not count it as runtime-accepted.
+2. Arthropleura is source-integrated. Its multipart spacing retains the donor formula; a Forge 1.20.1 lifecycle correction now defers initial segment creation to `onAddedToWorld`, after the root enters the world's ticking list, to avoid parts being registered ahead of the head. Exact-HEAD Windows build and in-world verification of this correction are pending. Dedicated-server startup, Forge client/model-layer bake and multipart/riding/AI/render acceptance remain open; do not count it as runtime-accepted.
 3. After Arthropleura's runtime acceptance, continue with Ammonite, then follow UP3_NEXT_PRIORITY.md. Do not invent or replace donor mechanics.
 4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item. Its source/build/resource gates have passed; do not restart its port, and do not let this separate checklist silently disappear.
 5. Only after all remaining mobs are ported and checked, add archaeology loot-table entries only. AP integration remains deferred until explicitly started.

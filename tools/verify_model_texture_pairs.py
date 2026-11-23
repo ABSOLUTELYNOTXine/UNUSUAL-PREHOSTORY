@@ -303,6 +303,33 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     source = source.replace("setArthropleuraVariant(", "setVariant(")
 
     if relative_path.endswith("/Arthropleura.java"):
+        pending_field = "    private int pendingSegmentAmount;" + newline
+        if source.count(pending_field) != 1:
+            raise AssertionError("Arthropleura deferred segment-spawn field is missing or duplicated.")
+        source = source.replace(pending_field, "", 1)
+
+        target_added_hook = """    @Override
+    public void onAddedToWorld() {
+        super.onAddedToWorld();
+        if (!this.level().isClientSide && this.pendingSegmentAmount > 0) {
+            int segmentAmount = this.pendingSegmentAmount;
+            this.pendingSegmentAmount = 0;
+            ArthropleuraPart.createArthropleuraSegments(this, segmentAmount);
+        }
+    }
+
+"""
+        if source.count(target_added_hook) != 1:
+            raise AssertionError("Arthropleura add-to-world segment lifecycle adapter changed.")
+        source = source.replace(target_added_hook, "", 1)
+        if source.count("this.pendingSegmentAmount = segmentAmount;") != 1:
+            raise AssertionError("Arthropleura pending segment assignment is missing or duplicated.")
+        source = source.replace(
+            "this.pendingSegmentAmount = segmentAmount;",
+            "ArthropleuraPart.createArthropleuraSegments(this, segmentAmount);",
+            1,
+        )
+
         source = source.replace("import net.minecraftforge.common.ForgeMod;" + newline, "")
         source = source.replace(
             ".add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.55D)",

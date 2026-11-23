@@ -314,6 +314,25 @@ public class ArthropleuraBodyModel {
         self.assertIn(".noCollission()", water_egg_properties)
         self.assertIn(".sound(SoundType.FROGSPAWN)", water_egg_properties)
 
+    def test_arthropleura_spawns_segments_after_root_is_in_the_world_tick_list(self):
+        project_root = Path(__file__).resolve().parents[2]
+        source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/paleozoic/Arthropleura.java").read_text(encoding="utf-8")
+        finalize = pairs.extract_braced_declaration(source, "public SpawnGroupData finalizeSpawn")
+        added = pairs.extract_braced_declaration(source, "public void onAddedToWorld()")
+
+        self.assertIn("this.pendingSegmentAmount = segmentAmount;", finalize)
+        self.assertNotIn("createArthropleuraSegments", finalize)
+        self.assertIn("super.onAddedToWorld();", added)
+        self.assertIn("this.pendingSegmentAmount > 0", added)
+        self.assertIn("ArthropleuraPart.createArthropleuraSegments(this, segmentAmount);", added)
+        self.assertIn("this.pendingSegmentAmount = 0;", added)
+
+        normalized = pairs.normalize_arthropleura_target_source(source, "entity/mob/paleozoic/Arthropleura.java")
+        self.assertIn("ArthropleuraPart.createArthropleuraSegments(this, segmentAmount);", normalized)
+        self.assertNotIn("pendingSegmentAmount", normalized)
+        self.assertNotIn("onAddedToWorld", normalized)
+
+
     def test_arthropleura_build79_dimensions_movement_and_collision_baseline(self):
         root = """
         public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
