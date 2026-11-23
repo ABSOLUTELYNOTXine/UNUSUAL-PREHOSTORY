@@ -215,7 +215,7 @@ public class ArthropleuraPart extends Entity {
     }
 
     private void tickPartPosition(Entity head, Entity front, Entity back) {
-        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getAgeScale() : 1.0F;
+        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getScale() : 1.0F;
         float offset = 1.35F * scale;
 
         double headSpeed = head.getDeltaMovement().horizontalDistance();
