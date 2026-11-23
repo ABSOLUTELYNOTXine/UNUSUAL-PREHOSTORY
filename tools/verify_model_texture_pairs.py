@@ -503,6 +503,12 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
 
     if relative_path.endswith("/ArthropleuraPart.java"):
         source = source.replace("arthropleura.getScale()", "arthropleura.getAgeScale()")
+        target_head_joint_scale = "float indexScale = 1.0F + (Math.max(this.getIndex(), 1) * 0.08F);"
+        donor_index_scale = "float indexScale = 1.0F + (this.getIndex() * 0.08F);"
+        if source.count(target_head_joint_scale) == 1:
+            source = source.replace(target_head_joint_scale, donor_index_scale, 1)
+        elif source.count(donor_index_scale) != 1:
+            raise AssertionError("Arthropleura first-joint spacing adjustment changed or is missing.")
         source = source.replace(
             "return super.getDimensions(pose).scale(scale).scale(1.0F, 2.0F / 3.0F);",
             "return super.getDimensions(pose).scale(scale);",
@@ -743,6 +749,9 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
                 f"Arthropleura donor parity failed for {relative} at normalized line {first} "
                 f"(target lines={len(target_lines)}, donor lines={len(donor_lines)})."
             )
+        approved_adjustments = []
+        if relative == "entity/mob/paleozoic/ArthropleuraPart.java":
+            approved_adjustments.append("first head-to-body link uses the same dynamic spacing coefficient as the next body link")
         reports.append({
             "source": relative,
             "matches_pinned_donor_after_1_20_1_api_normalization": True,
@@ -750,7 +759,7 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
                 "entity/mob/paleozoic/Arthropleura.java",
                 "entity/mob/paleozoic/ArthropleuraPart.java",
             ),
-            "approved_up3_gameplay_adjustments": [],
+            "approved_up3_gameplay_adjustments": approved_adjustments,
         })
     return reports
 
