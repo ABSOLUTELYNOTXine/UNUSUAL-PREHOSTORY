@@ -361,6 +361,18 @@ public class ArthropleuraBodyModel {
             )
 
 
+    def test_arthropleura_first_joint_uses_the_next_segment_spacing_coefficient(self):
+        project_root = Path(__file__).resolve().parents[2]
+        source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/paleozoic/ArthropleuraPart.java").read_text(encoding="utf-8")
+
+        target_factor = "float indexScale = 1.0F + (Math.max(this.getIndex(), 1) * 0.08F);"
+        donor_factor = "float indexScale = 1.0F + (this.getIndex() * 0.08F);"
+        self.assertEqual(source.count(target_factor), 1)
+        normalized = pairs.normalize_arthropleura_target_source(source, "entity/mob/paleozoic/ArthropleuraPart.java")
+        self.assertIn(donor_factor, normalized)
+        self.assertNotIn(target_factor, normalized)
+
+
     def test_austroraptor_wandering_uses_donor_yaw_limit_and_chase_limit_is_local(self):
         project_root = Path(__file__).resolve().parents[2]
         source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/AustroraptorMoveControl.java").read_text(encoding="utf-8")
