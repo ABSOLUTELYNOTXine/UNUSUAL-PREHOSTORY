@@ -64,7 +64,7 @@ Build #79 is the accepted gameplay baseline for Arthropleura. The root and multi
 - The root keeps the donor's original 1.5 x 0.75 entity dimensions; there is no target-only vertical scaling override.
 - Every segment keeps the donor's own dimensions calculation, including only its normal living-scale factor. The extra 2/3 vertical scaling has been removed from every part, not just the head.
 - Root and parts retain donor `isPushable() == false`. No half-slab collision participation is added.
-- Every body segment uses the donor's smooth `tickPartPosition` / `tickPartRotation` following. There is no special first-segment pitch/yaw copy or turn lock.
+- Every body segment keeps the donor's smooth `tickPartPosition` / `tickPartRotation` following. There is no special first-segment pitch/yaw copy or turn lock. One explicit UP3 spacing adjustment equalizes the head-to-first-part dynamic offset coefficient with the first-to-second-part coefficient: index 0 uses the index 1 coefficient, while index 1 and later segments retain their progressive index-based values. The source normalizer removes only this expression-level adjustment when checking the rest of the part implementation against the pinned donor.
 - Passenger offsets and dismount placement are restored to the Build #79 values; no 1.5x passenger-height multiplier or extra dismount-height compensation remains.
 
 The pinned donor comparison and the Build #79 source baseline are both enforced by CI. Do not reintroduce shortened hitboxes, forced first-segment rotation, or altered rider-height adapters as part of Arthropleura work.
