@@ -568,7 +568,7 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
         elif source.count(donor_position_method) != 1 and "private void tickPartPosition(" in source:
             raise AssertionError("ArthropleuraPart donor movement normalization changed.")
 
-        target_client_reanchor = """            if (head != null && front != null) {
+        target_client_reanchor = """\n            if (head != null && front != null) {
                 this.tickPartPosition(head, front, back);
             }"""
         if source.count(target_client_reanchor) > 1:
