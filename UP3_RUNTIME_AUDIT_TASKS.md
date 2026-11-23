@@ -116,7 +116,7 @@ The following species have source integrations but their complete in-world behav
 
 Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed donor/source comparisons to UP3_MIGRATION_LOG.md, but do not append an obsolete priority order or stale build status.
 
-## P1 — Austroraptor (Build #41 fixed the earlier spin; donor yaw-cap correction now requires build/runtime verification)
+## P1 — Austroraptor (ordinary-wandering turn limit restored; exact-HEAD build and wandering-only runtime recheck pending)
 
 - [x] Exact-HEAD build #27 (run `45043892836`, source HEAD `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`) passed on GitHub-hosted `windows-2022`: donor subtree lock, 17 exact binary assets, strict model/renderer/atlas/UV source-pair gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge build, AP compatibility compile, JAR structure/checksums, Actions artifact upload and private Release publication. Main JAR: [build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
 - [x] Exact-HEAD build #40 (run `45061498187`, source HEAD `3d320eb65db2eeca76a4c2e2cf4607155e288ca5`) passed donor identity/assets, strict model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict resources, Forge build, JAR/checksum validation and private Release publication on GitHub-hosted `windows-2022`. It contains the stale-target guard, not the newest wandering-specific steering change. Main JAR: [build #40](${jar}).
@@ -126,7 +126,7 @@ Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed dono
 - [ ] Compare body/neck/head/jaw/crest/eyes/arms/wings/tail/legs texture regions against the source atlas; model geometry and UVs must remain donor-identical.
 - [ ] Verify walk/run/swim/fall/bite/fishing/preen/shake/eat/sleep animations, including baby scale and sheared overlay.
 - [x] User tested Build #41 in game and confirmed the earlier in-place-spin symptom was fixed on that revision, with smooth pursuit.
-- [ ] Verify the follow-up donor yaw-cap correction: ordinary wandering must use the donor's 90-degree `PrehistoricMoveControl` turn limit; the 30-degree look-ahead smoother must affect target pursuit only. Test the user's described idle-look pause → straight wander → stop → look-around cycle, plus short paths and corners.
+- [ ] Verify the restored 30-degree ordinary-wandering turn limit on the exact-HEAD build. Focus on the reported 360-degree turning during ordinary idle-look → wander → stop → look-around cycles, short paths and corners. The user confirms target pursuit is already smooth; do not alter the pursuit look-ahead/turn branch unless a new pursuit regression is observed.
 - [ ] Additional movement edge-case QA: idle player-look, repeated wander completion/restart, short paths, target acquisition, stationary/sprinting-player path transitions, attack wind-up and obstacle turns. Do not treat this expanded check as complete unless those cases are explicitly tested.
 - [ ] Verify the 1.20.1 chase-path recalculation interval (4–10 ticks, immediate on one-block target displacement) prevents land-path oscillation without creating noticeable pursuit lag; compare stationary and sprinting targets on open ground and around obstacles.
 - [ ] Verify piscivore food temptation, main-hand eating, healing, breeding and variant inheritance.

@@ -35,7 +35,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Build #41's 30-degree wandering/pursuit limit fixed the reported in-place spin and was runtime-confirmed in game. A later, untested source-only change used the donor's 90-degree ordinary-wander limit; the user then reported renewed 360-degree turning. The current source restores 30 degrees for ordinary wandering and pursuit as an intentional UP3 stability exception. Exact-HEAD build and in-game recheck are pending.
+1. Austroraptor's remaining reported rotation defect is confined to ordinary wandering; the user confirms target pursuit is already smooth. The current source keeps 30 degrees for ordinary wandering as on the in-game-confirmed Build #41, leaves target-pursuit look-ahead/30-degree steering unchanged, and documents this as an UP3 stability exception to the donor's 90-degree default. Exact-HEAD build and wandering-only recheck are pending.
 2. Arthropleura is source-integrated and exact-HEAD Build #79 passed all CI/source/resource/package gates against the pinned donor. Dedicated-server startup, Forge client/model-layer bake and in-world multipart/riding/AI/render acceptance remain open; do not count it as runtime-accepted.
 3. After Arthropleura's runtime acceptance, continue with Ammonite, then follow UP3_NEXT_PRIORITY.md. Do not invent or replace donor mechanics.
 4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item. Its source/build/resource gates have passed; do not restart its port, and do not let this separate checklist silently disappear.
@@ -55,7 +55,7 @@ Twelve of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge 
 - Nihohae
 - Saltopus
 - Setapedites
-- Austroraptor (source integrated; Build #41's 30-degree wandering/pursuit cap was runtime-confirmed to fix spinning; later untested 90-degree wander change was followed by a renewed report, so 30 degrees is restored for both modes as an UP3 stability exception; fresh exact-HEAD build/runtime and separate server/client QA pending)
+- Austroraptor (source integrated; the reported renewed 360-degree turns occur only during ordinary wandering; pursuit is confirmed smooth and is not being changed; ordinary wander cap restored to Build #41's 30 degrees as an UP3 stability exception; exact-HEAD build and wandering-only runtime recheck pending)
 - Arthropleura (manual donor parity and exact-HEAD Build #79 CI/JAR acceptance complete; dedicated-server, client and in-world runtime checks remain open)
 
 **Source-integrated does not mean runtime-accepted.** Cryptoclidus body/glow atlas correction and strict glow-layer/package checks passed in builds #19 and #21; its client/server runtime checklist remains open. Austroraptor's movement/rotation behavior has now been separately accepted in game on Build #41, while dedicated-server startup, client model/render/animation checks and the rest of its behavior matrix remain open.
@@ -104,7 +104,7 @@ Exact-HEAD Build #41 (run `45066376570`) passed on GitHub-hosted `windows-2022`,
 
 Private test Release: [UP3 Forge 1.20.1 test build #41](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45066376570-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45066376570-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). SHA-256: `b688703807de1475ae5cda7337cc9b2e0699079879a9a55a64153a6622ca029e`.
 
-Build #41 was tested in game with a 30-degree movement limit and fixed the earlier in-place spin while preserving smooth player pursuit. A later donor-parity change used 90 degrees for ordinary no-target path turns, but that revision was not runtime-tested and was followed by a renewed 360-degree-turn report. The current source restores the 30-degree ordinary-wander cap and keeps the separate 30-degree, 1.25-block look-ahead steering for target pursuit. This is an intentional UP3 stability exception to the donor's 90-degree default. The restored exact-HEAD source requires a fresh build and in-game verification.
+Build #41 was tested in game with a 30-degree movement limit and fixed the earlier in-place spin while preserving smooth player pursuit. A later donor-parity change used 90 degrees for ordinary no-target path turns, but that revision was not runtime-tested. The user clarified that the renewed 360-degree turns happen only during ordinary wandering; player pursuit remains smooth. The current source restores the 30-degree ordinary-wander cap and leaves the separate 30-degree, 1.25-block target-pursuit look-ahead unchanged. This is an intentional UP3 stability exception to the donor's 90-degree ordinary-wander default. The restored exact-HEAD source requires a fresh build and wandering-only in-game verification.
 
 **Accepted:** the reported wandering-versus-pursuit rotation regression. **Still open separately:** dedicated-server startup, Forge client startup/model-layer bake, atlas/render/animation checks, and the rest of the Austroraptor interaction matrix. Do not infer those gates from the movement test or successful build.
 

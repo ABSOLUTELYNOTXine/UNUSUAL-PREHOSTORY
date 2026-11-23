@@ -16,7 +16,7 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Source integrated; 30-degree ordinary-wander/pursuit limit restored, exact-HEAD build/runtime recheck pending | Build #41's 30-degree behavior was user-tested and fixed the earlier spin. A later untested change to the donor's 90-degree wander limit was followed by a renewed 360-degree-turn report. The source now restores 30 degrees for both modes as an explicit UP3 stability exception; fresh exact-HEAD build/game test and remaining server/client/behavior QA remain open |
+| Austroraptor | Source integrated; ordinary-wander 30-degree cap restored, exact-HEAD build and wandering-only runtime recheck pending | The renewed 360-degree turning is reported only during ordinary wandering; the user confirms pursuit remains smooth. The target restores Build #41's tested 30-degree ordinary-wander cap as an UP3 stability exception and leaves the working pursuit branch unchanged. Separate server/client/full behavior QA remains open |
 | Arthropleura | Source-integrated; exact-HEAD Build #79 and package/resource gates passed | Strict multipart/source parity and all 17 donor asset locks passed; dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
@@ -47,7 +47,7 @@ The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 Build #85 predates the Arthropleura egg extension and is not suitable for testing the new clutch.
 
-Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's 30-degree movement limit was runtime-confirmed on Build #41; after an untested 90-degree donor-parity experiment and a renewed spin report, the source has restored 30 degrees for both ordinary wandering and pursuit. This restored revision still requires a fresh in-game check; its separate server, rendering, animation and full interaction checks also remain incomplete. Cryptoclidus client/server runtime acceptance also remains open.
+Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. For Austroraptor, the user clarifies that the renewed 360-degree turns occur only during ordinary wandering and that pursuit remains smooth. The source restores the 30-degree wandering cap from the last in-game-confirmed Build #41 while leaving pursuit unchanged; exact-HEAD build and wandering-only runtime recheck are pending. Its separate server, rendering, animation and full interaction checks also remain incomplete. Cryptoclidus client/server runtime acceptance also remains open.
 
 ## Arthropleura
 
