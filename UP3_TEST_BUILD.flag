@@ -1,11 +1,16 @@
-Fresh downloadable Austroraptor wandering-yaw regression build requested for the current main HEAD.
+Fresh downloadable Arthropleura turn-continuity and half-slab collision test build requested for the current main HEAD.
 
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17.
 Workflow: .github/workflows/up3-test-build.yml.
 Runner: GitHub-hosted windows-2022 only; use Bash (shell: bash). No Ubuntu, Linux, WSL2, self-hosted or local runners.
 
-Build the current Austroraptor steering change and run the full workflow: verify pinned donor identity and binary assets, strict model/renderer/atlas/UV pairing, Forge DataGen and generated resources, strict JSON/model/sound validation, UV checks, AP compatibility compile, distributable JAR inspection and SHA-256 checksums. Publish the private test Release only after every required step succeeds.
+Build the current Arthropleura gameplay adjustments and run the full workflow: verify pinned donor identity and binary assets, strict model/renderer/atlas/UV and multipart source parity, the explicitly approved UP3 gameplay adjustments, restore unit tests, Forge DataGen/generated resources, strict JSON/model/sound validation, ModelPart UV checks, Forge compilation, distributable JAR inspection, SHA-256 checksums and private test Release publication. Publish only after all required steps pass.
 
-Current runtime report from the user: build #39 fixed player pursuit and removed most side-to-side yaw jitter, but Austroraptor occasionally spins in place during ordinary wandering. The current source keeps the 1.25-block path look-ahead and 30-degree yaw cap for active paths, and skips stale MoveControl wanted-position steering when navigation is null/completed and no target is active. Confirm that this guard compiles and that the new JAR is available for in-world regression testing.
+Exact source change under test:
+- First Arthropleura body segment copies the head's pitch/yaw each server tick; later parts retain donor smoothing.
+- Root and parts use 0.5-block entity collision height and entity-collision participation; baby scaling is preserved.
+- Passenger attachment and root dismount heights are compensated for the lower collision box.
 
-Do not modify donor behavior, shared movement/navigation code, chase timing, attack behavior, models, textures or assets as part of this focused fix. CI success proves build/resource packaging only; client rendering, dedicated-server startup and the in-world wandering/pursuit tests remain separate.
+These are explicit UP3 gameplay changes, not UP2 donor parity. Do not change donor sources, other species, shared navigation/AI, models, textures, assets or unrelated mechanics.
+
+CI success proves source/resource/build/package acceptance only. Dedicated-server startup, client model bake/rendering, in-world turn continuity, stepping/walking across the body, collision side effects, riding and save/reload remain separate runtime checks.
