@@ -368,16 +368,18 @@ public class ArthropleuraBodyModel {
         pairs.validate_arthropleura_donor_segment_spacing(source)
         self.assertIn("private double prevHeadSpeed;", source)
         self.assertIn("Mth.lerp(0.5D, prevHeadSpeed, headSpeed)", source)
-        self.assertIn("speedDelta * 6.0D", source)
-        self.assertIn("Mth.clamp(speedDelta * 6.0D, 0.0D, 1.0D)", source)
-        self.assertIn("if (!this.level().isClientSide)", source)
+        self.assertIn("Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D)", source)
+        self.assertNotIn("Mth.clamp(speedDelta * 6.0D, 0.0D, 1.0D)", source)
         self.assertIn("1.0F + (this.getIndex() * 0.08F)", source)
         self.assertIn("float offset = 0.9F * scale;", source)
         normalized = pairs.normalize_arthropleura_target_source(source, "entity/mob/paleozoic/ArthropleuraPart.java")
         self.assertIn("float offset = 1.35F * scale;", normalized)
         self.assertIn("float offset = 0.9F * scale;", normalized)
         self.assertNotIn("localOffset.normalize()", source)
-        self.assertIn("if (head != null && front != null)", source)
+        tick_method = pairs.extract_braced_declaration(source, "public void tick()")
+        client_tick = tick_method.split("if (this.level().isClientSide) {", 1)[1].split("\\n        }\\n        else", 1)[0]
+        self.assertIn("this.reapplyPosition();", client_tick)
+        self.assertNotIn("tickPartPosition", client_tick)
 
 
     def test_austroraptor_attack_goal_uses_donor_path_cadence(self):
@@ -389,27 +391,24 @@ public class ArthropleuraBodyModel {
         self.assertNotIn("lastPathTargetPosition", source)
 
 
-    def test_austroraptor_scopes_direction_lock_to_wander_and_preserves_donor_chase(self):
+    def test_austroraptor_uses_donor_wander_range_without_heading_lock(self):
         project_root = Path(__file__).resolve().parents[2]
         source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Austroraptor.java").read_text(encoding="utf-8")
-        base = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/base/PrehistoricMob.java").read_text(encoding="utf-8")
-        standalone_control = project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/AustroraptorMoveControl.java"
+        report = pairs.validate_austroraptor_wander(project_root)
+        goals = pairs.extract_braced_declaration(source, "protected void registerGoals()")
+        move_control = pairs.extract_braced_declaration(source, "private static class AustroraptorMoveControl extends PrehistoricMoveControl")
 
-        self.assertFalse(standalone_control.exists())
-        self.assertIn("this.moveControl = new AustroraptorMoveControl(this);", source)
-        self.assertIn("private static class AustroraptorMoveControl extends PrehistoricMoveControl", source)
-        self.assertIn("private static class AustroraptorWanderGoal extends PrehistoricWanderGoal", source)
-        self.assertIn("new AustroraptorWanderGoal(this, 1.0D, false)", source)
-        self.assertIn("this.austroraptor.setWanderingDirectionLocked(true);", source)
-        self.assertIn("this.austroraptor.setWanderingDirectionLocked(false);", source)
-        self.assertIn("if (!this.austroraptor.isWanderingDirectionLocked())", source)
-        self.assertIn("this.getTarget() == null", source)
-        self.assertIn("this.lookControl = new PrehistoricLookControl(this);", base)
-        self.assertNotIn("this.lookControl =", source)
-        self.assertIn("return new BodyRotationControl(this)", source)
-        self.assertIn("if (!Austroraptor.this.refuseToLook())", source)
-        self.assertIn("LivingEntity target = this.austroraptor.getTarget();", source)
-        self.assertIn("Mth.atan2(z, x)", source)
+        self.assertEqual(report["wander_search_radius_blocks"], 18)
+        self.assertEqual(report["wander_vertical_range_blocks"], 7)
+        self.assertEqual(report["wander_interval_ticks"], 120)
+        self.assertIn("new PrehistoricWanderGoal(this, 1.0D, 18, 7, 120, false)", goals)
+        self.assertNotIn("WANDER_DIRECTION_LOCKED", source)
+        self.assertNotIn("AustroraptorWanderGoal", source)
+        self.assertIn("super.rotateBody();", move_control)
+        self.assertIn("LivingEntity target = this.austroraptor.getTarget();", move_control)
+        self.assertIn("Mth.atan2(z, x)", move_control)
+
+
 
 
 if __name__ == "__main__":

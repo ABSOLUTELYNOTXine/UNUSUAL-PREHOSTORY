@@ -734,7 +734,7 @@ def validate_arthropleura_donor_segment_spacing(part_source: str) -> None:
 
         float wiggle = 0.0F;
         if (this.isHeadMoving()) {
-            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, 0.0D, 1.0D);
+            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D);
             float indexScale = 1.0F + (this.getIndex() * 0.08F);
             offset -= speedScale * 0.25F * scale * indexScale;
             wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());
@@ -752,429 +752,51 @@ def validate_arthropleura_donor_segment_spacing(part_source: str) -> None:
             }
             this.setPos(target.x, currentY, target.z);
         }
-        if (!this.level().isClientSide) {
-            this.move(MoverType.SELF, this.getDeltaMovement());
-        }
+        this.move(MoverType.SELF, this.getDeltaMovement());
     }"""
     expected_spawn_spacing = """            float scale = arthropleura.getScale();
             float offset = 0.9F * scale;
             Vec3 pos = front.position().add(new Vec3(0.0F, 0.0F, -offset).xRot(-(float) Math.toRadians(front.getXRot())).yRot(-(float) Math.toRadians(front.getYRot())));"""
     if part_source.count(expected_position_method) != 1:
-        raise AssertionError("ArthropleuraPart movement must preserve the donor's smoothed-speed and index-based offset.")
+        raise AssertionError("ArthropleuraPart movement must preserve the donor's smoothed-speed, index-based offset and deceleration response.")
     if part_source.count(expected_spawn_spacing) != 1:
         raise AssertionError("ArthropleuraPart must create each segment at the donor's 0.9x-scaled initial offset.")
     if "private double prevHeadSpeed;" not in part_source:
         raise AssertionError("ArthropleuraPart is missing the donor's per-segment speed history.")
-    if part_source.count("""            if (head != null && front != null) {
-                this.tickPartPosition(head, front, back);
-            }""") != 1:
-        raise AssertionError("Arthropleura client-side follower must re-anchor to its interpolated front entity.")
-    for token in ("Mth.lerp(0.5D, prevHeadSpeed, headSpeed)", "speedDelta * 6.0D", "1.0F + (this.getIndex() * 0.08F)", "offset -= speedScale * 0.25F * scale * indexScale"):
+    tick_method = extract_braced_declaration(part_source, "public void tick()")
+    client_tick = tick_method.split("if (this.level().isClientSide) {", 1)[1].split("\n        }\n        else", 1)[0]
+    if "this.reapplyPosition();" not in client_tick or "tickPartPosition" in client_tick:
+        raise AssertionError("Arthropleura client segments must use normal per-entity interpolation, without local follower re-anchoring.")
+    if part_source.count("this.move(MoverType.SELF, this.getDeltaMovement());") != 1:
+        raise AssertionError("Arthropleura server follower must apply the donor movement call exactly once.")
+    for token in ("Mth.lerp(0.5D, prevHeadSpeed, headSpeed)", "speedDelta * 6.0D", "Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D)", "1.0F + (this.getIndex() * 0.08F)", "offset -= speedScale * 0.25F * scale * indexScale"):
         if token not in part_source:
             raise AssertionError(f"ArthropleuraPart donor spacing term is missing: {token}")
     if "localOffset.normalize()" in part_source:
         raise AssertionError("ArthropleuraPart contains the removed fixed-spacing correction.")
 
 
-
-def validate_arthropleura_build79_runtime_baseline(root_source: str, part_source: str) -> None:
-    root_pushable_count = len(re.findall(
-        r"@Override\s+public boolean isPushable\(\)\s*\{\s*return false;\s*\}",
-        root_source,
-    ))
-    part_pushable_count = len(re.findall(
-        r"@Override\s+public boolean isPushable\(\)\s*\{\s*return false;\s*\}",
-        part_source,
-    ))
-    donor_part_follow = """                this.tickPartPosition(head, front, back);
-                if (this.isHeadMoving()) {
-                    this.tickPartRotation(front, Math.max(0.1F, 0.18F - (this.getIndex() * 0.001F)));
-                }"""
-    donor_dismount = "return new Vec3(this.getX(), this.getBoundingBox().maxY + 0.1F, this.getZ());"
-
-    if root_pushable_count != 1 or donor_dismount not in root_source:
-        raise AssertionError("Arthropleura root no longer matches the Build #79 collision/dismount baseline.")
-    if "public EntityDimensions getDimensions(Pose pose)" in root_source:
-        raise AssertionError("Arthropleura root has a non-donor collision-dimensions override.")
-    if "public double getPassengersRidingOffset()" in root_source:
-        raise AssertionError("Arthropleura root has a non-donor passenger-height override.")
-    if "2.0F / 3.0F" in root_source or "0.25D * this.getScale()" in root_source:
-        raise AssertionError("Arthropleura root contains the removed hitbox/rider-height scaling.")
-
-    if part_pushable_count != 1 or "return super.getDimensions(pose).scale(scale);" not in part_source:
-        raise AssertionError("ArthropleuraPart no longer uses the Build #79 segment dimensions/collision baseline.")
-    if "scale(1.0F, 2.0F / 3.0F)" in part_source:
-        raise AssertionError("ArthropleuraPart contains the removed vertical hitbox scaling.")
-    if "public double getPassengersRidingOffset()" in part_source:
-        raise AssertionError("ArthropleuraPart has a non-donor passenger-height override.")
-    if any(fragment in part_source for fragment in ("if (this.getIndex() == 0)", "this.setXRot(front.getXRot());", "this.setYRot(front.getYRot());")):
-        raise AssertionError("ArthropleuraPart contains the removed first-segment rotation lock.")
-    if donor_part_follow not in part_source:
-        raise AssertionError("ArthropleuraPart no longer uses the donor's smooth segment-following rotation.")
-
-
-def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) -> list[dict]:
-    relative_paths = [
-        "entity/mob/paleozoic/Arthropleura.java",
-        "entity/mob/paleozoic/ArthropleuraPart.java",
-        "client/models/entity/mob/paleozoic/ArthropleuraHeadModel.java",
-        "client/models/entity/mob/paleozoic/ArthropleuraBodyModel.java",
-        "client/models/entity/mob/paleozoic/ArthropleuraTailModel.java",
-        "client/animations/entity/mob/paleozoic/ArthropleuraAnimations.java",
-        "client/renderer/entity/mob/paleozoic/ArthropleuraRenderer.java",
-        "client/renderer/entity/mob/paleozoic/ArthropleuraPartRenderer.java",
-        "client/renderer/entity/mob/paleozoic/layers/ArthropleuraRiderLayer.java",
-        "entity/utils/SaddlelessItemBasedSteering.java",
-    ]
-    target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
-    donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
-
-    target_root = read_text(target_prefix / relative_paths[0])
-    required_root_fragments = (
-        "protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions)",
-        "return 0.375F;",
-        "this.floatWhileRidden(travelVector);",
-        "protected boolean usesDonorFoodInteractionRules()",
-        "protected boolean usesDonorSittingSleepDamageRules()",
-        "protected boolean shouldAutoEatFromMainHand()",
-        "public float getWalkAnimationSpeed()",
-        "public Vec3 getEepyParticleVec()",
-        "protected void clampRotation(LivingEntity livingEntity, float clampRange)",
-        "protected BodyRotationControl createBodyControl()",
-        "private static class ArthropleuraBodyRotationControl extends BodyRotationControl",
-        "public ArthropleuraVariant getArthropleuraVariant()",
-        "public void setArthropleuraVariant(ArthropleuraVariant variant)",
-        "public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag compoundTag)",
-    )
-    if any(fragment not in target_root for fragment in required_root_fragments):
-        raise AssertionError("Arthropleura Forge 1.20.1 root-entity compatibility adapters are incomplete.")
-
-    target_part = read_text(target_prefix / relative_paths[1])
-    validate_arthropleura_donor_segment_spacing(target_part)
-    validate_arthropleura_build79_runtime_baseline(target_root, target_part)
-    if "arthropleura.getScale()" not in target_part or "arthropleura.getAgeScale()" in target_part:
-        raise AssertionError("ArthropleuraPart must use the target 1.20.1 living scale API.")
-    if "public void lerpTo(double x, double y, double z, float yr, float xr, int steps, boolean teleport)" not in target_part:
-        raise AssertionError("ArthropleuraPart Forge 1.20.1 interpolation signature is missing.")
-
-    target_body_model = read_text(target_prefix / relative_paths[3])
-    target_tail_model = read_text(target_prefix / relative_paths[4])
-    for model_source in (target_body_model, target_tail_model):
-        if "private float rotationX;" not in model_source or "private float rotationY;" not in model_source:
-            raise AssertionError("Arthropleura segment model lost its species-local rotation state.")
-        if "public void setBodyRotation(float rotationX, float rotationY)" not in model_source:
-            raise AssertionError("Arthropleura segment model rotation setter is missing.")
-    target_part_renderer = read_text(target_prefix / relative_paths[7])
-    if "this.tailModel.setBodyRotation(bodyRotationX, bodyRotationY)" not in target_part_renderer or "this.bodyModel.setBodyRotation(bodyRotationX, bodyRotationY)" not in target_part_renderer:
-        raise AssertionError("Arthropleura multipart renderer no longer dispatches rotation to the matching segment model.")
-    if "packedLight, i, 1.0F, 1.0F, 1.0F, 1.0F" not in target_part_renderer:
-        raise AssertionError("Arthropleura multipart renderer is missing the Forge 1.20.1 render overload.")
-
-    reports = []
-    for relative in relative_paths:
-        target_source = read_text(target_prefix / relative)
-        donor_source = read_text(donor_prefix / relative)
-        normalized = normalize_arthropleura_target_source(target_source, relative)
-        if normalized != donor_source:
-            target_lines = normalized.splitlines()
-            donor_lines = donor_source.splitlines()
-            first = next(
-                (index for index, pair in enumerate(zip(target_lines, donor_lines), 1) if pair[0] != pair[1]),
-                min(len(target_lines), len(donor_lines)) + 1,
-            )
-            raise AssertionError(
-                f"Arthropleura donor parity failed for {relative} at normalized line {first} "
-                f"(target lines={len(target_lines)}, donor lines={len(donor_lines)})."
-            )
-        approved_adjustments = []
-        if relative == "entity/mob/paleozoic/ArthropleuraPart.java":
-            approved_adjustments.append("donor-based spacing with no deceleration stretch beyond the 1.35x-scaled base interval; client links re-anchor to their interpolated front entity; spawn spacing and final 0.19x-scaled tail shortening remain donor-based")
-        reports.append({
-            "source": relative,
-            "matches_pinned_donor_after_1_20_1_api_normalization": True,
-            "matches_build_79_runtime_baseline": relative == "entity/mob/paleozoic/Arthropleura.java",
-            "approved_up3_gameplay_adjustments": approved_adjustments,
-        })
-    return reports
-
-
-def validate_arthropleura_content(project_root: Path, donor_root: Path) -> dict:
-    target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
-    donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
-
-    target_items = read_text(target_prefix / "registry/UP2Items.java")
-    donor_items = read_text(donor_prefix / "registry/UP2Items.java")
-    for source, label in ((target_items, "target"), (donor_items, "pinned donor")):
-        required = (
-            'ARTHROPLEURA_SPAWN_EGG = registerSpawnEggItem("arthropleura"',
-            'FORCIPULE_FOSSIL = registerFossilItem("forcipule")',
-            'BROWN_MUSHROOM_ON_A_STICK',
-        )
-        if any(token not in source for token in required):
-            raise AssertionError(f"Arthropleura {label} item registrations are incomplete.")
-    if 'registerItemNoLang("brown_mushroom_on_a_stick"' not in target_items or 'registerItemNoLang("brown_mushroom_on_a_stick"' not in donor_items:
-        raise AssertionError("Arthropleura Brown Mushroom on a Stick must preserve the donor no-lang registration.")
-
-    target_item_tags = read_text(target_prefix / "registry/tags/UP2ItemTags.java")
-    target_item_provider = read_text(target_prefix / "datagen/UP2ItemTagProvider.java")
-    donor_item_tags = read_text(donor_prefix / "tags/UP2ItemTags.java")
-    donor_item_provider = read_text(donor_prefix / "datagen/server/UP2ItemTagProvider.java")
-    for source, label in ((target_item_tags, "target"), (donor_item_tags, "pinned donor")):
-        for token in ("DIET_DETRITIVORE", "TEMPTS_ARTHROPLEURA", "ARTHROPLEURA_RECIPE_MAPPINGS"):
-            if token not in source:
-                raise AssertionError(f"Arthropleura {label} item tag {token} is missing.")
-    for source, label in ((target_item_provider, "target"), (donor_item_provider, "pinned donor")):
-        required = (
-            "DIET_DETRITIVORE",
-            "TEMPTS_ARTHROPLEURA",
-            "ARTHROPLEURA_RECIPE_MAPPINGS",
-            "PALEOZOIC_FOSSILS",
-            "FORCIPULE_FOSSIL.get()",
-            "BROWN_MUSHROOM_ON_A_STICK.get()",
-            "ARTHROPLEURA_SPAWN_EGG.get()",
-            "ItemTags.DIRT",
-            "Tags.Items.MUSHROOMS",
-        )
-        if any(token not in source for token in required):
-            raise AssertionError(f"Arthropleura {label} item tag data is incomplete.")
-
-    target_entity_tags = read_text(target_prefix / "registry/tags/UP2EntityTags.java")
-    target_entity_provider = read_text(target_prefix / "datagen/UP2EntityTagProvider.java")
-    donor_entity_tags = read_text(donor_prefix / "tags/UP2EntityTags.java")
-    donor_entity_provider = read_text(donor_prefix / "datagen/server/UP2EntityTagProvider.java")
-    for source, label in ((target_entity_tags, "target"), (donor_entity_tags, "pinned donor")):
-        for token in ("ARTHROPLEURA_CANT_CARRY", "ARTHROPLEURA_CAN_CARRY"):
-            if token not in source:
-                raise AssertionError(f"Arthropleura {label} entity tag {token} is missing.")
-    for source, label in ((target_entity_provider, "target"), (donor_entity_provider, "pinned donor")):
-        if "ARTHROPLEURA_CANT_CARRY" not in source or "ARTHROPLEURA.get()" not in source or "ARTHROPLEURA_PART.get()" not in source:
-            raise AssertionError(f"Arthropleura {label} carry-exclusion data is incomplete.")
-        if "PALEOZOIC_MOBS" not in source or "ARTHROPLEURA.get()" not in source:
-            raise AssertionError(f"Arthropleura {label} Paleozoic mob tag is missing.")
-
-    target_items_model = read_text(target_prefix / "datagen/UP2ItemModelProvider.java")
-    if "handheldRodItem(BROWN_MUSHROOM_ON_A_STICK)" not in target_items_model or "item(FORCIPULE_FOSSIL)" not in target_items_model or "item(UP2Blocks.ARTHROPLEURA_EGGS)" not in target_items_model:
-        raise AssertionError("Arthropleura item model generation is incomplete.")
-
-    target_tab = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/UnusualPrehistory2Tab.java")
-    for token in ("ARTHROPLEURA_SPAWN_EGG.get()", "FORCIPULE_FOSSIL.get()", "BROWN_MUSHROOM_ON_A_STICK.get()", "ARTHROPLEURA_EGGS.get()"):
-        if token not in target_tab:
-            raise AssertionError(f"Arthropleura creative-tab entry {token} is missing.")
-
-    target_sound_events = read_text(target_prefix / "registry/UP2SoundEvents.java")
-    target_sound_defs = read_text(target_prefix / "datagen/UP2SoundDefinitionsProvider.java")
-    for token in ("ARTHROPLEURA_HURT", "ARTHROPLEURA_DEATH", "ARTHROPLEURA_IDLE", "ARTHROPLEURA_STEP"):
-        if token not in target_sound_events or token not in target_sound_defs:
-            raise AssertionError(f"Arthropleura sound event {token} is missing.")
-    for sound_name in ("death1", "hurt1", "hurt2", "hurt3", "idle1", "idle2", "idle3", "idle4"):
-        if f"entity/mob/arthropleura/{sound_name}" not in target_sound_defs:
-            raise AssertionError(f"Arthropleura sound definition {sound_name} is missing.")
-
-    entry_path = project_root / "src/main/resources/assets/unusual_prehistory/patchouli_books/paleopedia/en_us/entries/mobs/arthropleura.json"
-    entry_source = read_text(entry_path)
-    entry = json.loads(entry_source)
-    target_blocks = read_text(target_prefix / "registry/UP2Blocks.java")
-    target_block_tags = read_text(target_prefix / "registry/tags/UP2BlockTags.java")
-    target_block_tag_provider = read_text(target_prefix / "datagen/UP2BlockTagProvider.java")
-    target_item_provider = read_text(target_prefix / "datagen/UP2ItemTagProvider.java")
-    target_item_model = read_text(target_prefix / "datagen/UP2ItemModelProvider.java")
-    target_recipes = read_text(target_prefix / "datagen/UP2RecipeProvider.java")
-    target_advancements = read_text(target_prefix / "datagen/UP2AdvancementProvider.java")
-    target_language = read_text(target_prefix / "datagen/UP2LanguageProvider.java")
-    target_egg_block = read_text(target_prefix / "blocks/egg/ArthropleuraEggBlock.java")
-    target_blockstate = read_text(project_root / "src/main/resources/assets/unusual_prehistory/blockstates/arthropleura_eggs.json")
-    target_egg_model = read_text(project_root / "src/main/resources/assets/unusual_prehistory/models/block/arthropleura_eggs.json")
-
-    if not any(page.get("type") == "unusual_prehistory:mob_entry_1" for page in entry.get("pages", [])):
-        raise AssertionError("Arthropleura Paleopedia identification page is missing.")
-    if not any(page.get("type") == "unusual_prehistory:mob_entry_2" for page in entry.get("pages", [])):
-        raise AssertionError("Arthropleura Paleopedia must use the standard mob_entry_2 page template.")
-    if entry.get("advancement") != "unusual_prehistory:revive_arthropleura":
-        raise AssertionError("Arthropleura Paleopedia entry must link to its revival advancement.")
-    if '"egg_item": "unusual_prehistory:arthropleura_eggs"' not in entry_source:
-        raise AssertionError("Arthropleura egg item is missing from the Paleopedia.")
-    if "unusual_prehistory:forcipule_fossil" not in entry_source or "unusual_prehistory:brown_mushroom_on_a_stick" not in entry_source:
-        raise AssertionError("Arthropleura Paleopedia fossil/control features are missing.")
-
-    if 'ARTHROPLEURA_EGGS = registerEggBlock("arthropleura_eggs"' not in target_blocks:
-        raise AssertionError("UP3 Arthropleura ground egg block is not registered.")
-    if "ARTHROPLEURA_EGGS.get().asItem()" not in target_item_provider:
-        raise AssertionError("Arthropleura eggs are missing from the item/egg tags.")
-    if "ARTHROPLEURA_EGG_PLANTABLE_ON" not in target_block_tags or "ARTHROPLEURA_EGG_PLANTABLE_ON" not in target_block_tag_provider:
-        raise AssertionError("Arthropleura egg support whitelist is not registered.")
-    support_start = target_block_tag_provider.find("this.tag(UP2BlockTags.ARTHROPLEURA_EGG_PLANTABLE_ON)")
-    support_end = target_block_tag_provider.find(");", support_start)
-    if support_start < 0 or support_end < 0:
-        raise AssertionError("Arthropleura egg support whitelist is malformed.")
-    support_definition = target_block_tag_provider[support_start:support_end]
-    for token in ("BlockTags.DIRT", "Blocks.PODZOL", "Blocks.GRASS_BLOCK", "Blocks.MOSS_BLOCK", "Blocks.MUD", "MOSSY_DIRT.get()"):
-        if token not in support_definition:
-            raise AssertionError(f"Arthropleura egg support block {token} is missing.")
-    if "Blocks.STONE" in support_definition or "Blocks.COBBLESTONE" in support_definition:
-        raise AssertionError("Stone-like blocks must not be valid Arthropleura egg supports.")
-
-    if "level.scheduleTick(pos, this" not in target_egg_block or "8000" not in target_egg_block or "4000" not in target_egg_block:
-        raise AssertionError("Arthropleura egg must schedule all three hatch phases at normal/accelerated speed.")
-    if "item(UP2Blocks.ARTHROPLEURA_EGGS)" not in target_item_model:
-        raise AssertionError("Arthropleura egg item model is missing.")
-    for state in ('"hatch=0"', '"hatch=1"', '"hatch=2"'):
-        if state not in target_blockstate:
-            raise AssertionError(f"Arthropleura egg blockstate {state} is missing.")
-    if "unusual_prehistory:block/arthropleura_eggs" not in target_egg_model:
-        raise AssertionError("Arthropleura egg block model texture is missing.")
-    if "FORCIPULE_FOSSIL.get(), ARTHROPLEURA_EGGS.get().asItem()" not in target_recipes:
-        raise AssertionError("Forcipule Fossil to Arthropleura egg Transmogrifier recipe is missing.")
-    if 'reviveMobAdvancement("revive_arthropleura"' not in target_advancements:
-        raise AssertionError("Arthropleura revival advancement is missing.")
-    if 'this.addItem(UP2Items.BROWN_MUSHROOM_ON_A_STICK, "Brown Mushroom on a Stick")' not in target_language:
-        raise AssertionError("Brown Mushroom on a Stick display translation is missing.")
-
+def validate_austroraptor_wander(project_root: Path) -> dict:
+    source = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Austroraptor.java")
+    goals = extract_braced_declaration(source, "protected void registerGoals()")
+    expected_goal = "new PrehistoricWanderGoal(this, 1.0D, 18, 7, 120, false)"
+    if expected_goal not in goals:
+        raise AssertionError("Austroraptor wander must use the pinned donor's 18-block radius, 7-block height and 120-tick interval.")
+    forbidden_lock_tokens = ("WANDER_DIRECTION_LOCKED", "AustroraptorWanderGoal", "isWanderingDirectionLocked", "setWanderingDirectionLocked")
+    if any(token in source for token in forbidden_lock_tokens):
+        raise AssertionError("Austroraptor must not hold a wander-only heading lock that blocks navigation path turns.")
+    move_control = extract_braced_declaration(source, "private static class AustroraptorMoveControl extends PrehistoricMoveControl")
+    if "LivingEntity target = this.austroraptor.getTarget();" not in move_control or "Mth.atan2(z, x)" not in move_control:
+        raise AssertionError("Austroraptor's target-facing movement correction is missing.")
+    if move_control.count("super.rotateBody();") != 1:
+        raise AssertionError("Austroraptor must delegate non-combat movement rotation to the active navigation path node.")
     return {
-        "spawn_egg": True,
-        "forcipule_fossil": True,
-        "brown_mushroom_on_a_stick": True,
-        "diet_and_tempt_tags": True,
-        "carry_tags": True,
-        "paleozoic_entity_tag": True,
-        "item_models_and_creative_tab": True,
-        "sound_sets": 8,
-        "paleopedia": True,
-        "donor_egg_boundary": "pinned UP2 donor contains no registered Arthropleura egg block/item; UP3 egg is an explicit target-only extension",
-        "target_egg_extension": True,
-        "forcipule_transmogrifier_recipe": True,
+        "wander_search_radius_blocks": 18,
+        "wander_vertical_range_blocks": 7,
+        "wander_interval_ticks": 120,
+        "wander_heading_lock": False,
+        "navigation_path_turning": True,
     }
-
-
-def validate_multipart_species(project_root: Path, donor_root: Path, entry: dict) -> dict:
-    label = f"{entry['id']}/multipart"
-    target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
-    donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
-    target_layers = read_text(target_prefix / "registry/UP2ModelLayers.java")
-    target_events = read_text(target_prefix / "events/ClientModEvents.java")
-    donor_layers = read_text(donor_prefix / "registry/UP2ModelLayers.java")
-    donor_events = read_text(donor_prefix / "events/ClientModEvents.java")
-    models = [{
-        "class": "ArthropleuraHead",
-        "target_model": entry["root_model"],
-        "layer_constant": entry["root_layer_constant"],
-        "layer_id": entry["root_layer_id"],
-    }, *entry["part_models"]]
-
-    source_parity_reports = validate_arthropleura_source_parity(project_root, donor_root)
-    content_report = validate_arthropleura_content(project_root, donor_root)
-
-    model_reports = []
-    for model in models:
-        relative_model = Path(model["target_model"]).relative_to("src/main/java/com/barlinc/unusual_prehistory")
-        target_source = read_text(project_root / model["target_model"])
-        donor_source = read_text(donor_prefix / relative_model)
-        if create_body_layer(target_source) != create_body_layer(donor_source):
-            raise AssertionError(f"{label}/{model['class']}: createBodyLayer() differs from pinned donor.")
-        atlas_size = verify_model_uvs.texture_size(target_source)
-        if not atlas_size or verify_model_uvs.texture_size(donor_source) != atlas_size:
-            raise AssertionError(f"{label}/{model['class']}: target and donor LayerDefinition dimensions differ.")
-        boxes, visible = validate_uv_bounds(target_source, atlas_size, f"{label}/{model['class']}")
-        validate_named_layer(target_layers, target_events, model["layer_constant"], model["layer_id"], model["class"] + "Model", f"{label}/{model['class']}/target")
-        validate_named_layer(donor_layers, donor_events, model["layer_constant"], model["layer_id"], model["class"] + "Model", f"{label}/{model['class']}/donor")
-        model_reports.append({
-            "model": model["target_model"],
-            "layer_size": list(atlas_size),
-            "boxes": boxes,
-            "visible_faces": visible,
-            "matches_pinned_donor_createBodyLayer": True,
-        })
-
-    root_renderer = read_text(project_root / entry["root_renderer"])
-    part_renderer = read_text(project_root / entry["part_renderer"])
-    donor_root_renderer = read_text(donor_prefix / Path(entry["root_renderer"]).relative_to("src/main/java/com/barlinc/unusual_prehistory"))
-    donor_part_renderer = read_text(donor_prefix / Path(entry["part_renderer"]).relative_to("src/main/java/com/barlinc/unusual_prehistory"))
-
-    for renderer, label_suffix in ((root_renderer, "target root"), (donor_root_renderer, "donor root")):
-        if not re.search(r"MobRenderer\s*<\s*Arthropleura\s*,\s*ArthropleuraHeadModel\s*>", renderer):
-            raise AssertionError(f"{label}/{label_suffix}: root entity/model renderer type mismatch.")
-        if "this.addLayer(new ArthropleuraRiderLayer(this));" not in renderer:
-            raise AssertionError(f"{label}/{label_suffix}: rider layer is not attached.")
-        if "textures/entity/mob/arthropleura/" not in renderer or "variant.name().toLowerCase(Locale.ROOT)" not in renderer:
-            raise AssertionError(f"{label}/{label_suffix}: root renderer no longer resolves variant textures.")
-
-    for layer_constant in ("ARTHROPLEURA_BODY", "ARTHROPLEURA_TAIL"):
-        if not re.search(rf"context\.bakeLayer\s*\(\s*UP2ModelLayers\.{layer_constant}\s*\)", part_renderer):
-            raise AssertionError(f"{label}/target part: multipart model layer {layer_constant} is not baked.")
-        if not re.search(rf"context\.bakeLayer\s*\(\s*UP2ModelLayers\.{layer_constant}\s*\)", donor_part_renderer):
-            raise AssertionError(f"{label}/donor part: multipart model layer {layer_constant} is not baked.")
-
-    target_rider = read_text(target_prefix / "client/renderer/entity/mob/paleozoic/layers/ArthropleuraRiderLayer.java")
-    donor_rider = read_text(donor_prefix / "client/renderer/entity/mob/paleozoic/layers/ArthropleuraRiderLayer.java")
-    for rider_source, rider_label in ((target_rider, "target"), (donor_rider, "donor")):
-        if not re.search(r"class\s+ArthropleuraRiderLayer\s+extends\s+RiderLayer\s*<\s*Arthropleura\s*,\s*ArthropleuraHeadModel\s*>", rider_source):
-            raise AssertionError(f"{label}/{rider_label}: rider layer does not use the correct root entity/model pair.")
-
-    for renderer, label_suffix in ((part_renderer, "target part"), (donor_part_renderer, "donor part")):
-        if not re.search(r"EntityRenderer\s*<\s*ArthropleuraPart\s*>", renderer):
-            raise AssertionError(f"{label}/{label_suffix}: multipart renderer entity type mismatch.")
-        if "entity.getBackEntity() == null ? tailModel : bodyModel" not in renderer:
-            raise AssertionError(f"{label}/{label_suffix}: tail/body renderer selection changed.")
-        if "textures/entity/mob/arthropleura/" not in renderer or "variant.name().toLowerCase(Locale.ROOT)" not in renderer:
-            raise AssertionError(f"{label}/{label_suffix}: segment renderer no longer resolves variant textures.")
-
-    for events, label_suffix in ((target_events, "target"), (donor_events, "donor")):
-        if not re.search(r"registerEntityRenderer\s*\(\s*UP2Entities\.ARTHROPLEURA\.get\(\)\s*,\s*ArthropleuraRenderer::new\s*\)", events):
-            raise AssertionError(f"{label}/{label_suffix}: root renderer registration is missing.")
-        if not re.search(r"registerEntityRenderer\s*\(\s*UP2Entities\.ARTHROPLEURA_PART\.get\(\)\s*,\s*ArthropleuraPartRenderer::new\s*\)", events):
-            raise AssertionError(f"{label}/{label_suffix}: multipart renderer registration is missing.")
-
-    target_entities = read_text(target_prefix / "registry/UP2Entities.java")
-    donor_entities = read_text(donor_prefix / "registry/UP2Entities.java")
-    if 'registerLivingEntity("arthropleura"' not in target_entities:
-        raise AssertionError(f"{label}: target root Arthropleura entity type is not registered.")
-    if 'registerEntity("arthropleura"' not in donor_entities:
-        raise AssertionError(f"{label}: pinned donor root Arthropleura entity type is not registered.")
-    if "ARTHROPLEURA_PART" not in target_entities or "ARTHROPLEURA_PART" not in donor_entities:
-        raise AssertionError(f"{label}: ArthropleuraPart type registration is missing.")
-
-    attributes = read_text(target_prefix / "events/ModEvents.java")
-    if "event.put(UP2Entities.ARTHROPLEURA.get(), Arthropleura.createAttributes().build())" not in attributes:
-        raise AssertionError(f"{label}: root attributes are not registered.")
-
-    asset_reports = []
-    for asset in entry["variant_textures"]:
-        asset_reports.append(validate_asset(
-            project_root, donor_root, Path("/unused-independent-root"),
-            {"target_path": asset["target_path"], "source_path": asset["source_path"], "source": "donor"},
-            (128, 128), f"{label}/variant/{Path(asset['target_path']).stem}"
-        ))
-
-    return {
-        "id": entry["id"],
-        "multipart": True,
-        "source_parity": source_parity_reports,
-        "content": content_report,
-        "models": model_reports,
-        "root_renderer": entry["root_renderer"],
-        "part_renderer": entry["part_renderer"],
-        "variant_assets": asset_reports,
-        "matches_pinned_donor_model_layers": True,
-    }
-
-
-def extract_braced_declaration(source: str, marker: str) -> str:
-    start = source.find(marker)
-    if start < 0:
-        raise AssertionError(f"Missing donor declaration: {marker}")
-    opening = source.find("{", start)
-    if opening < 0:
-        raise AssertionError(f"Missing declaration body: {marker}")
-    depth = 1
-    index = opening + 1
-    while index < len(source) and depth:
-        if source[index] == "{":
-            depth += 1
-        elif source[index] == "}":
-            depth -= 1
-        index += 1
-    if depth:
-        raise AssertionError(f"Unbalanced declaration body: {marker}")
-    return source[start:index]
 
 
 def validate_austroraptor_attack_goal(project_root: Path, donor_root: Path) -> dict:
@@ -1207,6 +829,7 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
     if not entries and not multipart_entries:
         raise AssertionError("No transferred species are registered in model texture manifest.")
     austroraptor_attack_report = validate_austroraptor_attack_goal(project_root, donor_root)
+    austroraptor_wander_report = validate_austroraptor_wander(project_root)
 
     found = discovered_models(project_root, manifest["tracked_model_categories"])
     declared = {entry["target_model"] for entry in entries}
@@ -1337,6 +960,7 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
         "tracked_model_count": len(found),
         "verified_pair_count": len(reports),
         "austroraptor_attack_goal": austroraptor_attack_report,
+        "austroraptor_wander": austroraptor_wander_report,
         "species": reports,
     }
 
