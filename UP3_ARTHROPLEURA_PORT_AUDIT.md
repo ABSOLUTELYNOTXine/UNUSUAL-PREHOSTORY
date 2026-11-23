@@ -51,6 +51,12 @@ The source parity normalizer records the following API/base differences; the tar
 - The root keeps species-local compatibility hooks for donor food interaction, Eepy/sitting damage behavior, disabled target-only main-hand auto-eating, baby walk animation speed, Eepy particle placement, rider yaw clamp and body rotation control.
 - Body/tail model rotation and the Forge 1.20.1 render overload are handled locally in the two models and part renderer.
 
+## NBT save/load boundary
+
+The source-parity check intentionally retains the donor root entity's `addAdditionalSaveData` and `readAdditionalSaveData` behavior. It stores the Arthropleura enum as an integer under `Variant` and the multipart count under `Segments`, without calling the parent save/load methods. The pinned UP2 2.0.0 donor does exactly the same; this is not a Forge-port discrepancy.
+
+This omission matters in the target because `PrehistoricMob`'s `UP2VariantMob` path uses the same `Variant` key for a string registry ID. Adding `super` to the root methods without a deliberate migration would introduce a type/key collision and diverge from the donor. Keep the current methods unchanged for source parity. If runtime testing demonstrates an unacceptable persistence defect, track it as an explicit donor-behavior exception before changing the serialization format.
+
 ## Content and registration closure
 
 The target registers:
