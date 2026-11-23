@@ -159,12 +159,7 @@ public class ArthropleuraPart extends Entity {
     @Override
     public @NotNull EntityDimensions getDimensions(@NotNull Pose pose) {
         float scale = this.getHeadEntity() instanceof Arthropleura arthropleura ? arthropleura.getScale() : 1.0F;
-        return super.getDimensions(pose).scale(scale).scale(1.0F, 2.0F / 3.0F);
-    }
-
-    @Override
-    public double getPassengersRidingOffset() {
-        return super.getPassengersRidingOffset() * 1.5D;
+        return super.getDimensions(pose).scale(scale);
     }
 
     @Override
@@ -208,10 +203,7 @@ public class ArthropleuraPart extends Entity {
                 }
             } else {
                 this.tickPartPosition(head, front, back);
-                if (this.getIndex() == 0) {
-                    this.setXRot(front.getXRot());
-                    this.setYRot(front.getYRot());
-                } else if (this.isHeadMoving()) {
+                if (this.isHeadMoving()) {
                     this.tickPartRotation(front, Math.max(0.1F, 0.18F - (this.getIndex() * 0.001F)));
                 }
             }
@@ -401,7 +393,7 @@ public class ArthropleuraPart extends Entity {
 
     @Override
     public boolean isPushable() {
-        return this.isAlive();
+        return false;
     }
 
     @Override

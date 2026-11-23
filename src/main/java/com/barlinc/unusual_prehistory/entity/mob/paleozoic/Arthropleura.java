@@ -72,16 +72,6 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
         return 0.375F;
     }
 
-    @Override
-    public EntityDimensions getDimensions(Pose pose) {
-        return super.getDimensions(pose).scale(1.0F, 2.0F / 3.0F);
-    }
-
-    @Override
-    public double getPassengersRidingOffset() {
-        return super.getPassengersRidingOffset() * 1.5D;
-    }
-
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 10.0D)
@@ -298,7 +288,7 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
 
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
-        return new Vec3(this.getX(), this.getBoundingBox().maxY + 0.1F + (0.25D * this.getScale()), this.getZ());
+        return new Vec3(this.getX(), this.getBoundingBox().maxY + 0.1F, this.getZ());
     }
 
     @Override
@@ -335,7 +325,7 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable {
 
     @Override
     public boolean isPushable() {
-        return this.isAlive();
+        return false;
     }
 
     @Override
