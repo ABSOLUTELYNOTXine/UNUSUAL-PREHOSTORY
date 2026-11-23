@@ -302,6 +302,18 @@ public class ArthropleuraBodyModel {
         self.assertNotIn("Blocks.STONE", support)
         self.assertNotIn("Blocks.COBBLESTONE", support)
 
+        block_registry = (project_root / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2Blocks.java").read_text(encoding="utf-8")
+        block_properties = (project_root / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2BlockProperties.java").read_text(encoding="utf-8")
+        registration = next(line for line in block_registry.splitlines() if "ARTHROPLEURA_EGGS =" in line)
+        water_egg_properties = block_properties.split("WATER_EGG =", 1)[1].split(";", 1)[0]
+
+        self.assertIn('registerEggBlock("arthropleura_eggs"', registration)
+        self.assertIn("UP2BlockProperties.WATER_EGG", registration)
+        self.assertNotIn("registerWaterEggBlock", registration)
+        self.assertIn(".instabreak()", water_egg_properties)
+        self.assertIn(".noCollission()", water_egg_properties)
+        self.assertIn(".sound(SoundType.FROGSPAWN)", water_egg_properties)
+
     def test_arthropleura_build79_dimensions_movement_and_collision_baseline(self):
         root = """
         public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {

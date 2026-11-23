@@ -105,7 +105,7 @@ The pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**. 
 
 The donor contains `arthropleura_eggs.png` as orphaned item/block artwork. It is not backed by an item/block registration or an egg lifecycle. This donor absence remains factual and is not represented as donor parity.
 
-**Explicit UP3 gameplay extension requested by the user:** the target now registers `arthropleura_eggs` as a ground clutch and uses the existing `forcipule_fossil` to produce it in the Transmogrifier. This is a deliberate UP3-only mechanic, not a recovered donor recipe. The egg uses the donor's exact orphaned item/block PNGs, the shared EggBlock hatch/ownership logic with target-local scheduling of all three phases (24,000 ticks normally; 12,000 ticks on the mod's existing egg-accelerating surfaces), and a support whitelist based on the Dirt tag plus grass, moss, mud and the mod's Mossy Dirt. Stone is excluded. The new clutch is part of the Paleozoic egg tag, revival advancement and revivable Paleopedia entry. No new Fossil ID is introduced, and no natural-spawn rule is added.
+**Explicit UP3 gameplay extension requested by the user:** the target now registers `arthropleura_eggs` as a ground clutch and uses the existing `forcipule_fossil` to produce it in the Transmogrifier. This is a deliberate UP3-only mechanic, not a recovered donor recipe. The egg uses the donor's exact orphaned item/block PNGs, the shared EggBlock hatch/ownership logic with target-local scheduling of all three phases (24,000 ticks normally; 12,000 ticks on the mod's existing egg-accelerating surfaces), and a support whitelist based on the Dirt tag plus grass, moss, mud and the mod's Mossy Dirt. Stone is excluded. Its registration remains the ordinary ground `registerEggBlock` path, not the water-only placement item, but it uses the same `WATER_EGG` block properties as Diplocaulus: instant break, no collision and `SoundType.FROGSPAWN` for matching placement/break sounds. The new clutch is part of the Paleozoic egg tag, revival advancement and revivable Paleopedia entry. No new Fossil ID is introduced, and no natural-spawn rule is added.
 
 ## Build and package verification
 
@@ -144,5 +144,6 @@ Distribution checksums: [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLU
 - Test mounting with Brown Mushroom on a Stick in main/offhand, steering, boost timing/cooldown, speed/turn easing, durability and Fishing Rod conversion on break, dismount/remount and passenger positioning.
 - Verify collision rules, segment damage forwarding, no self-collision, carried-entity exclusions, water floating and step/jump behavior.
 - Verify Forcipule Fossil/Spawn Egg/Brown Mushroom on a Stick models, creative tab and Paleopedia unlock/page in game.
+- Confirm Arthropleura eggs break instantly and use the same Frogspawn placement/break sounds as `diplocaulus_eggs`, while still placing only on the ground whitelist.
 
 Do not mark any runtime item complete until it is verified in the game on the exact Build #79 JAR.
