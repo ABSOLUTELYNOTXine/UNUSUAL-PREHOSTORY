@@ -1211,24 +1211,43 @@ def extract_braced_declaration(source: str, marker: str) -> str:
 
 def validate_austroraptor_wander(project_root: Path) -> dict:
     source = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Austroraptor.java")
+    constructor = extract_braced_declaration(source, "public Austroraptor(")
     goals = extract_braced_declaration(source, "protected void registerGoals()")
-    expected_goal = "new PrehistoricWanderGoal(this, 1.0D, 18, 7, 120, false)"
+    expected_goal = "new PrehistoricWanderGoal(this, 1.0D, false)"
     if expected_goal not in goals:
-        raise AssertionError("Austroraptor wander must use the pinned donor's 18-block radius, 7-block height and 120-tick interval.")
+        raise AssertionError("Austroraptor wander must use the pinned donor's boolean overload.")
+    if "this.moveControl =" in constructor or "AustroraptorMoveControl" in source:
+        raise AssertionError("Austroraptor must inherit PrehistoricMoveControl; its species-local target-yaw wrapper changes donor path steering.")
     forbidden_lock_tokens = ("WANDER_DIRECTION_LOCKED", "AustroraptorWanderGoal", "isWanderingDirectionLocked", "setWanderingDirectionLocked")
     if any(token in source for token in forbidden_lock_tokens):
-        raise AssertionError("Austroraptor must not hold a wander-only heading lock that blocks navigation path turns.")
-    move_control = extract_braced_declaration(source, "private static class AustroraptorMoveControl extends PrehistoricMoveControl")
-    if "LivingEntity target = this.austroraptor.getTarget();" not in move_control or "Mth.atan2(z, x)" not in move_control:
-        raise AssertionError("Austroraptor's target-facing movement correction is missing.")
-    if move_control.count("super.rotateBody();") != 1:
-        raise AssertionError("Austroraptor must delegate non-combat movement rotation to the active navigation path node.")
+        raise AssertionError("Austroraptor must not contain a wander-only heading lock.")
+
+    wander_source = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/goals/PrehistoricWanderGoal.java")
+    wander_overload = extract_braced_declaration(wander_source, "public PrehistoricWanderGoal(PathfinderMob mob, double speedModifier, boolean shouldAvoidWater)")
+    if "this(mob, speedModifier, 18, 7, 120, shouldAvoidWater);" not in wander_overload:
+        raise AssertionError("Austroraptor's donor wander overload no longer resolves to 18/7/120 search parameters.")
+
+    movement_source = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/PrehistoricMoveControl.java")
+    move_to = extract_braced_declaration(movement_source, "public void doMoveTo()")
+    rotate_body = extract_braced_declaration(movement_source, "public void rotateBody()")
+    if "this.rotateBody();" not in move_to:
+        raise AssertionError("Inherited movement controller no longer turns from the active navigation destination.")
+    if "wantedX - mob.getX()" not in rotate_body or "wantedZ - mob.getZ()" not in rotate_body:
+        raise AssertionError("Inherited movement controller must derive heading from its path waypoint, not the attack target.")
+    if "Mth.atan2(zDiff, xDiff)" not in rotate_body:
+        raise AssertionError("Inherited path-waypoint yaw calculation changed.")
+
+    body_control = extract_braced_declaration(source, "protected @NotNull BodyRotationControl createBodyControl()")
+    if "return new BodyRotationControl(this)" not in body_control or "if (!Austroraptor.this.refuseToLook())" not in body_control:
+        raise AssertionError("Austroraptor's vanilla body-control adapter must continue to mirror donor behavior.")
     return {
         "wander_search_radius_blocks": 18,
         "wander_vertical_range_blocks": 7,
         "wander_interval_ticks": 120,
         "wander_heading_lock": False,
-        "navigation_path_turning": True,
+        "species_move_control": "inherited PrehistoricMoveControl",
+        "path_heading_source": "navigation waypoint",
+        "species_target_yaw_override": False,
     }
 
 

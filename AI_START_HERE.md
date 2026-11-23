@@ -35,7 +35,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Austroraptor's custom path-look-ahead movement controller and velocity-driven walking head-lock have been removed. It now inherits the same base movement/look controllers as the pinned donor; only the donor-equivalent vanilla body-rotation override remains. Exact-HEAD Windows build and in-game verification are pending.
+1. Austroraptor's 2026-11-24 line-by-line audit found and removed a leftover species-local `AustroraptorMoveControl` that directly faced the current target instead of following the active navigation waypoint. It now inherits `PrehistoricMoveControl` exactly as the donor does; the donor-equivalent vanilla body-rotation adapter remains as the target-side equivalent of the donor base controller. The donor wander overload is restored. Exact-HEAD Windows build and in-game verification are pending.
 2. Arthropleura is source-integrated. Its multipart spacing retains the donor formula; a Forge 1.20.1 lifecycle correction now defers initial segment creation to `onAddedToWorld`, after the root enters the world's ticking list, to avoid parts being registered ahead of the head. Exact-HEAD Windows build and in-world verification of this correction are pending. Dedicated-server startup, Forge client/model-layer bake and multipart/riding/AI/render acceptance remain open; do not count it as runtime-accepted.
 3. After Arthropleura's runtime acceptance, continue with Ammonite, then follow UP3_NEXT_PRIORITY.md. Do not invent or replace donor mechanics.
 4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item. Its source/build/resource gates have passed; do not restart its port, and do not let this separate checklist silently disappear.
@@ -55,7 +55,7 @@ Twelve of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge 
 - Nihohae
 - Saltopus
 - Setapedites
-- Austroraptor (source integrated; species-local path-look-ahead and walking head-lock removed; inherited donor-equivalent movement/look controllers restored; exact-HEAD build/runtime verification pending)
+- Austroraptor (source integrated; leftover direct-target `MoveControl` removed; inherited donor waypoint movement restored; exact-HEAD build/runtime verification pending)
 - Arthropleura (manual donor parity and exact-HEAD Build #79 CI/JAR acceptance complete; dedicated-server, client and in-world runtime checks remain open)
 
 **Source-integrated does not mean runtime-accepted.** Cryptoclidus body/glow atlas correction and strict glow-layer/package checks passed in builds #19 and #21; its client/server runtime checklist remains open. Build #41 confirmed only an earlier Austroraptor custom-control revision. The current inherited-control restoration needs its own exact-HEAD build and in-game verification. Dedicated-server startup, client model/render/animation checks and the rest of its behavior matrix remain open.
@@ -104,7 +104,7 @@ Exact-HEAD Build #41 (run `45066376570`) passed on GitHub-hosted `windows-2022`,
 
 Private test Release: [UP3 Forge 1.20.1 test build #41](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45066376570-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45066376570-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). SHA-256: `b688703807de1475ae5cda7337cc9b2e0699079879a9a55a64153a6622ca029e`.
 
-The current source removes the species-local path-look-ahead and head-yaw-lock overrides. Austroraptor inherits the target base `PrehistoricMoveControl` and `PrehistoricLookControl`, matching the pinned donor's species-level controller setup. Its local vanilla `BodyRotationControl` override remains donor-equivalent. The restored-control revision needs an exact-HEAD Windows build and in-game verification; Build #41's earlier custom-control result does not validate it.
+The 2026-11-24 line-by-line audit found that a species-local `AustroraptorMoveControl` was still assigned in the constructor even after the wander lock had been removed. This wrapper directly faced a living target rather than following `wantedX/wantedZ` from the navigation path. The assignment, import and inner class are now removed; the mob inherits `PrehistoricMoveControl` from its base just like the donor. Its vanilla `BodyRotationControl` adapter remains to reproduce donor behavior over the target's smooth shared base control. The exact-HEAD Windows build and in-game verification of this correction are pending.
 
 **Previously runtime-confirmed:** the earlier Build #41 custom-control revision. **Pending on current source:** exact-HEAD build and in-game verification of the restored inherited movement/look controllers and the requested wander/look sequence. **Still open separately:** dedicated-server startup, Forge client startup/model-layer bake, atlas/render/animation checks, and the rest of the Austroraptor interaction matrix. Do not infer those gates from a successful build.
 

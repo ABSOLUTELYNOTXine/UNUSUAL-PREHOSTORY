@@ -410,22 +410,24 @@ public class ArthropleuraBodyModel {
         self.assertNotIn("lastPathTargetPosition", source)
 
 
-    def test_austroraptor_uses_donor_wander_range_without_heading_lock(self):
+    def test_austroraptor_uses_donor_wander_goal_and_inherited_path_steering(self):
         project_root = Path(__file__).resolve().parents[2]
         source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Austroraptor.java").read_text(encoding="utf-8")
         report = pairs.validate_austroraptor_wander(project_root)
         goals = pairs.extract_braced_declaration(source, "protected void registerGoals()")
-        move_control = pairs.extract_braced_declaration(source, "private static class AustroraptorMoveControl extends PrehistoricMoveControl")
+        constructor = pairs.extract_braced_declaration(source, "public Austroraptor(")
 
         self.assertEqual(report["wander_search_radius_blocks"], 18)
         self.assertEqual(report["wander_vertical_range_blocks"], 7)
         self.assertEqual(report["wander_interval_ticks"], 120)
-        self.assertIn("new PrehistoricWanderGoal(this, 1.0D, 18, 7, 120, false)", goals)
+        self.assertEqual(report["species_move_control"], "inherited PrehistoricMoveControl")
+        self.assertEqual(report["path_heading_source"], "navigation waypoint")
+        self.assertFalse(report["species_target_yaw_override"])
+        self.assertIn("new PrehistoricWanderGoal(this, 1.0D, false)", goals)
+        self.assertNotIn("this.moveControl =", constructor)
+        self.assertNotIn("AustroraptorMoveControl", source)
         self.assertNotIn("WANDER_DIRECTION_LOCKED", source)
         self.assertNotIn("AustroraptorWanderGoal", source)
-        self.assertIn("super.rotateBody();", move_control)
-        self.assertIn("LivingEntity target = this.austroraptor.getTarget();", move_control)
-        self.assertIn("Mth.atan2(z, x)", move_control)
 
 
 
