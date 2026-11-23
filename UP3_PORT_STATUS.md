@@ -16,8 +16,8 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Residual species-local target-yaw MoveControl removed; donor waypoint steering restored; exact-HEAD build and in-game verification pending | Austroraptor now inherits `PrehistoricMoveControl` from `PrehistoricMob`, as the donor does. The donor-equivalent vanilla body-rotation adapter remains species-local because the target shared base uses `SmoothBodyRotationControl`. Wander uses the original boolean overload (18/7/120). Attack-goal class remains donor-derived. Separate server/client/full behavior QA remains open |
-| Arthropleura | Donor multipart movement and spacing restored; exact-HEAD build/runtime recheck pending | Segment creation uses the original 0.9 × scale offset; runtime following uses the donor's smoothed-speed, acceleration and index-dependent 1.35 × scale algorithm. Original segment rotation and Build #79 collision dimensions remain intact. Dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
+| Austroraptor | Residual species-local target-yaw MoveControl removed; donor waypoint steering restored; exact-HEAD Build #133 passed; in-game movement verification pending | Austroraptor now inherits `PrehistoricMoveControl` from `PrehistoricMob`, as the donor does. The donor-equivalent vanilla body-rotation adapter remains species-local because the target shared base uses `SmoothBodyRotationControl`. Wander uses the original boolean overload (18/7/120). Attack-goal class remains donor-derived. Separate server/client/full behavior QA remains open |
+| Arthropleura | Donor multipart movement and spacing restored; latest exact-HEAD Build #133 CI/JAR gates passed; in-world runtime acceptance pending | Segment creation uses the original 0.9 × scale offset; runtime following uses the donor's smoothed-speed, acceleration and index-dependent 1.35 × scale algorithm. Original segment rotation and Build #79 collision dimensions remain intact. Dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
@@ -27,27 +27,23 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
-This is a **source-integrated count**, not a count of species with every runtime gate complete. Build #41's custom-control revision was runtime-confirmed, but the current restoration of donor-equivalent inherited movement/look controls is a new change and still needs an exact-HEAD build and in-game verification; Austroraptor's separate server, rendering, animation and full interaction checks also remain incomplete.
+This is a **source-integrated count**, not a count of species with every runtime gate complete. The corrected inherited-control source passed exact-HEAD Build #133; in-game movement verification and Austroraptor's separate server, rendering, animation and full interaction checks remain incomplete.
 
 The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austroraptor has moved into source integration and is no longer counted among the remaining species. arthropleura_part and austroraptor_egg are supporting entities, not species. Dire Wolf and Grug are intentionally removed and must not be restored.
 
 ## Current exact build state
 
-**Latest successful downloadable build before the Arthropleura egg extension: #85.**
+**Latest successful downloadable build: #133.**
 
-- Run: `45179100900` (#85)
-- Tested source HEAD: `d0e6da1ec469b405c2d5672a369afb1d12d99e82`
+- Run: `45281824479` (#133)
+- Tested source HEAD: `fd22b720189b0dd22d19f1458f96136379aaa4f3`
 - Runner: GitHub-hosted `windows-2022`; Java 17.
-- Result: pinned donor identity; 17 exact Arthropleura asset restores and unit tests; strict model/renderer/atlas/UV/multipart parity; Forge DataGen/generated-resource checks; strict JSON/model/sound validation; exact ModelPart UV audit; Forge build; distributable JAR inspection/checksums; Actions artifact upload; private Release publication.
-- Private Release: [UP3 Forge 1.20.1 test build #85](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45179100900-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45179100900-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- Main JAR SHA-256: `ad0cdcab4684becf9bc4b5c0e2b61c8ae101707b2a839a85a5a32359fbc501ba`.
-- All-in-one JAR SHA-256: `02df4acc4e65c9ca0529e6be7a07ade8f7838f206337bf7a56dab155e87fa807`.
-- Supporting audit: [MODEL_TEXTURE_PAIR_AUDIT.json](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45179100900-attempt-1/MODEL_TEXTURE_PAIR_AUDIT.json); [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45179100900-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt).
+- Result: pinned donor identity; Austroraptor donor-asset restore; strict model/renderer/atlas/UV source-pair gate; Forge DataGen/generated-resource checks; strict JSON/model/sound validation; exact ModelPart UV audit; Forge build; distributable JAR inspection/checksums; Actions artifact upload; private Release publication.
+- Private Release: [UP3 Forge 1.20.1 test build #133](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45281824479-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45281824479-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- All-in-one JAR: [Unusual-Prehistory-2-1.20.1-1.4.3-all.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45281824479-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar).
 
-Build #85 predates the Arthropleura egg extension and is not suitable for testing the new clutch.
-
-Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's 2026-11-24 source correction removes the leftover species-local target-yaw `MoveControl`, so movement now inherits the donor waypoint controller; exact-HEAD build and in-game verification are pending. Its separate dedicated-server, client rendering, animation and full interaction checks also remain incomplete. Cryptoclidus client/server runtime acceptance also remains open.
+Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's 2026-11-24 source correction removes the leftover species-local target-yaw MoveControl, so movement now inherits the donor waypoint controller; exact-HEAD Build #133 passed, while in-game movement verification is pending. Its separate dedicated-server, client rendering, animation and full interaction checks also remain incomplete. Cryptoclidus client/server runtime acceptance also remains open.
 
 ## Arthropleura
 
