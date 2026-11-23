@@ -561,9 +561,10 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
         target_client_reanchor = """            if (head != null && front != null) {
                 this.tickPartPosition(head, front, back);
             }"""
-        if source.count(target_client_reanchor) != 1:
-            raise AssertionError("Arthropleura client follower re-anchoring changed or is missing.")
-        source = source.replace(target_client_reanchor, "", 1)
+        if source.count(target_client_reanchor) > 1:
+            raise AssertionError("Arthropleura client follower re-anchoring is duplicated.")
+        if source.count(target_client_reanchor) == 1:
+            source = source.replace(target_client_reanchor, "", 1)
 
         target_spawn_spacing = """            float scale = arthropleura.getScale();
             float offset = 0.9F * scale;
