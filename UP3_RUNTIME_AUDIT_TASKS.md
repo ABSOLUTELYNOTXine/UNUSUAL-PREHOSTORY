@@ -117,7 +117,7 @@ The following species have source integrations but their complete in-world behav
 
 Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed donor/source comparisons to UP3_MIGRATION_LOG.md, but do not append an obsolete priority order or stale build status.
 
-## P1 — Austroraptor (restored donor-equivalent movement/look controls; exact-HEAD build and runtime verification pending)
+## P1 — Austroraptor (donor waypoint movement restored; exact-HEAD build and runtime verification pending)
 
 - [x] Exact-HEAD build #27 (run `45043892836`, source HEAD `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`) passed on GitHub-hosted `windows-2022`: donor subtree lock, 17 exact binary assets, strict model/renderer/atlas/UV source-pair gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge build, AP compatibility compile, JAR structure/checksums, Actions artifact upload and private Release publication. Main JAR: [build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
 - [x] Exact-HEAD build #40 (run `45061498187`, source HEAD `3d320eb65db2eeca76a4c2e2cf4607155e288ca5`) passed donor identity/assets, strict model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict resources, Forge build, JAR/checksum validation and private Release publication on GitHub-hosted `windows-2022`. It contains the stale-target guard, not the newest wandering-specific steering change. Main JAR: [build #40](${jar}).
@@ -127,8 +127,8 @@ Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed dono
 - [ ] Compare body/neck/head/jaw/crest/eyes/arms/wings/tail/legs texture regions against the source atlas; model geometry and UVs must remain donor-identical.
 - [ ] Verify walk/run/swim/fall/bite/fishing/preen/shake/eat/sleep animations, including baby scale and sheared overlay.
 - [x] User tested Build #41 in game and confirmed the earlier in-place-spin symptom was fixed on that custom-control revision, with smooth pursuit. This does not validate the current source, which restores inherited donor-equivalent controls.
-- [ ] Verify the donor-like wandering cycle on the exact-HEAD build: Austroraptor looks around while standing, fixes its selected direction before moving, walks steadily without mid-stride heading changes, stops, holds its heading for approximately one second, and only then resumes looking around.
-- [ ] Verify inherited movement/look controls on straight paths, corners, stop/start transitions, target acquisition and target loss. Confirm that ordinary wandering no longer exhibits path-node yaw oscillation or in-place spinning; verify pursuit independently.
+- [ ] Verify ordinary wandering on the exact-HEAD build against UP2 2.0.0: Austroraptor follows its active navigation waypoint and holds a constant heading on straight sections, changing yaw only when the path actually turns.
+- [ ] Verify inherited `PrehistoricMoveControl` on straight paths, corners, stop/start transitions, target acquisition and target loss. Confirm there is no species-local target-yaw override, path-node yaw oscillation or in-place spinning; verify pursuit independently.
 - [ ] Additional movement edge-case QA: idle player-look, repeated wander completion/restart, short paths, target acquisition, stationary/sprinting-player path transitions, attack wind-up and obstacle turns. Do not treat this expanded check as complete unless those cases are explicitly tested.
 - [ ] Verify Austroraptor pursuit on the exact donor cadence: `AustroraptorAttackGoal` requests `moveTo(target, 1.8D)` every AI tick, with no 4–10 tick throttle or last-target cache. Compare stationary and sprinting targets on open ground and around obstacles against UP2 2.0.0.
 - [ ] Verify piscivore food temptation, main-hand eating, healing, breeding and variant inheritance.

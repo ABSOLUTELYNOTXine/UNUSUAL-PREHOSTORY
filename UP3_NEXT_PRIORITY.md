@@ -7,15 +7,15 @@ Behavior donor: pinned UP2 2.0.0 source subtree in original-mods/Unusual-Prehist
 
 This file contains the current requested order only. It supersedes all older priority lists and "next task" statements in historical documents.
 
-## 1. Austroraptor movement and head-look correction — exact-HEAD build and runtime confirmation pending
+## 1. Austroraptor straight-line movement parity — exact-HEAD build and runtime confirmation pending
 
-Exact-HEAD Build #41 (run `45066376570`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `1410516431b7a6319f8223b2e6dd30693fd06717`. It passed the donor identity/assets, strict model/renderer/atlas/UV, DataGen/generated-resource, strict resource, Forge build, packaged JAR, checksum and private Release gates.
+The 2026-11-24 line-by-line comparison against the pinned UP2 2.0.0 donor found a leftover species-local `AustroraptorMoveControl` in the Forge target. Its `rotateBody()` pointed directly at a living attack target instead of consistently using the active navigation waypoint. This wrapper was introduced with the earlier wander-direction-lock experiment and survived after the lock itself was removed.
 
-- Private test Release: [UP3 Forge 1.20.1 test build #41](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45066376570-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45066376570-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- SHA-256: `b688703807de1475ae5cda7337cc9b2e0699079879a9a55a64153a6622ca029e`.
+The wrapper, constructor assignment and import are now removed. Austroraptor inherits the same `PrehistoricMoveControl` installed by `PrehistoricMob` in the donor. The donor-equivalent vanilla `BodyRotationControl` adapter remains because the Forge target's shared base uses `SmoothBodyRotationControl`. Wander registration is restored to the exact donor overload `new PrehistoricWanderGoal(this, 1.0D, false)`, whose search parameters are 18 blocks horizontally, 7 vertically and 120 ticks between attempts.
 
-The user has now requested donor-default 90-degree body turning and a head-look lock during walking. Current source keeps the 1.25-block look-ahead path steering, restores 90-degree limits for both wandering and pursuit, aligns head yaw to movement heading while the walk animation is active, and leaves ordinary player/random looking available when stationary. The exact-HEAD build and in-game verification of this revision are pending. Dedicated-server startup, client model bake/rendering, animation and the rest of the Austroraptor behavior matrix remain separate open QA gates.
+- Source regression gates now reject any species-local move-control override and verify that yaw comes from `wantedX/wantedZ` of the active path waypoint.
+- Exact-HEAD GitHub-hosted `windows-2022` build and in-game verification of straight wandering, corners, pursuit, stop/start and target acquisition/loss remain pending.
+- Build #41's earlier custom-control runtime result does not validate this corrected source.
 
 ## 2. Arthropleura — Build #79 passed; runtime acceptance pending
 

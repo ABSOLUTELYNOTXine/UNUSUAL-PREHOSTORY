@@ -16,7 +16,7 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Donor movement/look controllers inherited; full donor attack/chase goal restored to every-tick path requests; exact-HEAD build and in-game verification pending | Species inherits target movement/look controllers, as the pinned donor does. The local vanilla body-rotation override is donor-equivalent. Attack-goal class is source-compared directly to the pinned donor. Separate server/client/full behavior QA remains open |
+| Austroraptor | Residual species-local target-yaw MoveControl removed; donor waypoint steering restored; exact-HEAD build and in-game verification pending | Austroraptor now inherits `PrehistoricMoveControl` from `PrehistoricMob`, as the donor does. The donor-equivalent vanilla body-rotation adapter remains species-local because the target shared base uses `SmoothBodyRotationControl`. Wander uses the original boolean overload (18/7/120). Attack-goal class remains donor-derived. Separate server/client/full behavior QA remains open |
 | Arthropleura | Donor multipart movement and spacing restored; exact-HEAD build/runtime recheck pending | Segment creation uses the original 0.9 × scale offset; runtime following uses the donor's smoothed-speed, acceleration and index-dependent 1.35 × scale algorithm. Original segment rotation and Build #79 collision dimensions remain intact. Dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
@@ -47,7 +47,7 @@ The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 Build #85 predates the Arthropleura egg extension and is not suitable for testing the new clutch.
 
-Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's current source removes the species-local path-look-ahead and walking head-lock, restoring inherited donor-equivalent movement/look controls; exact-HEAD build and in-game verification are pending. Its separate dedicated-server, client rendering, animation and full interaction checks also remain incomplete. Cryptoclidus client/server runtime acceptance also remains open.
+Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's 2026-11-24 source correction removes the leftover species-local target-yaw `MoveControl`, so movement now inherits the donor waypoint controller; exact-HEAD build and in-game verification are pending. Its separate dedicated-server, client rendering, animation and full interaction checks also remain incomplete. Cryptoclidus client/server runtime acceptance also remains open.
 
 ## Arthropleura
 
