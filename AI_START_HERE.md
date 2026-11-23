@@ -1,5 +1,8 @@
 # AI START HERE — UP3 current source of truth
 
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor is **not fixed**. The user tested Build #133 and reports ordinary wandering remains faulty. Build #133 only proves source/resource gates, Forge compilation and JAR packaging. Historical source at `c643f39` shows the old local MoveControl already called `super.rotateBody()` when there was no target; therefore deleting it was not a proven fix for ordinary un-targeted wandering. Root cause remains unresolved; do not repeat the previous claim as fact. Also, the Anurognathus check below applies only to the published pinned UP2 2.0.0 donor. The user has a separate unpublished older file that has not yet been attached or inspected. Do not infer its contents from the donor snapshot.
+
+
 Last reconciled: 2026-11-23  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main
