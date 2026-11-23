@@ -636,21 +636,21 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
 
 
 def validate_arthropleura_build79_runtime_baseline(root_source: str, part_source: str) -> None:
-    root_pushable = """    @Override
-    public boolean isPushable() {
-        return false;
-    }"""
-    part_pushable = """    @Override
-    public boolean isPushable() {
-        return false;
-    }"""
+    root_pushable_count = len(re.findall(
+        r"@Override\s+public boolean isPushable\(\)\s*\{\s*return false;\s*\}",
+        root_source,
+    ))
+    part_pushable_count = len(re.findall(
+        r"@Override\s+public boolean isPushable\(\)\s*\{\s*return false;\s*\}",
+        part_source,
+    ))
     donor_part_follow = """                this.tickPartPosition(head, front, back);
                 if (this.isHeadMoving()) {
                     this.tickPartRotation(front, Math.max(0.1F, 0.18F - (this.getIndex() * 0.001F)));
                 }"""
     donor_dismount = "return new Vec3(this.getX(), this.getBoundingBox().maxY + 0.1F, this.getZ());"
 
-    if root_source.count(root_pushable) != 1 or donor_dismount not in root_source:
+    if root_pushable_count != 1 or donor_dismount not in root_source:
         raise AssertionError("Arthropleura root no longer matches the Build #79 collision/dismount baseline.")
     if "public EntityDimensions getDimensions(Pose pose)" in root_source:
         raise AssertionError("Arthropleura root has a non-donor collision-dimensions override.")
@@ -659,7 +659,7 @@ def validate_arthropleura_build79_runtime_baseline(root_source: str, part_source
     if "2.0F / 3.0F" in root_source or "0.25D * this.getScale()" in root_source:
         raise AssertionError("Arthropleura root contains the removed hitbox/rider-height scaling.")
 
-    if part_source.count(part_pushable) != 1 or "return super.getDimensions(pose).scale(scale);" not in part_source:
+    if part_pushable_count != 1 or "return super.getDimensions(pose).scale(scale);" not in part_source:
         raise AssertionError("ArthropleuraPart no longer uses the Build #79 segment dimensions/collision baseline.")
     if "scale(1.0F, 2.0F / 3.0F)" in part_source:
         raise AssertionError("ArthropleuraPart contains the removed vertical hitbox scaling.")
