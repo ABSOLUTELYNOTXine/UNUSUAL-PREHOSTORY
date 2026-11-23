@@ -389,7 +389,7 @@ public class ArthropleuraBodyModel {
         source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Austroraptor.java").read_text(encoding="utf-8")
 
         self.assertIn("this.lookControl = new PrehistoricLookControl(this)", source)
-        self.assertIn("if (Austroraptor.this.getWalkAnimation().isMoving())", source)
+        self.assertIn("getDeltaMovement().horizontalDistanceSqr() > 1.0E-4D", source)
         self.assertIn("Austroraptor.this.setYHeadRot(Austroraptor.this.getYRot())", source)
         self.assertIn("super.tick();", source)
 
