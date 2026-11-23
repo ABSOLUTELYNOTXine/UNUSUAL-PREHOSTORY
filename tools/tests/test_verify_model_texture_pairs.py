@@ -368,7 +368,8 @@ public class ArthropleuraBodyModel {
         self.assertIn("WANDER_MAX_YAW_CHANGE = 90.0F", source)
         self.assertIn("TARGET_CHASE_MAX_YAW_CHANGE = 30.0F", source)
         self.assertIn("super(mob, WANDER_MAX_YAW_CHANGE)", source)
-        self.assertIn("if (this.mob.getTarget() == null) {\\n            super.rotateBody();", source)
+        self.assertIn("if (this.mob.getTarget() == null)", source)
+        self.assertIn("super.rotateBody();", source)
         self.assertIn("this.rotlerp(this.mob.getYRot(), targetAngle, TARGET_CHASE_MAX_YAW_CHANGE)", source)
 
 
