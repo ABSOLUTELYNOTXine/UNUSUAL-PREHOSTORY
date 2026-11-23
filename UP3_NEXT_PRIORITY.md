@@ -7,7 +7,7 @@ Behavior donor: pinned UP2 2.0.0 source subtree in original-mods/Unusual-Prehist
 
 This file contains the current requested order only. It supersedes all older priority lists and "next task" statements in historical documents.
 
-## 1. Austroraptor movement AI re-audit — source correction committed; runtime confirmation pending
+## 1. Austroraptor movement and head-look correction — exact-HEAD build and runtime confirmation pending
 
 Exact-HEAD Build #41 (run `45066376570`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `1410516431b7a6319f8223b2e6dd30693fd06717`. It passed the donor identity/assets, strict model/renderer/atlas/UV, DataGen/generated-resource, strict resource, Forge build, packaged JAR, checksum and private Release gates.
 
@@ -15,7 +15,7 @@ Exact-HEAD Build #41 (run `45066376570`) passed on GitHub-hosted `windows-2022`,
 - Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45066376570-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
 - SHA-256: `b688703807de1475ae5cda7337cc9b2e0699079879a9a55a64153a6622ca029e`.
 
-Build #41 was tested in game with a 30-degree turn limit and fixed the earlier ordinary-wander spin while preserving smooth pursuit. A later donor comparison established that UP2's inherited ordinary-wander limit is 90 degrees, but that target-only 90-degree change was not runtime-tested. The user has clarified that the renewed 360-degree turning occurs only during ordinary wandering; target pursuit remains smooth. The current source restores 30 degrees for ordinary path following and deliberately leaves the working pursuit branch unchanged. This is an intentional UP3 stability exception to the donor's 90-degree default. A fresh exact-HEAD build and ordinary-wandering-only confirmation are pending. Dedicated-server startup, client model bake/rendering, animation and the rest of the Austroraptor behavior matrix remain separate open QA gates.
+The user has now requested donor-default 90-degree body turning and a head-look lock during walking. Current source keeps the 1.25-block look-ahead path steering, restores 90-degree limits for both wandering and pursuit, aligns head yaw to movement heading while the walk animation is active, and leaves ordinary player/random looking available when stationary. The exact-HEAD build and in-game verification of this revision are pending. Dedicated-server startup, client model bake/rendering, animation and the rest of the Austroraptor behavior matrix remain separate open QA gates.
 
 ## 2. Arthropleura — Build #79 passed; runtime acceptance pending
 

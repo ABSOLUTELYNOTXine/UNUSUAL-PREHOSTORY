@@ -373,16 +373,25 @@ public class ArthropleuraBodyModel {
         self.assertNotIn(target_factor, normalized)
 
 
-    def test_austroraptor_keeps_30_degree_wander_and_chase_turn_limits(self):
+    def test_austroraptor_restores_90_degree_wander_and_chase_turn_limits(self):
         project_root = Path(__file__).resolve().parents[2]
         source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/AustroraptorMoveControl.java").read_text(encoding="utf-8")
 
-        self.assertIn("WANDER_MAX_YAW_CHANGE = 30.0F", source)
-        self.assertIn("TARGET_CHASE_MAX_YAW_CHANGE = 30.0F", source)
+        self.assertIn("WANDER_MAX_YAW_CHANGE = 90.0F", source)
+        self.assertIn("TARGET_CHASE_MAX_YAW_CHANGE = 90.0F", source)
         self.assertIn("super(mob, WANDER_MAX_YAW_CHANGE)", source)
         self.assertIn("if (this.mob.getTarget() == null)", source)
         self.assertIn("super.rotateBody();", source)
         self.assertIn("this.rotlerp(this.mob.getYRot(), targetAngle, TARGET_CHASE_MAX_YAW_CHANGE)", source)
+
+    def test_austroraptor_locks_head_to_movement_heading_only_while_walking(self):
+        project_root = Path(__file__).resolve().parents[2]
+        source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Austroraptor.java").read_text(encoding="utf-8")
+
+        self.assertIn("this.lookControl = new PrehistoricLookControl(this)", source)
+        self.assertIn("if (Austroraptor.this.getWalkAnimation().isMoving())", source)
+        self.assertIn("Austroraptor.this.setYHeadRot(Austroraptor.this.getYRot())", source)
+        self.assertIn("super.tick();", source)
 
 
 if __name__ == "__main__":
