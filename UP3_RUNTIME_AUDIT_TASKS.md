@@ -1,5 +1,8 @@
 # UP3 outstanding runtime and acceptance tasks
 
+**CURRENT CORRECTION — 2026-11-24:** The user reports Austroraptor's ordinary wandering still fails on Build #133. The build passed compilation/package checks; this is not runtime acceptance. Do not mark the wander task complete. The prior local MoveControl's no-target branch already delegated to `super.rotateBody()`, so its later removal does not explain the un-targeted wander defect. Root cause is unresolved.
+
+
 Last reconciled: 2026-11-23  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Working branch: main  
