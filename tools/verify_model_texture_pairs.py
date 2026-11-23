@@ -505,10 +505,14 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
         source = source.replace("arthropleura.getScale()", "arthropleura.getAgeScale()")
         target_head_joint_scale = "float indexScale = 1.0F + (Math.max(this.getIndex(), 1) * 0.08F);"
         donor_index_scale = "float indexScale = 1.0F + (this.getIndex() * 0.08F);"
-        if source.count(target_head_joint_scale) == 1:
+        target_scale_count = source.count(target_head_joint_scale)
+        donor_scale_count = source.count(donor_index_scale)
+        if target_scale_count == 1:
             source = source.replace(target_head_joint_scale, donor_index_scale, 1)
-        elif source.count(donor_index_scale) != 1:
+        elif "float offset = 1.35F * scale;" in source and donor_scale_count != 1:
             raise AssertionError("Arthropleura first-joint spacing adjustment changed or is missing.")
+        elif target_scale_count > 1 or donor_scale_count > 1:
+            raise AssertionError("Arthropleura first-joint spacing adjustment is duplicated.")
         source = source.replace(
             "return super.getDimensions(pose).scale(scale).scale(1.0F, 2.0F / 3.0F);",
             "return super.getDimensions(pose).scale(scale);",
