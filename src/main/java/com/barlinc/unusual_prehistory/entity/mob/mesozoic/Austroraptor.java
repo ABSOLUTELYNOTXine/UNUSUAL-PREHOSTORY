@@ -82,7 +82,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
             @Override
             public void tick() {
                 if (Austroraptor.this.getWalkAnimation().isMoving()) {
-                    Austroraptor.this.setYHeadRot(Austroraptor.this.getYBodyRot());
+                    Austroraptor.this.setYHeadRot(Austroraptor.this.getYRot());
                 } else {
                     super.tick();
                 }
