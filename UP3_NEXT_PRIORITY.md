@@ -10,15 +10,29 @@ Behavior donor: pinned UP2 2.0.0 source subtree in original-mods/Unusual-Prehist
 
 This file contains the current requested order only. It supersedes all older priority lists and "next task" statements in historical documents.
 
-## 1. Austroraptor straight-line movement parity — exact-HEAD build and runtime confirmation pending
+## 1. Austroraptor ordinary-wander defect — unresolved; Build #133 passed compile/package only
 
-The 2026-11-24 line-by-line comparison against the pinned UP2 2.0.0 donor found a leftover species-local `AustroraptorMoveControl` in the Forge target. Its `rotateBody()` pointed directly at a living attack target instead of consistently using the active navigation waypoint. This wrapper was introduced with the earlier wander-direction-lock experiment and survived after the lock itself was removed.
+The user reports that Austroraptor still does not wander correctly in game on Build #133. Do not mark this issue fixed from the successful source/build gates.
 
-The wrapper, constructor assignment and import are now removed. Austroraptor inherits the same `PrehistoricMoveControl` installed by `PrehistoricMob` in the donor. The donor-equivalent vanilla `BodyRotationControl` adapter remains because the Forge target's shared base uses `SmoothBodyRotationControl`. Wander registration is restored to the exact donor overload `new PrehistoricWanderGoal(this, 1.0D, false)`, whose search parameters are 18 blocks horizontally, 7 vertically and 120 ticks between attempts.
+The previous diagnosis was overstated. Historical source at commit `c643f39` proves that the local `AustroraptorMoveControl.rotateBody()` branch behaved as follows:
+- With a target, it faced the target directly.
+- Without a target, it called `super.rotateBody()`, which derives yaw from the active navigation waypoint.
+- The earlier `WANDER_DIRECTION_LOCKED` branch did freeze waypoint turning, but it had already been removed in `c643f39`.
 
-- Source regression gates now reject any species-local move-control override and verify that yaw comes from `wantedX/wantedZ` of the active path waypoint.
-- Exact-HEAD GitHub-hosted `windows-2022` build and in-game verification of straight wandering, corners, pursuit, stop/start and target acquisition/loss remain pending.
-- Build #41's earlier custom-control runtime result does not validate this corrected source.
+Therefore removing the remaining local controller later was not a demonstrated fix for un-targeted wandering. It restores inherited donor structure and removes a target-yaw override, but cannot be credited with correcting the reported free-wander problem.
+
+Static comparison currently shows the following source paths are substantially equivalent to the pinned UP2 2.0.0 donor after API/package mappings:
+- `PrehistoricWanderGoal`: same 18/7/120 overload and random-position selection.
+- `PrehistoricMoveControl`: same waypoint-based `wantedX/wantedZ` yaw calculation.
+- `PrehistoricAmphibiousMob` and `SmoothAmphibiousNavigation`: same active navigation type and pathfinder construction.
+- `ExtendedNavigator`: same smoothing/shortcut algorithm after navigation API mappings.
+- Austroraptor goal registration and the target-side vanilla body-control adapter have been source-checked; runtime behavior is still not accepted.
+
+Next diagnosis must compare actual donor/target in-world values on equivalent flat ground: active goal, navigation path node list/index, path replanning, `wantedX/wantedZ`, entity `yRot`, body yaw and head yaw. Capture the point where the paths diverge before editing. Do not add another heading lock, yaw clamp, path cache or species-specific MoveControl on speculation.
+
+- Exact-HEAD Build #133 (run `45281824479`, source HEAD `fd22b720189b0dd22d19f1458f96136379aaa4f3`) passed the GitHub-hosted `windows-2022` source/resource gates, DataGen, Forge compilation, packaged-JAR checks and Release publication.
+- The user reports the ordinary-wander defect remains on that build; runtime acceptance is **not passed**.
+- Build #41's older runtime confirmation applies to a different custom-control revision and is not evidence for the current source.
 
 ## 2. Arthropleura — Build #79 passed; runtime acceptance pending
 
@@ -81,7 +95,7 @@ See UP3_LEGACY_ASSET_INTAKE.md for the source-tree audit of Anurognathus, Pachyr
 
 - Pachyrhinosaurus is promoted to the first new species port after the current Austroraptor/Arthropleura acceptance work.
 - Woolly Mammoth follows it. Port the donor's distinct woolly_mammoth entity; do not reuse the unregistered legacy Mammoth.java stub.
-- Anurognathus is not counted as an available species port yet. The pinned UP2 2.0.0 snapshot contains only 11 sound files and a Paleopedia icon, with no entity/model/animation/renderer Java source. Search of the currently available UP3 branches found no additional Anurognathus code. Review a separate old source/resource archive when it is actually provided; do not invent a creature implementation from these loose assets.
+- The pinned UP2 2.0.0 donor snapshot contains only 11 Anurognathus sound files and a Paleopedia icon, with no entity/model/animation/renderer Java source. The user has clarified that a different, unpublished older file exists and has not yet been attached here. The donor-only finding says nothing about that separate file. Inspect its actual contents when provided; do not invent a creature implementation from the public donor's loose assets.
 
 The newly mentioned older asset archive was not present among the attachments available for this turn. The files attached here were image screenshots, not a ZIP/JAR/source bundle. Do not claim that missing archive contents have been added or processed.
 
