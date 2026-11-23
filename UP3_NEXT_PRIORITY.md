@@ -38,41 +38,51 @@ Donor boundary: the donor registers an **Arthropleura Spawn Egg** and **Forcipul
 
 **Runtime is not accepted yet.** The user still needs to test dedicated-server startup, Forge client/model-layer bake, the full multipart chain and save/reload lifecycle, five-variant rendering, animations/audio, natural AI/feeding, rider positioning and Brown Mushroom on a Stick boost/durability behavior. See `UP3_ARTHROPLEURA_PORT_AUDIT.md` and `UP3_RUNTIME_AUDIT_TASKS.md`.
 
-After Arthropleura's runtime acceptance, **Ammonite** is the next planned donor species. Cryptoclidus client/server runtime acceptance remains a separate open QA item; do not restart its port or mark it complete.
+After Arthropleura's runtime acceptance, the user's preferred next donor ports are **Pachyrhinosaurus**, then **Woolly Mammoth**, then **Ammonite**. Their source/content availability is recorded in UP3_LEGACY_ASSET_INTAKE.md. Anurognathus remains an asset-only legacy investigation until a separate archive containing its entity/model code is supplied. Cryptoclidus client/server runtime acceptance remains a separate open QA item; do not restart its port or mark it complete.
 
 
 
 ## 3. Remaining 21 unported UP2 2.0.0 species
 
-Arthropleura is now source-integrated and is not counted in this remaining set. The 21 other donor-backed species, in order, are:
+Arthropleura is now source-integrated and is not counted in this remaining set. The 21 other donor-backed species, in the user's currently preferred order, are:
 
-1. Ammonite
-2. Brontoscorpio
-3. Cameroceras
-4. Concavenator
-5. Cotylorhynchus
-6. Gastric Brooding Frog
-7. Giant Campanile
-8. Henodus
-9. Ichthyosaurus
-10. King Lingcod
-11. Leedsichthys
-12. Lingcod
-13. Pachyrhinosaurus
-14. Prognathodon
-15. Rhizodus
-16. Shringasaurus
-17. Spike-Toothed Salmon
-18. Therizinosaurus
-19. Thylacine
-20. Tusoteuthis
-21. Woolly Mammoth
+1. Pachyrhinosaurus
+2. Woolly Mammoth
+3. Ammonite
+4. Brontoscorpio
+5. Cameroceras
+6. Concavenator
+7. Cotylorhynchus
+8. Gastric Brooding Frog
+9. Giant Campanile
+10. Henodus
+11. Ichthyosaurus
+12. King Lingcod
+13. Leedsichthys
+14. Lingcod
+15. Prognathodon
+16. Rhizodus
+17. Shringasaurus
+18. Spike-Toothed Salmon
+19. Therizinosaurus
+20. Thylacine
+21. Tusoteuthis
 
 The complete remaining set, including Arthropleura, is 22 species. It is derived from the active donor registry compared with the target registry, not from stale progress counters. `arthropleura_part` is a multipart helper entity and is part of the Arthropleura feature, not a separate species.
 
 Dire Wolf is intentionally removed and must not be reintroduced. Grug is also intentionally removed from the target. They are not pending ports.
 
-## 4. Archaeology loot tables — last UP2 content task
+## 4. Legacy asset candidates — separate from the 21 donor-backed species
+
+See UP3_LEGACY_ASSET_INTAKE.md for the source-tree audit of Anurognathus, Pachyrhinosaurus and Woolly Mammoth.
+
+- Pachyrhinosaurus is promoted to the first new species port after the current Austroraptor/Arthropleura acceptance work.
+- Woolly Mammoth follows it. Port the donor's distinct woolly_mammoth entity; do not reuse the unregistered legacy Mammoth.java stub.
+- Anurognathus is not counted as an available species port yet. The pinned UP2 2.0.0 snapshot contains only 11 sound files and a Paleopedia icon, with no entity/model/animation/renderer Java source. Search of the currently available UP3 branches found no additional Anurognathus code. Review a separate old source/resource archive when it is actually provided; do not invent a creature implementation from these loose assets.
+
+The newly mentioned older asset archive was not present among the attachments available for this turn. The files attached here were image screenshots, not a ZIP/JAR/source bundle. Do not claim that missing archive contents have been added or processed.
+
+## 5. Archaeology loot tables — last UP2 content task
 
 Do this only after every remaining mob species has been ported and checked.
 
@@ -83,7 +93,7 @@ Current scope is limited to loot tables for existing archaeology content:
 
 Do not port/rebuild archaeology structures, brushable suspicious blocks, reveal-stage blocks or brush interaction. That broader system scope was superseded. Do not fabricate fossil IDs, rarity values or weights.
 
-## 5. Average Prehistory
+## 6. Average Prehistory
 
 AP integration remains deferred until UP2 2.0.0 parity and stability are accepted. Do not start AP work or modify its read-only snapshot without an explicit developer instruction.
 
