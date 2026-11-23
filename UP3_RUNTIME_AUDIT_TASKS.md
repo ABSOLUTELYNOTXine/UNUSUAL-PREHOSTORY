@@ -65,7 +65,7 @@ Donor boundary: Cryptoclidus has a spawn egg and `cryptoclidus_embryo` revival i
 
 - [ ] Dedicated-server startup and common Mixin smoke; spawn from Spawn Egg and verify root entity attributes/size/health.
 - [ ] Verify 3–7 multipart body segments spawn, remain linked to the correct head, maintain order and synchronize IDs/UUIDs.
-- [ ] Save/reload, chunk unload/reload, dimension transfer, death/removal and entity cleanup: no detached, duplicated or orphaned parts; segment count, health and root dimensions remain consistent.
+- [ ] Save/reload, chunk unload/reload, dimension transfer, death/removal and entity cleanup: no detached, duplicated or orphaned parts; verify the root's donor-backed `Variant`/`Segments` values and every part's head/front/back UUID chain. The root NBT overrides intentionally match the donor and do not call `super`; do not add parent serialization casually because UP3's parent variant system also uses the `Variant` key.
 - [ ] Forge client startup and model-layer bake for head/body/tail; verify each segment selects body vs tail model correctly and is not culled when the head/adjacent segment is outside the frustum.
 - [ ] Verify all five variants (royal, crimson, golden, scarab, trilobite) render consistently on the root and every segment; check atlas alignment/UV and full walk/idle/Eepy/sit animations.
 - [ ] Test natural AI: wandering path shape, panic response, temptation using Dirt/Mushrooms and rider-control item, feeding/healing, baby growth and Eepy/sitting transitions.
