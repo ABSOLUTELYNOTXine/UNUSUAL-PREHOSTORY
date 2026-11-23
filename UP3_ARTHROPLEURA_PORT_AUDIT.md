@@ -12,7 +12,7 @@ The UP2 2.0.0 donor is read-only. The port was compared directly against its pin
 
 The target integrates the root and multipart entity, the head/body/tail models, the full animation file, root and segment renderers, rider layer and `SaddlelessItemBasedSteering`.
 
-The strict CI source-parity gate compares ten donor source files after applying only the required Forge 1.20.1/base-class compatibility normalization:
+The strict CI source-parity gate compares ten donor source files after applying required Forge 1.20.1/base-class compatibility normalization and one explicit Arthropleura spacing normalization. The fixed-spacing behavior is independently asserted by a regression test; it is reported as an approved UP3 gameplay correction, not exact donor behavior:
 - `Arthropleura.java`
 - `ArthropleuraPart.java`
 - `ArthropleuraHeadModel.java`
@@ -34,7 +34,7 @@ Build #79's automated report marks all ten sources as matching the pinned donor 
 - Five donor variants are applied consistently to the root and segment textures: royal, crimson, golden, scarab and trilobite.
 - The part entity retains donor head/front/back UUID and entity-ID references plus its segment index, including the target 1.20.1 data-sync/interpolation adaptations.
 - The rider layer is attached to the root renderer. Segment models receive the donor body rotation through species-local setters because the target's shared `UP2Model` does not expose the donor helper fields/methods.
-- The source retains donor root/part behavior for movement, AI, collisions, forwarded damage and riding. These behaviors still require in-game verification.
+- The source retains donor AI, collision dimensions, non-pushable behavior, smooth segment rotation, forwarded damage and riding. The fixed segment-spacing correction is an explicit UP3 extension and requires in-game verification.
 
 ## Forge 1.20.1 compatibility adaptations
 
@@ -59,12 +59,12 @@ This omission matters in the target because `PrehistoricMob`'s `UP2VariantMob` p
 
 ## Build #79 runtime baseline: dimensions, movement and collision
 
-Build #79 is the accepted gameplay baseline for Arthropleura. The root and multipart source files on the current branch are restored byte-for-byte to Build #79:
+Build #79 is the accepted collision, dimensions and segment-rotation baseline for Arthropleura. The current correction changes only multipart spacing; root collision, per-part collision dimensions, non-pushable behavior, passenger offsets and smooth segment rotation remain on the Build #79 baseline:
 
 - The root keeps the donor's original 1.5 x 0.75 entity dimensions; there is no target-only vertical scaling override.
 - Every segment keeps the donor's own dimensions calculation, including only its normal living-scale factor. The extra 2/3 vertical scaling has been removed from every part, not just the head.
 - Root and parts retain donor `isPushable() == false`. No half-slab collision participation is added.
-- Every body segment keeps the donor's smooth `tickPartPosition` / `tickPartRotation` following. There is no special first-segment pitch/yaw copy or turn lock. One explicit UP3 spacing adjustment equalizes the head-to-first-part dynamic offset coefficient with the first-to-second-part coefficient: index 0 uses the index 1 coefficient, while index 1 and later segments retain their progressive index-based values. The source normalizer removes only this expression-level adjustment when checking the rest of the part implementation against the pinned donor.
+- Every body segment keeps the donor's smooth `tickPartRotation` following. There is no special first-segment pitch/yaw copy or turn lock. **UP3 fixed-spacing correction:** every head-to-first-part and part-to-part centre interval is held at `1.35 × living scale`; the final tail link retains the donor's `0.19 × scale` shortening. Initial segment creation now uses these same distances, so the chain does not expand after its first entity tick. The old acceleration- and index-dependent spacing adjustment is removed. The small lateral body wiggle remains, but its offset vector is normalized so it cannot lengthen the hitbox spacing.
 - Passenger offsets and dismount placement are restored to the Build #79 values; no 1.5x passenger-height multiplier or extra dismount-height compensation remains.
 
 The pinned donor comparison and the Build #79 source baseline are both enforced by CI. Do not reintroduce shortened hitboxes, forced first-segment rotation, or altered rider-height adapters as part of Arthropleura work.
@@ -106,6 +106,14 @@ The pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**. 
 The donor contains `arthropleura_eggs.png` as orphaned item/block artwork. It is not backed by an item/block registration or an egg lifecycle. This donor absence remains factual and is not represented as donor parity.
 
 **Explicit UP3 gameplay extension requested by the user:** the target now registers `arthropleura_eggs` as a ground clutch and uses the existing `forcipule_fossil` to produce it in the Transmogrifier. This is a deliberate UP3-only mechanic, not a recovered donor recipe. The egg uses the donor's exact orphaned item/block PNGs, the shared EggBlock hatch/ownership logic with target-local scheduling of all three phases (24,000 ticks normally; 12,000 ticks on the mod's existing egg-accelerating surfaces), and a support whitelist based on the Dirt tag plus grass, moss, mud and the mod's Mossy Dirt. Stone is excluded. Its registration remains the ordinary ground `registerEggBlock` path, not the water-only placement item, but it uses the same `WATER_EGG` block properties as Diplocaulus: instant break, no collision and `SoundType.FROGSPAWN` for matching placement/break sounds. The new clutch is part of the Paleozoic egg tag, revival advancement and revivable Paleopedia entry. No new Fossil ID is introduced, and no natural-spawn rule is added.
+
+## Fixed multipart spacing correction
+
+The donor starts newly created segments at `0.9 × scale` and then moves them to a `1.35 × scale` runtime interval on their first server tick. It also changes the offset by acceleration and segment index. That makes the chain's spacing dynamic even though the hitbox chain needs consistent overlap.
+
+The current UP3 correction uses one fixed `1.35 × scale` centre interval from the head through ordinary body links, including immediately after spawning. The last tail link remains `0.19 × scale` shorter, as in the donor. The lateral sway is retained but normalized to preserve the same offset length. Segment rotation still uses the donor's smooth per-index following; the first part is not snapped to the head's yaw or pitch.
+
+This is an explicit UP3 spacing correction, not a claim of byte-for-byte donor behavior. CI verifies the exact fixed-spacing implementation separately from the normalized donor source comparison. In-game acceptance must check the head/body joint and every following joint during straight walking, acceleration, deceleration, stop/start and turns, adult and baby.
 
 ## Build and package verification
 

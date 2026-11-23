@@ -502,17 +502,34 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
             raise AssertionError("Arthropleura synced-data target adaptation changed.")
 
     if relative_path.endswith("/ArthropleuraPart.java"):
+        target_index_field = """    private static final EntityDataAccessor<Integer> INDEX = SynchedEntityData.defineId(ArthropleuraPart.class, EntityDataSerializers.INT);
+
+    public boolean renderHurtFlag = false;"""
+        donor_index_field = """    private static final EntityDataAccessor<Integer> INDEX = SynchedEntityData.defineId(ArthropleuraPart.class, EntityDataSerializers.INT);
+
+    private double prevHeadSpeed;
+
+    public boolean renderHurtFlag = false;"""
+        if source.count(target_index_field) == 1:
+            source = source.replace(target_index_field, donor_index_field, 1)
+        elif source.count(donor_index_field) != 1:
+            raise AssertionError("ArthropleuraPart speed-history field normalization changed.")
+
+        target_position_method = "    private void tickPartPosition(Entity head, Entity front, Entity back) {\n        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getScale() : 1.0F;\n        float offset = 1.35F * scale;\n\n        if (this.getBackEntity() == null) {\n            offset -= 0.19F * scale;\n        }\n\n        float wiggle = 0.0F;\n        if (this.isHeadMoving()) {\n            wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());\n        }\n\n        Vec3 localOffset = new Vec3(wiggle, 0.0D, -offset);\n        if (wiggle != 0.0F) {\n            localOffset = localOffset.normalize().scale(offset);\n        }\n        Vec3 target = front.position().add(localOffset.xRot(-(float)Math.toRadians(front.getXRot())).yRot(-(float)Math.toRadians(front.getYRot())));\n\n        if (head.isInFluidType()) {\n            this.setPos(target.x, target.y, target.z);\n        } else {\n            double currentY = this.getY();\n            double targetY = this.calculateSurfaceY(target, head, front, back);\n            if (Math.abs(targetY - this.getY()) >= 0.03D) {\n                currentY = targetY;\n            }\n            this.setPos(target.x, currentY, target.z);\n        }\n        this.move(MoverType.SELF, this.getDeltaMovement());\n    }\n\n"
+        donor_position_method = "    private void tickPartPosition(Entity head, Entity front, Entity back) {\n        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getAgeScale() : 1.0F;\n        float offset = 1.35F * scale;\n\n        double headSpeed = head.getDeltaMovement().horizontalDistance();\n        double speed = Mth.lerp(0.5D, prevHeadSpeed, headSpeed);\n        double speedDelta = speed - prevHeadSpeed;\n        this.prevHeadSpeed = speed;\n\n        if (this.getBackEntity() == null) {\n            offset -= 0.19F * scale;\n        }\n\n        float wiggle = 0.0F;\n        if (this.isHeadMoving()) {\n            float speedScale = (float) Mth.clamp(speedDelta * 6.0D, -1.0D, 1.0D);\n            float indexScale = 1.0F + (this.getIndex() * 0.08F);\n            offset -= speedScale * 0.25F * scale * indexScale;\n            wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());\n        }\n\n        Vec3 target = front.position().add(new Vec3(wiggle, 0, -offset).xRot(-(float)Math.toRadians(front.getXRot())).yRot(-(float)Math.toRadians(front.getYRot())));\n\n        if (head.isInFluidType()) {\n            this.setPos(target.x, target.y, target.z);\n        } else {\n            double currentY = this.getY();\n            double targetY = this.calculateSurfaceY(target, head, front, back);\n            if (Math.abs(targetY - this.getY()) >= 0.03D) {\n                currentY = targetY;\n            }\n            this.setPos(target.x, currentY, target.z);\n        }\n        this.move(MoverType.SELF, this.getDeltaMovement());\n    }\n\n"
+        if source.count(target_position_method) == 1:
+            source = source.replace(target_position_method, donor_position_method, 1)
+        elif source.count(donor_position_method) != 1:
+            raise AssertionError("ArthropleuraPart fixed-spacing movement correction changed.")
+
+        target_spawn_spacing = "            float scale = arthropleura.getScale();\n            float offset = 1.35F * scale;\n            if (i == count - 1) {\n                offset -= 0.19F * scale;\n            }\n            Vec3 pos = front.position().add(new Vec3(0.0F, 0.0F, -offset).xRot(-(float) Math.toRadians(front.getXRot())).yRot(-(float) Math.toRadians(front.getYRot())));"
+        donor_spawn_spacing = "            float scale = arthropleura.getAgeScale();\n            float offset = 0.9F * scale;\n            Vec3 pos = front.position().add(new Vec3(0.0F, 0.0F, -offset).xRot(-(float) Math.toRadians(front.getXRot())).yRot(-(float) Math.toRadians(front.getYRot())));"
+        if source.count(target_spawn_spacing) == 1:
+            source = source.replace(target_spawn_spacing, donor_spawn_spacing, 1)
+        elif source.count(donor_spawn_spacing) != 1:
+            raise AssertionError("ArthropleuraPart initial spawn-spacing correction changed.")
+
         source = source.replace("arthropleura.getScale()", "arthropleura.getAgeScale()")
-        target_head_joint_scale = "float indexScale = 1.0F + (Math.max(this.getIndex(), 1) * 0.08F);"
-        donor_index_scale = "float indexScale = 1.0F + (this.getIndex() * 0.08F);"
-        target_scale_count = source.count(target_head_joint_scale)
-        donor_scale_count = source.count(donor_index_scale)
-        if target_scale_count == 1:
-            source = source.replace(target_head_joint_scale, donor_index_scale, 1)
-        elif "float offset = 1.35F * scale;" in source and donor_scale_count != 1:
-            raise AssertionError("Arthropleura first-joint spacing adjustment changed or is missing.")
-        elif target_scale_count > 1 or donor_scale_count > 1:
-            raise AssertionError("Arthropleura first-joint spacing adjustment is duplicated.")
         source = source.replace(
             "return super.getDimensions(pose).scale(scale).scale(1.0F, 2.0F / 3.0F);",
             "return super.getDimensions(pose).scale(scale);",
@@ -645,6 +662,19 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     return source
 
 
+def validate_arthropleura_fixed_segment_spacing(part_source: str) -> None:
+    expected_position_method = "    private void tickPartPosition(Entity head, Entity front, Entity back) {\n        float scale = head instanceof Arthropleura arthropleura ? arthropleura.getScale() : 1.0F;\n        float offset = 1.35F * scale;\n\n        if (this.getBackEntity() == null) {\n            offset -= 0.19F * scale;\n        }\n\n        float wiggle = 0.0F;\n        if (this.isHeadMoving()) {\n            wiggle = 0.07F * (float) Math.sin(head.tickCount * 0.15F - this.getIndex());\n        }\n\n        Vec3 localOffset = new Vec3(wiggle, 0.0D, -offset);\n        if (wiggle != 0.0F) {\n            localOffset = localOffset.normalize().scale(offset);\n        }\n        Vec3 target = front.position().add(localOffset.xRot(-(float)Math.toRadians(front.getXRot())).yRot(-(float)Math.toRadians(front.getYRot())));\n\n        if (head.isInFluidType()) {\n            this.setPos(target.x, target.y, target.z);\n        } else {\n            double currentY = this.getY();\n            double targetY = this.calculateSurfaceY(target, head, front, back);\n            if (Math.abs(targetY - this.getY()) >= 0.03D) {\n                currentY = targetY;\n            }\n            this.setPos(target.x, currentY, target.z);\n        }\n        this.move(MoverType.SELF, this.getDeltaMovement());\n    }\n\n"
+    expected_spawn_spacing = "            float scale = arthropleura.getScale();\n            float offset = 1.35F * scale;\n            if (i == count - 1) {\n                offset -= 0.19F * scale;\n            }\n            Vec3 pos = front.position().add(new Vec3(0.0F, 0.0F, -offset).xRot(-(float) Math.toRadians(front.getXRot())).yRot(-(float) Math.toRadians(front.getYRot())));"
+    if part_source.count(expected_position_method) != 1:
+        raise AssertionError("ArthropleuraPart must maintain a constant 1.35x-scaled centre spacing while following.")
+    if part_source.count(expected_spawn_spacing) != 1:
+        raise AssertionError("ArthropleuraPart spawn positions must use the same spacing as runtime following.")
+    if "private double prevHeadSpeed;" in part_source:
+        raise AssertionError("ArthropleuraPart must not retain per-segment acceleration history for spacing.")
+    if any(token in part_source for token in ("speedDelta", "speedScale", "indexScale", "offset -= speedScale")):
+        raise AssertionError("ArthropleuraPart spacing must not stretch by acceleration or segment index.")
+
+
 def validate_arthropleura_build79_runtime_baseline(root_source: str, part_source: str) -> None:
     root_pushable_count = len(re.findall(
         r"@Override\s+public boolean isPushable\(\)\s*\{\s*return false;\s*\}",
@@ -718,6 +748,7 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
         raise AssertionError("Arthropleura Forge 1.20.1 root-entity compatibility adapters are incomplete.")
 
     target_part = read_text(target_prefix / relative_paths[1])
+    validate_arthropleura_fixed_segment_spacing(target_part)
     validate_arthropleura_build79_runtime_baseline(target_root, target_part)
     if "arthropleura.getScale()" not in target_part or "arthropleura.getAgeScale()" in target_part:
         raise AssertionError("ArthropleuraPart must use the target 1.20.1 living scale API.")
@@ -755,14 +786,11 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
             )
         approved_adjustments = []
         if relative == "entity/mob/paleozoic/ArthropleuraPart.java":
-            approved_adjustments.append("first head-to-body link uses the same dynamic spacing coefficient as the next body link")
+            approved_adjustments.append("fixed 1.35x-scaled head/body and inter-segment spacing; spawn spacing matches runtime spacing; final tail link retains its 0.19x-scaled shortening")
         reports.append({
             "source": relative,
             "matches_pinned_donor_after_1_20_1_api_normalization": True,
-            "matches_build_79_runtime_baseline": relative in (
-                "entity/mob/paleozoic/Arthropleura.java",
-                "entity/mob/paleozoic/ArthropleuraPart.java",
-            ),
+            "matches_build_79_runtime_baseline": relative == "entity/mob/paleozoic/Arthropleura.java",
             "approved_up3_gameplay_adjustments": approved_adjustments,
         })
     return reports

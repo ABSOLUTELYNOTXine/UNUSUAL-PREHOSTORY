@@ -361,16 +361,18 @@ public class ArthropleuraBodyModel {
             )
 
 
-    def test_arthropleura_first_joint_uses_the_next_segment_spacing_coefficient(self):
+    def test_arthropleura_uses_fixed_spacing_from_spawn_through_movement(self):
         project_root = Path(__file__).resolve().parents[2]
         source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/paleozoic/ArthropleuraPart.java").read_text(encoding="utf-8")
 
-        target_factor = "float indexScale = 1.0F + (Math.max(this.getIndex(), 1) * 0.08F);"
-        donor_factor = "float indexScale = 1.0F + (this.getIndex() * 0.08F);"
-        self.assertEqual(source.count(target_factor), 1)
+        pairs.validate_arthropleura_fixed_segment_spacing(source)
+        self.assertNotIn("prevHeadSpeed", source)
+        self.assertNotIn("speedDelta", source)
+        self.assertNotIn("indexScale", source)
         normalized = pairs.normalize_arthropleura_target_source(source, "entity/mob/paleozoic/ArthropleuraPart.java")
-        self.assertIn(donor_factor, normalized)
-        self.assertNotIn(target_factor, normalized)
+        self.assertIn("float offset = 1.35F * scale;", source)
+        self.assertIn("float offset = 1.35F * scale;", normalized)
+        self.assertNotIn("Math.max(this.getIndex(), 1)", normalized)
 
 
     def test_austroraptor_inherits_donor_movement_and_look_controls(self):

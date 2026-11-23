@@ -17,7 +17,7 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
 | Austroraptor | Source integrated; custom walking head-lock and path-look-ahead removed; inherited donor-equivalent movement/look controls restored; exact-HEAD build and in-game verification pending | Species inherits the target base movement/look controllers, as the pinned donor does. The local vanilla body-rotation override remains donor-equivalent. Separate server/client/full behavior QA remains open |
-| Arthropleura | Source-integrated; exact-HEAD Build #79 and package/resource gates passed | Strict multipart/source parity and all 17 donor asset locks passed; dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
+| Arthropleura | Source integrated; fixed multipart-spacing correction committed; exact-HEAD build/runtime recheck pending | Head-to-first-part and ordinary inter-part centres use a fixed 1.35 × scale interval from spawn onward; smooth segment rotation and Build #79 collision dimensions remain unchanged. Dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
