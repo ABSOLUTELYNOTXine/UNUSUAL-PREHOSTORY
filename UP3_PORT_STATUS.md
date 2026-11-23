@@ -19,7 +19,7 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Residual species-local target-yaw MoveControl removed; donor waypoint steering restored; exact-HEAD Build #133 passed; in-game movement verification pending | Austroraptor now inherits `PrehistoricMoveControl` from `PrehistoricMob`, as the donor does. The donor-equivalent vanilla body-rotation adapter remains species-local because the target shared base uses `SmoothBodyRotationControl`. Wander uses the original boolean overload (18/7/120). Attack-goal class remains donor-derived. Separate server/client/full behavior QA remains open |
+| Austroraptor | Build #133 source/build/package gates passed; ordinary wandering still reported faulty in game; root cause unresolved | The previous local controller's no-target branch already called `super.rotateBody()`, so its removal was not a demonstrated free-wander fix. Static source checks show donor-equivalent wander sampling, waypoint yaw and amphibious navigation after API mapping. Diagnose actual path nodes, replanning and body/head/entity yaw before another code change. Dedicated-server/client/render/full behavior QA remains open |
 | Arthropleura | Donor multipart movement and spacing restored; latest exact-HEAD Build #133 CI/JAR gates passed; in-world runtime acceptance pending | Segment creation uses the original 0.9 × scale offset; runtime following uses the donor's smoothed-speed, acceleration and index-dependent 1.35 × scale algorithm. Original segment rotation and Build #79 collision dimensions remain intact. Dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
@@ -30,7 +30,7 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
-This is a **source-integrated count**, not a count of species with every runtime gate complete. The corrected inherited-control source passed exact-HEAD Build #133; in-game movement verification and Austroraptor's separate server, rendering, animation and full interaction checks remain incomplete.
+This is a **source-integrated count**, not a count of species with every runtime gate complete. Build #133 passed compile/package gates, but the user reports Austroraptor's ordinary wandering still fails in game. The local-controller removal was not a demonstrated cause or fix for un-targeted wandering; root cause and runtime acceptance remain open.
 
 The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austroraptor has moved into source integration and is no longer counted among the remaining species. arthropleura_part and austroraptor_egg are supporting entities, not species. Dire Wolf and Grug are intentionally removed and must not be restored.
 
