@@ -373,11 +373,11 @@ public class ArthropleuraBodyModel {
         self.assertNotIn(target_factor, normalized)
 
 
-    def test_austroraptor_wandering_uses_donor_yaw_limit_and_chase_limit_is_local(self):
+    def test_austroraptor_keeps_30_degree_wander_and_chase_turn_limits(self):
         project_root = Path(__file__).resolve().parents[2]
         source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/AustroraptorMoveControl.java").read_text(encoding="utf-8")
 
-        self.assertIn("WANDER_MAX_YAW_CHANGE = 90.0F", source)
+        self.assertIn("WANDER_MAX_YAW_CHANGE = 30.0F", source)
         self.assertIn("TARGET_CHASE_MAX_YAW_CHANGE = 30.0F", source)
         self.assertIn("super(mob, WANDER_MAX_YAW_CHANGE)", source)
         self.assertIn("if (this.mob.getTarget() == null)", source)

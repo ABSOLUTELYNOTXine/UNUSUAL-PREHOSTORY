@@ -7,7 +7,7 @@ import net.minecraft.world.phys.Vec3;
 
 final class AustroraptorMoveControl extends PrehistoricMoveControl {
 
-    private static final float WANDER_MAX_YAW_CHANGE = 90.0F;
+    private static final float WANDER_MAX_YAW_CHANGE = 30.0F;
     private static final float TARGET_CHASE_MAX_YAW_CHANGE = 30.0F;
     private static final double LOOKAHEAD_DISTANCE = 1.25D;
     private static final double MIN_HORIZONTAL_TARGET_DISTANCE_SQUARED = 1.0E-4D;
