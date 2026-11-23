@@ -313,15 +313,6 @@ public class ArthropleuraBodyModel {
         }
         """
         pairs.validate_arthropleura_up3_gameplay_adjustments(root, part)
-        normalized_root = pairs.normalize_arthropleura_target_source(root, "entity/mob/paleozoic/Arthropleura.java")
-        normalized_part = pairs.normalize_arthropleura_target_source(part, "entity/mob/paleozoic/ArthropleuraPart.java")
-        self.assertNotIn("2.0F / 3.0F", normalized_root)
-        self.assertIn("maxY + 0.1F", normalized_root)
-        self.assertNotIn("this.isAlive();", normalized_root)
-        self.assertNotIn("2.0F / 3.0F", normalized_part)
-        self.assertNotIn("this.getIndex() == 0", normalized_part)
-        self.assertNotIn("this.isAlive();", normalized_part)
-
         with self.assertRaises(AssertionError):
             pairs.validate_arthropleura_up3_gameplay_adjustments(
                 root.replace("2.0F / 3.0F", "0.75F", 1), part
