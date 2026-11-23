@@ -886,7 +886,6 @@ def validate_arthropleura_source_parity(project_root: Path, donor_root: Path) ->
                 f"(target lines={len(target_lines)}, donor lines={len(donor_lines)})."
             )
         approved_adjustments = []
-        if relative == "entity/mob/paleozoic/ArthropleuraPart.java":
         reports.append({
             "source": relative,
             "matches_pinned_donor_after_1_20_1_api_normalization": True,
