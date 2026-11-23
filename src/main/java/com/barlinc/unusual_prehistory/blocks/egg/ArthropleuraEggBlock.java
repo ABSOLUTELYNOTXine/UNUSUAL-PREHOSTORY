@@ -3,6 +3,8 @@ package com.barlinc.unusual_prehistory.blocks.egg;
 import com.barlinc.unusual_prehistory.registry.tags.UP2BlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -30,5 +32,25 @@ public class ArthropleuraEggBlock extends EggBlock {
             return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Override
+    public void tick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
+        if (!this.canSurvive(state, level, pos)) {
+            level.destroyBlock(pos, false);
+            return;
+        }
+
+        super.tick(state, level, pos, random);
+
+        BlockState currentState = level.getBlockState(pos);
+        if (!currentState.is(this)) {
+            return;
+        }
+
+        int delay = this.canHatch(level, pos)
+                ? (EggBlock.hatchBoost(level, pos) ? 4000 : 8000)
+                : 200;
+        level.scheduleTick(pos, this, delay + random.nextInt(300));
     }
 }

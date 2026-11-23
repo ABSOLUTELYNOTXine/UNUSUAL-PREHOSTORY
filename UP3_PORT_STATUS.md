@@ -33,17 +33,19 @@ The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austrora
 
 ## Current exact build state
 
-**Latest successful downloadable build: #79.** This exact-HEAD build contains the Arthropleura port.
+**Latest successful downloadable build before the Arthropleura egg extension: #85.**
 
-- Run: `45079994139` (#79)
-- Tested source HEAD: `d543e1868092f81f7fac3d47840a8a0d431b3add`
+- Run: `45179100900` (#85)
+- Tested source HEAD: `d0e6da1ec469b405c2d5672a369afb1d12d99e82`
 - Runner: GitHub-hosted `windows-2022`; Java 17.
 - Result: pinned donor identity; 17 exact Arthropleura asset restores and unit tests; strict model/renderer/atlas/UV/multipart parity; Forge DataGen/generated-resource checks; strict JSON/model/sound validation; exact ModelPart UV audit; Forge build; distributable JAR inspection/checksums; Actions artifact upload; private Release publication.
-- Private Release: [UP3 Forge 1.20.1 test build #79](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45079994139-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- Main JAR SHA-256: `74a6a4313183b9c43099a89ff3c9be1511efd6a38076c396aa9434c98756f49c`.
-- All-in-one JAR SHA-256: `b1afe0c88481a0e264361e7067efd72af768c3d6f2dce9eec88a7e4957e3e2b1`.
-- Supporting audit: [MODEL_TEXTURE_PAIR_AUDIT.json](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/MODEL_TEXTURE_PAIR_AUDIT.json); [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45079994139-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt).
+- Private Release: [UP3 Forge 1.20.1 test build #85](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45179100900-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45179100900-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- Main JAR SHA-256: `ad0cdcab4684becf9bc4b5c0e2b61c8ae101707b2a839a85a5a32359fbc501ba`.
+- All-in-one JAR SHA-256: `02df4acc4e65c9ca0529e6be7a07ade8f7838f206337bf7a56dab155e87fa807`.
+- Supporting audit: [MODEL_TEXTURE_PAIR_AUDIT.json](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45179100900-attempt-1/MODEL_TEXTURE_PAIR_AUDIT.json); [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45179100900-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt).
+
+Build #85 predates the Arthropleura egg extension and is not suitable for testing the new clutch.
 
 Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's previously reported wandering/pursuit rotation issue remains accepted on Build #41; its separate server/client/full behavior QA remains open. Cryptoclidus client/server runtime acceptance also remains open.
 

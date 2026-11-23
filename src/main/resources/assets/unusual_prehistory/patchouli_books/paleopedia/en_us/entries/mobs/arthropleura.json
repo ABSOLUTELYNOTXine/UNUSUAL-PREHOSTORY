@@ -21,7 +21,16 @@
       "image_tooltip": "A giant millipede with a long, articulated body. Its body segments follow the head as it moves."
     },
     {
-      "type": "unusual_prehistory:mob_entry_features",
+      "id": "arthropleura",
+      "type": "unusual_prehistory:mob_entry_2",
+      "era_image": "late_carboniferous",
+      "era_tooltip_period": "Late Carboniferous Period",
+      "temperament.temperament_type": "passive",
+      "clone.clone_type": "nest_egg",
+      "clone.clone_tooltip_heading": "Nest Egg",
+      "clone.clone_tooltip": "Egg must be placed on suitable ground to hatch",
+      "activity.activity_type": "nocturnal",
+      "activity.activity_tooltip": "Rests during the night",
       "feature_1.item": "unusual_prehistory:brown_mushroom_on_a_stick",
       "feature_1.tooltip": "A ridden Arthropleura can be steered and boosted while its rider holds a Brown Mushroom on a Stick.",
       "feature_1.title_one_line": "Rider Control",

@@ -3,7 +3,7 @@
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Behavior donor: pinned UP2 2.0.0 subtree `534107f09cf3b3ade3b0a29057ef3a5b63389e69`  
 Target branch: `main`  
-Build acceptance: Build #79, run `45079994139`, exact source HEAD `d543e1868092f81f7fac3d47840a8a0d431b3add`  
+Last successful pre-extension build: Build #85, run `45179100900`, exact source HEAD `d0e6da1ec469b405c2d5672a369afb1d12d99e82`  
 Runtime acceptance: pending
 
 ## Source-of-truth and port scope
@@ -105,7 +105,7 @@ The pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**. 
 
 The donor contains `arthropleura_eggs.png` as orphaned item/block artwork. It is not backed by an item/block registration or an egg lifecycle. This donor absence remains factual and is not represented as donor parity.
 
-**Explicit UP3 gameplay extension requested by the user:** the target now registers `arthropleura_eggs` as a ground clutch and uses the existing `forcipule_fossil` to produce it in the Transmogrifier. This is a deliberate UP3-only mechanic, not a recovered donor recipe. The egg uses the donor's exact orphaned item/block PNGs, the shared EggBlock lifecycle (24,000 ticks normally; 12,000 ticks on the mod's existing egg-accelerating surfaces), and a support whitelist based on the Dirt tag plus grass, moss, mud and the mod's Mossy Dirt. Stone is excluded. The new clutch is part of the Paleozoic egg tag, revival advancement and revivable Paleopedia entry. No new Fossil ID is introduced, and no natural-spawn rule is added.
+**Explicit UP3 gameplay extension requested by the user:** the target now registers `arthropleura_eggs` as a ground clutch and uses the existing `forcipule_fossil` to produce it in the Transmogrifier. This is a deliberate UP3-only mechanic, not a recovered donor recipe. The egg uses the donor's exact orphaned item/block PNGs, the shared EggBlock hatch/ownership logic with target-local scheduling of all three phases (24,000 ticks normally; 12,000 ticks on the mod's existing egg-accelerating surfaces), and a support whitelist based on the Dirt tag plus grass, moss, mud and the mod's Mossy Dirt. Stone is excluded. The new clutch is part of the Paleozoic egg tag, revival advancement and revivable Paleopedia entry. No new Fossil ID is introduced, and no natural-spawn rule is added.
 
 ## Build and package verification
 

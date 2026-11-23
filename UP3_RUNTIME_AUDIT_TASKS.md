@@ -82,7 +82,7 @@ Target-only Arthropleura egg extension (separate from donor parity):
 - [ ] Confirm `forcipule_fossil` produces one `arthropleura_eggs` item in the Transmogrifier, with the recipe registered as 1.0 XP / 1,200 processing ticks.
 - [ ] Place the egg on dirt-family blocks, podzol, grass block, moss block, mud/packed mud and the mod's `MOSSY_DIRT`; confirm placement is rejected on stone and other non-whitelisted surfaces.
 - [ ] Break/replace the supporting block and confirm the egg is removed rather than left floating.
-- [ ] Confirm the normal shared hatch cycle (~24,000 ticks total, 12,000 on existing egg accelerators such as moss, hay or wool) advances and spawns baby Arthropleura with the normal egg/owner handling.
+- [ ] Confirm all three scheduled hatch phases complete (~24,000 ticks total; ~12,000 on existing accelerators such as moss, hay or wool) and spawn baby Arthropleura with normal egg/owner handling.
 - [ ] Confirm the clutch drops itself, appears in the creative tab, Paleozoic egg tag and Paleopedia, and unlocks the new `revive_arthropleura` advancement.
 
 Donor boundary: the pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**, not a laid-egg item/block, throwable egg, embryo or revival recipe. The two egg PNGs are unregistered donor artwork there. The `recipe_mappings/arthropleura` tag contains the Spawn Egg and Forcipule Fossil for Paleopedia unlock only; it is not a Transmogrifier recipe. There is no donor natural-spawn registration or Arthropleura revival advancement. The egg workflow above is an explicit UP3 target extension and must not be counted as donor parity.

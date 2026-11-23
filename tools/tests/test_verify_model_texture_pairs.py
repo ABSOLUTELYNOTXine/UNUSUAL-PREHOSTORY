@@ -287,6 +287,21 @@ public class ArthropleuraBodyModel {
             pairs.validate_renderer_layer(renderer, layer, entry, asset, "example/glow")
 
 
+    def test_arthropleura_egg_hatch_scheduler_and_soil_whitelist(self):
+        project_root = Path(__file__).resolve().parents[2]
+        egg_source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/blocks/egg/ArthropleuraEggBlock.java").read_text(encoding="utf-8")
+        block_tags = (project_root / "src/main/java/com/barlinc/unusual_prehistory/datagen/UP2BlockTagProvider.java").read_text(encoding="utf-8")
+
+        self.assertIn("level.scheduleTick(pos, this", egg_source)
+        self.assertIn("8000", egg_source)
+        self.assertIn("4000", egg_source)
+        self.assertIn("ARTHROPLEURA_EGG_PLANTABLE_ON", egg_source)
+        support = block_tags.split("this.tag(UP2BlockTags.ARTHROPLEURA_EGG_PLANTABLE_ON)", 1)[1].split(");", 1)[0]
+        for block in ("BlockTags.DIRT", "Blocks.PODZOL", "Blocks.GRASS_BLOCK", "Blocks.MOSS_BLOCK", "Blocks.MUD", "MOSSY_DIRT.get()"):
+            self.assertIn(block, support)
+        self.assertNotIn("Blocks.STONE", support)
+        self.assertNotIn("Blocks.COBBLESTONE", support)
+
     def test_arthropleura_half_slab_collision_and_first_segment_turn_lock(self):
         root = """
         public EntityDimensions getDimensions(Pose pose) {

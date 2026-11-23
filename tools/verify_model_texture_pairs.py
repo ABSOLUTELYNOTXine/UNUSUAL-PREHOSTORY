@@ -811,11 +811,11 @@ def validate_arthropleura_content(project_root: Path, donor_root: Path) -> dict:
             raise AssertionError(f"Arthropleura {label} Paleozoic mob tag is missing.")
 
     target_items_model = read_text(target_prefix / "datagen/UP2ItemModelProvider.java")
-    if "handheldRodItem(BROWN_MUSHROOM_ON_A_STICK)" not in target_items_model or "item(FORCIPULE_FOSSIL)" not in target_items_model:
+    if "handheldRodItem(BROWN_MUSHROOM_ON_A_STICK)" not in target_items_model or "item(FORCIPULE_FOSSIL)" not in target_items_model or "item(UP2Blocks.ARTHROPLEURA_EGGS)" not in target_items_model:
         raise AssertionError("Arthropleura item model generation is incomplete.")
 
     target_tab = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/UnusualPrehistory2Tab.java")
-    for token in ("ARTHROPLEURA_SPAWN_EGG.get()", "FORCIPULE_FOSSIL.get()", "BROWN_MUSHROOM_ON_A_STICK.get()"):
+    for token in ("ARTHROPLEURA_SPAWN_EGG.get()", "FORCIPULE_FOSSIL.get()", "BROWN_MUSHROOM_ON_A_STICK.get()", "ARTHROPLEURA_EGGS.get()"):
         if token not in target_tab:
             raise AssertionError(f"Arthropleura creative-tab entry {token} is missing.")
 
@@ -829,11 +829,63 @@ def validate_arthropleura_content(project_root: Path, donor_root: Path) -> dict:
             raise AssertionError(f"Arthropleura sound definition {sound_name} is missing.")
 
     entry_path = project_root / "src/main/resources/assets/unusual_prehistory/patchouli_books/paleopedia/en_us/entries/mobs/arthropleura.json"
-    entry = json.loads(read_text(entry_path))
-    if not any(page.get("type") == "unusual_prehistory:nonrevivable_mob_entry_1" for page in entry.get("pages", [])):
-        raise AssertionError("Arthropleura Paleopedia entry must retain the donor's non-revivable presentation.")
-    if "unusual_prehistory:forcipule_fossil" not in read_text(entry_path) or "unusual_prehistory:brown_mushroom_on_a_stick" not in read_text(entry_path):
+    entry_source = read_text(entry_path)
+    entry = json.loads(entry_source)
+    target_blocks = read_text(target_prefix / "registry/UP2Blocks.java")
+    target_block_tags = read_text(target_prefix / "registry/tags/UP2BlockTags.java")
+    target_block_tag_provider = read_text(target_prefix / "datagen/UP2BlockTagProvider.java")
+    target_item_provider = read_text(target_prefix / "datagen/UP2ItemTagProvider.java")
+    target_item_model = read_text(target_prefix / "datagen/UP2ItemModelProvider.java")
+    target_recipes = read_text(target_prefix / "datagen/UP2RecipeProvider.java")
+    target_advancements = read_text(target_prefix / "datagen/UP2AdvancementProvider.java")
+    target_language = read_text(target_prefix / "datagen/UP2LanguageProvider.java")
+    target_egg_block = read_text(target_prefix / "blocks/egg/ArthropleuraEggBlock.java")
+    target_blockstate = read_text(project_root / "src/main/resources/assets/unusual_prehistory/blockstates/arthropleura_eggs.json")
+    target_egg_model = read_text(project_root / "src/main/resources/assets/unusual_prehistory/models/block/arthropleura_eggs.json")
+
+    if not any(page.get("type") == "unusual_prehistory:mob_entry_1" for page in entry.get("pages", [])):
+        raise AssertionError("Arthropleura Paleopedia identification page is missing.")
+    if not any(page.get("type") == "unusual_prehistory:mob_entry_2" for page in entry.get("pages", [])):
+        raise AssertionError("Arthropleura Paleopedia must use the standard mob_entry_2 page template.")
+    if entry.get("advancement") != "unusual_prehistory:revive_arthropleura":
+        raise AssertionError("Arthropleura Paleopedia entry must link to its revival advancement.")
+    if '"egg_item": "unusual_prehistory:arthropleura_eggs"' not in entry_source:
+        raise AssertionError("Arthropleura egg item is missing from the Paleopedia.")
+    if "unusual_prehistory:forcipule_fossil" not in entry_source or "unusual_prehistory:brown_mushroom_on_a_stick" not in entry_source:
         raise AssertionError("Arthropleura Paleopedia fossil/control features are missing.")
+
+    if 'ARTHROPLEURA_EGGS = registerEggBlock("arthropleura_eggs"' not in target_blocks:
+        raise AssertionError("UP3 Arthropleura ground egg block is not registered.")
+    if "ARTHROPLEURA_EGGS.get().asItem()" not in target_item_provider:
+        raise AssertionError("Arthropleura eggs are missing from the item/egg tags.")
+    if "ARTHROPLEURA_EGG_PLANTABLE_ON" not in target_block_tags or "ARTHROPLEURA_EGG_PLANTABLE_ON" not in target_block_tag_provider:
+        raise AssertionError("Arthropleura egg support whitelist is not registered.")
+    support_start = target_block_tag_provider.find("this.tag(UP2BlockTags.ARTHROPLEURA_EGG_PLANTABLE_ON)")
+    support_end = target_block_tag_provider.find(");", support_start)
+    if support_start < 0 or support_end < 0:
+        raise AssertionError("Arthropleura egg support whitelist is malformed.")
+    support_definition = target_block_tag_provider[support_start:support_end]
+    for token in ("BlockTags.DIRT", "Blocks.PODZOL", "Blocks.GRASS_BLOCK", "Blocks.MOSS_BLOCK", "Blocks.MUD", "MOSSY_DIRT.get()"):
+        if token not in support_definition:
+            raise AssertionError(f"Arthropleura egg support block {token} is missing.")
+    if "Blocks.STONE" in support_definition or "Blocks.COBBLESTONE" in support_definition:
+        raise AssertionError("Stone-like blocks must not be valid Arthropleura egg supports.")
+
+    if "level.scheduleTick(pos, this" not in target_egg_block or "8000" not in target_egg_block or "4000" not in target_egg_block:
+        raise AssertionError("Arthropleura egg must schedule all three hatch phases at normal/accelerated speed.")
+    if "item(UP2Blocks.ARTHROPLEURA_EGGS)" not in target_item_model:
+        raise AssertionError("Arthropleura egg item model is missing.")
+    for state in ('"hatch=0"', '"hatch=1"', '"hatch=2"'):
+        if state not in target_blockstate:
+            raise AssertionError(f"Arthropleura egg blockstate {state} is missing.")
+    if "unusual_prehistory:block/arthropleura_eggs" not in target_egg_model:
+        raise AssertionError("Arthropleura egg block model texture is missing.")
+    if "FORCIPULE_FOSSIL.get(), ARTHROPLEURA_EGGS.get().asItem()" not in target_recipes:
+        raise AssertionError("Forcipule Fossil to Arthropleura egg Transmogrifier recipe is missing.")
+    if 'reviveMobAdvancement("revive_arthropleura"' not in target_advancements:
+        raise AssertionError("Arthropleura revival advancement is missing.")
+    if 'this.addItem(UP2Items.BROWN_MUSHROOM_ON_A_STICK, "Brown Mushroom on a Stick")' not in target_language:
+        raise AssertionError("Brown Mushroom on a Stick display translation is missing.")
 
     return {
         "spawn_egg": True,
@@ -845,7 +897,9 @@ def validate_arthropleura_content(project_root: Path, donor_root: Path) -> dict:
         "item_models_and_creative_tab": True,
         "sound_sets": 8,
         "paleopedia": True,
-        "donor_egg_boundary": "spawn egg only; no dedicated throwable egg, embryo, egg block or revival recipe registered",
+        "donor_egg_boundary": "pinned UP2 donor contains no registered Arthropleura egg block/item; UP3 egg is an explicit target-only extension",
+        "target_egg_extension": True,
+        "forcipule_transmogrifier_recipe": True,
     }
 
 
