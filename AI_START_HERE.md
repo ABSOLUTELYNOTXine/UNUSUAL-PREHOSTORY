@@ -1,9 +1,6 @@
-# AI START HERE — UP3 current source of truth
+**CURRENT CORRECTION — 2026-11-24:** At the user's request, Austroraptor has been fully removed from active UP3 source/content/tooling and CI; do not restore it unless explicitly requested again. Anurognathus is being ported from the separate historical source tree `original-mods/Unusual-Prehistory-2-old-future-stuff`, not from the pinned `old-main` donor. The source integration includes flight/landing, panic/flee, daytime rest, insectivore temptation, five data-pack variants, emissive eyes, egg/fossil acquisition content and connected YAWN/defensive-bite animations. Its exact-HEAD build and in-world runtime acceptance are pending; Build #133 predates this change and does not validate current main.
 
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor now has a species-local two-stage wander rewrite after the user reported the previous ordinary wandering was faulty. It stands still and scans with its head for 40–60 ticks, then selects one reachable near-straight destination within 18 horizontal blocks and keeps its entity/body/head yaw fixed while walking to that destination. Only Austroraptor's wander goal and local movement control were changed; the shared movement/navigation classes, attack, fishing, model and other species remain untouched. This revision has not yet been Forge-compiled or runtime-tested; Build #133 predates it and does not validate it. Also, the Anurognathus check below applies only to the published pinned UP2 2.0.0 donor. The user has a separate unpublished older file that has not yet been attached or inspected. Do not infer its contents from the donor snapshot.
-
-
-Last reconciled: 2026-11-23  
+Last reconciled: 2026-11-24  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main
 
@@ -38,15 +35,15 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Austroraptor is source-integrated and now has a local two-stage wander rewrite: stop and scan with the head, choose one reachable near-straight point within 18 blocks, then walk to it with yaw locked. This is an intentional species-local behavior change requested by the user; exact-HEAD Forge compilation and in-game verification are pending. Do not modify shared navigation or unrelated behavior while validating it.
-2. Arthropleura is source-integrated. Its multipart spacing retains the donor formula; a Forge 1.20.1 lifecycle correction now defers initial segment creation to `onAddedToWorld`, after the root enters the world's ticking list, to avoid parts being registered ahead of the head. Exact-HEAD Windows build and in-world verification of this correction are pending. Dedicated-server startup, Forge client/model-layer bake and multipart/riding/AI/render acceptance remain open; do not count it as runtime-accepted.
-3. After Arthropleura's runtime acceptance, follow the user's preferred new port order: Pachyrhinosaurus, then Woolly Mammoth, then Ammonite. Use the pinned UP2 2.0.0 donor and the intake findings in UP3_LEGACY_ASSET_INTAKE.md. Anurognathus stays an asset-only investigation until an older archive with entity/model source is available. Do not invent or replace donor mechanics.
-4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item. Its source/build/resource gates have passed; do not restart its port, and do not let this separate checklist silently disappear.
-5. Only after all remaining mobs are ported and checked, add archaeology loot-table entries only. AP integration remains deferred until explicitly started.
+1. Complete Anurognathus exact-HEAD build/resource/JAR verification, then dedicated-server, client-render and in-world behavior checks. The historical source is from `old-future-stuff`; the pinned UP2 2.0.0 `old-main` donor remains separately locked and read-only.
+2. Complete Arthropleura dedicated-server/client/in-world runtime acceptance.
+3. Follow the user's preferred next donor port order: Pachyrhinosaurus, then Woolly Mammoth, then Ammonite. Use the pinned UP2 2.0.0 donor and intake findings.
+4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item; do not restart its port.
+5. Only after remaining mobs are ported and checked, add archaeology loot-table entries only. AP integration remains deferred until explicitly started.
 
 ## 4. Current implementation and verification state
 
-Twelve of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge target:
+Eleven of the 34 pinned UP2 2.0.0 donor species are source-integrated in the Forge target, with Anurognathus ported separately from the historical old-future archive:
 
 - Ampyx
 - Antarctopelta
@@ -58,12 +55,12 @@ Twelve of the 34 new UP2 2.0.0 donor species are source-integrated in the Forge 
 - Nihohae
 - Saltopus
 - Setapedites
-- Austroraptor (source integrated; post-#133 species-local two-stage wander rewrite committed; build and in-game verification pending)
+- Anurognathus (historical old-future source integrated; exact-HEAD build and in-game verification pending)
 - Arthropleura (source-integrated; latest exact-HEAD Build #133 passed CI/JAR gates; dedicated-server, client and in-world runtime checks remain open)
 
 **Source-integrated does not mean runtime-accepted.** The custom wander rewrite is newer than Build #133, so the successful #133 build does not validate it. This revision has not yet been Forge-compiled or tested in game; dedicated-server startup, client rendering and the rest of the interaction matrix remain open.
 
-Latest successful downloadable test build is #133 (run `45281824479`) on exact source HEAD `fd22b720189b0dd22d19f1458f96136379aaa4f3`, published as `up3-test-45281824479-attempt-1`. It passed the GitHub-hosted `windows-2022`, Java 17 workflow: pinned donor identity, Austroraptor donor-asset restore, strict model/renderer/atlas/UV source-pair gate, Forge DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compilation, distributable JAR inspection/checksums, Actions artifact upload and private Release publication. Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45281824479-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). All-in-one JAR: [Unusual-Prehistory-2-1.20.1-1.4.3-all.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45281824479-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar). Build acceptance does not replace in-game runtime acceptance for Austroraptor or Arthropleura.
+Build #133 (run `45281824479`, source HEAD `fd22b720189b0dd22d19f1458f96136379aaa4f3`) is the latest successful build before this port. It predates Anurognathus and includes content since removed from active main. It is historical evidence only, not a valid build of current UP3. The new exact-HEAD Windows 2022 build is pending.
 
 Arthropleura passed exact-HEAD Build #79; the newer complete repository build #133 also passed the Forge source/resource/package gates. Ten key source files were manually compared against the pinned donor after explicit Forge 1.20.1/base-class compatibility normalization. Full acceptance remains open until the user verifies dedicated-server startup, client model bake/rendering and in-world multipart/AI/riding behavior. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
 
@@ -91,7 +88,7 @@ The previous downloadable build, run 45015849915, tested pre-fix source HEAD a67
 
 The species was also compared against the pinned donor across AI/targets, controls/navigation, inherited amphibious behavior, model/UV, animations, renderer, sounds, entity/items/attributes, item tags, recipe, advancements and Paleopedia. Detailed results and donor absences are in `UP3_CRYPTOCLIDUS_PORT_AUDIT.md`.
 
-Full downloadable build #19, run `45030104648`, completed successfully on exact source commit `7496723cba28ee2d437b7bf59e49e0ac5be26518`, using GitHub-hosted `windows-2022`. It passed the strict source-pair gate, generated-resource verification, strict JSON/resource validation, broad UV audit, Java 17 Forge build, AP compatibility compile, JAR inspection, checksums and private Release publication. The `runData` Gradle daemon exited after all providers and HashCache completed; the workflow verified generated outputs on disk and continued. The Cryptoclidus body and glow assets were then confirmed byte-for-byte inside the JAR. Source commit `6827c16822962bce65088b3d61bd817dc87d39ba` adds mandatory renderer-layer wiring tests and a post-package check for every manifest PNG in each distributable JAR. Build #21 (run `45033353207`) completed successfully on GitHub-hosted `windows-2022`; the strict renderer-layer wiring and post-package texture-byte checks passed. Its tested source commit was `6827c16822962bce65088b3d61bd817dc87d39ba`. An earlier Austroraptor movement revision passed exact-HEAD Build #41 and user-side in-game confirmation; that result does not validate the current restored inherited-control revision. Cryptoclidus client rendering and dedicated-server runtime acceptance remain open.
+Full downloadable build #19, run `45030104648`, completed successfully on exact source commit `7496723cba28ee2d437b7bf59e49e0ac5be26518`, using GitHub-hosted `windows-2022`. It passed the strict source-pair gate, generated-resource verification, strict JSON/resource validation, broad UV audit, Java 17 Forge build, AP compatibility compile, JAR inspection, checksums and private Release publication. The `runData` Gradle daemon exited after all providers and HashCache completed; the workflow verified generated outputs on disk and continued. The Cryptoclidus body and glow assets were then confirmed byte-for-byte inside the JAR. Source commit `6827c16822962bce65088b3d61bd817dc87d39ba` adds mandatory renderer-layer wiring tests and a post-package check for every manifest PNG in each distributable JAR. Build #21 (run `45033353207`) completed successfully on GitHub-hosted `windows-2022`; the strict renderer-layer wiring and post-package texture-byte checks passed. Its tested source commit was `6827c16822962bce65088b3d61bd817dc87d39ba`. Cryptoclidus client rendering and dedicated-server runtime acceptance remain open.
 
 Content clarification: the donor has a spawn egg, `cryptic_fossil` and `cryptoclidus_embryo`. The embryo is the revival item classified as an egg; there is no Cryptoclidus placed egg block or throwable egg entity. The four donor Mesozoic fossil archaeology rarity tables do not list `cryptic_fossil`; do not invent a drop weight. Archaeology loot-table work remains deferred to the final archaeology stage.
 
@@ -100,19 +97,6 @@ Content clarification: the donor has a spawn egg, `cryptic_fossil` and `cryptocl
 Lorrainosaurus source integration and the latest land-pursuit source changes are present. The exact Lorrainosaurus test build run 45013454622 succeeded on earlier commit 43efb0cb23d8504f489c7aa33ac4861e366e082d, before the Cryptoclidus commits. It does not verify the current branch HEAD.
 
 The user confirmed the corrected Lorrainosaurus texture renders correctly in the Forge client. Preserve its current renderer path, canonical atlas and model UV layout. Land-pursuit, swimming, attack/grab and other behavior checks remain separate runtime tasks.
-
-### Current Austroraptor build state
-
-Exact-HEAD Build #133 (run `45281824479`) passed on GitHub-hosted `windows-2022`, Java 17, source HEAD `fd22b720189b0dd22d19f1458f96136379aaa4f3`.
-
-- Private test Release: [UP3 Forge 1.20.1 test build #133](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45281824479-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45281824479-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- All-in-one JAR: [Unusual-Prehistory-2-1.20.1-1.4.3-all.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45281824479-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar).
-- The exact-HEAD workflow passed donor identity, asset restore, source-pair parity, DataGen/resource validation, Forge compilation, JAR inspection/checksums and private Release publication.
-
-The previous revision's local `AustroraptorMoveControl` faced a target only while `getTarget() != null`; with no target it called `super.rotateBody()`. The earlier `WANDER_DIRECTION_LOCKED` branch did block waypoint turns, but that lock had already been removed in commit `c643f39`. Therefore removing the remaining local wrapper was not a demonstrated fix for ordinary wandering without a target.
-
-**Current source after Build #133:** ordinary wandering now uses a species-local two-stage goal. It stands still and scans with its head for 40–60 ticks, then samples a single destination within 18 horizontal blocks (vertical search range 7), accepts only a reachable near-straight path, aligns once to that destination and holds entity/body/head yaw while following it. The goal does not select another destination or issue a new path during that walk. The local move controller is exclusive to Austroraptor; shared movement/navigation classes and all non-wander behavior remain unchanged. This revision has not yet been Forge-compiled or runtime-tested; Build #133 is pre-change evidence only.
 
 ## 5. CI and runner policy — mandatory
 
@@ -153,10 +137,11 @@ Read in this order:
 2. UP3_NEXT_PRIORITY.md — exact current species/system order.
 3. UP3_PORT_STATUS.md — source-integration and build status.
 4. UP3_RUNTIME_AUDIT_TASKS.md — current outstanding QA gates.
-5. UP3_CRYPTOCLIDUS_PORT_AUDIT.md — current Cryptoclidus implementation and donor comparison.
-6. UP3_ARTHROPLEURA_PORT_AUDIT.md — Arthropleura donor comparison, content boundary and open acceptance gates.
-7. UP3_REFERENCE_LOCK.json — pinned source identities.
-8. UP3_UV_MAPPING_RULES.md — current model/texture UV rules.
+5. UP3_ANUROGNATHUS_PORT_AUDIT.md — historical donor source, UP3 implementation and explicit behavior boundary.
+6. UP3_CRYPTOCLIDUS_PORT_AUDIT.md — current Cryptoclidus implementation and donor comparison.
+7. UP3_ARTHROPLEURA_PORT_AUDIT.md — Arthropleura donor comparison, content boundary and open acceptance gates.
+8. UP3_REFERENCE_LOCK.json — pinned source identities.
+9. UP3_UV_MAPPING_RULES.md — current model/texture UV rules.
 
 UP3_HANDOFF.md is only a pointer to this file. UP3_MIGRATION_LOG.md, UP3_MIGRATION_AUDIT.md, UP3_RESOURCE_AUDIT.md and UP3_RUNTIME_TEST_FINDINGS.md are historical technical records; their old branch names, counts, priority orders, runner notes and pending/successful build statements are not current status unless independently confirmed against live main and Actions.
 

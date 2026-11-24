@@ -83,7 +83,7 @@ public class UP2ModelLayers {
 
     public static final ModelLayerLocation ANTARCTOPELTA = mainLayer("antarctopelta");
     public static final ModelLayerLocation AQUILOLAMNA = mainLayer("aquilolamna");
-    public static final ModelLayerLocation AUSTRORAPTOR = mainLayer("austroraptor");
+    public static final ModelLayerLocation ANUROGNATHUS = mainLayer("anurognathus");
     public static final ModelLayerLocation NIHOHAE = mainLayer("nihohae");
     public static final ModelLayerLocation HESPERORNIS = mainLayer("hesperornis");
     public static final ModelLayerLocation HYNERPETON = mainLayer("hynerpeton");

@@ -93,31 +93,6 @@
       ]
     },
     {
-      "id": "austroraptor",
-      "class": "Austroraptor",
-      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/AustroraptorModel.java",
-      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/AustroraptorRenderer.java",
-      "layer_constant": "AUSTRORAPTOR",
-      "layer_name": "austroraptor",
-      "target_renderer_mode": "static",
-      "target_resource": "textures/entity/mob/austroraptor/austroraptor.png",
-      "donor_renderer_mode": "static",
-      "donor_renderer_resource": "textures/entity/mob/austroraptor.png",
-      "renderer_path_override": {
-        "donor_resource": "textures/entity/mob/austroraptor.png",
-        "reason": "The pinned UP2 2.0.0 donor renderer references a flat PNG that is absent from the donor resources. The exact 128x128 atlas is present at the nested path; the Forge renderer resolves that existing donor atlas without changing model geometry or UV declarations."
-      },
-      "assets": [
-        {
-          "target_path": "textures/entity/mob/austroraptor/austroraptor.png",
-          "source": "donor",
-          "source_path": "textures/entity/mob/austroraptor/austroraptor.png",
-          "role": "body",
-          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/AustroraptorRenderer.java"
-        }
-      ]
-    },
-    {
       "id": "cryptoclidus",
       "class": "Cryptoclidus",
       "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/CryptoclidusModel.java",
@@ -339,6 +314,32 @@
         }
       ],
       "root_layer_id": "arthropleura_head"
+    }
+  ],
+  "historical_models": [
+    {
+      "id": "anurognathus",
+      "class": "Anurognathus",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/AnurognathusModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/AnurognathusRenderer.java",
+      "target_renderer_mode": "variant",
+      "layer_constant": "ANUROGNATHUS",
+      "layer_name": "anurognathus",
+      "atlas_size": [
+        64,
+        64
+      ],
+      "texture_directory": "entity/mob/anurognathus",
+      "variants": [
+        "anurognathus",
+        "hawk",
+        "nightbird",
+        "jungle",
+        "spider"
+      ],
+      "glow_layer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/layers/AnurognathusGlowLayer.java",
+      "glow_texture": "entity/mob/anurognathus/eyes",
+      "historical_source": "original-mods:Unusual-Prehistory-2-old-future-stuff"
     }
   ]
 }

@@ -1,9 +1,6 @@
-# UP3 outstanding runtime and acceptance tasks
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor was removed completely from active UP3 at the user's request. Anurognathus is source-integrated from the historical old-future-stuff tree; exact-HEAD build, resource/JAR validation, dedicated-server/client startup and in-world acceptance remain pending. Keep these gates separate.
 
-**CURRENT CORRECTION — 2026-11-24:** The user reports Austroraptor's ordinary wandering still fails on Build #133. The build passed compilation/package checks; this is not runtime acceptance. Do not mark the wander task complete. The prior local MoveControl's no-target branch already delegated to `super.rotateBody()`, so its later removal does not explain the un-targeted wander defect. Root cause is unresolved.
-
-
-Last reconciled: 2026-11-23  
+Last reconciled: 2026-11-24  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Working branch: main  
 Pinned donor: UP2 2.0.0 source subtree SHA 534107f09cf3b3ade3b0a29057ef3a5b63389e69 (original-mods, read-only)
@@ -91,6 +88,20 @@ Target-only Arthropleura egg extension (separate from donor parity):
 
 Donor boundary: the pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**, not a laid-egg item/block, throwable egg, embryo or revival recipe. The two egg PNGs are unregistered donor artwork there. The `recipe_mappings/arthropleura` tag contains the Spawn Egg and Forcipule Fossil for Paleopedia unlock only; it is not a Transmogrifier recipe. There is no donor natural-spawn registration or Arthropleura revival advancement. The egg workflow above is an explicit UP3 target extension and must not be counted as donor parity.
 
+## P1 — Anurognathus (historical source port; acceptance pending)
+
+- [ ] Exact-HEAD GitHub-hosted windows-2022 / Java 17 build; strict DataGen, JSON, model/UV, sound and JAR resource checks.
+- [ ] Dedicated-server startup: entity type, attributes, throwable egg, item registry, sounds, tags and variants all load without common-side client-class linkage.
+- [ ] Forge client startup and model-layer bake; verify all five 64×64 textures, model UV alignment and emissive eye layer.
+- [ ] Spawn egg and throwable egg behavior; inspect adult/baby dimensions, health, hitbox and spawn item consumption/impact.
+- [ ] Air behavior: random takeoff, horizontal/vertical navigation, obstacle clipping, flight pitch/roll, landing after extended flight and water/bubble takeoff.
+- [ ] Ground behavior: random wandering, leaf path malus, insectivore temptation, feeding/healing and poison immunity.
+- [ ] Panic behavior: successful attacker hit starts flight, escapes away from attacker and does not retain/chase a target after leaving danger.
+- [ ] Defensive response only on close successful damage: HISS, 12-tick BITE animation, 1 HP response, 60-tick cooldown; verify no repeated bite or retaliation against allies/same species.
+- [ ] Rare YAWN: random 2,000–4,000 tick interval; only daytime, grounded and calm; damage interrupts the animation and resets its interval.
+- [ ] Daytime Eepy behavior, eye glow visibility, ambient/hurt/death subtitles/audio, creative tab and Transmogrifier recipe.
+- [ ] Confirm no unintended hive seeking, taming, target acquisition, hunting or breeding behavior is present.
+
 ## P1 — prior source-integrated species runtime QA
 
 The following species have source integrations but their complete in-world behavior/render/resource matrix is not accepted merely from source presence:
@@ -119,28 +130,3 @@ The following species have source integrations but their complete in-world behav
 - [ ] Keep every donor-absent feature explicitly recorded; do not fabricate missing content.
 
 Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed donor/source comparisons to UP3_MIGRATION_LOG.md, but do not append an obsolete priority order or stale build status.
-
-## P1 — Austroraptor (ordinary-wander defect unresolved; Build #133 passed compile/package only)
-
-- [x] Exact-HEAD build #27 (run `45043892836`, source HEAD `49e81dd6e6d6b9e048552cb2638e8b9f46f323fe`) passed on GitHub-hosted `windows-2022`: donor subtree lock, 17 exact binary assets, strict model/renderer/atlas/UV source-pair gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge build, AP compatibility compile, JAR structure/checksums, Actions artifact upload and private Release publication. Main JAR: [build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- [x] Exact-HEAD build #40 (run `45061498187`, source HEAD `3d320eb65db2eeca76a4c2e2cf4607155e288ca5`) passed donor identity/assets, strict model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict resources, Forge build, JAR/checksum validation and private Release publication on GitHub-hosted `windows-2022`. It contains the stale-target guard, not the newest wandering-specific steering change. Main JAR: [build #40](${jar}).
-- [x] Exact-HEAD build #41 (run `45066376570`, source HEAD `1410516431b7a6319f8223b2e6dd30693fd06717`) passed the full pinned-donor, asset, model/renderer/atlas/UV, DataGen/resource, Forge build, JAR/checksum and private Release workflow on GitHub-hosted `windows-2022`, Java 17. Main JAR: [build #41](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45066376570-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). SHA-256: `b688703807de1475ae5cda7337cc9b2e0699079879a9a55a64153a6622ca029e`.
-- [x] Exact-HEAD Build #133 (run `45281824479`, source HEAD `fd22b720189b0dd22d19f1458f96136379aaa4f3`) passed on GitHub-hosted `windows-2022`, Java 17: donor identity, asset restore, strict model/renderer/atlas/UV source-pair gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge build, JAR inspection/checksums and private Release publication. Compile/package success only; the user reports ordinary wandering remains faulty.
-- [ ] Dedicated-server startup and common Mixin smoke with Austroraptor entity and throwable egg registrations.
-- [ ] Forge client startup, Austroraptor model-layer bake, 128x128 atlas lookup, held-item layer and item model registration.
-- [ ] Compare body/neck/head/jaw/crest/eyes/arms/wings/tail/legs texture regions against the source atlas; model geometry and UVs must remain donor-identical.
-- [ ] Verify walk/run/swim/fall/bite/fishing/preen/shake/eat/sleep animations, including baby scale and sheared overlay.
-- [x] User tested Build #41 in game and confirmed the earlier in-place-spin symptom was fixed on that custom-control revision, with smooth pursuit. This does not validate the current source, which restores inherited donor-equivalent controls.
-- [ ] Verify ordinary wandering in game against UP2 2.0.0: Austroraptor follows its active navigation waypoint and holds a constant heading on straight sections, changing yaw only when the path actually turns.
-- [ ] Diagnose ordinary wandering against UP2 2.0.0 with matched flat-ground tests. Compare active goal, navigation path node list/index/replanning, `wantedX/wantedZ`, entity `yRot`, `yBodyRot` and `yHeadRot`. The old local controller called `super.rotateBody()` whenever no target existed, so its removal alone is not a sufficient explanation for the un-targeted wander defect.
-- [ ] Verify inherited `PrehistoricMoveControl` on straight paths, corners, stop/start transitions, target acquisition and target loss. Confirm there is no species-local target-yaw override, path-node yaw oscillation or in-place spinning; verify pursuit independently.
-- [ ] Additional movement edge-case QA: idle player-look, repeated wander completion/restart, short paths, target acquisition, stationary/sprinting-player path transitions, attack wind-up and obstacle turns. Do not treat this expanded check as complete unless those cases are explicitly tested.
-- [ ] Verify Austroraptor pursuit on the exact donor cadence: `AustroraptorAttackGoal` requests `moveTo(target, 1.8D)` every AI tick, with no 4–10 tick throttle or last-target cache. Compare stationary and sprinting targets on open ground and around obstacles against UP2 2.0.0.
-- [ ] Verify piscivore food temptation, main-hand eating, healing, breeding and variant inheritance.
-- [ ] Verify bite wind-up, strike timing/range/damage, sound and attack cooldown.
-- [ ] Verify fishing cooldown, in-water fishing position, splash event/sound, vanilla fishing loot, hand placement for piscivore food and ground drops for other loot. Preserve the donor `findWater()` behavior: it returns null outside water.
-- [ ] Verify shearing with adult only, 4–8 feathers, saved sheared timer, hiss/idle sound switch and hated-player target filter.
-- [ ] Verify spawn egg and throwable egg, including baby spawn, item consumption, spawn criteria and the generic rare multi-baby behavior.
-- [ ] Verify Gracile Fossil classification, egg tag membership, transmogrification recipe (1 XP / 1200 ticks) and recipe-mapping tag.
-- [ ] Verify all donor Austroraptor audio resources and subtitles, including the idle subtitle ("Austroraptor chirps"); the donor has no dedicated step sound.
-- [ ] Verify Paleopedia icon and creative-tab item placement. Do not add a dedicated revival advancement or natural-spawn rule absent from the pinned donor.

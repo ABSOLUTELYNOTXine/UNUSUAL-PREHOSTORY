@@ -1,9 +1,6 @@
-# UP3 current port status
+**CURRENT CORRECTION — 2026-11-24:** At the user's request, Austroraptor has been fully removed from active UP3 sources, registrations, resources, tests and CI. Anurognathus is now source-integrated from the separate historical `old-future-stuff` archive; its exact-HEAD build, packaged-resource verification and client/server/in-world acceptance are pending. The pinned UP2 2.0.0 `old-main` donor and `UP3_REFERENCE_LOCK.json` remain unchanged.
 
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor's Build #133 passed compilation/package checks, but the user reports ordinary wandering remains faulty in game. The earlier removal of `AustroraptorMoveControl` was not a demonstrated fix for wandering without a target: its previous no-target branch already called `super.rotateBody()`. Keep runtime acceptance open and root cause unresolved. Anurognathus findings in the intake document apply only to the published pinned donor; a separate unpublished file exists according to the user and remains uninspected.
-
-
-Last reconciled: 2026-11-23  
+Last reconciled: 2026-11-24  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
@@ -13,13 +10,13 @@ This file replaces the earlier long status history. Its counts and states are cu
 
 ## Source-integration inventory
 
-Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the target:
+Eleven of the 34 pinned UP2 2.0.0 donor species have source integrations in the target; Anurognathus is an additional historical old-future port:
 
 | Species | Source state | Important caveat |
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Austroraptor | Build #133 source/build/package gates passed; ordinary wandering still reported faulty in game; root cause unresolved | The previous local controller's no-target branch already called `super.rotateBody()`, so its removal was not a demonstrated free-wander fix. Static source checks show donor-equivalent wander sampling, waypoint yaw and amphibious navigation after API mapping. Diagnose actual path nodes, replanning and body/head/entity yaw before another code change. Dedicated-server/client/render/full behavior QA remains open |
+| Anurognathus | Historical `old-future-stuff` source integrated; exact-HEAD build and runtime acceptance pending | Five archived variants, flight/landing, flee panic, daytime rest, insectivore temptation, poison immunity, emissive eyes, egg/fossil recipe and rare YAWN are integrated. A close successful hit triggers a 1 HP defensive bite then flight panic; no target pursuit. The old donor's hive, tame and hunting systems are absent/incomplete |
 | Arthropleura | Donor multipart movement and spacing restored; latest exact-HEAD Build #133 CI/JAR gates passed; in-world runtime acceptance pending | Segment creation uses the original 0.9 × scale offset; runtime following uses the donor's smoothed-speed, acceleration and index-dependent 1.35 × scale algorithm. Original segment rotation and Build #79 collision dimensions remain intact. Dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
@@ -30,23 +27,19 @@ Twelve of the 34 new UP2 2.0.0 donor species have source integrations in the tar
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
-This is a **source-integrated count**, not a count of species with every runtime gate complete. Build #133 passed compile/package gates, but the user reports Austroraptor's ordinary wandering still fails in game. The local-controller removal was not a demonstrated cause or fix for un-targeted wandering; root cause and runtime acceptance remain open.
+This is a **source-integrated count**, not a count of species with every runtime gate complete. Anurognathus is source-integrated from a distinct historical archive; its current exact-HEAD build and runtime acceptance are pending.
 
-The 21 not-yet-ported donor species are listed in UP3_NEXT_PRIORITY.md. Austroraptor has moved into source integration and is no longer counted among the remaining species. arthropleura_part and austroraptor_egg are supporting entities, not species. Dire Wolf and Grug are intentionally removed and must not be restored.
+The 21 not-yet-ported pinned-donor species are listed in UP3_NEXT_PRIORITY.md. `arthropleura_part` is a multipart helper entity, not a separate species. Austroraptor, Dire Wolf and Grug are intentionally removed and must not be restored.
 
 ## Current exact build state
 
-**Latest successful downloadable build: #133.**
+**Latest successful build before Anurognathus integration: #133.** It tested source HEAD `fd22b720189b0dd22d19f1458f96136379aaa4f3` and predates the current port/removal changes. It is not a build of current main. A new exact-HEAD GitHub-hosted `windows-2022` / Java 17 build is pending.
 
-- Run: `45281824479` (#133)
-- Tested source HEAD: `fd22b720189b0dd22d19f1458f96136379aaa4f3`
-- Runner: GitHub-hosted `windows-2022`; Java 17.
-- Result: pinned donor identity; Austroraptor donor-asset restore; strict model/renderer/atlas/UV source-pair gate; Forge DataGen/generated-resource checks; strict JSON/model/sound validation; exact ModelPart UV audit; Forge build; distributable JAR inspection/checksums; Actions artifact upload; private Release publication.
-- Private Release: [UP3 Forge 1.20.1 test build #133](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45281824479-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45281824479-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- All-in-one JAR: [Unusual-Prehistory-2-1.20.1-1.4.3-all.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45281824479-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar).
+- Historical run: `45281824479` (#133)
+- Historical Release: [UP3 Forge 1.20.1 test build #133](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45281824479-attempt-1).
+- Do not use its JAR as the current Anurognathus test package.
 
-Build/package verification does not imply runtime acceptance. Arthropleura dedicated-server startup, root/part synchronization and save/reload, client model-layer bake/rendering, variants, animations, riding and in-world AI remain untested. Austroraptor's 2026-11-24 source correction removes the leftover species-local target-yaw MoveControl, so movement now inherits the donor waypoint controller; exact-HEAD Build #133 passed, while in-game movement verification is pending. Its separate dedicated-server, client rendering, animation and full interaction checks also remain incomplete. Cryptoclidus client/server runtime acceptance also remains open.
+Build/package verification, dedicated-server startup, client model-layer bake/rendering and in-world behavior remain separate acceptance gates. Anurognathus and Arthropleura runtime acceptance remains open. Cryptoclidus client/server runtime acceptance also remains open.
 
 ## Arthropleura
 
@@ -103,14 +96,3 @@ GitHub Actions must run on GitHub-hosted windows-2022 only. Use Bash with shell:
 
 A build verifies only the code/resource steps that actually ran. Dedicated-server smoke, client model bake, visual inspection and in-world behavior are separate acceptance gates. When a fresh build publishes successfully, report the direct JAR Release asset link, not merely the Actions page.
 
-### Austroraptor build #22 and #23 notes
-
-Build #22 (run `45039551968`, source `7eff16a52eae7867aeb2e4e1f844f5eeb5d8390a`) stopped in asset-restoration preflight because the script compared a Git blob SHA-1 against a calculated SHA-256. The algorithm was corrected in commit `f8c649368429cae642f73f69dd949d9814ad96a8`: the restore script now computes the Git blob object ID and also reports normal SHA-256 values.
-
-Build #23 (run `45039831283`, source `f8c649368429cae642f73f69dd949d9814ad96a8`) passed both restore-script unit tests but stopped on the pinned `idle4.ogg` lock entry. The entry contained a 39-character value (`5ad22aac89d40375e5130590e291d0ecca07486`); the pinned donor tree confirms the correct 40-character Git blob ID is `5ad22aac89d40375e5130590ce291d0ecca07486` and the file size is 10,535 bytes. The donor file itself is correct; this was a one-character transcription error in the lock. The fix validates lock ID shape and adds a regression test covering every asset entry.
-
-Standalone UV audit #11 (run `45039831290`) passed on that same pre-fix source commit. Build #23 failed before the strict model/renderer/atlas gate, DataGen, JSON/resource checks or Forge compilation. Therefore Austroraptor is still not build-verified. A fresh exact-HEAD Windows-hosted build is required after the lock correction.
-
-### Austroraptor compile findings
-
-Build #24 (run `45042302941`, source commit `b5e8fed7ab7c1a6d0e77b3ba023443ada8329fa6`) passed asset restoration and strict model/renderer/atlas/UV pairing, then failed at `compileJava` with four API mismatch groups. This source update applies Forge 1.20.1 equivalents for step-height addition, the shears tag, loot-table ResourceLocation lookup and ItemEntity random access. No build success is inferred from UV success.

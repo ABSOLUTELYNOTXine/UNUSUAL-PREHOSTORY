@@ -249,12 +249,10 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> CRYPTOCLIDUS_ATTACK = registerSoundEvent("cryptoclidus_attack");
     public static final RegistryObject<SoundEvent> CRYPTOCLIDUS_STEP = registerSoundEvent("cryptoclidus_step");
 
-    public static final RegistryObject<SoundEvent> AUSTRORAPTOR_HURT = registerSoundEvent("austroraptor_hurt");
-    public static final RegistryObject<SoundEvent> AUSTRORAPTOR_DEATH = registerSoundEvent("austroraptor_death");
-    public static final RegistryObject<SoundEvent> AUSTRORAPTOR_IDLE = registerSoundEvent("austroraptor_idle");
-    public static final RegistryObject<SoundEvent> AUSTRORAPTOR_HISS = registerSoundEvent("austroraptor_hiss");
-    public static final RegistryObject<SoundEvent> AUSTRORAPTOR_ATTACK = registerSoundEvent("austroraptor_attack");
-    public static final RegistryObject<SoundEvent> AUSTRORAPTOR_SCREAM = registerSoundEvent("austroraptor_scream");
+    public static final RegistryObject<SoundEvent> ANUROGNATHUS_HURT = registerSoundEvent("anurognathus_hurt");
+    public static final RegistryObject<SoundEvent> ANUROGNATHUS_DEATH = registerSoundEvent("anurognathus_death");
+    public static final RegistryObject<SoundEvent> ANUROGNATHUS_IDLE = registerSoundEvent("anurognathus_idle");
+    public static final RegistryObject<SoundEvent> ANUROGNATHUS_HISS = registerSoundEvent("anurognathus_hiss");
 
     public static final RegistryObject<SoundEvent> ARTHROPLEURA_HURT = registerSoundEvent("arthropleura_hurt");
     public static final RegistryObject<SoundEvent> ARTHROPLEURA_DEATH = registerSoundEvent("arthropleura_death");

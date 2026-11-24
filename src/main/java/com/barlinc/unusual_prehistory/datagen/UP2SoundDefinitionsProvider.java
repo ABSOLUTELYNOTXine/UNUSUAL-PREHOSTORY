@@ -700,7 +700,6 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
                 sound(UnusualPrehistory2.modPrefix("entity/mob/psilopterus/call1")).attenuationDistance(24)
         );
 
-        // Austroraptor
         this.sound(UP2SoundEvents.ARTHROPLEURA_DEATH,
                 sound(UnusualPrehistory2.modPrefix("entity/mob/arthropleura/death1"))
         );
@@ -722,30 +721,24 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
                 sound("mob/spider/step4").pitch(0.8F).volume(0.75F)
         );
 
-        this.sound(UP2SoundEvents.AUSTRORAPTOR_DEATH,
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/death1"))
+        this.sound(UP2SoundEvents.ANUROGNATHUS_DEATH,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/anurognathus/death1"))
         );
-        this.sound(UP2SoundEvents.AUSTRORAPTOR_HURT,
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/hurt1")),
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/hurt2"))
+        this.sound(UP2SoundEvents.ANUROGNATHUS_HURT,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/anurognathus/hurt1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/anurognathus/hurt2"))
         );
-        this.sound(UP2SoundEvents.AUSTRORAPTOR_IDLE,
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/idle1")),
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/idle2")),
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/idle3")),
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/idle4"))
+        this.sound(UP2SoundEvents.ANUROGNATHUS_IDLE,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/anurognathus/idle1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/anurognathus/idle2")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/anurognathus/idle3")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/anurognathus/idle4")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/anurognathus/idle5"))
         );
-        this.sound(UP2SoundEvents.AUSTRORAPTOR_HISS,
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/hiss1")),
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/hiss2")),
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/hiss3"))
-        );
-        this.sound(UP2SoundEvents.AUSTRORAPTOR_ATTACK,
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/attack1")),
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/attack2"))
-        );
-        this.sound(UP2SoundEvents.AUSTRORAPTOR_SCREAM,
-                sound(UnusualPrehistory2.modPrefix("entity/mob/austroraptor/scream1"))
+        this.sound(UP2SoundEvents.ANUROGNATHUS_HISS,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/anurognathus/hiss1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/anurognathus/hiss2")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/anurognathus/hiss3"))
         );
 
         // Pterodactylus

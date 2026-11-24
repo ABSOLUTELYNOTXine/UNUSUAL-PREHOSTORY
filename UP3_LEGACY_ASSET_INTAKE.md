@@ -1,32 +1,45 @@
 # UP3 legacy asset intake — Anurognathus, Pachyrhinosaurus and Woolly Mammoth
 
-**CURRENT EVIDENCE BOUNDARY — 2026-11-24:** The user clarified that a separate older file with potentially relevant Anurognathus content exists but is unpublished and has not been attached or inspected in this conversation. The 11 sounds and icon described below are findings from the pinned public UP2 2.0.0 donor only. They do **not** establish whether the separate file contains Anurognathus Java code, models, animations or other assets. Do not conclude that the user's separate file lacks code. Inspect that exact file once attached; it does not need to be publicly published first.
+**CURRENT EVIDENCE — 2026-11-24:** Anurognathus has now been directly inspected in the separate historical original-mods/Unusual-Prehistory-2-old-future-stuff source tree and integrated into UP3. This is distinct from the pinned UP2 2.0.0 old-main donor, which still contains only loose Anurognathus sounds and an icon. The pinned donor lock has not been changed.
 
+Last reconciled: 2026-11-24  
+Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
+Historical source: original-mods/Unusual-Prehistory-2-old-future-stuff (read-only)  
+Historical source tree: 706c824aafe8197b688bbbed901aecccc302b908
 
-Last reconciled: 2026-11-24
-Target: Minecraft 1.20.1 / Forge 47.x / Java 17
-Behavior donor: pinned UP2 2.0.0 snapshot in original-mods/Unusual-Prehistory-2-old-main/ (read-only)
+## Anurognathus — historical source inspected and integrated
 
-## Scope and evidence boundary
+Directly inspected historical source files:
+- Entity: src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Anurognathus.java
+- Flight base: entity/mob/base/PrehistoricFlyingMob.java
+- Goals: FlyingWanderGoal, FlyingGroundWanderGoal, FlyingPanicGoal, EepyGoal, LandFromFlightGoal
+- Model: client/models/entity/mob/mesozoic/AnurognathusModel.java
+- Animation source: client/animations/entity/mob/mesozoic/AnurognathusAnimations.java
+- Renderer and emissive eye layer: AnurognathusRenderer.java, AnurognathusGlowLayer.java
 
-This note records a repository-wide check of the available main, up3/austroraptor-port, up3/austroraptor-asset-lock-fix and original-mods trees. It distinguishes files actually present in the repository from the separate older asset archive mentioned by the user.
+Archived entity characteristics:
+- 10 HP; ground movement speed 0.225; flying speed 0.65; attack attribute 4 (the archived class does not register a functional attack goal).
+- Hitbox 0.9 × 0.575; five appearance variants: Grass, Hawk, Nightbird, Jungle and Spider.
+- Autonomous ground/air wandering, random takeoff, collision-aware flight target adjustment, landing search after extended flight, automatic takeoff from water/bubble columns and panic flight.
+- Daytime ground rest, insectivore-item temptation/feeding and poison immunity.
+- Emissive eyes use a separate 64×64 texture and are hidden while invisible or resting.
+- The archive contains five body textures, the eyes texture, model/animation source and 11 sound files.
 
-The user clarified that a separate older file containing potentially relevant Anurognathus material exists but is unpublished and has not been attached or inspected in this conversation. The repository findings below apply only to the pinned public UP2 2.0.0 donor and current UP3 branches; they do not establish what the separate file contains. The `original-mods` donor snapshot remains read-only.
+Archived incompleteness preserved rather than disguised:
+- Hive-related fields and predicates exist, but no goal actually locates/enters a hive.
+- No taming goal or autonomous melee/hunting goal exists.
+- A child factory exists, but the inherited base class disables ordinary mating; breeding is therefore not a working feature.
+- Some animation definitions existed without being connected to the old model. UP3 explicitly connects YAWN and defensive BITE so the target additions play.
 
-## Anurognathus — published donor contents only; separate file uninspected
+UP3 Forge adaptation:
+- Uses the existing Forge PrehistoricFlyingMob, PrehistoricWanderGoal, PrehistoricPanicGoal, variant registry, NBT persistence and shared animation-state framework. NeoForge 1.21 base classes were not transplanted over the Forge target.
+- Five skins use the standard UP3 data-pack variants and inherit/save through the existing variant implementation.
+- Includes Anurognathus Spawn Egg, throwable egg, Short Wing Fossil, Transmogrifier recipe, recipe-mapping item tag, generated item models and three archived advancements.
+- Rare daytime YAWN runs at a random interval of 2,000–4,000 game ticks (100–200 seconds at 20 TPS) while grounded and calm.
+- A close, successful hit by a living non-allied attacker triggers a short HISS/BITE response and 1 HP retaliatory bite, then the existing panic behavior flees. It does not acquire or pursue a target. This is a small target-side defensive addition; the archive itself has no attack behavior.
+- No natural spawn rule, dedicated Paleopedia article, working hive behavior or taming system has been invented.
 
-The pinned UP2 2.0.0 source tree contains the following Anurognathus assets:
-
-- Sounds under src/main/resources/assets/unusual_prehistory/sounds/entity/mob/anurognathus/:
-  - death1.ogg
-  - hiss1.ogg, hiss2.ogg, hiss3.ogg
-  - hurt1.ogg, hurt2.ogg
-  - idle1.ogg through idle5.ogg
-- Paleopedia icon: src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/anurognathus.png
-
-That is 11 sound files and one 188-byte icon **in the pinned public UP2 2.0.0 donor snapshot**. That donor tree has no Anurognathus Java entity, model, animation class, renderer, main entity texture or registration. This result does not apply to the separate older file the user has found.
-
-**Decision for the public donor only:** do not create or register an Anurognathus mob from these orphan assets. The separate unpublished file remains unknown until its actual bytes are attached and inspected for Java sources, model geometry, animations, texture atlases, registry/data files and dependencies.
+**Acceptance state:** source integration is complete; exact-HEAD Windows build, packaged-resource inspection, dedicated-server/client startup, model bake and in-world AI/animation checks remain pending. Do not call the mob runtime-accepted before those checks pass.
 
 ## Pachyrhinosaurus — complete donor-backed port candidate
 
@@ -44,7 +57,7 @@ The pinned UP2 2.0.0 donor contains a complete species implementation:
 
 The donor entity includes a dedicated headbutt attack goal, herd wandering, baby panic, follow-parent, herbivore temptation, swimming/idle states, breeding and variant inheritance. Its complete behavior and content dependencies still require a Forge 1.20.1 port audit; file presence alone is not runtime acceptance.
 
-**Priority:** promote Pachyrhinosaurus to the first new species port after the current Austroraptor and Arthropleura acceptance work.
+**Priority:** promote Pachyrhinosaurus to the first new pinned-donor species port after Anurognathus and Arthropleura acceptance work.
 
 ## Woolly Mammoth — complete donor-backed port candidate
 
@@ -75,11 +88,10 @@ UP3 already has a legacy entity/mob/future/Mammoth.java, model, renderer, animat
 
 ## Current requested order
 
-1. Finish the exact-HEAD Austroraptor movement verification.
+1. Complete Anurognathus exact-HEAD build and in-world acceptance.
 2. Complete Arthropleura runtime acceptance.
 3. Port Pachyrhinosaurus from the pinned UP2 2.0.0 donor.
 4. Port Woolly Mammoth from the pinned UP2 2.0.0 donor.
 5. Continue with Ammonite and the remaining UP2 2.0.0 queue.
-6. Revisit Anurognathus only after the separate oldest asset/source archive has been supplied and inspected.
 
 Source integration, successful Forge compilation, dedicated-server startup, client model bake/rendering and in-world behavior remain separate acceptance gates.

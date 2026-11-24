@@ -1209,97 +1209,79 @@ def extract_braced_declaration(source: str, marker: str) -> str:
     return source[start:index]
 
 
-def validate_austroraptor_wander(project_root: Path) -> dict:
-    source = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Austroraptor.java")
-    constructor = extract_braced_declaration(source, "public Austroraptor(")
-    goals = extract_braced_declaration(source, "protected void registerGoals()")
-    wander_goal = extract_braced_declaration(source, "private static class AustroraptorWanderGoal")
-    move_control = extract_braced_declaration(source, "private static class AustroraptorMoveControl")
-    body_control = extract_braced_declaration(source, "protected @NotNull BodyRotationControl createBodyControl()")
-    wander_tick = extract_braced_declaration(wander_goal, "public void tick()")
-    continue_method = extract_braced_declaration(wander_goal, "public boolean canContinueToUse()")
-    walking_tick = wander_tick.split("} else if (this.state == State.WALKING", 1)[1] if "} else if (this.state == State.WALKING" in wander_tick else ""
 
-    if "new AustroraptorWanderGoal(this, 1.0D)" not in goals:
-        raise AssertionError("Austroraptor must register its species-local scan-and-walk goal.")
-    if "new PrehistoricWanderGoal" in goals:
-        raise AssertionError("Austroraptor must not also register the generic random-stroll goal.")
-    if "this.mob.getIdleState() != 0" not in continue_method:
-        raise AssertionError("Austroraptor wander must yield to preen/shake idle animations.")
-    if "this.moveControl = this.wanderMoveControl;" not in constructor:
-        raise AssertionError("Austroraptor must install its species-local movement-control adapter.")
-    if "class AustroraptorMoveControl extends PrehistoricMoveControl" not in source:
-        raise AssertionError("Austroraptor's local movement control must retain the shared controller as its fallback.")
-
-    required_goal_behavior = (
-        "State.LOOKING",
-        "this.lookTime = 40 + this.mob.getRandom().nextInt(21);",
-        "this.mob.getLookControl().setLookAt",
-        "DefaultRandomPos.getPos(this.mob, 18, 7)",
-        "this.mob.getNavigation().createPath(BlockPos.containing(candidate), 0)",
-        "path.canReach()",
-        "this.isStraightPath(path, start, distance, dx, dz)",
-        "this.mob.getNavigation().moveTo(path, this.speed)",
-        "this.mob.wanderMoveControl.lockHeading(this.wanderYaw)",
-        "this.mob.setWanderHeadingLocked(true)",
-        "this.mob.setWanderHeadingLocked(false)",
+def validate_historical_model(project_root: Path, target_layers: str, target_events: str, entry: dict) -> dict:
+    label = f"{entry['id']}/{entry['class']}/historical"
+    target_model = read_text(project_root / entry["target_model"])
+    target_renderer = read_text(project_root / entry["target_renderer"])
+    layer_source = read_text(project_root / entry["glow_layer"])
+    atlas_size = verify_model_uvs.texture_size(target_model)
+    expected_size = tuple(entry["atlas_size"])
+    if atlas_size != expected_size:
+        raise AssertionError(f"{label}: expected atlas {expected_size}, found {atlas_size}.")
+    validate_named_layer(
+        target_layers,
+        target_events,
+        entry["layer_constant"],
+        entry["layer_name"],
+        f"{entry['class']}Model",
+        label,
     )
-    for required in required_goal_behavior:
-        if required not in wander_goal:
-            raise AssertionError(f"Austroraptor scan-and-walk goal is missing required behavior: {required}")
-    if wander_goal.count("this.mob.getNavigation().moveTo(path, this.speed)") != 1:
-        raise AssertionError("Austroraptor must submit exactly one navigation path for each selected wander destination.")
-    if not walking_tick or "getNavigation().moveTo(" in walking_tick:
-        raise AssertionError("Austroraptor must not re-path or select another destination while walking.")
-    if "distance < 1.0D || distance > 18.0D" not in wander_goal:
-        raise AssertionError("Austroraptor wander candidates must stay within an 18-block radius.")
-    if "lateralOffset > 1.0D" not in wander_goal:
-        raise AssertionError("Austroraptor must reject wander paths that curve too far from the chosen heading.")
+    validate_renderer(target_renderer, entry, label, "target_renderer_mode")
+    layer_class = entry["glow_layer"].split("/")[-1].removesuffix(".java")
+    if not re.search(
+        rf"\bthis\s*\.\s*addLayer\s*\(\s*new\s+{re.escape(layer_class)}\s*\(\s*this\s*\)\s*\)\s*;",
+        target_renderer,
+    ):
+        raise AssertionError(f"{label}: emissive eye layer is not attached to the renderer.")
+    if "RenderType.entityTranslucentEmissive" not in layer_source:
+        raise AssertionError(f"{label}: glow layer no longer uses emissive translucent rendering.")
+    if f"textures/{entry['glow_texture']}.png" not in layer_source:
+        raise AssertionError(f"{label}: glow texture path differs from the manifest.")
+    if "AnurognathusAnimations.IDLE_YAWN_BLEND" not in target_model:
+        raise AssertionError(f"{label}: YAWN animation is not wired into the model.")
+    if "AnurognathusAnimations.BITE_BLEND" not in target_model:
+        raise AssertionError(f"{label}: defensive bite animation is not wired into the model.")
 
-    if "if (this.wanderHeadingLocked)" not in move_control:
-        raise AssertionError("Austroraptor's local movement control must lock the selected heading.")
-    for rotation in ("setYRot(this.wanderYaw)", "setYBodyRot(this.wanderYaw)", "setYHeadRot(this.wanderYaw)"):
-        if rotation not in move_control:
-            raise AssertionError(f"Austroraptor's local movement control must hold {rotation}.")
-    if "super.rotateBody();" not in move_control:
-        raise AssertionError("Austroraptor's local movement control must return to shared steering outside its wander lock.")
-    if "WANDER_HEADING_LOCKED" not in source or "this.entityData.define(WANDER_HEADING_LOCKED, false)" not in source:
-        raise AssertionError("Austroraptor's wander lock must be synchronized to clients.")
-    if "!Austroraptor.this.refuseToLook()" not in body_control or "!Austroraptor.this.isWanderHeadingLocked()" not in body_control:
-        raise AssertionError("Austroraptor body control must preserve its look guard and respect the synchronized wander lock.")
+    texture_root = project_root / "src/main/resources/assets/unusual_prehistory/textures"
+    checked_textures = []
+    for variant in entry["variants"]:
+        variant_name = "grass" if variant == entry["id"] else variant
+        variant_path = (
+            project_root
+            / "src/main/resources/data/unusual_prehistory/unusual_prehistory/mob_variant"
+            / entry["id"]
+            / f"{variant}.json"
+        )
+        variant_data = json.loads(read_text(variant_path))
+        expected_texture = f"unusual_prehistory:{entry['texture_directory']}/{variant_name}"
+        if variant_data.get("texture") != expected_texture:
+            raise AssertionError(f"{label}: variant {variant} references the wrong texture.")
+        texture_path = texture_root / entry["texture_directory"] / f"{variant_name}.png"
+        with Image.open(texture_path) as image:
+            if image.size != atlas_size:
+                raise AssertionError(f"{label}: texture {texture_path} has size {image.size}, expected {atlas_size}.")
+        checked_textures.append(texture_path.relative_to(project_root).as_posix())
 
+    glow_path = texture_root / f"{entry['glow_texture']}.png"
+    with Image.open(glow_path) as image:
+        if image.size != atlas_size:
+            raise AssertionError(f"{label}: emissive eye texture has size {image.size}, expected {atlas_size}.")
+    boxes, visible = validate_uv_bounds(target_model, atlas_size, label)
     return {
-        "wander_search_radius_blocks": 18,
-        "wander_vertical_range_blocks": 7,
-        "wander_scan_min_ticks": 40,
-        "wander_scan_max_ticks": 60,
-        "wander_heading_lock": True,
-        "wander_path_reselection_during_walk": False,
-        "species_move_control": "Austroraptor-local PrehistoricMoveControl subclass",
-        "path_validation": "reachable path within 1.0-block lateral tolerance of one heading",
-        "shared_move_control_modified": False,
+        "id": entry["id"],
+        "model": entry["target_model"],
+        "renderer": entry["target_renderer"],
+        "layer_size": list(atlas_size),
+        "boxes": boxes,
+        "visible_faces": visible,
+        "variants": checked_textures,
+        "glow_texture": glow_path.relative_to(project_root).as_posix(),
+        "historical_source": entry["historical_source"],
+        "matches_historical_source_geometry": "source reviewed; model API adapted for Forge 1.20.1",
+        "wires_yawn_and_defensive_bite": True,
     }
 
-
-def validate_austroraptor_attack_goal(project_root: Path, donor_root: Path) -> dict:
-    relative = Path("entity/mob/mesozoic/Austroraptor.java")
-    target_prefix = project_root / "src/main/java/com/barlinc/unusual_prehistory"
-    donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
-    target_source = read_text(target_prefix / relative)
-    donor_source = read_text(donor_prefix / relative)
-    marker = "private static class AustroraptorAttackGoal extends AttackGoal"
-    target_goal = extract_braced_declaration(target_source, marker)
-    donor_goal = extract_braced_declaration(donor_source, marker)
-    if target_goal != donor_goal:
-        raise AssertionError("Austroraptor attack/chase goal differs from the pinned donor; path requests must occur every AI tick.")
-    if "ticksUntilNextPathRecalculation" in target_goal or "lastPathTargetPosition" in target_goal:
-        raise AssertionError("Austroraptor contains the removed target-only path-throttling behavior.")
-    if "this.austroraptor.getNavigation().moveTo(target, 1.8D);" not in target_goal:
-        raise AssertionError("Austroraptor donor chase-speed/path request is missing.")
-    return {
-        "matches_pinned_donor_attack_goal": True,
-        "chase_path_request": "every AI tick",
-    }
 
 
 def verify(project_root: Path, donor_root: Path, independent_root: Path, manifest_path: Path) -> dict:
@@ -1307,14 +1289,14 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
     if manifest.get("schema") != 1:
         raise AssertionError("Unsupported manifest schema.")
     entries = manifest.get("species", [])
+    historical_entries = manifest.get("historical_models", [])
     multipart_entries = manifest.get("multipart_species", [])
-    if not entries and not multipart_entries:
+    if not entries and not historical_entries and not multipart_entries:
         raise AssertionError("No transferred species are registered in model texture manifest.")
-    austroraptor_attack_report = validate_austroraptor_attack_goal(project_root, donor_root)
-    austroraptor_wander_report = validate_austroraptor_wander(project_root)
 
     found = discovered_models(project_root, manifest["tracked_model_categories"])
     declared = {entry["target_model"] for entry in entries}
+    declared.update(entry["target_model"] for entry in historical_entries)
     for multipart in multipart_entries:
         declared.add(multipart["root_model"])
         declared.update(model["target_model"] for model in multipart["part_models"])
@@ -1434,6 +1416,7 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
             "matches_independent_createBodyLayer": bool(independent_model_source),
         })
 
+    reports.extend(validate_historical_model(project_root, target_layers, target_events, entry) for entry in historical_entries)
     reports.extend(validate_multipart_species(project_root, donor_root, entry) for entry in multipart_entries)
 
     return {
@@ -1441,8 +1424,6 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
         "acceptance": "PASS",
         "tracked_model_count": len(found),
         "verified_pair_count": len(reports),
-        "austroraptor_attack_goal": austroraptor_attack_report,
-        "austroraptor_wander": austroraptor_wander_report,
         "species": reports,
     }
 

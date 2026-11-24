@@ -401,35 +401,23 @@ public class ArthropleuraBodyModel {
         self.assertNotIn("tickPartPosition", client_tick)
 
 
-    def test_austroraptor_attack_goal_uses_donor_path_cadence(self):
+
+    def test_historical_anurognathus_model_is_registered_and_animated(self):
+        import json
         project_root = Path(__file__).resolve().parents[2]
-        source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Austroraptor.java").read_text(encoding="utf-8")
+        manifest = json.loads((project_root / "tools/model_texture_pair_manifest.json").read_text(encoding="utf-8"))
+        entry = next(item for item in manifest["historical_models"] if item["id"] == "anurognathus")
+        layers = (project_root / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2ModelLayers.java").read_text(encoding="utf-8")
+        events = (project_root / "src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java").read_text(encoding="utf-8")
+        report = pairs.validate_historical_model(project_root, layers, events, entry)
+        self.assertEqual(len(report["variants"]), 5)
+        self.assertTrue(report["wires_yawn_and_defensive_bite"])
 
-        self.assertIn("this.austroraptor.getNavigation().moveTo(target, 1.8D);", source)
-        self.assertNotIn("ticksUntilNextPathRecalculation", source)
-        self.assertNotIn("lastPathTargetPosition", source)
 
-
-    def test_austroraptor_uses_scan_select_and_fixed_heading_wander(self):
+    def test_anurognathus_yawn_interval_is_100_to_200_seconds(self):
         project_root = Path(__file__).resolve().parents[2]
-        source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Austroraptor.java").read_text(encoding="utf-8")
-        report = pairs.validate_austroraptor_wander(project_root)
-        goals = pairs.extract_braced_declaration(source, "protected void registerGoals()")
-
-        self.assertEqual(report["wander_search_radius_blocks"], 18)
-        self.assertEqual(report["wander_vertical_range_blocks"], 7)
-        self.assertEqual(report["wander_scan_min_ticks"], 40)
-        self.assertEqual(report["wander_scan_max_ticks"], 60)
-        self.assertTrue(report["wander_heading_lock"])
-        self.assertFalse(report["wander_path_reselection_during_walk"])
-        self.assertEqual(report["species_move_control"], "Austroraptor-local PrehistoricMoveControl subclass")
-        self.assertIn("new AustroraptorWanderGoal(this, 1.0D)", goals)
-        self.assertNotIn("new PrehistoricWanderGoal", goals)
-        self.assertIn("this.mob.wanderMoveControl.unlockHeading();", source)
-        self.assertIn("this.mob.setWanderHeadingLocked(false);", source)
-
-
-
-
-if __name__ == "__main__":
-    unittest.main()
+        source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Anurognathus.java").read_text(encoding="utf-8")
+        self.assertIn("MIN_YAWN_INTERVAL = 2000", source)
+        self.assertIn("MAX_YAWN_INTERVAL = 4000", source)
+        self.assertIn("this.level().isDay()", source)
+        self.assertIn("this.onGround()", source)

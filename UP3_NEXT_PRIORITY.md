@@ -1,38 +1,25 @@
-# UP3 next priority — authoritative task order
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor was dropped and completely removed from active UP3 at the user's request; it is not a pending runtime fix. Anurognathus has been ported from the historical `old-future-stuff` archive as a separate legacy species. Its exact-HEAD build and in-world checks are the immediate acceptance task. The pinned UP2 2.0.0 `old-main` donor lock remains unchanged and read-only.
 
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains an unresolved runtime defect. Build #133 passed compilation/package gates, but the user reports ordinary wandering is still faulty. The earlier MoveControl removal was not a demonstrated fix for no-target wandering; see the corrected explanation in `UP3_AUSTRORAPTOR_PORT_AUDIT.md`. Do not mark it complete or add more speculative yaw locks/clamps. Also, the Anurognathus finding applies only to the public pinned donor; the user's separate unpublished older file has not yet been inspected.
-
-
-Last reconciled: 2026-11-23  
+Last reconciled: 2026-11-24  
 Working branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Behavior donor: pinned UP2 2.0.0 source subtree in original-mods/Unusual-Prehistory-2-old-main/ (read-only)
 
 This file contains the current requested order only. It supersedes all older priority lists and "next task" statements in historical documents.
 
-## 1. Austroraptor ordinary-wander defect — unresolved; Build #133 passed compile/package only
+## 1. Anurognathus — historical port integrated; exact-HEAD build and runtime acceptance pending
 
-The user reports that Austroraptor still does not wander correctly in game on Build #133. Do not mark this issue fixed from the successful source/build gates.
+Anurognathus is adapted from `original-mods/Unusual-Prehistory-2-old-future-stuff`, a separate archived source tree. Do not confuse it with the pinned `old-main` donor, where the full species source is absent. The old-future entity, flight AI, model, animation definitions and renderer were inspected directly.
 
-The previous diagnosis was overstated. Historical source at commit `c643f39` proves that the local `AustroraptorMoveControl.rotateBody()` branch behaved as follows:
-- With a target, it faced the target directly.
-- Without a target, it called `super.rotateBody()`, which derives yaw from the active navigation waypoint.
-- The earlier `WANDER_DIRECTION_LOCKED` branch did freeze waypoint turning, but it had already been removed in `c643f39`.
+- Land movement and wandering, random flight initiation, collision-aware air wandering, landing search and water/bubble takeoff are integrated using the UP3 Forge flight base.
+- Panic response activates flight and chooses an escape direction away from a nearby attacker. There is no target acquisition or chase goal.
+- Daytime rest and insectivore temptation/feeding are wired to existing UP3 systems; poison immunity is preserved.
+- All five archived skins use the standard UP3 data-pack variant registry and NBT inheritance. Emissive eyes use the separate archived glow texture.
+- Short Wing Fossil, Anurognathus egg, Transmogrifier recipe, recipe-mapping tag, egg/spawn-egg models and the three archived advancements are ported.
+- YAWN has a randomized 2,000–4,000 tick interval (100–200 seconds at 20 TPS) and only runs while grounded, in daytime and calm. A close successful hit can trigger a short 1 HP defensive bite with HISS, then the existing panic response flees.
+- The archived donor contains no working hive-entry goal, taming system or melee hunting AI; the defensive response and rare YAWN are explicit target additions. Do not expand them into hunting, pursuit or hive behavior without a separate request.
 
-Therefore removing the remaining local controller later was not a demonstrated fix for un-targeted wandering. It restores inherited donor structure and removes a target-yaw override, but cannot be credited with correcting the reported free-wander problem.
-
-Static comparison currently shows the following source paths are substantially equivalent to the pinned UP2 2.0.0 donor after API/package mappings:
-- `PrehistoricWanderGoal`: same 18/7/120 overload and random-position selection.
-- `PrehistoricMoveControl`: same waypoint-based `wantedX/wantedZ` yaw calculation.
-- `PrehistoricAmphibiousMob` and `SmoothAmphibiousNavigation`: same active navigation type and pathfinder construction.
-- `ExtendedNavigator`: same smoothing/shortcut algorithm after navigation API mappings.
-- Austroraptor goal registration and the target-side vanilla body-control adapter have been source-checked; runtime behavior is still not accepted.
-
-Next diagnosis must compare actual donor/target in-world values on equivalent flat ground: active goal, navigation path node list/index, path replanning, `wantedX/wantedZ`, entity `yRot`, body yaw and head yaw. Capture the point where the paths diverge before editing. Do not add another heading lock, yaw clamp, path cache or species-specific MoveControl on speculation.
-
-- Exact-HEAD Build #133 (run `45281824479`, source HEAD `fd22b720189b0dd22d19f1458f96136379aaa4f3`) passed the GitHub-hosted `windows-2022` source/resource gates, DataGen, Forge compilation, packaged-JAR checks and Release publication.
-- The user reports the ordinary-wander defect remains on that build; runtime acceptance is **not passed**.
-- Build #41's older runtime confirmation applies to a different custom-control revision and is not evidence for the current source.
+Next: exact-HEAD Windows build, DataGen, model/atlas/resource/JAR gates, then dedicated-server/client startup and in-world tests. Do not mark runtime-accepted from compilation alone.
 
 ## 2. Arthropleura — Build #79 passed; runtime acceptance pending
 
@@ -55,7 +42,7 @@ Donor boundary: the donor registers an **Arthropleura Spawn Egg** and **Forcipul
 
 **Runtime is not accepted yet.** The user still needs to test dedicated-server startup, Forge client/model-layer bake, the full multipart chain and save/reload lifecycle, five-variant rendering, animations/audio, natural AI/feeding, rider positioning and Brown Mushroom on a Stick boost/durability behavior. See `UP3_ARTHROPLEURA_PORT_AUDIT.md` and `UP3_RUNTIME_AUDIT_TASKS.md`.
 
-After Arthropleura's runtime acceptance, the user's preferred next donor ports are **Pachyrhinosaurus**, then **Woolly Mammoth**, then **Ammonite**. Their source/content availability is recorded in UP3_LEGACY_ASSET_INTAKE.md. Anurognathus remains an asset-only legacy investigation until a separate archive containing its entity/model code is supplied. Cryptoclidus client/server runtime acceptance remains a separate open QA item; do not restart its port or mark it complete.
+After Anurognathus acceptance and Arthropleura runtime acceptance, the user's preferred next donor ports remain **Pachyrhinosaurus**, then **Woolly Mammoth**, then **Ammonite**. Their source/content availability is recorded in UP3_LEGACY_ASSET_INTAKE.md. Cryptoclidus client/server runtime acceptance remains a separate open QA item; do not restart its port or mark it complete.
 
 
 
@@ -93,11 +80,9 @@ Dire Wolf is intentionally removed and must not be reintroduced. Grug is also in
 
 See UP3_LEGACY_ASSET_INTAKE.md for the source-tree audit of Anurognathus, Pachyrhinosaurus and Woolly Mammoth.
 
-- Pachyrhinosaurus is promoted to the first new species port after the current Austroraptor/Arthropleura acceptance work.
+- Pachyrhinosaurus is promoted to the first new pinned-donor species port after the current Anurognathus and Arthropleura acceptance work.
 - Woolly Mammoth follows it. Port the donor's distinct woolly_mammoth entity; do not reuse the unregistered legacy Mammoth.java stub.
-- The pinned UP2 2.0.0 donor snapshot contains only 11 Anurognathus sound files and a Paleopedia icon, with no entity/model/animation/renderer Java source. The user has clarified that a different, unpublished older file exists and has not yet been attached here. The donor-only finding says nothing about that separate file. Inspect its actual contents when provided; do not invent a creature implementation from the public donor's loose assets.
-
-The newly mentioned older asset archive was not present among the attachments available for this turn. The files attached here were image screenshots, not a ZIP/JAR/source bundle. Do not claim that missing archive contents have been added or processed.
+- Anurognathus is no longer an asset-only candidate: its entity/model/animation/renderer source was found in the historical old-future archive and is now integrated. The pinned old-main donor remains a separate, unchanged source snapshot.
 
 ## 5. Archaeology loot tables — last UP2 content task
 

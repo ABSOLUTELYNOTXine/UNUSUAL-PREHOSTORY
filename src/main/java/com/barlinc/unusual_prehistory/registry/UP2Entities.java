@@ -4,9 +4,9 @@ import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.misc.UP2Boat;
 import com.barlinc.unusual_prehistory.entity.misc.UP2ChestBoat;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Antarctopelta;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Anurognathus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Cryptoclidus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Aquilolamna;
-import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Austroraptor;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Lorrainosaurus;
@@ -104,7 +104,7 @@ public class UP2Entities {
     // UP2 2.0.0
     public static final RegistryObject<EntityType<Antarctopelta>> ANTARCTOPELTA = registerLivingEntity("antarctopelta", Antarctopelta::new, MobCategory.CREATURE, builder -> builder.sized(1.4F, 1.4F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Aquilolamna>> AQUILOLAMNA = registerLivingEntity("aquilolamna", Aquilolamna::new, MobCategory.WATER_CREATURE, builder -> builder.sized(2.5F, 0.7F).setTrackingRange(10));
-    public static final RegistryObject<EntityType<Austroraptor>> AUSTRORAPTOR = registerLivingEntity("austroraptor", Austroraptor::new, MobCategory.CREATURE, builder -> builder.sized(0.9F, 2.3F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Anurognathus>> ANUROGNATHUS = registerLivingEntity("anurognathus", Anurognathus::new, MobCategory.CREATURE, builder -> builder.sized(0.9F, 0.575F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Nihohae>> NIHOHAE = registerLivingEntity("nihohae", Nihohae::new, MobCategory.WATER_CREATURE, builder -> builder.sized(1.125F, 0.8F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Hesperornis>> HESPERORNIS = registerLivingEntity("hesperornis", Hesperornis::new, MobCategory.WATER_CREATURE, builder -> builder.sized(0.8F, 1.9F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Hynerpeton>> HYNERPETON = registerLivingEntity("hynerpeton", Hynerpeton::new, MobCategory.CREATURE, builder -> builder.sized(0.8F, 0.5F).setTrackingRange(10));
@@ -117,7 +117,7 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<Setapedites>> SETAPEDITES = registerLivingEntity("setapedites", Setapedites::new, MobCategory.WATER_AMBIENT, builder -> builder.sized(0.4F, 0.2F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Saltopus>> SALTOPUS = registerLivingEntity("saltopus", Saltopus::new, MobCategory.CREATURE, builder -> builder.sized(0.8F, 1.2F).setTrackingRange(10));
 
-    public static final RegistryObject<EntityType<ThrowableEgg>> AUSTRORAPTOR_EGG = registerEntity("austroraptor_egg", (entityType, level) -> new ThrowableEgg(entityType, level, UP2Items.AUSTRORAPTOR_EGG, UP2Entities.AUSTRORAPTOR::get), MobCategory.MISC, 0.25F, 0.25F);
+    public static final RegistryObject<EntityType<ThrowableEgg>> ANUROGNATHUS_EGG = registerEntity("anurognathus_egg", (entityType, level) -> new ThrowableEgg(entityType, level, UP2Items.ANUROGNATHUS_EGG, UP2Entities.ANUROGNATHUS::get), MobCategory.MISC, 0.25F, 0.25F);
     public static final RegistryObject<EntityType<ThrowableEgg>> PSILOPTERUS_EGG = registerEntity("psilopterus_egg", (entityType, level) -> new ThrowableEgg(entityType, level , UP2Items.PSILOPTERUS_EGG, UP2Entities.PSILOPTERUS::get), MobCategory.MISC, 0.25F, 0.25F);
 
     // Future
