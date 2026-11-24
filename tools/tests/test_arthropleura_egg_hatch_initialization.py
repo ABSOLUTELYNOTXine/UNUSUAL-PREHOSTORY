@@ -23,19 +23,21 @@ class ArthropleuraEggHatchInitializationTests(unittest.TestCase):
         self.assertIn("this.pendingSegmentAmount <= 0 && this.getSegments() <= 0", fallback)
         self.assertIn("this.initializeSpawnData();", fallback)
 
-    def test_spawn_initialization_retains_donor_segment_and_variant_ranges(self):
-        start = self.arthro.index("private void initializeSpawnData()")
+    def test_fallback_retains_donor_segment_and_variant_ranges(self):
+        start = self.arthro.index("public void ensureEggHatchInitialization()")
         end = self.arthro.index("@Override", start)
-        initialize = self.arthro[start:end]
-        self.assertIn("3 + this.getRandom().nextInt(5)", initialize)
-        self.assertIn("this.getRandom().nextInt(ArthropleuraVariant.values().length)", initialize)
-        self.assertEqual(self.arthro.count("this.initializeSpawnData();"), 2)
+        fallback = self.arthro[start:end]
+        self.assertIn("3 + this.getRandom().nextInt(5)", fallback)
+        self.assertIn("this.getRandom().nextInt(ArthropleuraVariant.values().length)", fallback)
+        self.assertIn("this.pendingSegmentAmount = segmentAmount;", fallback)
 
-    def test_normal_finalize_spawn_uses_same_initialization(self):
+    def test_normal_finalize_spawn_keeps_original_donor_initialization(self):
         start = self.arthro.index("public SpawnGroupData finalizeSpawn(")
         end = self.arthro.index("// Goals", start)
         finalize = self.arthro[start:end]
-        self.assertIn("this.initializeSpawnData();", finalize)
+        self.assertIn("3 + level.getRandom().nextInt(5)", finalize)
+        self.assertIn("level.getRandom().nextInt(ArthropleuraVariant.values().length)", finalize)
+        self.assertIn("this.pendingSegmentAmount = segmentAmount;", finalize)
         self.assertIn("return super.finalizeSpawn(", finalize)
 
     def test_segments_are_created_only_after_root_is_added_to_server_world(self):

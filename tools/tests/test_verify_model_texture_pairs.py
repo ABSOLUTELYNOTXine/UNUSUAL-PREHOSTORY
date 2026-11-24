@@ -331,6 +331,8 @@ public class ArthropleuraBodyModel {
         self.assertIn("ArthropleuraPart.createArthropleuraSegments(this, segmentAmount);", normalized)
         self.assertNotIn("pendingSegmentAmount", normalized)
         self.assertNotIn("onAddedToWorld", normalized)
+        self.assertNotIn("EggHatchable", normalized)
+        self.assertNotIn("ensureEggHatchInitialization", normalized)
 
 
     def test_arthropleura_build79_dimensions_movement_and_collision_baseline(self):

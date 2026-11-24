@@ -303,6 +303,31 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     source = source.replace("setArthropleuraVariant(", "setVariant(")
 
     if relative_path.endswith("/Arthropleura.java"):
+        egg_hatch_import = "import com.barlinc.unusual_prehistory.entity.mob.base.EggHatchable;" + newline
+        if source.count(egg_hatch_import) != 1:
+            raise AssertionError("Arthropleura egg-hatch fallback import is missing or duplicated.")
+        source = source.replace(egg_hatch_import, "", 1)
+
+        target_hatch_class = "public class Arthropleura extends PrehistoricMob implements ItemSteerable, EggHatchable {"
+        donor_hatch_class = "public class Arthropleura extends PrehistoricMob implements ItemSteerable {"
+        if source.count(target_hatch_class) != 1:
+            raise AssertionError("Arthropleura egg-hatch fallback interface is missing or duplicated.")
+        source = source.replace(target_hatch_class, donor_hatch_class, 1)
+
+        target_hatch_hook = """    @Override
+    public void ensureEggHatchInitialization() {
+        if (this.pendingSegmentAmount <= 0 && this.getSegments() <= 0) {
+            int segmentAmount = 3 + this.getRandom().nextInt(5);
+            this.setArthropleuraVariant(ArthropleuraVariant.byId(this.getRandom().nextInt(ArthropleuraVariant.values().length)));
+            this.pendingSegmentAmount = segmentAmount;
+        }
+    }
+
+"""
+        if source.count(target_hatch_hook) != 1:
+            raise AssertionError("Arthropleura egg-hatch fallback hook changed or is missing.")
+        source = source.replace(target_hatch_hook, "", 1)
+
         pending_field = "    private int pendingSegmentAmount;" + newline
         has_pending_field = pending_field in source
         has_added_hook = "public void onAddedToWorld()" in source

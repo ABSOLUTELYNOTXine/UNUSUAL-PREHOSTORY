@@ -5,7 +5,6 @@ import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.goals.PrehistoricPanicGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.PrehistoricWanderGoal;
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricMob;
-import com.barlinc.unusual_prehistory.entity.mob.base.EggHatchable;
 import com.barlinc.unusual_prehistory.entity.utils.SaddlelessItemBasedSteering;
 import com.barlinc.unusual_prehistory.registry.UP2Entities;
 import com.barlinc.unusual_prehistory.registry.UP2Items;
@@ -49,7 +48,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-public class Arthropleura extends PrehistoricMob implements ItemSteerable, EggHatchable {
+public class Arthropleura extends PrehistoricMob implements ItemSteerable {
 
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Arthropleura.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BOOST_TIME = SynchedEntityData.defineId(Arthropleura.class, EntityDataSerializers.INT);
@@ -458,22 +457,20 @@ public class Arthropleura extends PrehistoricMob implements ItemSteerable, EggHa
         }
     }
 
-    private void initializeSpawnData() {
-        int segmentAmount = 3 + this.getRandom().nextInt(5);
-        this.setArthropleuraVariant(ArthropleuraVariant.byId(this.getRandom().nextInt(ArthropleuraVariant.values().length)));
-        this.pendingSegmentAmount = segmentAmount;
-    }
-
     @Override
     public void ensureEggHatchInitialization() {
         if (this.pendingSegmentAmount <= 0 && this.getSegments() <= 0) {
-            this.initializeSpawnData();
+            int segmentAmount = 3 + this.getRandom().nextInt(5);
+            this.setArthropleuraVariant(ArthropleuraVariant.byId(this.getRandom().nextInt(ArthropleuraVariant.values().length)));
+            this.pendingSegmentAmount = segmentAmount;
         }
     }
 
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag compoundTag) {
-        this.initializeSpawnData();
+        int segmentAmount = 3 + level.getRandom().nextInt(5);
+        this.setArthropleuraVariant(ArthropleuraVariant.byId(level.getRandom().nextInt(ArthropleuraVariant.values().length)));
+        this.pendingSegmentAmount = segmentAmount;
         return super.finalizeSpawn(level, difficulty, spawnType, spawnData, compoundTag);
     }
 
