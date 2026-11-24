@@ -303,17 +303,9 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     source = source.replace("setArthropleuraVariant(", "setVariant(")
 
     if relative_path.endswith("/Arthropleura.java"):
-        egg_hatch_import = "import com.barlinc.unusual_prehistory.entity.mob.base.EggHatchable;" + newline
-        if source.count(egg_hatch_import) != 1:
-            raise AssertionError("Arthropleura egg-hatch fallback import is missing or duplicated.")
-        source = source.replace(egg_hatch_import, "", 1)
-
+        egg_hatch_import = "import com.barl_inc.unusual_prehistory.entity.mob.base.EggHatchable;" + newline
         target_hatch_class = "public class Arthropleura extends PrehistoricMob implements ItemSteerable, EggHatchable {"
         donor_hatch_class = "public class Arthropleura extends PrehistoricMob implements ItemSteerable {"
-        if source.count(target_hatch_class) != 1:
-            raise AssertionError("Arthropleura egg-hatch fallback interface is missing or duplicated.")
-        source = source.replace(target_hatch_class, donor_hatch_class, 1)
-
         target_hatch_hook = """    @Override
     public void ensureEggHatchInitialization() {
         if (this.pendingSegmentAmount <= 0 && this.getSegments() <= 0) {
@@ -324,9 +316,19 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     }
 
 """
-        if source.count(target_hatch_hook) != 1:
-            raise AssertionError("Arthropleura egg-hatch fallback hook changed or is missing.")
-        source = source.replace(target_hatch_hook, "", 1)
+        has_hatch_extension = (
+            egg_hatch_import in source,
+            target_hatch_class in source,
+            target_hatch_hook in source,
+        )
+        if any(has_hatch_extension) and not all(has_hatch_extension):
+            raise AssertionError("Arthropleura egg-hatch fallback extension is incomplete.")
+        if all(has_hatch_extension):
+            if source.count(egg_hatch_import) != 1 or source.count(target_hatch_class) != 1 or source.count(target_hatch_hook) != 1:
+                raise AssertionError("Arthropleura egg-hatch fallback extension is duplicated.")
+            source = source.replace(egg_hatch_import, "", 1)
+            source = source.replace(target_hatch_class, donor_hatch_class, 1)
+            source = source.replace(target_hatch_hook, "", 1)
 
         pending_field = "    private int pendingSegmentAmount;" + newline
         has_pending_field = pending_field in source
