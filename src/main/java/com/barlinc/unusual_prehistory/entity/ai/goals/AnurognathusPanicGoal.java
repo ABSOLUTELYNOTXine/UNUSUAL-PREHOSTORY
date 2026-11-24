@@ -14,8 +14,16 @@ public class AnurognathusPanicGoal extends PrehistoricPanicGoal {
     }
 
     @Override
+    public boolean canUse() {
+        return this.anurognathus.isRetaliationFleePending()
+                ? this.findRandomPosition()
+                : super.canUse();
+    }
+
+    @Override
     public void start() {
         super.start();
+        this.anurognathus.clearRetaliationFleePending();
         this.anurognathus.setFlying(true);
         if (this.anurognathus.onGround()) {
             this.anurognathus.setDeltaMovement(this.anurognathus.getDeltaMovement().add(0.0D, 0.5D, 0.0D));

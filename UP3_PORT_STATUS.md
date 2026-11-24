@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-24:** At the user's request, Austroraptor has been fully removed from active UP3 sources, registrations, resources, tests and CI. Anurognathus is now source-integrated from the separate historical `old-future-stuff` archive; its exact-HEAD build, packaged-resource verification and client/server/in-world acceptance are pending. The pinned UP2 2.0.0 `old-main` donor and `UP3_REFERENCE_LOCK.json` remain unchanged.
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 sources, registrations, resources, tests and CI. Anurognathus is source-integrated from the separate historical `old-future-stuff` archive. Build #140 passed on exact source HEAD `f0bed4943d5b79c24e03e96e3f0466eb6e27806a` (run `45450903041`), but predates the new retaliation-dive extension in this revision. The extension requires a fresh exact-HEAD build; dedicated-server, client and in-world acceptance remain separate. The pinned UP2 2.0.0 `old-main` donor and `UP3_REFERENCE_LOCK.json` remain unchanged.
 
 Last reconciled: 2026-11-24  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -16,7 +16,7 @@ Eleven of the 34 pinned UP2 2.0.0 donor species have source integrations in the 
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Anurognathus | Historical `old-future-stuff` source integrated; exact-HEAD build and runtime acceptance pending | Five archived variants, flight/landing, flee panic, daytime rest, insectivore temptation, poison immunity, emissive eyes, egg/fossil recipe and rare YAWN are integrated. A close successful hit triggers a 1 HP defensive bite then flight panic; no target pursuit. The old donor's hive, tame and hunting systems are absent/incomplete |
+| Anurognathus | Historical `old-future-stuff` source integrated; Build #140 passed on `f0bed49`; new retaliation-dive extension requires a fresh build; runtime acceptance pending | Five archived variants, flight/landing, flee panic, daytime rest, insectivore temptation, poison immunity, emissive eyes, egg/fossil recipe and rare YAWN are integrated. The UP3 defensive extension now queues a living non-allied attacker, climbs about 15 blocks with normal flight steering while offsetting about 3 blocks, dives at the recorded attacker, performs the existing 1 HP HISS/BITE response within 2.5 blocks, then requests the existing panic escape. It does not acquire a persistent combat target. The old donor's hive, tame and hunting systems are absent/incomplete |
 | Arthropleura | Donor multipart movement and spacing restored; latest exact-HEAD Build #133 CI/JAR gates passed; in-world runtime acceptance pending | Segment creation uses the original 0.9 × scale offset; runtime following uses the donor's smoothed-speed, acceleration and index-dependent 1.35 × scale algorithm. Original segment rotation and Build #79 collision dimensions remain intact. Dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
@@ -33,13 +33,14 @@ The 21 not-yet-ported pinned-donor species are listed in UP3_NEXT_PRIORITY.md. `
 
 ## Current exact build state
 
-**Latest successful build before Anurognathus integration: #133.** It tested source HEAD `fd22b720189b0dd22d19f1458f96136379aaa4f3` and predates the current port/removal changes. It is not a build of current main. A new exact-HEAD GitHub-hosted `windows-2022` / Java 17 build is pending.
+**Build #140 passed on exact source HEAD `f0bed4943d5b79c24e03e96e3f0466eb6e27806a`** (run `45450903041`) using GitHub-hosted `windows-2022` / Java 17. It is the pre-extension baseline: it includes the Anurognathus port but not the retaliation-dive changes being added in this revision.
 
-- Historical run: `45281824479` (#133)
-- Historical Release: [UP3 Forge 1.20.1 test build #133](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45281824479-attempt-1).
-- Do not use its JAR as the current Anurognathus test package.
+- Actions run: [Build #140](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45450903041).
+- Private Release: [UP3 Forge 1.20.1 test build #140](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45450903041-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45450903041-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
+- All-in-one JAR: [Unusual-Prehistory-2-1.20.1-1.4.3-all.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45450903041-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar).
 
-Build/package verification, dedicated-server startup, client model-layer bake/rendering and in-world behavior remain separate acceptance gates. Anurognathus and Arthropleura runtime acceptance remains open. Cryptoclidus client/server runtime acceptance also remains open.
+A fresh exact-HEAD build is required after the retaliation-dive extension. Dedicated-server startup, client model-layer bake/rendering and in-world behavior remain separate acceptance gates.
 
 ## Arthropleura
 

@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-24:** At the user's request, Austroraptor has been fully removed from active UP3 source/content/tooling and CI; do not restore it unless explicitly requested again. Anurognathus is being ported from the separate historical source tree `original-mods/Unusual-Prehistory-2-old-future-stuff`, not from the pinned `old-main` donor. The source integration includes flight/landing, panic/flee, daytime rest, insectivore temptation, five data-pack variants, emissive eyes, egg/fossil acquisition content and connected YAWN/defensive-bite animations. Its exact-HEAD build and in-world runtime acceptance are pending; Build #133 predates this change and does not validate current main.
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 source/content/tooling and CI. Anurognathus is integrated from the separate historical `original-mods/Unusual-Prehistory-2-old-future-stuff` tree, not the pinned `old-main` donor. Build #140 (run `45450903041`) passed on exact source HEAD `f0bed4943d5b79c24e03e96e3f0466eb6e27806a` with GitHub-hosted `windows-2022` / Java 17 and published both distributable JARs. That build is the pre-extension baseline; the new Anurognathus retaliation-dive changes in this revision require a fresh exact-HEAD build and in-world testing.
 
 Last reconciled: 2026-11-24  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -35,7 +35,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Complete Anurognathus exact-HEAD build/resource/JAR verification, then dedicated-server, client-render and in-world behavior checks. The historical source is from `old-future-stuff`; the pinned UP2 2.0.0 `old-main` donor remains separately locked and read-only.
+1. Integrate and verify the new Anurognathus retaliation-dive extension (climb about 15 blocks, dive at the attacker, bite, then flee) with a fresh exact-HEAD build, then complete dedicated-server, client-render and in-world checks. Build #140 validates only the pre-extension source; the historical source remains separate from the pinned read-only `old-main` donor.
 2. Complete Arthropleura dedicated-server/client/in-world runtime acceptance.
 3. Follow the user's preferred next donor port order: Pachyrhinosaurus, then Woolly Mammoth, then Ammonite. Use the pinned UP2 2.0.0 donor and intake findings.
 4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item; do not restart its port.
@@ -55,14 +55,14 @@ Eleven of the 34 pinned UP2 2.0.0 donor species are source-integrated in the For
 - Nihohae
 - Saltopus
 - Setapedites
-- Anurognathus (historical old-future source integrated; exact-HEAD build and in-game verification pending)
+- Anurognathus (historical old-future source integrated; pre-extension Build #140 passed on `f0bed49`; new retaliation-dive extension requires a fresh build and in-game verification)
 - Arthropleura (source-integrated; latest exact-HEAD Build #133 passed CI/JAR gates; dedicated-server, client and in-world runtime checks remain open)
 
-**Source-integrated does not mean runtime-accepted.** The custom wander rewrite is newer than Build #133, so the successful #133 build does not validate it. This revision has not yet been Forge-compiled or tested in game; dedicated-server startup, client rendering and the rest of the interaction matrix remain open.
+**Source-integrated does not mean runtime-accepted.** Build #140 (run `45450903041`, source HEAD `f0bed4943d5b79c24e03e96e3f0466eb6e27806a`) passed the Forge source/resource/package gates and contains the pre-extension Anurognathus integration. The retaliation-dive goal and flee handoff are newer than that build and have not yet been compiled or tested in game.
 
-Build #133 (run `45281824479`, source HEAD `fd22b720189b0dd22d19f1458f96136379aaa4f3`) is the latest successful build before this port. It predates Anurognathus and includes content since removed from active main. It is historical evidence only, not a valid build of current UP3. The new exact-HEAD Windows 2022 build is pending.
+Build #133 (run `45281824479`) predates Anurognathus and is historical only. It is not the current UP3 test package. The latest successful full-repository baseline is Build #140; a new exact-HEAD Windows 2022 build is required after the retaliation extension.
 
-Arthropleura passed exact-HEAD Build #79; the newer complete repository build #133 also passed the Forge source/resource/package gates. Ten key source files were manually compared against the pinned donor after explicit Forge 1.20.1/base-class compatibility normalization. Full acceptance remains open until the user verifies dedicated-server startup, client model bake/rendering and in-world multipart/AI/riding behavior. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
+Arthropleura passed exact-HEAD Build #79; the newer complete repository Build #140 also passed the Forge source/resource/package gates. Ten key source files were manually compared against the pinned donor after explicit Forge 1.20.1/base-class compatibility normalization. Full acceptance remains open until dedicated-server startup, client model bake/rendering and in-world multipart/AI/riding behavior are verified. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
 
 ### Current Arthropleura build state
 

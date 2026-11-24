@@ -1,6 +1,7 @@
 package com.barlinc.unusual_prehistory.entity.mob.mesozoic;
 
 import com.barlinc.unusual_prehistory.entity.ai.goals.AnurognathusPanicGoal;
+import com.barlinc.unusual_prehistory.entity.ai.goals.AnurognathusRetaliationGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.EepyGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.FlyingGroundWanderGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.FlyingWanderGoal;
@@ -68,6 +69,10 @@ public class Anurognathus extends PrehistoricFlyingMob {
     private int remainingCooldownBeforeLocatingNewHive;
     @Nullable
     private BlockPos hivePos;
+    @Nullable
+    private LivingEntity pendingRetaliationTarget;
+    private boolean retaliationSequenceActive;
+    private boolean retaliationFleePending;
 
     public final com.barlinc.unusual_prehistory.utils.SmoothAnimationState yawnAnimationState = new com.barlinc.unusual_prehistory.utils.SmoothAnimationState(0.35F);
     public final com.barlinc.unusual_prehistory.utils.SmoothAnimationState defensiveBiteAnimationState = new com.barlinc.unusual_prehistory.utils.SmoothAnimationState(0.5F);
@@ -91,14 +96,15 @@ public class Anurognathus extends PrehistoricFlyingMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new AnurognathusPanicGoal(this, 1.8D));
-        this.goalSelector.addGoal(2, new TemptGoal(this, 1.2D, net.minecraft.world.item.crafting.Ingredient.of(UP2ItemTags.DIET_INSECTIVORE), true));
-        this.goalSelector.addGoal(3, new FlyingGroundWanderGoal(this, 1.0D));
-        this.goalSelector.addGoal(4, new LandFromFlightGoal(this, 200));
-        this.goalSelector.addGoal(5, new FlyingWanderGoal(this, 1.0D, 7));
-        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 10.0F));
-        this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(7, new EepyGoal(this));
+        this.goalSelector.addGoal(1, new AnurognathusRetaliationGoal(this));
+        this.goalSelector.addGoal(2, new AnurognathusPanicGoal(this, 1.8D));
+        this.goalSelector.addGoal(3, new TemptGoal(this, 1.2D, net.minecraft.world.item.crafting.Ingredient.of(UP2ItemTags.DIET_INSECTIVORE), true));
+        this.goalSelector.addGoal(4, new FlyingGroundWanderGoal(this, 1.0D));
+        this.goalSelector.addGoal(5, new LandFromFlightGoal(this, 200));
+        this.goalSelector.addGoal(6, new FlyingWanderGoal(this, 1.0D, 7));
+        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0F));
+        this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(8, new EepyGoal(this));
     }
 
     @Override
@@ -164,6 +170,60 @@ public class Anurognathus extends PrehistoricFlyingMob {
         return this.entityData.get(DEFENSIVE_BITE_TICKS) > 0;
     }
 
+    @Nullable
+    public LivingEntity getPendingRetaliationTarget() {
+        return this.pendingRetaliationTarget;
+    }
+
+    @Nullable
+    public LivingEntity consumePendingRetaliationTarget() {
+        LivingEntity attacker = this.pendingRetaliationTarget;
+        this.pendingRetaliationTarget = null;
+        return attacker;
+    }
+
+    public void clearPendingRetaliationTarget() {
+        this.pendingRetaliationTarget = null;
+    }
+
+    public boolean isRetaliationSequenceActive() {
+        return this.retaliationSequenceActive;
+    }
+
+    public void setRetaliationSequenceActive(boolean active) {
+        this.retaliationSequenceActive = active;
+    }
+
+    public boolean isRetaliationFleePending() {
+        return this.retaliationFleePending;
+    }
+
+    public void requestRetaliationFlee() {
+        this.retaliationFleePending = true;
+    }
+
+    public void clearRetaliationFleePending() {
+        this.retaliationFleePending = false;
+    }
+
+    public boolean performDefensiveBite(LivingEntity attacker) {
+        if (this.defensiveBiteCooldown > 0
+                || !attacker.isAlive()
+                || attacker.level() != this.level()
+                || attacker == this
+                || attacker.getType() == this.getType()
+                || this.isAlliedTo(attacker)
+                || this.distanceToSqr(attacker) > 6.25D) {
+            return false;
+        }
+
+        this.entityData.set(DEFENSIVE_BITE_TICKS, DEFENSIVE_BITE_DURATION);
+        this.defensiveBiteCooldown = DEFENSIVE_BITE_COOLDOWN;
+        this.level().playSound(null, this.blockPosition(), UP2SoundEvents.ANUROGNATHUS_HISS.get(), SoundSource.NEUTRAL, 0.75F, 0.9F + this.random.nextFloat() * 0.2F);
+        attacker.hurt(this.damageSources().mobAttack(this), 1.0F);
+        return true;
+    }
+
     @Override
     public boolean hurt(@NotNull DamageSource source, float amount) {
         boolean damaged = super.hurt(source, amount);
@@ -173,21 +233,16 @@ public class Anurognathus extends PrehistoricFlyingMob {
 
         this.entityData.set(YAWN_TICKS, 0);
         this.nextYawnTicks = MIN_YAWN_INTERVAL + this.random.nextInt(MAX_YAWN_INTERVAL - MIN_YAWN_INTERVAL + 1);
-        if (this.defensiveBiteCooldown > 0) {
-            return damaged;
-        }
-
         Entity sourceEntity = source.getEntity();
-        if (sourceEntity instanceof LivingEntity attacker
+        if (this.defensiveBiteCooldown <= 0
+                && !this.retaliationSequenceActive
+                && this.pendingRetaliationTarget == null
+                && sourceEntity instanceof LivingEntity attacker
                 && attacker.isAlive()
                 && attacker != this
                 && attacker.getType() != this.getType()
-                && !this.isAlliedTo(attacker)
-                && this.distanceToSqr(attacker) <= 6.25D) {
-            this.entityData.set(DEFENSIVE_BITE_TICKS, DEFENSIVE_BITE_DURATION);
-            this.defensiveBiteCooldown = DEFENSIVE_BITE_COOLDOWN;
-            this.level().playSound(null, this.blockPosition(), UP2SoundEvents.ANUROGNATHUS_HISS.get(), SoundSource.NEUTRAL, 0.75F, 0.9F + this.random.nextFloat() * 0.2F);
-            attacker.hurt(this.damageSources().mobAttack(this), 1.0F);
+                && !this.isAlliedTo(attacker)) {
+            this.pendingRetaliationTarget = attacker;
         }
         return damaged;
     }
