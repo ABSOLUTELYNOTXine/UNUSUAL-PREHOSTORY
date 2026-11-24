@@ -138,9 +138,9 @@ public class PachyrhinosaurusModel extends UP2Model<Pachyrhinosaurus> {
         }
 
         this.animateIdleSmooth(entity.idleAnimationState, PachyrhinosaurusAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);
-        this.animateSmooth(entity.swimAnimationState, PachyrhinosaurusAnimations.SWIM, ageInTicks, partialTicks);
-        this.animateSmooth(entity.eepyAnimationState, PachyrhinosaurusAnimations.SLEEP, ageInTicks, partialTicks);
-        this.animateSmooth(entity.attackAnimationState, PachyrhinosaurusAnimations.ATTACK_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.swimAnimationState, PachyrhinosaurusAnimations.SWIM, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.eepyAnimationState, PachyrhinosaurusAnimations.SLEEP, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.attackAnimationState, PachyrhinosaurusAnimations.ATTACK_BLEND, ageInTicks, partialTicks);
 
         if (this.young) {
             this.applyStatic(PachyrhinosaurusAnimations.BABY_TRANSFORM);
