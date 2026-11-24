@@ -56,6 +56,7 @@ public class UP2ModelLayers {
     public static final ModelLayerLocation LOBE_FINNED_FISH_SCAUMENACIA = mainLayer("lobe_finned_fish_scaumenacia");
     public static final ModelLayerLocation LYSTROSAURUS = mainLayer("lystrosaurus");
     public static final ModelLayerLocation PACHYCEPHALOSAURUS = mainLayer("pachycephalosaurus");
+    public static final ModelLayerLocation PACHYRHINOSAURUS = mainLayer("pachyrhinosaurus");
     public static final ModelLayerLocation PRAEPUSA = mainLayer("praepusa");
     public static final ModelLayerLocation PTERODACTYLUS = mainLayer("pterodactylus");
     public static final ModelLayerLocation ULUGHBEGSAURUS = mainLayer("ulughbegsaurus");

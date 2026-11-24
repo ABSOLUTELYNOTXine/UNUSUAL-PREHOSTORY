@@ -155,6 +155,7 @@ public class UP2Items {
     public static final RegistryObject<Item> LOBE_FINNED_FISH_SPAWN_EGG = registerSpawnEggItem("lobe_finned_fish", UP2Entities.LOBE_FINNED_FISH, 0x387fb6, 0x3b4385);
     public static final RegistryObject<Item> LYSTROSAURUS_SPAWN_EGG = registerSpawnEggItem("lystrosaurus", UP2Entities.LYSTROSAURUS, 0xaa9c65, 0x675a43);
     public static final RegistryObject<Item> PACHYCEPHALOSAURUS_SPAWN_EGG = registerSpawnEggItem("pachycephalosaurus", UP2Entities.PACHYCEPHALOSAURUS, 0x4f3d72, 0x67bedb);
+    public static final RegistryObject<Item> PACHYRHINOSAURUS_SPAWN_EGG = registerSpawnEggItem("pachyrhinosaurus", UP2Entities.PACHYRHINOSAURUS, 0x52624d, 0xc9d3ac);
     public static final RegistryObject<Item> PRAEPUSA_SPAWN_EGG = registerSpawnEggItem("praepusa", UP2Entities.PRAEPUSA, 0x4e5056, 0xcfcfc8);
     public static final RegistryObject<Item> PTERODACTYLUS_SPAWN_EGG = registerSpawnEggItem("pterodactylus", UP2Entities.PTERODACTYLUS, 0x634b39, 0xffdb63);
     public static final RegistryObject<Item> ULUGHBEGSAURUS_SPAWN_EGG = registerSpawnEggItem("ulughbegsaurus", UP2Entities.ULUGHBEGSAURUS, 0x423534, 0x4198e1);

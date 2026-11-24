@@ -157,6 +157,13 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> PACHYCEPHALOSAURUS_STEP = registerSoundEvent("pachycephalosaurus_step");
     public static final RegistryObject<SoundEvent> PACHYCEPHALOSAURUS_BONK = registerSoundEvent("pachycephalosaurus_bonk");
 
+    public static final RegistryObject<SoundEvent> PACHYRHINOSAURUS_HURT = registerSoundEvent("pachyrhinosaurus_hurt");
+    public static final RegistryObject<SoundEvent> PACHYRHINOSAURUS_DEATH = registerSoundEvent("pachyrhinosaurus_death");
+    public static final RegistryObject<SoundEvent> PACHYRHINOSAURUS_IDLE = registerSoundEvent("pachyrhinosaurus_idle");
+    public static final RegistryObject<SoundEvent> PACHYRHINOSAURUS_STEP = registerSoundEvent("pachyrhinosaurus_step");
+    public static final RegistryObject<SoundEvent> PACHYRHINOSAURUS_ATTACK = registerSoundEvent("pachyrhinosaurus_attack");
+    public static final RegistryObject<SoundEvent> PACHYRHINOSAURUS_HEADBUTT = registerSoundEvent("pachyrhinosaurus_headbutt");
+
     public static final RegistryObject<SoundEvent> PRAEPUSA_HURT = registerSoundEvent("praepusa_hurt");
     public static final RegistryObject<SoundEvent> PRAEPUSA_DEATH = registerSoundEvent("praepusa_death");
     public static final RegistryObject<SoundEvent> PRAEPUSA_IDLE = registerSoundEvent("praepusa_idle");

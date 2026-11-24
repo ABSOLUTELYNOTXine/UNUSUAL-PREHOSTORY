@@ -8,6 +8,7 @@ import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.Aquilola
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.SaltopusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.cenozoic.NihohaeModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.HesperornisModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.PachyrhinosaurusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.LorrainosaurusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.CryptoclidusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.HynerpetonModel;
@@ -43,6 +44,7 @@ import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.Aquilo
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.SaltopusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.cenozoic.NihohaeRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.HesperornisRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.PachyrhinosaurusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.LorrainosaurusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.CryptoclidusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.HynerpetonRenderer;
@@ -142,6 +144,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.LOBE_FINNED_FISH.get(), LobeFinnedFishRenderer::new);
         event.registerEntityRenderer(UP2Entities.LYSTROSAURUS.get(), LystrosaurusRenderer::new);
         event.registerEntityRenderer(UP2Entities.PACHYCEPHALOSAURUS.get(), PachycephalosaurusRenderer::new);
+        event.registerEntityRenderer(UP2Entities.PACHYRHINOSAURUS.get(), PachyrhinosaurusRenderer::new);
         event.registerEntityRenderer(UP2Entities.PRAEPUSA.get(), PraepusaRenderer::new);
         event.registerEntityRenderer(UP2Entities.PSILOPTERUS.get(), PsilopterusRenderer::new);
         event.registerEntityRenderer(UP2Entities.PTERODACTYLUS.get(), PterodactylusRenderer::new);
@@ -239,6 +242,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(UP2ModelLayers.LOBE_FINNED_FISH_SCAUMENACIA, ScaumenaciaModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.LYSTROSAURUS, LystrosaurusModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.PACHYCEPHALOSAURUS, PachycephalosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.PACHYRHINOSAURUS, PachyrhinosaurusModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.PRAEPUSA, PraepusaModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.PTERODACTYLUS, PterodactylusModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.ULUGHBEGSAURUS, UlughbegsaurusModel::createBodyLayer);

@@ -9,6 +9,7 @@ import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Cryptoclidus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Aquilolamna;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Pachyrhinosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Lorrainosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Hynerpeton;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Arthropleura;
@@ -87,6 +88,7 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<LobeFinnedFish>> LOBE_FINNED_FISH = registerLivingEntity("lobe_finned_fish", LobeFinnedFish::new, MobCategory.WATER_AMBIENT, 0.5F, 0.8F);
     public static final RegistryObject<EntityType<Lystrosaurus>> LYSTROSAURUS = registerLivingEntity("lystrosaurus", Lystrosaurus::new, MobCategory.CREATURE, 0.9F, 0.9F);
     public static final RegistryObject<EntityType<Pachycephalosaurus>> PACHYCEPHALOSAURUS = registerLivingEntity("pachycephalosaurus", Pachycephalosaurus::new, MobCategory.CREATURE, 0.8F, 1.3F);
+    public static final RegistryObject<EntityType<Pachyrhinosaurus>> PACHYRHINOSAURUS = registerLivingEntity("pachyrhinosaurus", Pachyrhinosaurus::new, MobCategory.CREATURE, builder -> builder.sized(2.9F, 3.8F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Praepusa>> PRAEPUSA = registerLivingEntity("praepusa", Praepusa::new, MobCategory.CREATURE, 0.6F, 0.5F);
     public static final RegistryObject<EntityType<Pterodactylus>> PTERODACTYLUS = registerLivingEntity("pterodactylus", Pterodactylus::new, MobCategory.CREATURE, 0.6F, 0.6F);
     public static final RegistryObject<EntityType<Ulughbegsaurus>> ULUGHBEGSAURUS = registerLivingEntity("ulughbegsaurus", Ulughbegsaurus::new, MobCategory.CREATURE, 1.3F, 2.4F);
