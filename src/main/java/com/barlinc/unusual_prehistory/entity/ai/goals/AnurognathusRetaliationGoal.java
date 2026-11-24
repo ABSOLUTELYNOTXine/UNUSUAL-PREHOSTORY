@@ -43,7 +43,7 @@ public class AnurognathusRetaliationGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return this.phase != Phase.FINISHED && this.isValidAttacker();
+        return this.phase != Phase.FINISHED;
     }
 
     @Override
