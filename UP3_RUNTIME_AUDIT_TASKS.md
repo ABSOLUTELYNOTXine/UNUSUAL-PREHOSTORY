@@ -88,21 +88,26 @@ Target-only Arthropleura egg extension (separate from donor parity):
 
 Donor boundary: the pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**, not a laid-egg item/block, throwable egg, embryo or revival recipe. The two egg PNGs are unregistered donor artwork there. The `recipe_mappings/arthropleura` tag contains the Spawn Egg and Forcipule Fossil for Paleopedia unlock only; it is not a Transmogrifier recipe. There is no donor natural-spawn registration or Arthropleura revival advancement. The egg workflow above is an explicit UP3 target extension and must not be counted as donor parity.
 
-## P1 — Anurognathus (historical source port; nighttime-only idle-YAWN and runtime acceptance pending)
+## Accepted — Anurognathus
 
-- [x] Build #142 (run `45460272131`, source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1`) passed and verifies retaliation-dive/post-bite flee.
-- [x] Build #145 (run `45466586505`, exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`) passed on GitHub-hosted windows-2022 / Java 17 after nighttime-only YAWN was implemented: strict model/renderer/atlas/UV gate, DataGen, strict JSON/model/sound checks, exact UV audit, Forge build, JAR integrity/checksums and private Release publication. The separate UV audit #59 (run `45466586510`) also passed on the same HEAD.
-- [ ] Dedicated-server startup: entity type, attributes, throwable egg, item registry, sounds, tags and variants all load without common-side client-class linkage.
-- [ ] Forge client startup and model-layer bake; verify all five 64×64 textures, model UV alignment and emissive eye layer.
-- [ ] Spawn egg and throwable egg behavior; inspect adult/baby dimensions, health, hitbox and spawn item consumption/impact.
-- [ ] Air behavior: random takeoff, horizontal/vertical navigation, obstacle clipping, flight pitch/roll, landing after extended flight and water/bubble takeoff.
-- [ ] Ground behavior: random wandering, leaf path malus, insectivore temptation, feeding/healing and poison immunity.
-- [ ] Retaliation sequence: after a successful hit from a living non-allied player/mob, verify the mob climbs about 15 blocks using the existing flight controller and a slightly offset path, then dives toward the recorded attacker; no immediate bite on the damage tick.
-- [ ] Defensive bite and flee handoff: within 2.5 blocks during the dive, verify HISS, 12-tick BITE animation and the existing 1 HP response, followed by the existing panic flee away from the attacker. Confirm no persistent combat target is set and the 60-tick bite cooldown prevents repeated retaliation.
-- [ ] Failure/filter cases: invalid or unreachable attackers end the retaliation sequence cleanly and still cause escape; allies and same-species attackers do not trigger the dive/bite response.
-- [ ] YAWN: confirm it never triggers during daytime rest; at night, confirm the 1-in-30,000 chance is evaluated only while grounded, navigation-idle and physically stationary. Confirm the existing IDLE_YAWN_BLEND plays for 40 ticks and returns to idle; damage cancels an active YAWN.
-- [ ] Daytime Eepy behavior, eye glow visibility, ambient/hurt/death subtitles/audio, creative tab and Transmogrifier recipe.
-- [ ] Confirm no unintended hive seeking, taming, target acquisition, hunting or breeding behavior is present.
+- [x] Build #145 (run `45466586505`, exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`) passed all source/resource/UV/Forge/JAR gates.
+- [x] User confirmed that Anurognathus works correctly in game after the final nighttime-only YAWN update (2026-11-24). Its in-world behavior is accepted.
+- [ ] Dedicated-server startup has not been separately reported; keep it within the shared dedicated-server smoke checks rather than treating the client/in-world report as server evidence.
+
+## P1 — Kimmeridgebrachypteraeschnidium UP2 2.0.0 behavior update (not yet implemented)
+
+Source audit: `UP3_KIMMERIDGE_PORT_AUDIT.md`. These are post-port runtime checks; they are not claims that the new code already exists.
+
+- [ ] Adult flight-to-wall approach: attach only to sturdy vertical block faces; confirm renderer alignment to each horizontal face normal and correct approach/attachment transition. Floors and ceilings are not valid donor attachment faces.
+- [ ] Attachment lifecycle: stationary attached state, synced face/position/attached flag, detach on damage, target acquisition, invalid support face and donor timeout; verify re-flight and randomized cooldown.
+- [ ] Multiplayer and persistence: attachment state/pose synchronization between server and clients; chunk unload/reload and save/reload while attached or approaching a wall; no stuck, rotated or invisible entities.
+- [ ] Adult locomotion: donor ground walking, flight navigation, collision/stuck handling, normal landing fallback, panic flight, preening, hover/fly/attached animation transitions.
+- [ ] Baby/nymph stage on the same entity type: ground movement, panic/avoidance, food temptation, water-seeking, swimming, no flight and correct automatic transition to the adult stage.
+- [ ] Baby/adult rendering: baby model and nymph texture selected from `isBaby()`; adult base/pattern/wing layers and wall-facing orientation remain correct.
+- [ ] Bucket interactions and stored data for both life stages; ensure the adult bottle and baby capture behavior preserve names, health, age and appearance.
+- [ ] Legacy-world compatibility: existing `kimmeridgebrachypteraeschnidium_nymph` entities and any related item IDs must not be silently orphaned when moving to the donor single entity type.
+- [ ] Compare adult/baby dimensions, attributes, step height, water handling and food tags against the pinned donor after Forge 1.20.1 adaptation.
+
 
 ## P1 — prior source-integrated species runtime QA
 

@@ -10,6 +10,7 @@ Authoritative current documents:
 3. UP3_PORT_STATUS.md
 4. UP3_RUNTIME_AUDIT_TASKS.md
 5. UP3_CRYPTOCLIDUS_PORT_AUDIT.md
+6. UP3_KIMMERIDGE_PORT_AUDIT.md
 
 Do not use historical statements in UP3_MIGRATION_LOG.md, UP3_MIGRATION_AUDIT.md or older dated runtime notes as evidence of the current HEAD, build state or next task. Resolve the live main HEAD and inspect current source before making changes.
 

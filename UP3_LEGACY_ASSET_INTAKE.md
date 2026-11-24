@@ -35,11 +35,11 @@ UP3 Forge adaptation:
 - Uses the existing Forge PrehistoricFlyingMob, PrehistoricWanderGoal, PrehistoricPanicGoal, variant registry, NBT persistence and shared animation-state framework. NeoForge 1.21 base classes were not transplanted over the Forge target.
 - Five skins use the standard UP3 data-pack variants and inherit/save through the existing variant implementation.
 - Includes Anurognathus Spawn Egg, throwable egg, Short Wing Fossil, Transmogrifier recipe, recipe-mapping item tag, generated item models and three archived advancements.
-- Rare daytime YAWN runs at a random interval of 2,000–4,000 game ticks (100–200 seconds at 20 TPS) while grounded and calm.
+- Rare nighttime-only YAWN makes an independent 1-in-30,000 roll per eligible stationary tick; it does not run during daytime rest. The existing 40-tick IDLE_YAWN_BLEND is reused and no new yawn sound was invented.
 - A close, successful hit by a living non-allied attacker triggers a short HISS/BITE response and 1 HP retaliatory bite, then the existing panic behavior flees. It does not acquire or pursue a target. This is a small target-side defensive addition; the archive itself has no attack behavior.
 - No natural spawn rule, dedicated Paleopedia article, working hive behavior or taming system has been invented.
 
-**Acceptance state:** source integration is complete; exact-HEAD Windows build, packaged-resource inspection, dedicated-server/client startup, model bake and in-world AI/animation checks remain pending. Do not call the mob runtime-accepted before those checks pass.
+**Acceptance state:** source integration and Build #145 exact-HEAD Windows/Java 17 source/resource/Forge/JAR gates are complete. The user confirmed that Anurognathus works correctly in game after the nighttime-only YAWN update (2026-11-24). Keep dedicated-server startup as a separate smoke check; do not re-open in-world acceptance without a regression.
 
 ## Pachyrhinosaurus — complete donor-backed port candidate
 
@@ -88,8 +88,8 @@ UP3 already has a legacy entity/mob/future/Mammoth.java, model, renderer, animat
 
 ## Current requested order
 
-1. Complete Anurognathus exact-HEAD build and in-world acceptance.
-2. Complete Arthropleura runtime acceptance.
+1. Complete Arthropleura runtime acceptance.
+2. Upgrade the existing Kimmeridgebrachypteraeschnidium to pinned UP2 2.0.0 behavior, including wall attachment and the unified baby/nymph life cycle; see `UP3_KIMMERIDGE_PORT_AUDIT.md`.
 3. Port Pachyrhinosaurus from the pinned UP2 2.0.0 donor.
 4. Port Woolly Mammoth from the pinned UP2 2.0.0 donor.
 5. Continue with Ammonite and the remaining UP2 2.0.0 queue.

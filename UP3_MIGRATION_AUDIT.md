@@ -1,4 +1,4 @@
-> **Historical inventory, not current progress status (reconciled 2026-11-22).** The registry/source-structure analysis below records the initial migration baseline. Its old 6/34, 8/34 and batch-progress statements are historical and must not be reused as current counts. Current source integration is 10 of the 34 new donor species; Dire Wolf is intentionally excluded; the 23 remaining species are listed in UP3_NEXT_PRIORITY.md. For the actual current build/runtime state, read AI_START_HERE.md and UP3_PORT_STATUS.md. The current working branch is main; original-mods is read-only. Do not use old branch names or historical runner instructions from the body below.
+> **Historical inventory, not current task status.** The registry/source-structure analysis below records the original migration baseline. Its old 6/34, 8/34 and batch-progress statements are historical and must not be reused. At the 2026-11-24 reconciliation, 11 of the 34 pinned donor species were source-integrated; Austroraptor and Dire Wolf are intentionally removed, leaving 21 unported donor species. Anurognathus is a separate historical-archive port and is outside that denominator. For live task order and build/runtime state, read AI_START_HERE.md, UP3_NEXT_PRIORITY.md and UP3_PORT_STATUS.md. The current working branch is main; original-mods is read-only.
 
 # UP3 migration audit: UP2 1.4.3 Forge (target template) <- UP2 2.0.0 NeoForge (mob/content donor)
 
@@ -64,7 +64,7 @@ The IDs below were extracted from active (non-commented) registration calls in e
 
 `ammonite`, `ampyx`, `antarctopelta`, `aquilolamna`, `arthropleura`, `arthropleura_part`, `austroraptor`, `austroraptor_egg`, `brontoscorpio`, `cameroceras`, `concavenator`, `cotylorhynchus`, `cryptoclidus`, `dire_wolf`, `gastric_brooding_frog`, `giant_campanile`, `henodus`, `hesperornis`, `hynerpeton`, `ichthyosaurus`, `king_lingcod`, `leedsichthys`, `lingcod`, `lorrainosaurus`, `nihohae`, `pachyrhinosaurus`, `prognathodon`, `rhizodus`, `saltopus`, `setapedites`, `shringasaurus`, `spike_toothed_salmon`, `therizinosaurus`, `thylacine`, `tusoteuthis`, `woolly_mammoth`.
 
-**Species count:** the 36 new registrations represent **34 actual mob species**. `arthropleura_part` is a multipart body-part entity and `austroraptor_egg` is a supporting egg entity, not a separate species. The migration denominator is therefore **34 species**, not 36 registry IDs. Current UP3 progress after batch 004: 6/34 species have been ported into the target source (Antarctopelta, Aquilolamna, Dire Wolf, Ampyx, Setapedites and Saltopus).
+**Species count:** the 36 new registrations represent **34 actual mob species**. `arthropleura_part` is a multipart body-part entity and `austroraptor_egg` is a supporting egg entity, not a separate species. The migration denominator is therefore **34 species**, not 36 registry IDs. Initial UP3 progress after batch 004: 6/34 species had been ported into the target source (Antarctopelta, Aquilolamna, Dire Wolf, Ampyx, Setapedites and Saltopus).
 
 ### Legacy IDs requiring explicit handling
 
@@ -72,7 +72,7 @@ The IDs below were extracted from active (non-commented) registration calls in e
 |---|---|---|---|
 | `boat` | custom UP2 entity type | no UP2 custom entity registration | 2.0.0 uses vanilla boat types extended through NeoForge enum extensions. Port its boat behavior/wood types to 1.20.1 Forge without blindly re-registering duplicate boat entity types. |
 | `chest_boat` | custom UP2 entity type | no UP2 custom entity registration | Same as above; check compatibility for worlds containing legacy custom entities. |
-| `kimmeridgebrachypteraeschnidium_nymph` | active | absent | Investigate whether the 2.0.0 insect lifecycle replaced/removed the separate nymph entity; do not silently drop its intended gameplay without reading both entity implementations. |
+| `kimmeridgebrachypteraeschnidium_nymph` | active | absent | Confirmed: 2.0.0 removes the standalone nymph entity type and represents the nymph as the baby stage of the single Kimmeridge entity. The donor still has a dedicated nymph model/texture. The existing UP3 nymph registration needs a world/item compatibility plan before removal; see `UP3_KIMMERIDGE_PORT_AUDIT.md`. |
 | `mosasaurus` | active in the old Forge template | absent | The old UP2 Mosasaurus implementation has been removed from this target branch. Integrate only AP 1.0.0's implementation later under `average_prehistory:mosasaurus`; do not restore the legacy `unusual_prehistory:mosasaurus` implementation. |
 
 Other commented future entities in the old source are not part of the active 1.4.3 entity registry count and should not be mistaken for removals.

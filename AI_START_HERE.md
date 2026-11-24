@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 source/content/tooling and CI. Anurognathus is integrated from the separate historical `original-mods/Unusual-Prehistory-2-old-future-stuff` tree, not the pinned `old-main` donor. Build #145 (run `45466586505`) passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` with GitHub-hosted `windows-2022` / Java 17. It includes the retaliation-dive/flee extension and rare nighttime-only YAWN, and passed strict model/renderer/atlas/UV checks, DataGen, resource validation, Forge compilation, JAR integrity checks and private Release publication. Dedicated-server, client-render and in-world acceptance remain open.
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 source/content/tooling and CI. Anurognathus is integrated from the separate historical `original-mods/Unusual-Prehistory-2-old-future-stuff` tree, not the pinned `old-main` donor. Build #145 (run `45466586505`) passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` with GitHub-hosted `windows-2022` / Java 17. It includes the retaliation-dive/flee extension and rare nighttime-only YAWN, and passed strict model/renderer/atlas/UV checks, DataGen, resource validation, Forge compilation, JAR integrity checks and private Release publication. The user confirmed that the final Anurognathus behavior works correctly in game after the YAWN fix (2026-11-24); a separate dedicated-server smoke result has not been recorded.
 
 Last reconciled: 2026-11-24  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -35,9 +35,9 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Complete Anurognathus runtime acceptance: dedicated-server startup, client/model-layer rendering, retaliation-dive then flee, and rare nighttime-only idle YAWN (1-in-30,000 chance per eligible stationary tick; no daytime yawning because it rests). Exact-HEAD Build #145 passed all source/resource/UV/Forge/JAR gates; the historical source remains separate from the pinned read-only `old-main` donor.
-2. Complete Arthropleura dedicated-server/client/in-world runtime acceptance.
-3. Follow the user's preferred next donor port order: Pachyrhinosaurus, then Woolly Mammoth, then Ammonite. Use the pinned UP2 2.0.0 donor and intake findings.
+1. Complete Arthropleura dedicated-server/client/in-world runtime acceptance.
+2. Upgrade the existing Kimmeridgebrachypteraeschnidium implementation to pinned UP2 2.0.0 behavior, including wall attachment and the unified baby/nymph life cycle. The donor audit is recorded in `UP3_KIMMERIDGE_PORT_AUDIT.md`; implementation has not started.
+3. Continue new pinned-donor ports in the user preferred order: Pachyrhinosaurus, then Woolly Mammoth, then Ammonite. Use the pinned UP2 2.0.0 donor and intake findings.
 4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item; do not restart its port.
 5. Only after remaining mobs are ported and checked, add archaeology loot-table entries only. AP integration remains deferred until explicitly started.
 
@@ -55,10 +55,10 @@ Eleven of the 34 pinned UP2 2.0.0 donor species are source-integrated in the For
 - Nihohae
 - Saltopus
 - Setapedites
-- Anurognathus (historical old-future source integrated; Build #145 passed on `f6df2be` including retaliation dive/flee and nighttime-only YAWN; dedicated-server, client and in-world runtime acceptance remains open)
+- Anurognathus (historical old-future source integrated; Build #145 passed on `f6df2be` including retaliation dive/flee and nighttime-only YAWN; the user confirmed its in-world behavior works correctly on 2026-11-24)
 - Arthropleura (source-integrated; latest exact-HEAD Build #133 passed CI/JAR gates; dedicated-server, client and in-world runtime checks remain open)
 
-**Source-integrated does not mean runtime-accepted.** Build #145 (run `45466586505`, source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`) passed strict model/renderer/atlas/UV gates, DataGen, strict resource checks, Forge compilation, JAR integrity checks and private Release publication. It contains both the Anurognathus retaliation-dive/flee extension and nighttime-only YAWN. Dedicated-server startup, client model-layer/rendering and actual in-world behavior remain unverified.
+**Source-integrated does not mean runtime-accepted.** Build #145 (run `45466586505`, source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`) passed strict model/renderer/atlas/UV gates, DataGen, strict resource checks, Forge compilation, JAR integrity checks and private Release publication. The user subsequently confirmed Anurognathus works correctly in game after the final nighttime-only YAWN change. Its dedicated-server smoke result has not been separately recorded; other species retain their own independent runtime gates.
 
 Build #133 (run `45281824479`) predates Anurognathus and is historical only. The latest successful full-repository baseline is Build #145; no fresh build is currently required for the Anurognathus code at HEAD `f6df2be`.
 
@@ -140,8 +140,9 @@ Read in this order:
 5. UP3_ANUROGNATHUS_PORT_AUDIT.md — historical donor source, UP3 implementation and explicit behavior boundary.
 6. UP3_CRYPTOCLIDUS_PORT_AUDIT.md — current Cryptoclidus implementation and donor comparison.
 7. UP3_ARTHROPLEURA_PORT_AUDIT.md — Arthropleura donor comparison, content boundary and open acceptance gates.
-8. UP3_REFERENCE_LOCK.json — pinned source identities.
-9. UP3_UV_MAPPING_RULES.md — current model/texture UV rules.
+8. UP3_KIMMERIDGE_PORT_AUDIT.md — current target versus pinned UP2 2.0.0 wall-attachment and life-cycle behavior.
+9. UP3_REFERENCE_LOCK.json
+10. UP3_UV_MAPPING_RULES.md
 
 UP3_HANDOFF.md is only a pointer to this file. UP3_MIGRATION_LOG.md, UP3_MIGRATION_AUDIT.md, UP3_RESOURCE_AUDIT.md and UP3_RUNTIME_TEST_FINDINGS.md are historical technical records; their old branch names, counts, priority orders, runner notes and pending/successful build statements are not current status unless independently confirmed against live main and Actions.
 
