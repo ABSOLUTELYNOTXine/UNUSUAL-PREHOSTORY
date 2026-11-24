@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains removed from active UP3. Anurognathus is source-integrated from the historical old-future-stuff tree; pre-extension Build #140 passed on exact source HEAD `f0bed4943d5b79c24e03e96e3f0466eb6e27806a` (run `45450903041`). The new retaliation-dive extension is newer than that build and requires a fresh exact-HEAD build. Dedicated-server/client startup and in-world acceptance remain separate gates.
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains removed from active UP3. Anurognathus is source-integrated from the historical old-future-stuff tree; Build #142 passed on exact source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1` (run `45460272131`) and validates the retaliation-dive/post-bite flee extension. The separate rare nighttime idle-YAWN addition is newer than that build and needs a fresh exact-HEAD build. Dedicated-server/client startup and in-world acceptance remain separate gates.
 
 Last reconciled: 2026-11-24  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
@@ -88,10 +88,10 @@ Target-only Arthropleura egg extension (separate from donor parity):
 
 Donor boundary: the pinned donor registers **Arthropleura Spawn Egg** and **Forcipule Fossil**, not a laid-egg item/block, throwable egg, embryo or revival recipe. The two egg PNGs are unregistered donor artwork there. The `recipe_mappings/arthropleura` tag contains the Spawn Egg and Forcipule Fossil for Paleopedia unlock only; it is not a Transmogrifier recipe. There is no donor natural-spawn registration or Arthropleura revival advancement. The egg workflow above is an explicit UP3 target extension and must not be counted as donor parity.
 
-## P1 — Anurognathus (historical source port; retaliation extension and runtime acceptance pending)
+## P1 — Anurognathus (historical source port; nighttime idle-YAWN and runtime acceptance pending)
 
-- [x] Pre-extension Build #140 (run `45450903041`, source HEAD `f0bed4943d5b79c24e03e96e3f0466eb6e27806a`) passed on GitHub-hosted windows-2022 / Java 17, including DataGen, strict resource/UV validation, Forge compilation and JAR packaging.
-- [ ] Fresh exact-HEAD GitHub-hosted windows-2022 / Java 17 build after the retaliation-dive extension; strict DataGen, JSON, model/UV, sound and JAR resource checks.
+- [x] Build #142 (run `45460272131`, source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1`) passed on GitHub-hosted windows-2022 / Java 17, including DataGen, strict resource/UV validation, Forge compilation, JAR integrity and private Release publication; contains retaliation-dive and post-bite flee.
+- [ ] Fresh exact-HEAD GitHub-hosted windows-2022 / Java 17 build after nighttime idle-YAWN; strict DataGen, JSON, model/UV, sound and JAR resource checks.
 - [ ] Dedicated-server startup: entity type, attributes, throwable egg, item registry, sounds, tags and variants all load without common-side client-class linkage.
 - [ ] Forge client startup and model-layer bake; verify all five 64×64 textures, model UV alignment and emissive eye layer.
 - [ ] Spawn egg and throwable egg behavior; inspect adult/baby dimensions, health, hitbox and spawn item consumption/impact.
@@ -100,7 +100,7 @@ Donor boundary: the pinned donor registers **Arthropleura Spawn Egg** and **Forc
 - [ ] Retaliation sequence: after a successful hit from a living non-allied player/mob, verify the mob climbs about 15 blocks using the existing flight controller and a slightly offset path, then dives toward the recorded attacker; no immediate bite on the damage tick.
 - [ ] Defensive bite and flee handoff: within 2.5 blocks during the dive, verify HISS, 12-tick BITE animation and the existing 1 HP response, followed by the existing panic flee away from the attacker. Confirm no persistent combat target is set and the 60-tick bite cooldown prevents repeated retaliation.
 - [ ] Failure/filter cases: invalid or unreachable attackers end the retaliation sequence cleanly and still cause escape; allies and same-species attackers do not trigger the dive/bite response.
-- [ ] Rare YAWN: random 2,000–4,000 tick interval; only daytime, grounded and calm; damage interrupts the animation and resets its interval.
+- [ ] YAWN: daytime interval remains random 2,000–4,000 ticks while grounded/calm; nighttime interval is independently random 6,000–12,000 ticks and only advances while the mob is grounded, navigation-idle and physically stationary. Confirm the existing IDLE_YAWN_BLEND plays, then returns to idle, and damage cancels the animation and resets both timers.
 - [ ] Daytime Eepy behavior, eye glow visibility, ambient/hurt/death subtitles/audio, creative tab and Transmogrifier recipe.
 - [ ] Confirm no unintended hive seeking, taming, target acquisition, hunting or breeding behavior is present.
 

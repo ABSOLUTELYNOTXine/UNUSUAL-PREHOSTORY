@@ -59,11 +59,14 @@ public class Anurognathus extends PrehistoricFlyingMob {
     private static final EntityDataAccessor<Integer> DEFENSIVE_BITE_TICKS = SynchedEntityData.defineId(Anurognathus.class, EntityDataSerializers.INT);
     private static final int MIN_YAWN_INTERVAL = 2000;
     private static final int MAX_YAWN_INTERVAL = 4000;
+    private static final int MIN_NIGHT_YAWN_INTERVAL = 6000;
+    private static final int MAX_NIGHT_YAWN_INTERVAL = 12000;
     private static final int YAWN_DURATION = 40;
     private static final int DEFENSIVE_BITE_DURATION = 12;
     private static final int DEFENSIVE_BITE_COOLDOWN = 60;
 
     private int nextYawnTicks;
+    private int nextNightYawnTicks;
     private int defensiveBiteCooldown;
     private int stayOutOfHiveCountdown;
     private int remainingCooldownBeforeLocatingNewHive;
@@ -83,6 +86,7 @@ public class Anurognathus extends PrehistoricFlyingMob {
         this.setMaxUpStep(1.15F);
         this.switchNavigator(true);
         this.nextYawnTicks = MIN_YAWN_INTERVAL + this.random.nextInt(MAX_YAWN_INTERVAL - MIN_YAWN_INTERVAL + 1);
+        this.nextNightYawnTicks = MIN_NIGHT_YAWN_INTERVAL + this.random.nextInt(MAX_NIGHT_YAWN_INTERVAL - MIN_NIGHT_YAWN_INTERVAL + 1);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -120,7 +124,7 @@ public class Anurognathus extends PrehistoricFlyingMob {
 
         int yawnTicks = this.entityData.get(YAWN_TICKS);
         if (yawnTicks > 0) {
-            if (this.canYawnNow()) {
+            if (this.canYawnNow() || this.canNightYawnNow()) {
                 this.entityData.set(YAWN_TICKS, yawnTicks - 1);
             } else {
                 this.entityData.set(YAWN_TICKS, 0);
@@ -128,6 +132,9 @@ public class Anurognathus extends PrehistoricFlyingMob {
         } else if (this.canYawnNow() && --this.nextYawnTicks <= 0) {
             this.entityData.set(YAWN_TICKS, YAWN_DURATION);
             this.nextYawnTicks = MIN_YAWN_INTERVAL + this.random.nextInt(MAX_YAWN_INTERVAL - MIN_YAWN_INTERVAL + 1);
+        } else if (this.canNightYawnNow() && --this.nextNightYawnTicks <= 0) {
+            this.entityData.set(YAWN_TICKS, YAWN_DURATION);
+            this.nextNightYawnTicks = MIN_NIGHT_YAWN_INTERVAL + this.random.nextInt(MAX_NIGHT_YAWN_INTERVAL - MIN_NIGHT_YAWN_INTERVAL + 1);
         }
 
         int biteTicks = this.entityData.get(DEFENSIVE_BITE_TICKS);
@@ -160,6 +167,29 @@ public class Anurognathus extends PrehistoricFlyingMob {
                 && !this.isInWaterOrBubble()
                 && !this.isInLava()
                 && this.getTarget() == null;
+    }
+
+    private boolean canNightYawnNow() {
+        Vec3 movement = this.getDeltaMovement();
+        return this.level().isNight()
+                && this.onGround()
+                && !this.isFlying()
+                && !this.isEepy()
+                && !this.isRunning()
+                && !this.isSitting()
+                && !this.isVehicle()
+                && !this.isPassenger()
+                && !this.isLeashed()
+                && !this.isInWaterOrBubble()
+                && !this.isInLava()
+                && this.getTarget() == null
+                && this.getNavigation().isDone()
+                && movement.horizontalDistanceSqr() <= 0.0025D
+                && Math.abs(movement.y) <= 0.02D
+                && !this.isDefensiveBiting()
+                && !this.retaliationSequenceActive
+                && this.pendingRetaliationTarget == null
+                && !this.retaliationFleePending;
     }
 
     public boolean isYawning() {
@@ -233,6 +263,7 @@ public class Anurognathus extends PrehistoricFlyingMob {
 
         this.entityData.set(YAWN_TICKS, 0);
         this.nextYawnTicks = MIN_YAWN_INTERVAL + this.random.nextInt(MAX_YAWN_INTERVAL - MIN_YAWN_INTERVAL + 1);
+        this.nextNightYawnTicks = MIN_NIGHT_YAWN_INTERVAL + this.random.nextInt(MAX_NIGHT_YAWN_INTERVAL - MIN_NIGHT_YAWN_INTERVAL + 1);
         Entity sourceEntity = source.getEntity();
         if (this.defensiveBiteCooldown <= 0
                 && !this.retaliationSequenceActive

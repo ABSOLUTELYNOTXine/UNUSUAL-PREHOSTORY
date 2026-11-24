@@ -53,16 +53,15 @@ Content integration includes:
 
 ## Explicit UP3 additions
 
-### Rare daytime YAWN
+### Rare daytime and nighttime YAWN
 
-The archived IDLE_YAWN_BLEND animation is now connected to the model. A server-side timer is reset to a random value from 2,000 through 4,000 game ticks (100–200 seconds at 20 TPS). It only counts down while the mob is in daytime, grounded and calm: not flying, resting, running, sitting, riding, leashed, in water/lava or holding a target. Damage cancels a current YAWN and resets the interval. The animation lasts 40 ticks. No yawn sound was invented because the archive has no dedicated yawn sound.
-
+The archived IDLE_YAWN_BLEND animation is connected to the model. Daytime YAWN uses a random 2,000–4,000-tick interval and still requires the mob to be grounded and calm. A separate UP3 nighttime idle-YAWN timer uses a random 6,000–12,000-tick interval (5–10 minutes), and only counts down while the mob is grounded, not flying, not resting/running/sitting/riding/leashed, outside water/lava, without a target, with completed navigation and near-zero movement. This keeps night yawns occasional and limited to standing idle. Both use the existing 40-tick animation; no new sound was invented because the archive has no dedicated yawn sound. Successful damage cancels an active YAWN and resets both intervals.
 ### Defensive response
 
 The archived BITE_BLEND animation is connected to the model. The UP3 defensive sequence is an explicit target-only extension, not a behavior present in the historical source: after a successful hit from a living non-allied attacker of another entity type, the mob records that attacker but does not bite immediately. A dedicated higher-priority goal uses the existing flying navigation/control to climb about 15 blocks while moving roughly 3 blocks off the attack line, then redirects into a dive toward the recorded attacker. Once within 2.5 blocks it plays HISS and the 12-tick BITE animation, applies the existing 1 HP defensive damage and requests a flee. The existing `AnurognathusPanicGoal` consumes that request and escapes away from the attacker. A 60-tick bite cooldown prevents repeated retaliation. The attacker reference exists only for this finite response; the mob never sets a persistent combat target or starts autonomous hunting. Allies and same-species attackers do not trigger the dive/bite sequence.
 
 ## Verification status
 
-The original Anurognathus source integration, registrations, resources, data-pack variants, recipe and animation connections were included in pre-extension Build #140 (run `45450903041`, source HEAD `f0bed4943d5b79c24e03e96e3f0466eb6e27806a`). That build passed the GitHub-hosted Windows 2022 / Java 17 Forge build, DataGen/resource checks, UV audit and JAR packaging gates.
+Build #142 (run `45460272131`, source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1`) passed on GitHub-hosted Windows 2022 / Java 17, including strict model/renderer/atlas/UV checks, DataGen, strict resources, Forge compilation, distributable JAR integrity checks and private Release publication. It verifies the Anurognathus retaliation-dive goal and post-bite flee handoff.
 
-The retaliation-dive goal and updated panic handoff are new UP3-only source changes in the current revision. **Not yet accepted:** fresh exact-HEAD Windows 2022 Forge build, DataGen/resource/JAR validation, dedicated-server startup, Forge client startup/model-layer bake and in-world timing/behavior/render testing. An older successful build does not validate these new changes.
+The separate nighttime idle-YAWN timer is a new UP3-only source change in the current revision. **Not yet accepted:** fresh exact-HEAD Windows 2022 Forge build, DataGen/resource/JAR validation, dedicated-server startup, Forge client startup/model-layer bake and in-world night/idle timing and animation checks. An older successful build does not validate this new change.
