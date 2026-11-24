@@ -231,7 +231,7 @@ public class Pachyrhinosaurus extends PrehistoricMob {
                     if (entity.hurt(entity.damageSources().mobAttack(pachyrhinosaurus), (float) pachyrhinosaurus.getAttributeValue(Attributes.ATTACK_DAMAGE))) {
                         this.pachyrhinosaurus.playSound(UP2SoundEvents.PACHYRHINOSAURUS_HEADBUTT.get(), 1.0F, pachyrhinosaurus.getVoicePitch());
                     }
-                    this.strongKnockback(entity, 0.8D, 0.55D);
+                    this.pachyrhinosaurus.strongKnockback(entity, 0.8D, 0.55D);
                     if (entity.isDamageSourceBlocked(pachyrhinosaurus.damageSources().mobAttack(pachyrhinosaurus)) && entity instanceof Player player) {
                         player.disableShield(true);
                     }
