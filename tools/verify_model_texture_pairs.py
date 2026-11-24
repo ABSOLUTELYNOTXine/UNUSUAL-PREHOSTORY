@@ -1213,41 +1213,66 @@ def validate_austroraptor_wander(project_root: Path) -> dict:
     source = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Austroraptor.java")
     constructor = extract_braced_declaration(source, "public Austroraptor(")
     goals = extract_braced_declaration(source, "protected void registerGoals()")
-    expected_goal = "new PrehistoricWanderGoal(this, 1.0D, false)"
-    if expected_goal not in goals:
-        raise AssertionError("Austroraptor wander must use the pinned donor's boolean overload.")
-    if "this.moveControl =" in constructor or "AustroraptorMoveControl" in source:
-        raise AssertionError("Austroraptor must inherit PrehistoricMoveControl; its species-local target-yaw wrapper changes donor path steering.")
-    forbidden_lock_tokens = ("WANDER_DIRECTION_LOCKED", "AustroraptorWanderGoal", "isWanderingDirectionLocked", "setWanderingDirectionLocked")
-    if any(token in source for token in forbidden_lock_tokens):
-        raise AssertionError("Austroraptor must not contain a wander-only heading lock.")
-
-    wander_source = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/goals/PrehistoricWanderGoal.java")
-    wander_overload = extract_braced_declaration(wander_source, "public PrehistoricWanderGoal(PathfinderMob mob, double speedModifier, boolean shouldAvoidWater)")
-    if "this(mob, speedModifier, 18, 7, 120, shouldAvoidWater);" not in wander_overload:
-        raise AssertionError("Austroraptor's donor wander overload no longer resolves to 18/7/120 search parameters.")
-
-    movement_source = read_text(project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/PrehistoricMoveControl.java")
-    move_to = extract_braced_declaration(movement_source, "public void doMoveTo()")
-    rotate_body = extract_braced_declaration(movement_source, "public void rotateBody()")
-    if "this.rotateBody();" not in move_to:
-        raise AssertionError("Inherited movement controller no longer turns from the active navigation destination.")
-    if "wantedX - mob.getX()" not in rotate_body or "wantedZ - mob.getZ()" not in rotate_body:
-        raise AssertionError("Inherited movement controller must derive heading from its path waypoint, not the attack target.")
-    if "Mth.atan2(zDiff, xDiff)" not in rotate_body:
-        raise AssertionError("Inherited path-waypoint yaw calculation changed.")
-
+    wander_goal = extract_braced_declaration(source, "private static class AustroraptorWanderGoal")
+    move_control = extract_braced_declaration(source, "private static class AustroraptorMoveControl")
     body_control = extract_braced_declaration(source, "protected @NotNull BodyRotationControl createBodyControl()")
-    if "return new BodyRotationControl(this)" not in body_control or "if (!Austroraptor.this.refuseToLook())" not in body_control:
-        raise AssertionError("Austroraptor's vanilla body-control adapter must continue to mirror donor behavior.")
+    wander_tick = extract_braced_declaration(wander_goal, "public void tick()")
+    walking_tick = wander_tick.split("} else if (this.state == State.WALKING", 1)[1] if "} else if (this.state == State.WALKING" in wander_tick else ""
+
+    if "new AustroraptorWanderGoal(this, 1.0D)" not in goals:
+        raise AssertionError("Austroraptor must register its species-local scan-and-walk goal.")
+    if "new PrehistoricWanderGoal" in goals:
+        raise AssertionError("Austroraptor must not also register the generic random-stroll goal.")
+    if "this.moveControl = this.wanderMoveControl;" not in constructor:
+        raise AssertionError("Austroraptor must install its species-local movement-control adapter.")
+    if "class AustroraptorMoveControl extends PrehistoricMoveControl" not in source:
+        raise AssertionError("Austroraptor's local movement control must retain the shared controller as its fallback.")
+
+    required_goal_behavior = (
+        "State.LOOKING",
+        "this.lookTime = 40 + this.mob.getRandom().nextInt(21);",
+        "this.mob.getLookControl().setLookAt",
+        "DefaultRandomPos.getPos(this.mob, 18, 7)",
+        "this.mob.getNavigation().createPath(BlockPos.containing(candidate), 0)",
+        "path.canReach()",
+        "this.isStraightPath(path, start, distance, dx, dz)",
+        "this.mob.getNavigation().moveTo(path, this.speed)",
+        "this.mob.wanderMoveControl.lockHeading(this.wanderYaw)",
+        "this.mob.setWanderHeadingLocked(true)",
+        "this.mob.setWanderHeadingLocked(false)",
+    )
+    for required in required_goal_behavior:
+        if required not in wander_goal:
+            raise AssertionError(f"Austroraptor scan-and-walk goal is missing required behavior: {required}")
+    if wander_goal.count("this.mob.getNavigation().moveTo(path, this.speed)") != 1:
+        raise AssertionError("Austroraptor must submit exactly one navigation path for each selected wander destination.")
+    if not walking_tick or "getNavigation().moveTo(" in walking_tick:
+        raise AssertionError("Austroraptor must not re-path or select another destination while walking.")
+    if "lateralOffset > 1.0D" not in wander_goal:
+        raise AssertionError("Austroraptor must reject wander paths that curve too far from the chosen heading.")
+
+    if "if (this.wanderHeadingLocked)" not in move_control:
+        raise AssertionError("Austroraptor's local movement control must lock the selected heading.")
+    for rotation in ("setYRot(this.wanderYaw)", "setYBodyRot(this.wanderYaw)", "setYHeadRot(this.wanderYaw)"):
+        if rotation not in move_control:
+            raise AssertionError(f"Austroraptor's local movement control must hold {rotation}.")
+    if "super.rotateBody();" not in move_control:
+        raise AssertionError("Austroraptor's local movement control must return to shared steering outside its wander lock.")
+    if "WANDER_HEADING_LOCKED" not in source or "this.entityData.define(WANDER_HEADING_LOCKED, false)" not in source:
+        raise AssertionError("Austroraptor's wander lock must be synchronized to clients.")
+    if "!Austroraptor.this.isWanderHeadingLocked()" not in body_control:
+        raise AssertionError("Client body rotation must respect the synchronized wander-heading lock.")
+
     return {
         "wander_search_radius_blocks": 18,
         "wander_vertical_range_blocks": 7,
-        "wander_interval_ticks": 120,
-        "wander_heading_lock": False,
-        "species_move_control": "inherited PrehistoricMoveControl",
-        "path_heading_source": "navigation waypoint",
-        "species_target_yaw_override": False,
+        "wander_scan_min_ticks": 40,
+        "wander_scan_max_ticks": 60,
+        "wander_heading_lock": True,
+        "wander_path_reselection_during_walk": False,
+        "species_move_control": "Austroraptor-local PrehistoricMoveControl subclass",
+        "path_validation": "reachable path within 1.0-block lateral tolerance of one heading",
+        "shared_move_control_modified": False,
     }
 
 
