@@ -1,6 +1,7 @@
 package com.barlinc.unusual_prehistory.entity.mob.mesozoic;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
+import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.goals.*;
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricAmphibiousMob;
 import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
@@ -31,6 +32,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -41,6 +43,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -60,6 +63,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
     private static final EntityDataAccessor<Integer> SHEARED_TICKS = SynchedEntityData.defineId(Austroraptor.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Optional<UUID>> HATED_UUID = SynchedEntityData.defineId(Austroraptor.class, EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<Integer> EAT_TICKS = SynchedEntityData.defineId(Austroraptor.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> WANDER_HEADING_LOCKED = SynchedEntityData.defineId(Austroraptor.class, EntityDataSerializers.BOOLEAN);
 
     private int attackCooldown = 0;
     private int fishingCooldown = 2000 + this.getRandom().nextInt(2000);
@@ -74,9 +78,12 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
     public final SmoothAnimationState eatAnimationState = new SmoothAnimationState(1.0F);
 
     private boolean preenAlt = false;
+    private final AustroraptorMoveControl wanderMoveControl;
 
     public Austroraptor(EntityType<? extends Austroraptor> entityType, Level level) {
         super(entityType, level);
+        this.wanderMoveControl = new AustroraptorMoveControl(this);
+        this.moveControl = this.wanderMoveControl;
         this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
     }
 
@@ -85,7 +92,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
         return new BodyRotationControl(this) {
             @Override
             public void clientTick() {
-                if (!Austroraptor.this.refuseToLook()) {
+                if (!Austroraptor.this.refuseToLook() && !Austroraptor.this.isWanderHeadingLocked()) {
                     super.clientTick();
                 }
             }
@@ -102,7 +109,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.2D, Ingredient.of(UP2ItemTags.DIET_PISCIVORE), false));
         this.goalSelector.addGoal(4, new AustroraptorFishGoal(this));
         this.goalSelector.addGoal(5, new LeaveWaterGoal(this, 1.0D));
-        this.goalSelector.addGoal(6, new PrehistoricWanderGoal(this, 1.0D, false));
+        this.goalSelector.addGoal(6, new AustroraptorWanderGoal(this, 1.0D));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(8, new EepyGoal(this));
@@ -315,6 +322,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
         this.entityData.define(SHEARED_TICKS, 0);
         this.entityData.define(HATED_UUID, Optional.empty());
         this.entityData.define(EAT_TICKS, 0);
+        this.entityData.define(WANDER_HEADING_LOCKED, false);
     }
 
     @Override
@@ -343,6 +351,14 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
 
     public void setEatTicks(int ticks) {
         this.entityData.set(EAT_TICKS, ticks);
+    }
+
+    private boolean isWanderHeadingLocked() {
+        return this.entityData.get(WANDER_HEADING_LOCKED);
+    }
+
+    private void setWanderHeadingLocked(boolean locked) {
+        this.entityData.set(WANDER_HEADING_LOCKED, locked);
     }
 
     public int getShearedTicks() {
@@ -404,6 +420,224 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData, compoundTag);
         this.pickVariantForSpawn(level);
         return data;
+    }
+
+
+    private static class AustroraptorMoveControl extends PrehistoricMoveControl {
+
+        private final Austroraptor austroraptor;
+        private float wanderYaw;
+        private boolean wanderHeadingLocked;
+
+        private AustroraptorMoveControl(Austroraptor mob) {
+            super(mob);
+            this.austroraptor = mob;
+        }
+
+        private void lockHeading(float yaw) {
+            this.wanderYaw = yaw;
+            this.wanderHeadingLocked = true;
+        }
+
+        private void unlockHeading() {
+            this.wanderHeadingLocked = false;
+            this.operation = Operation.WAIT;
+        }
+
+        private void stopForWanderLook() {
+            this.operation = Operation.WAIT;
+            this.austroraptor.setSpeed(0.0F);
+            this.austroraptor.setZza(0.0F);
+        }
+
+        @Override
+        public void rotateBody() {
+            if (this.wanderHeadingLocked) {
+                this.austroraptor.setYRot(this.wanderYaw);
+                this.austroraptor.setYBodyRot(this.wanderYaw);
+                this.austroraptor.setYHeadRot(this.wanderYaw);
+            } else {
+                super.rotateBody();
+            }
+        }
+    }
+
+    private static class AustroraptorWanderGoal extends Goal {
+
+        private enum State {
+            IDLE,
+            LOOKING,
+            WALKING
+        }
+
+        private final Austroraptor mob;
+        private final double speed;
+        private State state = State.IDLE;
+        private int cooldown;
+        private int lookTime;
+        private int lookChangeTime;
+        private Vec3 targetPosition;
+        private float wanderYaw;
+
+        private AustroraptorWanderGoal(Austroraptor mob, double speed) {
+            this.mob = mob;
+            this.speed = speed;
+            this.cooldown = mob.getRandom().nextInt(120);
+            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.cooldown > 0) {
+                this.cooldown--;
+                return false;
+            }
+            return this.mob.isAlive()
+                    && this.mob.getTarget() == null
+                    && !this.mob.isPassenger()
+                    && !this.mob.isLeashed()
+                    && !this.mob.refuseToMove()
+                    && this.mob.getIdleState() == 0
+                    && this.mob.getNavigation().isDone();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (this.state == State.IDLE
+                    || !this.mob.isAlive()
+                    || this.mob.getTarget() != null
+                    || this.mob.isPassenger()
+                    || this.mob.isLeashed()
+                    || this.mob.refuseToMove()) {
+                return false;
+            }
+            if (this.state == State.LOOKING) {
+                return true;
+            }
+            return this.state == State.WALKING
+                    && this.targetPosition != null
+                    && !this.mob.getNavigation().isDone();
+        }
+
+        @Override
+        public void start() {
+            this.state = State.LOOKING;
+            this.lookTime = 40 + this.mob.getRandom().nextInt(21);
+            this.lookChangeTime = 0;
+            this.targetPosition = null;
+            this.mob.getNavigation().stop();
+            this.mob.wanderMoveControl.stopForWanderLook();
+            this.mob.wanderMoveControl.lockHeading(this.mob.getYRot());
+            this.mob.setWanderHeadingLocked(true);
+        }
+
+        @Override
+        public void tick() {
+            if (this.state == State.LOOKING) {
+                this.mob.getNavigation().stop();
+                this.mob.wanderMoveControl.stopForWanderLook();
+                Vec3 movement = this.mob.getDeltaMovement();
+                this.mob.setDeltaMovement(0.0D, movement.y, 0.0D);
+
+                if (this.lookChangeTime-- <= 0) {
+                    float lookYaw = this.mob.getYRot() + this.mob.getRandom().nextFloat() * 140.0F - 70.0F;
+                    double angle = Math.toRadians(lookYaw);
+                    double lookX = this.mob.getX() - Math.sin(angle) * 8.0D;
+                    double lookZ = this.mob.getZ() + Math.cos(angle) * 8.0D;
+                    this.mob.getLookControl().setLookAt(lookX, this.mob.getEyeY(), lookZ, 30.0F, 20.0F);
+                    this.lookChangeTime = 8 + this.mob.getRandom().nextInt(9);
+                }
+
+                if (--this.lookTime <= 0 && !this.chooseDestination()) {
+                    this.lookTime = 20;
+                }
+            } else if (this.state == State.WALKING && this.targetPosition != null) {
+                this.lookAlongHeading();
+            }
+        }
+
+        private boolean chooseDestination() {
+            Vec3 start = this.mob.position();
+            for (int attempt = 0; attempt < 8; attempt++) {
+                Vec3 candidate = DefaultRandomPos.getPos(this.mob, 18, 7);
+                if (candidate == null) {
+                    continue;
+                }
+
+                double dx = candidate.x - start.x;
+                double dz = candidate.z - start.z;
+                double distance = Math.sqrt(dx * dx + dz * dz);
+                if (distance < 6.0D || distance > 18.0D) {
+                    continue;
+                }
+
+                Path path = this.mob.getNavigation().createPath(BlockPos.containing(candidate), 0);
+                if (path == null || !path.canReach() || !this.isStraightPath(path, start, distance, dx, dz)) {
+                    continue;
+                }
+
+                this.wanderYaw = Mth.wrapDegrees((float) (Math.atan2(dz, dx) * Mth.RAD_TO_DEG - 90.0F));
+                if (!this.mob.getNavigation().moveTo(path, this.speed)) {
+                    continue;
+                }
+
+                this.targetPosition = candidate;
+                this.mob.wanderMoveControl.lockHeading(this.wanderYaw);
+                this.mob.setYRot(this.wanderYaw);
+                this.mob.setYBodyRot(this.wanderYaw);
+                this.mob.setYHeadRot(this.wanderYaw);
+                this.lookAlongHeading();
+                this.state = State.WALKING;
+                return true;
+            }
+            return false;
+        }
+
+        private boolean isStraightPath(Path path, Vec3 start, double distance, double dx, double dz) {
+            if (path.getNodeCount() < 2) {
+                return false;
+            }
+
+            double directionX = dx / distance;
+            double directionZ = dz / distance;
+            double lastProgress = -1.0D;
+            for (int i = 1; i < path.getNodeCount(); i++) {
+                var node = path.getNode(i);
+                double relativeX = node.x + 0.5D - start.x;
+                double relativeZ = node.z + 0.5D - start.z;
+                double progress = relativeX * directionX + relativeZ * directionZ;
+                double lateralOffset = Math.abs(relativeX * directionZ - relativeZ * directionX);
+                if (lateralOffset > 1.0D || progress < lastProgress - 0.5D || progress > distance + 1.5D) {
+                    return false;
+                }
+                lastProgress = progress;
+            }
+            return true;
+        }
+
+        private void lookAlongHeading() {
+            double angle = Math.toRadians(this.wanderYaw);
+            double lookX = this.mob.getX() - Math.sin(angle) * 8.0D;
+            double lookZ = this.mob.getZ() + Math.cos(angle) * 8.0D;
+            this.mob.getLookControl().setLookAt(lookX, this.mob.getEyeY(), lookZ, 30.0F, 30.0F);
+        }
+
+        @Override
+        public void stop() {
+            if (this.state != State.IDLE) {
+                this.mob.getNavigation().stop();
+                this.mob.wanderMoveControl.unlockHeading();
+                this.mob.setWanderHeadingLocked(false);
+                this.cooldown = 80 + this.mob.getRandom().nextInt(81);
+            }
+            this.state = State.IDLE;
+            this.targetPosition = null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
     }
 
     private static class AustroraptorIdleAnimationGoal extends Goal {
