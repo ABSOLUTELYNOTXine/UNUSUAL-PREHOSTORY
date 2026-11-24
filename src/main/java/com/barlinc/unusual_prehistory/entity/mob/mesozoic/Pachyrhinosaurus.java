@@ -200,7 +200,8 @@ public class Pachyrhinosaurus extends PrehistoricMob {
             }
         }
 
-        private double getAttackReachSqr(LivingEntity target) {
+        @Override
+        protected double getAttackReachSqr(LivingEntity target) {
             double reach = this.pachyrhinosaurus.getBbWidth() * 1.5D;
             return reach * reach + target.getBbWidth();
         }
