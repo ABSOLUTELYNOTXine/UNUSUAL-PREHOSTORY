@@ -35,7 +35,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Verify the Anurognathus retaliation-dive (climb about 15 blocks, dive at the attacker, bite, then flee) and add the rare nighttime idle YAWN (only while standing still, random 6,000–12,000-tick interval) with a fresh exact-HEAD build, then complete dedicated-server, client-render and in-world checks. Build #142 validates the retaliation extension but predates nighttime YAWN; the historical source remains separate from the pinned read-only `old-main` donor.
+1. Verify the Anurognathus retaliation-dive (climb about 15 blocks, dive at the attacker, bite, then flee) and the rare nighttime-only idle YAWN (1-in-30,000 chance per eligible stationary tick; no daytime yawning because it rests) with a fresh exact-HEAD build, then complete dedicated-server, client-render and in-world checks. Build #142 validates the retaliation extension but predates nighttime YAWN; the historical source remains separate from the pinned read-only `old-main` donor.
 2. Complete Arthropleura dedicated-server/client/in-world runtime acceptance.
 3. Follow the user's preferred next donor port order: Pachyrhinosaurus, then Woolly Mammoth, then Ammonite. Use the pinned UP2 2.0.0 donor and intake findings.
 4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item; do not restart its port.
@@ -58,7 +58,7 @@ Eleven of the 34 pinned UP2 2.0.0 donor species are source-integrated in the For
 - Anurognathus (historical old-future source integrated; Build #142 passed on `e0b8275` including retaliation dive/flee; nighttime idle-YAWN is newer and requires a fresh build and in-game verification)
 - Arthropleura (source-integrated; latest exact-HEAD Build #133 passed CI/JAR gates; dedicated-server, client and in-world runtime checks remain open)
 
-**Source-integrated does not mean runtime-accepted.** Build #142 (run `45460272131`, source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1`) passed the strict source/resource/UV gates, DataGen, Forge compilation, JAR integrity checks and private Release publication. It contains the Anurognathus retaliation-dive goal and post-bite flee handoff. The rare nighttime idle-YAWN extension is newer than Build #142 and has not yet been compiled or tested in game.
+**Source-integrated does not mean runtime-accepted.** Build #142 (run `45460272131`, source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1`) passed the strict source/resource/UV gates, DataGen, Forge compilation, JAR integrity checks and private Release publication. It contains the Anurognathus retaliation-dive goal and post-bite flee handoff. The nighttime-only idle-YAWN extension is newer than Build #142 and has not yet been compiled or tested in game.
 
 Build #133 (run `45281824479`) predates Anurognathus and is historical only. The latest successful full-repository baseline is Build #142; a fresh exact-HEAD Windows 2022 build is required after the night-YAWN addition.
 
