@@ -5,6 +5,7 @@ import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.goals.PrehistoricPanicGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.PrehistoricWanderGoal;
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricMob;
+import com.barlinc.unusual_prehistory.entity.mob.base.EggHatchable;
 import com.barlinc.unusual_prehistory.entity.utils.SaddlelessItemBasedSteering;
 import com.barlinc.unusual_prehistory.registry.UP2Entities;
 import com.barlinc.unusual_prehistory.registry.UP2Items;
@@ -48,7 +49,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-public class Arthropleura extends PrehistoricMob implements ItemSteerable {
+public class Arthropleura extends PrehistoricMob implements ItemSteerable, EggHatchable {
 
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Arthropleura.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BOOST_TIME = SynchedEntityData.defineId(Arthropleura.class, EntityDataSerializers.INT);
