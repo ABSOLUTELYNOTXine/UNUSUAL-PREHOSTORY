@@ -53,6 +53,7 @@ on:
       - UP3_CRYPTOCLIDUS_PORT_AUDIT.md
       - UP3_PORT_STATUS.md
       - UP3_RUNTIME_AUDIT_TASKS.md
+      - UP3_PACHYRHINOSAURUS_PORT_AUDIT.md
       - UP3_REFERENCE_LOCK.json
 
 permissions:
@@ -110,6 +111,9 @@ jobs:
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/block/arthropleura_eggs.png
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/arthropleura_eggs.png
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/sounds/entity/mob/pachyrhinosaurus
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/sounds/entity/mob/woolly_mammoth/step1.ogg
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/sounds/entity/mob/woolly_mammoth/step2.ogg
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity/mob
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -151,7 +155,11 @@ jobs:
           python -m unittest discover -s tools/tests -p 'test_restore_arthropleura_assets.py' -v
           python -m unittest discover -s tools/tests -p 'test_arthropleura_following.py' -v
           python -m unittest discover -s tools/tests -p 'test_egg_hatch_spawn_lifecycle.py' -v
+          python -m unittest discover -s tools/tests -p 'test_restore_pachyrhinosaurus_assets.py' -v
           python tools/restore_arthropleura_assets.py \
+            --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \
+            --project-root .
+          python tools/restore_pachyrhinosaurus_assets.py \
             --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \
             --project-root .
           git config user.name "github-actions[bot]"
@@ -164,9 +172,13 @@ jobs:
             src/main/resources/assets/unusual_prehistory/textures/item/brown_mushroom_on_a_stick.png \
             src/main/resources/assets/unusual_prehistory/textures/block/arthropleura_eggs.png \
             src/main/resources/assets/unusual_prehistory/textures/item/arthropleura_eggs.png \
-            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura
+            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura \
+            src/main/resources/assets/unusual_prehistory/textures/entity/mob/pachyrhinosaurus \
+            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/pachyrhinosaurus \
+            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/woolly_mammoth/step1.ogg \
+            src/main/resources/assets/unusual_prehistory/sounds/entity/mob/woolly_mammoth/step2.ogg
           if ! git diff --cached --quiet; then
-            git commit -m "Add pinned Arthropleura donor assets [skip ci]"
+            git commit -m "Add pinned Arthropleura and Pachyrhinosaurus donor assets [skip ci]"
             git push origin HEAD:main
           fi
           echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

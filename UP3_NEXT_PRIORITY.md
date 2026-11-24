@@ -7,6 +7,12 @@ Behavior donor: pinned UP2 2.0.0 source subtree in `original-mods/Unusual-Prehis
 
 This file is the sole current task order. Historical next-task statements in the migration journal do not override it.
 
+## Current requested work — 2026-11-24
+
+The shared Arthropleura egg-hatching lifecycle now finalizes the mob before world insertion so the multipart chain can read its selected segment count and variant in `onAddedToWorld`. The summoned-entity advancement is awarded only after insertion succeeds. A regression test protects the order; CI and in-world confirmation are pending.
+
+Pachyrhinosaurus is now source-integrated from the pinned `old-main` donor with registrations, original model and animation source. Build/resource/package checks and all runtime tests remain pending; see `UP3_PACHYRHINOSAURUS_PORT_AUDIT.md`.
+
 ## Recently accepted — Anurognathus
 
 The historical source integration, Build #145 source/resource/Forge/JAR gates and user-confirmed in-world behavior are complete. The user confirmation is dated 2026-11-24. Dedicated-server startup is not separately recorded and remains part of the shared server smoke checks. Do not return Anurognathus to the active port queue without a regression.

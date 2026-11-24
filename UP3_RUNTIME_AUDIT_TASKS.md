@@ -137,3 +137,12 @@ The following species have source integrations but their complete in-world behav
 - [ ] Keep every donor-absent feature explicitly recorded; do not fabricate missing content.
 
 Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed donor/source comparisons to UP3_MIGRATION_LOG.md, but do not append an obsolete priority order or stale build status.
+
+
+## Pachyrhinosaurus — runtime acceptance
+
+- Confirm server startup, Spawn Egg creation, 2.9 × 3.8 entity dimensions and model-layer bake.
+- Verify adult headbutt target acquisition, donor reach equation, forward attack box, maximum three targets, damage, shield disable and knockback.
+- Verify baby panic/follow-parent, herbivore temptation, six-member herd regrouping and far-herd movement speed.
+- Verify land/water movement, swim threshold, adult/baby locomotion, idle, sleep and attack animations, and each sound event.
+- Verify breeding, variant inheritance and save/reload. Confirm natural spawn is absent unless a donor spawn rule is added separately.

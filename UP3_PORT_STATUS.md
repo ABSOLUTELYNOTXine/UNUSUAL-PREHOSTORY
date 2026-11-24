@@ -63,6 +63,12 @@ The root entity and all segment sources are integrated against the pinned UP2 2.
 
 See `UP3_ARTHROPLEURA_PORT_AUDIT.md` for the complete source/content comparison and `UP3_RUNTIME_AUDIT_TASKS.md` for acceptance tests.
 
+## Pachyrhinosaurus
+
+The pinned UP2 2.0.0 Pachyrhinosaurus class, herd AI, headbutt goal, model, keyframe animations and renderer are connected to UP3's entity, attribute, sound, Spawn Egg and creative-tab registries. The pinned class existed but was not wired into the donor entity/item registries. Its body atlas and audio are byte-locked and restored during CI. Compile/resource/package checks and in-game acceptance remain pending.
+
+See `UP3_PACHYRHINOSAURUS_PORT_AUDIT.md` for source closure and explicit Forge 1.20.1 adaptations.
+
 ## Cryptoclidus
 
 Entity behavior, model/animation, renderer/glow layer, registrations, attributes, spawn egg, Cryptic Fossil, embryo, tags, recipe, advancements, Paleopedia, language entries and donor audio/visual assets are source-integrated.

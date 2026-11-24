@@ -161,3 +161,11 @@ Distribution checksums: [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLU
 - Confirm Arthropleura eggs break instantly and use the same Frogspawn placement/break sounds as `diplocaulus_eggs`, while still placing only on the ground whitelist.
 
 Do not mark any runtime item complete until it is verified in the game on the exact Build #79 JAR.
+
+## Egg-hatching lifecycle correction — 2026-11-24
+
+The shared `EggBlock.spawnEntity` path previously inserted the mob into the world before calling Forge's `onFinalizeSpawn`. Arthropleura creates its segment chain in `onAddedToWorld` from the pending segment count prepared by `finalizeSpawn`; the previous order inserted only the head and assigned the count too late. The summoned-entity advancement also fired before insertion success was known.
+
+The order is now: set baby/from-egg state and position, call `onFinalizeSpawn`, insert the initialized mob into the world, and award the summoned-entity advancement only after successful insertion. This is a shared egg lifecycle correction, not an Arthropleura-only branch. Segment count and variant are initialized before multipart construction.
+
+A regression test checks the ordering. CI and in-world confirmation of full hatching across the five variants remain pending.

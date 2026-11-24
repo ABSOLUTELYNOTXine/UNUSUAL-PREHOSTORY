@@ -1,0 +1,43 @@
+# Pachyrhinosaurus — UP2 2.0.0 pinned-donor port
+
+Status: source port integrated; build/resource/package checks pending; no in-game acceptance claimed.
+
+## Pinned source
+
+- Donor snapshot: `original-mods/Unusual-Prehistory-2-old-main/`
+- Donor subtree: `534107f09cf3b3ade3b0a29057ef3a5b63389e69`
+- Entity, model, animation, renderer and herd AI are sourced from their corresponding classes in that pinned tree.
+- The similarly named `old-future-stuff` directory is not used as source material.
+
+The pinned donor contains the Pachyrhinosaurus class and visuals but does not wire it into its entity or Spawn Egg registries. UP3 connects the class and model to the registries so it can be instantiated and tested. Natural-spawn behavior is not added because the pinned source contains no Pachi spawn predicate or placement registration.
+
+## Preserved behavior
+
+- 90 health, 9 attack damage, full knockback resistance, 0.18 movement speed, 1.2 effective step height and 2.9 × 3.8 registered dimensions.
+- Baby panic, herbivore temptation, preferred herd size 6, parent following, player look, random look and Eepy goal.
+- Attack approach speed 1.85; donor reach equation; 10-tick wind-up; attack box moved 1.5 blocks forward and inflated by 2.25; at most three non-Pachyrhinosaurus targets; donor damage, shield-disable and knockback behavior; 10-tick recovery cooldown.
+- Water travel/jump threshold, baby locomotion scaling, idle/swim/sleep/attack animation states and step pitch.
+- Breeding and variant inheritance through the donor method.
+- Original model geometry/UVs and keyframe animation data.
+
+## Forge 1.20.1 adaptations
+
+- NeoForge client distribution annotations map to Forge annotations.
+- The 1.21 step-height attribute maps to Forge `STEP_HEIGHT_ADDITION` at +0.6, combining with vanilla 0.6 for effective 1.2.
+- The target base class selects mob variants during its five-argument `finalizeSpawn`; the donor's redundant second variant selection is omitted to prevent an extra reroll.
+- The target AttackGoal exposes a one-argument range helper, so the donor's two-argument reach equation is retained as an override.
+- Shield disable uses Forge 1.20.1's `disableShield(true)`.
+- The pinned renderer points to `textures/entity/mob/pachyrhinosaurus.png`, absent from the donor resources. Its only body atlas is `textures/entity/mob/pachyrhinosaurus/pachyrhinosaurus.png`; UP3 uses this byte-locked atlas and documents the path override in the model/texture manifest.
+- The donor step sound reuses Woolly Mammoth samples and headbutt audio reuses the existing Carnotaurus headbutt sample.
+
+## Registry integration
+
+UP3 registers the entity type, attributes, renderer/model layer, Spawn Egg, creative-tab entry, sound events, subtitles and recipe-mapping tag. The Spawn Egg is a usability addition for the previously unregistered class, not a claim that pinned old-main already registered it.
+
+## Asset lock
+
+The restore helper verifies pinned Git blob SHA-1 and byte size for the 256×256 body atlas, nine Pachyrhinosaurus audio files and two Woolly Mammoth footstep files. Existing Carnotaurus headbutt audio is reused without duplication.
+
+## Runtime acceptance still required
+
+Verify server startup, Spawn Egg insertion, atlas rendering, walk/run/swim/idle/sleep/attack animations, attack target acquisition and hitbox, maximum three affected targets, shield disable/knockback, baby panic/follow-parent, herbivore temptation, herd regrouping, water movement, breeding/inherited variant, sound playback and save/reload. A successful compile or JAR build alone does not establish these behaviors.

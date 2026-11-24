@@ -267,6 +267,31 @@
           "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/ambient/SetapeditesRenderer.java"
         }
       ]
+    },
+    {
+      "id": "pachyrhinosaurus",
+      "class": "Pachyrhinosaurus",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/PachyrhinosaurusModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/PachyrhinosaurusRenderer.java",
+      "layer_constant": "PACHYRHINOSAURUS",
+      "layer_name": "pachyrhinosaurus",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/pachyrhinosaurus/pachyrhinosaurus.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/pachyrhinosaurus.png",
+      "renderer_path_override": {
+        "donor_resource": "textures/entity/mob/pachyrhinosaurus.png",
+        "reason": "The pinned old-main renderer references a flat PNG absent from the pinned resource tree. The only original body atlas is in the nested pachyrhinosaurus directory."
+      },
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/pachyrhinosaurus/pachyrhinosaurus.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/pachyrhinosaurus/pachyrhinosaurus.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/PachyrhinosaurusRenderer.java"
+        }
+      ]
     }
   ],
   "multipart_species": [
