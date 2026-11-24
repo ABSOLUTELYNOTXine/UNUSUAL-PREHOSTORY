@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 sources, registrations, resources, tests and CI. Anurognathus is source-integrated from the separate historical `old-future-stuff` archive. Build #142 passed on exact source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1` (run `45460272131`) and validates the retaliation-dive / post-bite flee extension. The nighttime-only idle-YAWN addition (1-in-30,000 chance per eligible stationary tick, with daytime yawning removed) is newer than that build and requires a fresh exact-HEAD build; dedicated-server, client and in-world acceptance remain separate. The pinned UP2 2.0.0 `old-main` donor and `UP3_REFERENCE_LOCK.json` remain unchanged.
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 sources, registrations, resources, tests and CI. Anurognathus is source-integrated from the separate historical `old-future-stuff` archive. Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` (run `45466586505`) using GitHub-hosted `windows-2022` / Java 17; it verifies the retaliation-dive/flee extension and nighttime-only idle-YAWN through strict model/resource/UV gates, DataGen, Forge compilation and JAR packaging. Dedicated-server, client-render and in-world acceptance remain separate. The pinned UP2 2.0.0 `old-main` donor and `UP3_REFERENCE_LOCK.json` remain unchanged.
 
 Last reconciled: 2026-11-24  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -16,7 +16,7 @@ Eleven of the 34 pinned UP2 2.0.0 donor species have source integrations in the 
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
-| Anurognathus | Historical `old-future-stuff` source integrated; Build #142 passed on `e0b8275` including retaliation dive/flee; nighttime idle-YAWN needs a fresh build; runtime acceptance pending | Five archived variants, flight/landing, flee panic, daytime rest, insectivore temptation, poison immunity, emissive eyes, egg/fossil recipe and YAWN animation are integrated. The UP3 defensive extension queues a living non-allied attacker, climbs about 15 blocks while offsetting about 3 blocks, dives at the attacker, performs the existing 1 HP HISS/BITE response within 2.5 blocks, then requests existing panic escape; it does not acquire a persistent combat target. The additional night-only idle-YAWN uses a 1-in-30,000 random chance per eligible tick and can only trigger while grounded and stationary; there is no daytime YAWN because the mob rests during the day. The old donor's hive, tame and hunting systems are absent/incomplete |
+| Anurognathus | Historical `old-future-stuff` source integrated; Build #145 passed on `f6df2be` including retaliation dive/flee and nighttime-only YAWN; runtime acceptance pending | Five archived variants, flight/landing, flee panic, daytime rest, insectivore temptation, poison immunity, emissive eyes, egg/fossil recipe and YAWN animation are integrated. The UP3 defensive extension queues a living non-allied attacker, climbs about 15 blocks while offsetting about 3 blocks, dives at the attacker, performs the existing 1 HP HISS/BITE response within 2.5 blocks, then requests existing panic escape; it does not acquire a persistent combat target. The additional night-only idle-YAWN uses a 1-in-30,000 random chance per eligible tick and can only trigger while grounded and stationary; there is no daytime YAWN because the mob rests during the day. The old donor's hive, tame and hunting systems are absent/incomplete |
 | Arthropleura | Donor multipart movement and spacing restored; latest exact-HEAD Build #133 CI/JAR gates passed; in-world runtime acceptance pending | Segment creation uses the original 0.9 × scale offset; runtime following uses the donor's smoothed-speed, acceleration and index-dependent 1.35 × scale algorithm. Original segment rotation and Build #79 collision dimensions remain intact. Dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
@@ -27,18 +27,20 @@ Eleven of the 34 pinned UP2 2.0.0 donor species have source integrations in the 
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
-This is a **source-integrated count**, not a count of species with every runtime gate complete. Anurognathus is source-integrated from a distinct historical archive; its current exact-HEAD build and runtime acceptance are pending.
+This is a **source-integrated count**, not a count of species with every runtime gate complete. Anurognathus is source-integrated from a distinct historical archive; Build #145 passed the current exact-HEAD source/build gates, while dedicated-server, client and in-world runtime acceptance remain pending.
 
 The 21 not-yet-ported pinned-donor species are listed in UP3_NEXT_PRIORITY.md. `arthropleura_part` is a multipart helper entity, not a separate species. Austroraptor, Dire Wolf and Grug are intentionally removed and must not be restored.
 
 ## Current exact build state
 
-**Build #142 passed on exact source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1`** (run `45460272131`) using GitHub-hosted `windows-2022` / Java 17. It verifies the Anurognathus retaliation-dive and post-bite flee extension. The additional nighttime idle-YAWN change in the current revision is newer and still needs a fresh exact-HEAD build.
+**Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`** (run `45466586505`) using GitHub-hosted `windows-2022` / Java 17. It verifies the Anurognathus retaliation-dive/flee extension and nighttime-only YAWN, including the updated 1-in-30,000 CI behavior test, strict model/renderer/atlas/UV gates, DataGen, strict resource validation, Forge compilation, JAR integrity and private Release publication. Separate dedicated-server, client-render and in-world acceptance remain pending.
 
-- Actions run: [Build #142](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45460272131).
-- Private Release: [UP3 Forge 1.20.1 test build #142](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45460272131-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45460272131-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar).
-- All-in-one JAR: [Unusual-Prehistory-2-1.20.1-1.4.3-all.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45460272131-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar).
+- Actions run: [Build #145](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45466586505).
+- UV audit #59: [passed on the same source HEAD](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45466586510).
+- Private Release: [UP3 Forge 1.20.1 test build #145](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45466586505-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45466586505-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar) — SHA-256 `91ce1a839634a9641ebe1fadf8e0b3c8b347bbab9d83e7dc6400f930c0f93273`.
+- All-in-one JAR: [Unusual-Prehistory-2-1.20.1-1.4.3-all.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45466586505-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar) — SHA-256 `25efb14436cc41878e049077e4cb27df639e36b113c4d6dd098a4ec7f818b191`.
+- Checksums: [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45466586505-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt).
 
 Dedicated-server startup, client model-layer bake/rendering and in-world behavior remain separate acceptance gates.
 

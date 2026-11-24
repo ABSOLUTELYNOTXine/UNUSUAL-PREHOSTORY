@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 source/content/tooling and CI. Anurognathus is integrated from the separate historical `original-mods/Unusual-Prehistory-2-old-future-stuff` tree, not the pinned `old-main` donor. Build #142 (run `45460272131`) passed on exact source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1` with GitHub-hosted `windows-2022` / Java 17 and published both distributable JARs. It validates the retaliation-dive and post-bite flee extension. The rare nighttime idle-YAWN addition in the current revision is newer than Build #142 and needs a fresh exact-HEAD build and in-world testing.
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 source/content/tooling and CI. Anurognathus is integrated from the separate historical `original-mods/Unusual-Prehistory-2-old-future-stuff` tree, not the pinned `old-main` donor. Build #145 (run `45466586505`) passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` with GitHub-hosted `windows-2022` / Java 17. It includes the retaliation-dive/flee extension and rare nighttime-only YAWN, and passed strict model/renderer/atlas/UV checks, DataGen, resource validation, Forge compilation, JAR integrity checks and private Release publication. Dedicated-server, client-render and in-world acceptance remain open.
 
 Last reconciled: 2026-11-24  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -35,7 +35,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Verify the Anurognathus retaliation-dive (climb about 15 blocks, dive at the attacker, bite, then flee) and the rare nighttime-only idle YAWN (1-in-30,000 chance per eligible stationary tick; no daytime yawning because it rests) with a fresh exact-HEAD build, then complete dedicated-server, client-render and in-world checks. Build #142 validates the retaliation extension but predates nighttime YAWN; the historical source remains separate from the pinned read-only `old-main` donor.
+1. Complete Anurognathus runtime acceptance: dedicated-server startup, client/model-layer rendering, retaliation-dive then flee, and rare nighttime-only idle YAWN (1-in-30,000 chance per eligible stationary tick; no daytime yawning because it rests). Exact-HEAD Build #145 passed all source/resource/UV/Forge/JAR gates; the historical source remains separate from the pinned read-only `old-main` donor.
 2. Complete Arthropleura dedicated-server/client/in-world runtime acceptance.
 3. Follow the user's preferred next donor port order: Pachyrhinosaurus, then Woolly Mammoth, then Ammonite. Use the pinned UP2 2.0.0 donor and intake findings.
 4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item; do not restart its port.
@@ -55,12 +55,12 @@ Eleven of the 34 pinned UP2 2.0.0 donor species are source-integrated in the For
 - Nihohae
 - Saltopus
 - Setapedites
-- Anurognathus (historical old-future source integrated; Build #142 passed on `e0b8275` including retaliation dive/flee; nighttime idle-YAWN is newer and requires a fresh build and in-game verification)
+- Anurognathus (historical old-future source integrated; Build #145 passed on `f6df2be` including retaliation dive/flee and nighttime-only YAWN; dedicated-server, client and in-world runtime acceptance remains open)
 - Arthropleura (source-integrated; latest exact-HEAD Build #133 passed CI/JAR gates; dedicated-server, client and in-world runtime checks remain open)
 
-**Source-integrated does not mean runtime-accepted.** Build #142 (run `45460272131`, source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1`) passed the strict source/resource/UV gates, DataGen, Forge compilation, JAR integrity checks and private Release publication. It contains the Anurognathus retaliation-dive goal and post-bite flee handoff. The nighttime-only idle-YAWN extension is newer than Build #142 and has not yet been compiled or tested in game.
+**Source-integrated does not mean runtime-accepted.** Build #145 (run `45466586505`, source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`) passed strict model/renderer/atlas/UV gates, DataGen, strict resource checks, Forge compilation, JAR integrity checks and private Release publication. It contains both the Anurognathus retaliation-dive/flee extension and nighttime-only YAWN. Dedicated-server startup, client model-layer/rendering and actual in-world behavior remain unverified.
 
-Build #133 (run `45281824479`) predates Anurognathus and is historical only. The latest successful full-repository baseline is Build #142; a fresh exact-HEAD Windows 2022 build is required after the night-YAWN addition.
+Build #133 (run `45281824479`) predates Anurognathus and is historical only. The latest successful full-repository baseline is Build #145; no fresh build is currently required for the Anurognathus code at HEAD `f6df2be`.
 
 Arthropleura passed exact-HEAD Build #79; the newer complete repository Build #142 also passed the Forge source/resource/package gates. Ten key source files were manually compared against the pinned donor after explicit Forge 1.20.1/base-class compatibility normalization. Full acceptance remains open until dedicated-server startup, client model bake/rendering and in-world multipart/AI/riding behavior are verified. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
 

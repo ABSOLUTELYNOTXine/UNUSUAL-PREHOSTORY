@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains removed from active UP3. Anurognathus is source-integrated from the historical old-future-stuff tree; Build #142 passed on exact source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1` (run `45460272131`) and validates the retaliation-dive/post-bite flee extension. The separate rare nighttime idle-YAWN addition is newer than that build and needs a fresh exact-HEAD build. Dedicated-server/client startup and in-world acceptance remain separate gates.
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains removed from active UP3. Anurognathus is source-integrated from the historical old-future-stuff tree; Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` (run `45466586505`) and validates the retaliation-dive/flee extension and nighttime-only idle-YAWN through compile/resource/JAR gates. Dedicated-server/client startup and in-world acceptance remain separate gates.
 
 Last reconciled: 2026-11-24  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
@@ -90,8 +90,8 @@ Donor boundary: the pinned donor registers **Arthropleura Spawn Egg** and **Forc
 
 ## P1 — Anurognathus (historical source port; nighttime-only idle-YAWN and runtime acceptance pending)
 
-- [x] Build #142 (run `45460272131`, source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1`) passed on GitHub-hosted windows-2022 / Java 17, including DataGen, strict resource/UV validation, Forge compilation, JAR integrity and private Release publication; contains retaliation-dive and post-bite flee.
-- [ ] Fresh exact-HEAD GitHub-hosted windows-2022 / Java 17 build after nighttime idle-YAWN; strict DataGen, JSON, model/UV, sound and JAR resource checks.
+- [x] Build #142 (run `45460272131`, source HEAD `e0b827554ccc6e513d5b1216c890a54dfd3daaf1`) passed and verifies retaliation-dive/post-bite flee.
+- [x] Build #145 (run `45466586505`, exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`) passed on GitHub-hosted windows-2022 / Java 17 after nighttime-only YAWN was implemented: strict model/renderer/atlas/UV gate, DataGen, strict JSON/model/sound checks, exact UV audit, Forge build, JAR integrity/checksums and private Release publication. The separate UV audit #59 (run `45466586510`) also passed on the same HEAD.
 - [ ] Dedicated-server startup: entity type, attributes, throwable egg, item registry, sounds, tags and variants all load without common-side client-class linkage.
 - [ ] Forge client startup and model-layer bake; verify all five 64×64 textures, model UV alignment and emissive eye layer.
 - [ ] Spawn egg and throwable egg behavior; inspect adult/baby dimensions, health, hitbox and spawn item consumption/impact.
