@@ -64,4 +64,4 @@ The archived BITE_BLEND animation is connected to the model. The UP3 defensive s
 
 Build #145 (run `45466586505`, exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`) passed on GitHub-hosted Windows 2022 / Java 17. It verifies the retaliation-dive goal, post-bite flee handoff and nighttime-only idle-YAWN through strict model/renderer/atlas/UV checks, DataGen, strict resources, Forge compilation, distributable JAR integrity/checksums and private Release publication. The dedicated UV audit #59 (run `45466586510`) also passed on the same HEAD.
 
-**Still pending runtime acceptance:** dedicated-server startup, Forge client startup/model-layer bake, in-world retaliation and flee behavior, and night/idle YAWN timing and animation. Build success does not replace those runtime checks.
+**Runtime acceptance update — 2026-11-24:** The user confirmed the final in-world Anurognathus behavior works correctly after the nighttime-only YAWN change. In-world retaliation/flee behavior and YAWN timing/animation are accepted on the user-tested client. A separate dedicated-server startup/smoke result has not been recorded; do not infer it from client gameplay.

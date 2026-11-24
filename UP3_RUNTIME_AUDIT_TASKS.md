@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains removed from active UP3. Anurognathus is source-integrated from the historical old-future-stuff tree; Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` (run `45466586505`) and validates the retaliation-dive/flee extension and nighttime-only idle-YAWN through compile/resource/JAR gates. Dedicated-server/client startup and in-world acceptance remain separate gates.
+**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains removed from active UP3. Anurognathus is source-integrated from the historical old-future-stuff tree; Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` (run `45466586505`) and validates the retaliation-dive/flee extension and nighttime-only idle-YAWN through compile/resource/JAR gates. The user confirmed the final in-world behavior works correctly on 2026-11-24. A separate dedicated-server startup/smoke result has not been recorded.
 
 Last reconciled: 2026-11-24  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
