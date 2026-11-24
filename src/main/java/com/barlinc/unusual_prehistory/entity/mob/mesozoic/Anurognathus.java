@@ -13,6 +13,7 @@ import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -253,12 +254,12 @@ public class Anurognathus extends PrehistoricFlyingMob {
     @Override
     public void readAdditionalSaveData(@NotNull CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        this.hivePos = NbtUtils.readBlockPos(tag, "hive_pos").orElse(null);
+        this.hivePos = tag.contains("hive_pos", Tag.TAG_COMPOUND) ? NbtUtils.readBlockPos(tag.getCompound("hive_pos")) : null;
         this.stayOutOfHiveCountdown = tag.getInt("CannotEnterHiveTicks");
     }
 
     @Override
-    protected float getEyeHeight(@NotNull Pose pose, @NotNull EntityDimensions dimensions) {
+    protected float getStandingEyeHeight(@NotNull Pose pose, @NotNull EntityDimensions dimensions) {
         return 0.475F;
     }
 
@@ -289,7 +290,7 @@ public class Anurognathus extends PrehistoricFlyingMob {
     @Override
     @SuppressWarnings("deprecation")
     public boolean canBeAffected(@NotNull MobEffectInstance effectInstance) {
-        return !effectInstance.is(MobEffects.POISON) && super.canBeAffected(effectInstance);
+        return effectInstance.getEffect() != MobEffects.POISON && super.canBeAffected(effectInstance);
     }
 
     @Override
