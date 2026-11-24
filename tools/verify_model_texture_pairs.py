@@ -1217,12 +1217,15 @@ def validate_austroraptor_wander(project_root: Path) -> dict:
     move_control = extract_braced_declaration(source, "private static class AustroraptorMoveControl")
     body_control = extract_braced_declaration(source, "protected @NotNull BodyRotationControl createBodyControl()")
     wander_tick = extract_braced_declaration(wander_goal, "public void tick()")
+    continue_method = extract_braced_declaration(wander_goal, "public boolean canContinueToUse()")
     walking_tick = wander_tick.split("} else if (this.state == State.WALKING", 1)[1] if "} else if (this.state == State.WALKING" in wander_tick else ""
 
     if "new AustroraptorWanderGoal(this, 1.0D)" not in goals:
         raise AssertionError("Austroraptor must register its species-local scan-and-walk goal.")
     if "new PrehistoricWanderGoal" in goals:
         raise AssertionError("Austroraptor must not also register the generic random-stroll goal.")
+    if "this.mob.getIdleState() != 0" not in continue_method:
+        raise AssertionError("Austroraptor wander must yield to preen/shake idle animations.")
     if "this.moveControl = this.wanderMoveControl;" not in constructor:
         raise AssertionError("Austroraptor must install its species-local movement-control adapter.")
     if "class AustroraptorMoveControl extends PrehistoricMoveControl" not in source:
@@ -1248,6 +1251,8 @@ def validate_austroraptor_wander(project_root: Path) -> dict:
         raise AssertionError("Austroraptor must submit exactly one navigation path for each selected wander destination.")
     if not walking_tick or "getNavigation().moveTo(" in walking_tick:
         raise AssertionError("Austroraptor must not re-path or select another destination while walking.")
+    if "distance < 1.0D || distance > 18.0D" not in wander_goal:
+        raise AssertionError("Austroraptor wander candidates must stay within an 18-block radius.")
     if "lateralOffset > 1.0D" not in wander_goal:
         raise AssertionError("Austroraptor must reject wander paths that curve too far from the chosen heading.")
 
@@ -1260,8 +1265,8 @@ def validate_austroraptor_wander(project_root: Path) -> dict:
         raise AssertionError("Austroraptor's local movement control must return to shared steering outside its wander lock.")
     if "WANDER_HEADING_LOCKED" not in source or "this.entityData.define(WANDER_HEADING_LOCKED, false)" not in source:
         raise AssertionError("Austroraptor's wander lock must be synchronized to clients.")
-    if "!Austroraptor.this.isWanderHeadingLocked()" not in body_control:
-        raise AssertionError("Client body rotation must respect the synchronized wander-heading lock.")
+    if "!Austroraptor.this.refuseToLook()" not in body_control or "!Austroraptor.this.isWanderHeadingLocked()" not in body_control:
+        raise AssertionError("Austroraptor body control must preserve its look guard and respect the synchronized wander lock.")
 
     return {
         "wander_search_radius_blocks": 18,

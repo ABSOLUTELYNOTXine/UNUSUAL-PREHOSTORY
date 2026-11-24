@@ -508,7 +508,8 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
                     || this.mob.getTarget() != null
                     || this.mob.isPassenger()
                     || this.mob.isLeashed()
-                    || this.mob.refuseToMove()) {
+                    || this.mob.refuseToMove()
+                    || this.mob.getIdleState() != 0) {
                 return false;
             }
             if (this.state == State.LOOKING) {
@@ -549,7 +550,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
                 }
 
                 if (--this.lookTime <= 0 && !this.chooseDestination()) {
-                    this.lookTime = 20;
+                    this.lookTime = 40 + this.mob.getRandom().nextInt(21);
                 }
             } else if (this.state == State.WALKING && this.targetPosition != null) {
                 this.lookAlongHeading();
@@ -567,7 +568,7 @@ public class Austroraptor extends PrehistoricAmphibiousMob {
                 double dx = candidate.x - start.x;
                 double dz = candidate.z - start.z;
                 double distance = Math.sqrt(dx * dx + dz * dz);
-                if (distance < 6.0D || distance > 18.0D) {
+                if (distance < 1.0D || distance > 18.0D) {
                     continue;
                 }
 

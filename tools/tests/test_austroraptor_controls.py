@@ -28,6 +28,8 @@ class AustroraptorControlsTest(unittest.TestCase):
         self.assertIn("this.isStraightPath(path, start, distance, dx, dz)", wander_goal)
         self.assertIn("this.mob.getNavigation().moveTo(path, this.speed)", wander_goal)
         self.assertIn("State.WALKING", wander_goal)
+        self.assertIn("this.mob.getIdleState() != 0", wander_goal)
+        self.assertIn("distance < 1.0D || distance > 18.0D", wander_goal)
         self.assertIn("if (this.wanderHeadingLocked)", move_control)
         self.assertIn("this.austroraptor.setYRot(this.wanderYaw)", move_control)
         self.assertIn("WANDER_HEADING_LOCKED", source)
