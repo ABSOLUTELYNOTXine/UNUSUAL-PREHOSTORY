@@ -18,6 +18,9 @@ class EggHatchSpawnLifecycleTests(unittest.TestCase):
 
         self.assertLess(finalize, insertion)
         self.assertLess(insertion, advancement)
+        fallback = method.index("eggHatchable.ensureEggHatchInitialization()")
+        self.assertLess(finalize, fallback)
+        self.assertLess(fallback, insertion)
         self.assertIn("MobSpawnType.NATURAL", method)
         self.assertIn("if (level.addFreshEntity(entity) && placer != null)", method)
 

@@ -2,6 +2,7 @@ package com.barlinc.unusual_prehistory.blocks.egg;
 
 import com.barlinc.unusual_prehistory.blocks.entity.ExtraDataBlockEntity;
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricMob;
+import com.barlinc.unusual_prehistory.entity.mob.base.EggHatchable;
 import com.barlinc.unusual_prehistory.registry.UP2Particles;
 import com.barlinc.unusual_prehistory.registry.tags.UP2BlockTags;
 import com.barlinc.unusual_prehistory.utils.UP2ParticleUtils;
@@ -150,6 +151,9 @@ public class EggBlock extends BaseEntityBlock {
                 }
                 entity.moveTo(vec3.x(), vec3.y(), vec3.z(), Mth.wrapDegrees(level.random.nextFloat() * 360.0F), 0.0F);
                 ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
+                if (mob instanceof EggHatchable eggHatchable) {
+                    eggHatchable.ensureEggHatchInitialization();
+                }
                 if (level.addFreshEntity(entity) && placer != null) {
                     Player player = level.getPlayerByUUID(placer);
                     if (player instanceof ServerPlayer serverPlayer) {
