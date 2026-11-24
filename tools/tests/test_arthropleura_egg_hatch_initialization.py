@@ -21,7 +21,8 @@ class ArthropleuraEggHatchInitializationTests(unittest.TestCase):
         end = self.arthro.index("@Override", start)
         fallback = self.arthro[start:end]
         self.assertIn("this.pendingSegmentAmount <= 0 && this.getSegments() <= 0", fallback)
-        self.assertIn("this.initializeSpawnData();", fallback)
+        self.assertIn("3 + this.getRandom().nextInt(5)", fallback)
+        self.assertIn("this.pendingSegmentAmount = segmentAmount;", fallback)
 
     def test_fallback_retains_donor_segment_and_variant_ranges(self):
         start = self.arthro.index("public void ensureEggHatchInitialization()")
