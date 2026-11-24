@@ -66,7 +66,7 @@ def main() -> int:
 
     animal_recipe_experience = {
         "aegirocassis_eggs": 2.0,
-        "austroraptor_egg": 1.0,
+        "anurognathus_egg": 1.0,
         "brachiosaurus_egg": 2.0,
         "carnotaurus_egg": 1.5,
         "coelacanthus_roe": 1.0,
@@ -110,93 +110,98 @@ def main() -> int:
                 f"{recipe_name} experience mismatch: expected {expected_experience}, got {actual_experience}"
             )
 
-    austroraptor_recipe_id = "unusual_prehistory:transmogrification/austroraptor_egg"
-    austroraptor_recipe = load_json(
-        root, "data/unusual_prehistory/recipes/transmogrification/austroraptor_egg.json"
+    anurognathus_recipe_id = "unusual_prehistory:transmogrification/anurognathus_egg"
+    anurognathus_recipe = load_json(
+        root, "data/unusual_prehistory/recipes/transmogrification/anurognathus_egg.json"
     )
-    if austroraptor_recipe.get("type") != "unusual_prehistory:transmogrification":
-        raise SystemExit("Austroraptor recipe type mismatch")
-    if austroraptor_recipe.get("input") != {"item": "unusual_prehistory:gracile_fossil"}:
-        raise SystemExit("Austroraptor recipe input mismatch")
-    if austroraptor_recipe.get("output") != {"item": "unusual_prehistory:austroraptor_egg"}:
-        raise SystemExit("Austroraptor recipe output mismatch")
-    if int(austroraptor_recipe.get("processing_time", -1)) != 1200:
-        raise SystemExit("Austroraptor recipe processing_time must be 1200")
-    if abs(float(austroraptor_recipe.get("experience", 0.0)) - 1.0) > 1.0e-6:
-        raise SystemExit("Austroraptor recipe experience must be 1.0")
+    if anurognathus_recipe.get("type") != "unusual_prehistory:transmogrification":
+        raise SystemExit("Anurognathus recipe type mismatch")
+    if anurognathus_recipe.get("input") != {"item": "unusual_prehistory:short_wing_fossil"}:
+        raise SystemExit("Anurognathus recipe input mismatch")
+    if anurognathus_recipe.get("output") != {"item": "unusual_prehistory:anurognathus_egg"}:
+        raise SystemExit("Anurognathus recipe output mismatch")
+    if int(anurognathus_recipe.get("processing_time", -1)) != 1200:
+        raise SystemExit("Anurognathus recipe processing_time must be 1200")
+    if abs(float(anurognathus_recipe.get("experience", 0.0)) - 1.0) > 1.0e-6:
+        raise SystemExit("Anurognathus recipe experience must be 1.0")
 
-    austroraptor_unlock = load_json(
-        root, "data/unusual_prehistory/advancements/recipes/transmogrification/austroraptor_egg.json"
+    anurognathus_unlock = load_json(
+        root, "data/unusual_prehistory/advancements/recipes/transmogrification/anurognathus_egg.json"
     )
-    austroraptor_criteria = austroraptor_unlock.get("criteria", {})
-    if set(austroraptor_criteria) != {"has_gracile_fossil", "has_the_recipe"}:
-        raise SystemExit(f"Austroraptor recipe-unlock criteria mismatch: {sorted(austroraptor_criteria)}")
-    gracile_conditions = austroraptor_criteria["has_gracile_fossil"].get("conditions", {}).get("items", [])
-    if not gracile_conditions or gracile_conditions[0].get("items") != ["unusual_prehistory:gracile_fossil"]:
-        raise SystemExit("Austroraptor recipe-unlock fossil condition mismatch")
-    austroraptor_recipe_condition = austroraptor_criteria["has_the_recipe"].get("conditions", {}).get("recipe")
-    if austroraptor_recipe_condition != austroraptor_recipe_id:
-        raise SystemExit(f"Austroraptor recipe-unlock recipe mismatch: {austroraptor_recipe_condition!r}")
-    if austroraptor_unlock.get("requirements") != [["has_the_recipe", "has_gracile_fossil"]]:
-        raise SystemExit("Austroraptor recipe-unlock requirements mismatch")
-    if austroraptor_unlock.get("rewards", {}).get("recipes") != [austroraptor_recipe_id]:
-        raise SystemExit("Austroraptor recipe-unlock reward mismatch")
+    anurognathus_criteria = anurognathus_unlock.get("criteria", {})
+    expected_anurognathus_criteria = {"has_short_wing_fossil", "has_the_recipe"}
+    if set(anurognathus_criteria) != expected_anurognathus_criteria:
+        raise SystemExit(
+            f"Anurognathus recipe-unlock criteria mismatch: {sorted(anurognathus_criteria)}"
+        )
+    short_wing_conditions = anurognathus_criteria["has_short_wing_fossil"].get("conditions", {}).get("items", [])
+    if not short_wing_conditions or short_wing_conditions[0].get("items") != [
+        "unusual_prehistory:short_wing_fossil"
+    ]:
+        raise SystemExit("Anurognathus recipe-unlock fossil condition mismatch")
+    anurognathus_recipe_condition = anurognathus_criteria["has_the_recipe"].get("conditions", {}).get("recipe")
+    if anurognathus_recipe_condition != anurognathus_recipe_id:
+        raise SystemExit(
+            f"Anurognathus recipe-unlock recipe mismatch: {anurognathus_recipe_condition!r}"
+        )
+    if anurognathus_unlock.get("requirements") != [
+        ["has_the_recipe", "has_short_wing_fossil"]
+    ]:
+        raise SystemExit("Anurognathus recipe-unlock requirements mismatch")
+    if anurognathus_unlock.get("rewards", {}).get("recipes") != [anurognathus_recipe_id]:
+        raise SystemExit("Anurognathus recipe-unlock reward mismatch")
 
-    austroraptor_mob_tag = load_json(
+    mesozoic_mobs = load_json(
         root, "data/unusual_prehistory/tags/entity_types/mesozoic_mobs.json"
     )
-    if "unusual_prehistory:austroraptor" not in austroraptor_mob_tag.get("values", []):
-        raise SystemExit("Austroraptor is missing from mesozoic_mobs")
+    if "unusual_prehistory:anurognathus" not in mesozoic_mobs.get("values", []):
+        raise SystemExit("Anurognathus is missing from mesozoic_mobs")
 
-    austroraptor_eggs = load_json(root, "data/unusual_prehistory/tags/items/mesozoic_eggs.json")
-    if "unusual_prehistory:austroraptor_egg" not in austroraptor_eggs.get("values", []):
-        raise SystemExit("Austroraptor Egg is missing from mesozoic_eggs")
+    mesozoic_eggs = load_json(root, "data/unusual_prehistory/tags/items/mesozoic_eggs.json")
+    if "unusual_prehistory:anurognathus_egg" not in mesozoic_eggs.get("values", []):
+        raise SystemExit("Anurognathus Egg is missing from mesozoic_eggs")
 
     mesozoic_fossils = load_json(root, "data/unusual_prehistory/tags/items/mesozoic_fossils.json")
-    if "unusual_prehistory:gracile_fossil" not in mesozoic_fossils.get("values", []):
-        raise SystemExit("Gracile Fossil is missing from mesozoic_fossils")
+    if "unusual_prehistory:short_wing_fossil" not in mesozoic_fossils.get("values", []):
+        raise SystemExit("Short Wing Fossil is missing from mesozoic_fossils")
 
-    austroraptor_mappings = load_json(
-        root, "data/unusual_prehistory/tags/items/recipe_mappings/austroraptor.json"
+    anurognathus_mappings = load_json(
+        root, "data/unusual_prehistory/tags/items/recipe_mappings/anurognathus.json"
     )
-    expected_austroraptor_mappings = {
-        "unusual_prehistory:austroraptor_spawn_egg",
-        "unusual_prehistory:gracile_fossil",
-        "unusual_prehistory:austroraptor_egg",
+    expected_anurognathus_mappings = {
+        "unusual_prehistory:anurognathus_spawn_egg",
+        "unusual_prehistory:short_wing_fossil",
+        "unusual_prehistory:anurognathus_egg",
     }
-    if not expected_austroraptor_mappings.issubset(set(austroraptor_mappings.get("values", []))):
-        raise SystemExit("Austroraptor recipe-mapping tag is incomplete")
+    if not expected_anurognathus_mappings.issubset(set(anurognathus_mappings.get("values", []))):
+        raise SystemExit("Anurognathus recipe-mapping tag is incomplete")
 
-    austroraptor_sounds = load_json(root, "assets/unusual_prehistory/sounds.json")
+    anurognathus_sounds = load_json(root, "assets/unusual_prehistory/sounds.json")
     for sound_id in (
-        "austroraptor_hurt",
-        "austroraptor_death",
-        "austroraptor_idle",
-        "austroraptor_hiss",
-        "austroraptor_attack",
-        "austroraptor_scream",
+        "anurognathus_hurt",
+        "anurognathus_death",
+        "anurognathus_idle",
+        "anurognathus_hiss",
     ):
-        if not isinstance(austroraptor_sounds.get(sound_id), dict):
+        if not isinstance(anurognathus_sounds.get(sound_id), dict):
             raise SystemExit(f"sounds.json is missing {sound_id}")
 
     language = load_json(root, "assets/unusual_prehistory/lang/en_us.json")
-    expected_austroraptor_translations = {
-        "entity.unusual_prehistory.austroraptor": "Austroraptor",
-        "entity.unusual_prehistory.austroraptor_egg": "Austroraptor Egg",
-        "item.unusual_prehistory.austroraptor_egg": "Austroraptor Egg",
-        "item.unusual_prehistory.austroraptor_spawn_egg": "Austroraptor Spawn Egg",
-        "item.unusual_prehistory.gracile_fossil": "Gracile Fossil",
-        "subtitles.austroraptor_attack": "Austroraptor attacks",
-        "subtitles.austroraptor_death": "Austroraptor dies",
-        "subtitles.austroraptor_hiss": "Austroraptor hisses",
-        "subtitles.austroraptor_hurt": "Austroraptor hurts",
-        "subtitles.austroraptor_idle": "Austroraptor chirps",
-        "subtitles.austroraptor_scream": "Austroraptor screams",
+    expected_anurognathus_translations = {
+        "entity.unusual_prehistory.anurognathus": "Anurognathus",
+        "entity.unusual_prehistory.anurognathus_egg": "Anurognathus Egg",
+        "item.unusual_prehistory.anurognathus_egg": "Anurognathus Egg",
+        "item.unusual_prehistory.anurognathus_spawn_egg": "Anurognathus Spawn Egg",
+        "item.unusual_prehistory.short_wing_fossil": "Short Wing Fossil",
+        "subtitles.anurognathus_death": "Anurognathus dies",
+        "subtitles.anurognathus_hiss": "Anurognathus hisses",
+        "subtitles.anurognathus_hurt": "Anurognathus hurts",
+        "subtitles.anurognathus_idle": "Anurognathus chatters",
     }
-    for key, expected_value in expected_austroraptor_translations.items():
+    for key, expected_value in expected_anurognathus_translations.items():
         if language.get(key) != expected_value:
             raise SystemExit(
-                f"Austroraptor language key mismatch for {key}: "
+                f"Anurognathus language key mismatch for {key}: "
                 f"expected {expected_value!r}, got {language.get(key)!r}"
             )
 
@@ -336,8 +341,8 @@ def main() -> int:
     if not expected_nihohae_mappings.issubset(set(nihohae_mappings.get("values", []))):
         raise SystemExit("Nihohae recipe-mapping tag is incomplete")
 
-    print(f"Verified {len(animal_recipe_experience)} donor-matched animal recipe XP values, including Austroraptor and Nihohae.")
-    print("Verified Austroraptor and Lorrainosaurus recipes, unlocks, tags, translations and sound events.")
+    print(f"Verified {len(animal_recipe_experience)} donor-matched animal recipe XP values, including Anurognathus and Nihohae.")
+    print("Verified Anurognathus and Lorrainosaurus recipes, unlocks, tags, translations and sound events.")
     print(f"Verified {len(json_files)} generated JSON files.")
     print("Verified Onchopristis advancement parent.")
     print("Verified Stethacanthus, Praepusa and Coelacanthus avoidance tags.")
