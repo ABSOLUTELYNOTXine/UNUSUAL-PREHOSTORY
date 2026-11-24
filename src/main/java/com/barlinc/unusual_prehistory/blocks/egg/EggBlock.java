@@ -148,15 +148,14 @@ public class EggBlock extends BaseEntityBlock {
                 if (entity instanceof PrehistoricMob prehistoricMob) {
                     prehistoricMob.setFromEgg(true);
                 }
-                if (placer != null) {
+                entity.moveTo(vec3.x(), vec3.y(), vec3.z(), Mth.wrapDegrees(level.random.nextFloat() * 360.0F), 0.0F);
+                ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
+                if (level.addFreshEntity(entity) && placer != null) {
                     Player player = level.getPlayerByUUID(placer);
                     if (player instanceof ServerPlayer serverPlayer) {
                         CriteriaTriggers.SUMMONED_ENTITY.trigger(serverPlayer, entity);
                     }
                 }
-                entity.moveTo(vec3.x(), vec3.y(), vec3.z(), Mth.wrapDegrees(level.random.nextFloat() * 360.0F), 0.0F);
-                level.addFreshEntity(entity);
-                ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
             }
         }
     }

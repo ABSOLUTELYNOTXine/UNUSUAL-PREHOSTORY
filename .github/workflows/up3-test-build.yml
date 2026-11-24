@@ -150,6 +150,7 @@ jobs:
           set -euo pipefail
           python -m unittest discover -s tools/tests -p 'test_restore_arthropleura_assets.py' -v
           python -m unittest discover -s tools/tests -p 'test_arthropleura_following.py' -v
+          python -m unittest discover -s tools/tests -p 'test_egg_hatch_spawn_lifecycle.py' -v
           python tools/restore_arthropleura_assets.py \
             --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \
             --project-root .
