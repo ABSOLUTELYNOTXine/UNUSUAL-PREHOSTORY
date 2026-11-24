@@ -8,6 +8,7 @@ import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Aquilolamna;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
 import com.barlinc.unusual_prehistory.entity.mob.cenozoic.Nihohae;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Pachyrhinosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Hynerpeton;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Arthropleura;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Lorrainosaurus;
@@ -123,6 +124,7 @@ public class ModEvents {
         event.put(UP2Entities.LOBE_FINNED_FISH.get(), LobeFinnedFish.createAttributes().build());
         event.put(UP2Entities.LYSTROSAURUS.get(), Lystrosaurus.createAttributes().build());
         event.put(UP2Entities.PACHYCEPHALOSAURUS.get(), Pachycephalosaurus.createAttributes().build());
+        event.put(UP2Entities.PACHYRHINOSAURUS.get(), Pachyrhinosaurus.createAttributes().build());
         event.put(UP2Entities.PRAEPUSA.get(), Praepusa.createAttributes().build());
         event.put(UP2Entities.PSILOPTERUS.get(), Psilopterus.createAttributes().build());
         event.put(UP2Entities.PTERODACTYLUS.get(), Pterodactylus.createAttributes().build());

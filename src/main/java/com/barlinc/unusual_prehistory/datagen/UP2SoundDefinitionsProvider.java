@@ -650,6 +650,31 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
         );
 
         // Praepusa
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_DEATH,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/pachyrhinosaurus/death1"))
+        );
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_HURT,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/pachyrhinosaurus/hurt1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/pachyrhinosaurus/hurt2"))
+        );
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_IDLE,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/pachyrhinosaurus/idle1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/pachyrhinosaurus/idle2")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/pachyrhinosaurus/idle3")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/pachyrhinosaurus/idle4"))
+        );
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_STEP,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/woolly_mammoth/step1")).pitch(1.05F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/woolly_mammoth/step2")).pitch(1.05F)
+        );
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_ATTACK,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/pachyrhinosaurus/attack1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/pachyrhinosaurus/attack2"))
+        );
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_HEADBUTT,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/carnotaurus/headbutt1")).pitch(0.95F).volume(0.8F)
+        );
+
         this.sound(UP2SoundEvents.PRAEPUSA_HURT,
                 sound(UnusualPrehistory2.modPrefix("entity/mob/praepusa/hurt1")),
                 sound(UnusualPrehistory2.modPrefix("entity/mob/praepusa/hurt2"))

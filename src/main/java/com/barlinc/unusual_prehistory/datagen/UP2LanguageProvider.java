@@ -352,6 +352,13 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.sound(UP2SoundEvents.PACHYCEPHALOSAURUS_STEP, "Pachycephalosaurus steps");
         this.sound(UP2SoundEvents.PACHYCEPHALOSAURUS_BONK, "Pachycephalosaurus bonks");
 
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_HURT, "Pachyrhinosaurus hurts");
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_DEATH, "Pachyrhinosaurus dies");
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_IDLE, "Pachyrhinosaurus grunts");
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_STEP, "Pachyrhinosaurus steps");
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_ATTACK, "Pachyrhinosaurus attacks");
+        this.sound(UP2SoundEvents.PACHYRHINOSAURUS_HEADBUTT, "Pachyrhinosaurus headbutts");
+
         this.sound(UP2SoundEvents.PRAEPUSA_HURT, "Praepusa hurts");
         this.sound(UP2SoundEvents.PRAEPUSA_DEATH, "Praepusa dies");
         this.sound(UP2SoundEvents.PRAEPUSA_IDLE, "Praepusa honks");
