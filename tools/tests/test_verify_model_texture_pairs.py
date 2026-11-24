@@ -414,10 +414,24 @@ public class ArthropleuraBodyModel {
         self.assertTrue(report["wires_yawn_and_defensive_bite"])
 
 
-    def test_anurognathus_yawn_interval_is_100_to_200_seconds(self):
+    def test_anurognathus_yawn_is_rare_night_only_and_stationary(self):
         project_root = Path(__file__).resolve().parents[2]
         source = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Anurognathus.java").read_text(encoding="utf-8")
-        self.assertIn("MIN_YAWN_INTERVAL = 2000", source)
-        self.assertIn("MAX_YAWN_INTERVAL = 4000", source)
-        self.assertIn("this.level().isDay()", source)
-        self.assertIn("this.onGround()", source)
+        self.assertIn("NIGHT_YAWN_CHANCE_DENOMINATOR = 30000", source)
+        self.assertIn("this.random.nextInt(NIGHT_YAWN_CHANCE_DENOMINATOR) == 0", source)
+        self.assertIn("YAWN_DURATION = 40", source)
+        self.assertNotIn("MIN_YAWN_INTERVAL", source)
+        self.assertNotIn("MAX_YAWN_INTERVAL", source)
+        self.assertNotIn("nextYawnTicks", source)
+        self.assertNotIn("canYawnNow()", source)
+
+        yawn_gate = pairs.extract_braced_declaration(source, "private boolean canNightYawnNow()")
+        self.assertIn("this.level().isNight()", yawn_gate)
+        self.assertIn("this.onGround()", yawn_gate)
+        self.assertIn("this.getNavigation().isDone()", yawn_gate)
+        self.assertIn("movement.horizontalDistanceSqr() <= 0.0025D", yawn_gate)
+        self.assertIn("Math.abs(movement.y) <= 0.02D", yawn_gate)
+
+        ai_step = pairs.extract_braced_declaration(source, "public void aiStep()")
+        self.assertIn("this.canNightYawnNow()", ai_step)
+        self.assertNotIn("this.canYawnNow()", ai_step)
