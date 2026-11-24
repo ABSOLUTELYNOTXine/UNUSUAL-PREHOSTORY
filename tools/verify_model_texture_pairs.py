@@ -310,7 +310,7 @@ def normalize_arthropleura_target_source(source: str, relative_path: str) -> str
     public void ensureEggHatchInitialization() {
         if (this.pendingSegmentAmount <= 0 && this.getSegments() <= 0) {
             int segmentAmount = 3 + this.getRandom().nextInt(5);
-            this.setArthropleuraVariant(ArthropleuraVariant.byId(this.getRandom().nextInt(ArthropleuraVariant.values().length)));
+            this.setVariant(ArthropleuraVariant.byId(this.getRandom().nextInt(ArthropleuraVariant.values().length)));
             this.pendingSegmentAmount = segmentAmount;
         }
     }
