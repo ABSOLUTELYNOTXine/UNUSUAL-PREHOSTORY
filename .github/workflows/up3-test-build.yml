@@ -40,6 +40,7 @@ on:
       - src/main/resources/assets/unusual_prehistory/patchouli_books/paleopedia/en_us/entries/mobs/arthropleura.json
       - tools/verify_model_texture_pairs.py
       - tools/verify_packaged_model_textures.py
+      - tools/verify_generated_resources.py
       - tools/model_texture_pair_manifest.json
       - tools/restore_arthropleura_assets.py
       - tools/tests/test_restore_arthropleura_assets.py
