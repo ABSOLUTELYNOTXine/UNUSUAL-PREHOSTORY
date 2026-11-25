@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class GiantCampanileRenderer extends MobRenderer<GiantCampanile, GiantCampanileModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/giant_campanile.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/giant_campanile/giant_campanile.png");
 
     public GiantCampanileRenderer(EntityRendererProvider.Context context) {
         super(context, new GiantCampanileModel(context.bakeLayer(UP2ModelLayers.GIANT_CAMPANILE)), 1.0F);

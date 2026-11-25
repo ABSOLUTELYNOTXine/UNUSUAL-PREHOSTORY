@@ -81,8 +81,13 @@ public class UP2ModelLayers {
     public static final ModelLayerLocation THERIZINOSAURUS = mainLayer("therizinosaurus");
     public static final ModelLayerLocation THERIZINOSAURUS_BABY = mainLayer("therizinosaurus_baby");
     public static final ModelLayerLocation WONAMBI = mainLayer("wonambi");
-
-    public static final ModelLayerLocation ANTARCTOPELTA = mainLayer("antarctopelta");
+    public static final ModelLayerLocation AMMONITE_CRIOCERATITES = mainLayer("ammonite_crioceratites");
+    public static final ModelLayerLocation AMMONITE_HOPLITES = mainLayer("ammonite_hoplites");
+    public static final ModelLayerLocation AMMONITE_NOSTOCERAS = mainLayer("ammonite_nostoceras");
+    public static final ModelLayerLocation AMMONITE_PINACOCERAS = mainLayer("ammonite_pinacoceras");
+    public static final ModelLayerLocation AMMONITE_TROPITES = mainLayer("ammonite_tropites");
+    public static final ModelLayerLocation CAMEROCERAS = mainLayer("cameroceras");
+    public static final ModelLayerLocation GIANT_CAMPANILE = mainLayer("giant_campanile");
     public static final ModelLayerLocation AQUILOLAMNA = mainLayer("aquilolamna");
     public static final ModelLayerLocation ANUROGNATHUS = mainLayer("anurognathus");
     public static final ModelLayerLocation NIHOHAE = mainLayer("nihohae");

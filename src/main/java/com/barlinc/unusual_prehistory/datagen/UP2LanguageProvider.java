@@ -73,6 +73,20 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.translateBannerPattern("talpanas");
         this.translateBannerPattern("telecrex");
 
+        this.sound(UP2SoundEvents.AMMONITE_BLOCK, "Ammonite retracts into its shell");
+        this.sound(UP2SoundEvents.AMMONITE_DEATH, "Ammonite dies");
+        this.sound(UP2SoundEvents.AMMONITE_FLOP, "Ammonite flops");
+        this.sound(UP2SoundEvents.AMMONITE_HURT, "Ammonite hurts");
+        this.sound(UP2SoundEvents.AMMONITE_IDLE, "Ammonite moves");
+        this.sound(UP2SoundEvents.AMMONITE_SWIM, "Ammonite swims");
+        this.sound(UP2SoundEvents.TUSOTEUTHIS_DEATH, "Cameroceras dies");
+        this.sound(UP2SoundEvents.TUSOTEUTHIS_HURT, "Cameroceras hurts");
+        this.sound(UP2SoundEvents.TUSOTEUTHIS_IDLE, "Cameroceras calls");
+        this.sound(UP2SoundEvents.GIANT_CAMPANILE_BLOCK, "Giant Campanile blocks");
+        this.sound(UP2SoundEvents.GIANT_CAMPANILE_DEATH, "Giant Campanile dies");
+        this.sound(UP2SoundEvents.GIANT_CAMPANILE_HURT, "Giant Campanile hurts");
+        this.sound(UP2SoundEvents.GIANT_CAMPANILE_STEP, "Giant Campanile steps");
+
         this.sound(UP2SoundEvents.TAR_POP, "Tar pops");
 
         this.sound(UP2SoundEvents.CARNOTAURUS_STEP, "Carnotaurus steps");
@@ -510,7 +524,6 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.translateAdvancement("holocene_root", "Holocene Epoch", "Holocene epoch creatures");
 
         this.translateAdvancement("revive_arthropleura", "Ancient Armor", "Revive an Arthropleura");
-        this.translateAdvancement("revive_antarctopelta", "Snow Plow", "Revive an Antarctopelta");
         this.translateAdvancement("revive_aegirocassis", "Vessel of God", "Revive an Aegirocassis");
         this.translateAdvancement("revive_barinasuchus", "Croc and Roll", "Revive a Barinasuchus");
         this.translateAdvancement("revive_brachiosaurus", "Time of the Titans", "Revive a Brachiosaurus");

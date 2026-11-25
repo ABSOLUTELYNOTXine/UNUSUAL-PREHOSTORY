@@ -43,31 +43,6 @@
       ]
     },
     {
-      "id": "antarctopelta",
-      "class": "Antarctopelta",
-      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/AntarctopeltaModel.java",
-      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/AntarctopeltaRenderer.java",
-      "layer_constant": "ANTARCTOPELTA",
-      "layer_name": "antarctopelta",
-      "target_renderer_mode": "static",
-      "target_resource": "textures/entity/mob/antarctopelta/antarctopelta.png",
-      "donor_renderer_mode": "static",
-      "donor_renderer_resource": "textures/entity/mob/antarctopelta.png",
-      "renderer_path_override": {
-        "donor_resource": "textures/entity/mob/antarctopelta.png",
-        "reason": "Pinned donor renderer names a flat PNG absent from its resources; the exact donor atlas exists nested. Target renderer explicitly resolves that existing donor atlas."
-      },
-      "assets": [
-        {
-          "target_path": "textures/entity/mob/antarctopelta/antarctopelta.png",
-          "source": "donor",
-          "source_path": "textures/entity/mob/antarctopelta/antarctopelta.png",
-          "role": "body",
-          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/AntarctopeltaRenderer.java"
-        }
-      ]
-    },
-    {
       "id": "aquilolamna",
       "class": "Aquilolamna",
       "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/AquilolamnaModel.java",
@@ -290,6 +265,56 @@
           "source_path": "textures/entity/mob/pachyrhinosaurus/pachyrhinosaurus.png",
           "role": "body",
           "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/PachyrhinosaurusRenderer.java"
+        }
+      ]
+    },
+    {
+      "id": "cameroceras",
+      "class": "Cameroceras",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/paleozoic/CamerocerasModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/CamerocerasRenderer.java",
+      "layer_constant": "CAMEROCERAS",
+      "layer_name": "cameroceras",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/cameroceras/cameroceras.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/cameroceras.png",
+      "renderer_path_override": {
+        "donor_resource": "textures/entity/mob/cameroceras.png",
+        "reason": "Pinned donor renderer uses a flat filename absent from its resources. Target renderer resolves the existing nested atlas."
+      },
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/cameroceras/cameroceras.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/cameroceras/cameroceras.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/CamerocerasRenderer.java"
+        }
+      ]
+    },
+    {
+      "id": "giant_campanile",
+      "class": "GiantCampanile",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/cenozoic/GiantCampanileModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/cenozoic/GiantCampanileRenderer.java",
+      "layer_constant": "GIANT_CAMPANILE",
+      "layer_name": "giant_campanile",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/giant_campanile/giant_campanile.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/giant_campanile.png",
+      "renderer_path_override": {
+        "donor_resource": "textures/entity/mob/giant_campanile.png",
+        "reason": "Pinned donor renderer uses a flat filename absent from its resources. Target renderer resolves the existing nested atlas."
+      },
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/giant_campanile/giant_campanile.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/giant_campanile/giant_campanile.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/cenozoic/GiantCampanileRenderer.java"
         }
       ]
     }

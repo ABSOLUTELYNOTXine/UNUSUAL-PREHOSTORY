@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class CamerocerasRenderer extends MobRenderer<Cameroceras, CamerocerasModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/cameroceras.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/cameroceras/cameroceras.png");
 
     public CamerocerasRenderer(EntityRendererProvider.Context context) {
         super(context, new CamerocerasModel(context.bakeLayer(UP2ModelLayers.CAMEROCERAS)), 0.5F);

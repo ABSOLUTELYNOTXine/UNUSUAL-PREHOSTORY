@@ -232,10 +232,19 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> THERIZINOSAURUS_ROAR = registerSoundEvent("therizinosaurus_roar");
     public static final RegistryObject<SoundEvent> THERIZINOSAURUS_NOTICE = registerSoundEvent("therizinosaurus_notice");
 
-    public static final RegistryObject<SoundEvent> ANTARCTOPELTA_HURT = registerSoundEvent("antarctopelta_hurt");
-    public static final RegistryObject<SoundEvent> ANTARCTOPELTA_DEATH = registerSoundEvent("antarctopelta_death");
-    public static final RegistryObject<SoundEvent> ANTARCTOPELTA_IDLE = registerSoundEvent("antarctopelta_idle");
-    public static final RegistryObject<SoundEvent> ANTARCTOPELTA_STEP = registerSoundEvent("antarctopelta_step");
+    public static final RegistryObject<SoundEvent> AMMONITE_BLOCK = registerSoundEvent("ammonite_block");
+    public static final RegistryObject<SoundEvent> AMMONITE_DEATH = registerSoundEvent("ammonite_death");
+    public static final RegistryObject<SoundEvent> AMMONITE_FLOP = registerSoundEvent("ammonite_flop");
+    public static final RegistryObject<SoundEvent> AMMONITE_HURT = registerSoundEvent("ammonite_hurt");
+    public static final RegistryObject<SoundEvent> AMMONITE_IDLE = registerSoundEvent("ammonite_idle");
+    public static final RegistryObject<SoundEvent> AMMONITE_SWIM = registerSoundEvent("ammonite_swim");
+    public static final RegistryObject<SoundEvent> TUSOTEUTHIS_DEATH = registerSoundEvent("tusoteuthis_death");
+    public static final RegistryObject<SoundEvent> TUSOTEUTHIS_HURT = registerSoundEvent("tusoteuthis_hurt");
+    public static final RegistryObject<SoundEvent> TUSOTEUTHIS_IDLE = registerSoundEvent("tusoteuthis_idle");
+    public static final RegistryObject<SoundEvent> GIANT_CAMPANILE_BLOCK = registerSoundEvent("giant_campanile_block");
+    public static final RegistryObject<SoundEvent> GIANT_CAMPANILE_DEATH = registerSoundEvent("giant_campanile_death");
+    public static final RegistryObject<SoundEvent> GIANT_CAMPANILE_HURT = registerSoundEvent("giant_campanile_hurt");
+    public static final RegistryObject<SoundEvent> GIANT_CAMPANILE_STEP = registerSoundEvent("giant_campanile_step");
 
     public static final RegistryObject<SoundEvent> GASTRIC_BROODING_FROG_STEP = registerSoundEvent("gastric_brooding_frog_step");
     public static final RegistryObject<SoundEvent> HESPERORNIS_HURT = registerSoundEvent("hesperornis_hurt");

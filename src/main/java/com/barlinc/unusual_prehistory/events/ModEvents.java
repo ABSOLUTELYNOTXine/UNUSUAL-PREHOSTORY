@@ -2,9 +2,11 @@ package com.barlinc.unusual_prehistory.events;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.mob.update_1.*;
-import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Antarctopelta;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Anurognathus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Aquilolamna;
+import com.barlinc.unusual_prehistory.entity.mob.multi_era.Ammonite;
+import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Cameroceras;
+import com.barlinc.unusual_prehistory.entity.mob.cenozoic.GiantCampanile;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
 import com.barlinc.unusual_prehistory.entity.mob.cenozoic.Nihohae;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
@@ -136,9 +138,11 @@ public class ModEvents {
         event.put(UP2Entities.DESMATOSUCHUS.get(), Desmatosuchus.createAttributes().build());
         event.put(UP2Entities.ZHANGSOLVA.get(), Zhangsolva.createAttributes().build());
 
-        event.put(UP2Entities.ANTARCTOPELTA.get(), Antarctopelta.createAttributes().build());
         event.put(UP2Entities.ANUROGNATHUS.get(), Anurognathus.createAttributes().build());
         event.put(UP2Entities.AQUILOLAMNA.get(), Aquilolamna.createAttributes().build());
+        event.put(UP2Entities.AMMONITE.get(), Ammonite.createAttributes().build());
+        event.put(UP2Entities.CAMEROCERAS.get(), Cameroceras.createAttributes().build());
+        event.put(UP2Entities.GIANT_CAMPANILE.get(), GiantCampanile.createAttributes().build());
         event.put(UP2Entities.NIHOHAE.get(), Nihohae.createAttributes().build());
         event.put(UP2Entities.HESPERORNIS.get(), Hesperornis.createAttributes().build());
         event.put(UP2Entities.HYNERPETON.get(), Hynerpeton.createAttributes().build());

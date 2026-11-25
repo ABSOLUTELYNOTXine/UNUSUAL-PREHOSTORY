@@ -158,8 +158,9 @@ public class UP2ItemTags {
 
     public static final TagKey<Item> TAMES_BARINASUCHUS = modItemTag("tames_barinasuchus");
     public static final TagKey<Item> TAMES_MANIPULATOR = modItemTag("tames_manipulator");
-
-    public static final TagKey<Item> ANTARCTOPELTA_RECIPE_MAPPINGS = modItemTag("recipe_mappings/antarctopelta");
+    public static final TagKey<Item> AMMONITE_RECIPE_MAPPINGS = modItemTag("recipe_mappings/ammonite");
+    public static final TagKey<Item> CAMEROCERAS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/cameroceras");
+    public static final TagKey<Item> GIANT_CAMPANILE_RECIPE_MAPPINGS = modItemTag("recipe_mappings/giant_campanile");
     public static final TagKey<Item> ANUROGNATHUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/anurognathus");
     public static final TagKey<Item> AQUILOLAMNA_RECIPE_MAPPINGS = modItemTag("recipe_mappings/aquilolamna");
     public static final TagKey<Item> SALTOPUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/saltopus");

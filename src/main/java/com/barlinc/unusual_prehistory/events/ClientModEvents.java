@@ -1,8 +1,18 @@
 package com.barlinc.unusual_prehistory.events;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteCrioceratitesModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteHoplitesModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteNostocerasModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmonitePinacocerasModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteTropitesModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.CamerocerasModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.cenozoic.GiantCampanileModel;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.multi_era.AmmoniteRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.CamerocerasRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.cenozoic.GiantCampanileRenderer;
+
 import com.barlinc.unusual_prehistory.client.models.entity.mob.update_1.*;
-import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.AntarctopeltaModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.AnurognathusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.AquilolamnaModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.SaltopusModel;
@@ -38,7 +48,6 @@ import com.barlinc.unusual_prehistory.client.particles.*;
 import com.barlinc.unusual_prehistory.client.renderer.entity.UP2BoatRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.UP2ChestBoatRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.update_1.*;
-import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.AntarctopeltaRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.AnurognathusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.AquilolamnaRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.SaltopusRenderer;
@@ -88,6 +97,9 @@ public class ClientModEvents {
     public static void init(final FMLClientSetupEvent event) {
         event.enqueueWork(UP2ItemProperties::registerItemProperties);
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.PACHYRHINOSAURUS_EGG.get(), RenderType.cutout()));
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.AMMONITE_EGGS.get(), RenderType.cutout()));
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.CAMEROCERAS_EGGS.get(), RenderType.cutout()));
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.GIANT_CAMPANILE_EGGS.get(), RenderType.cutout()));
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.ANTARCTOPELTA_EGG.get(), RenderType.cutout()));
         Sheets.addWoodType(UP2BlockProperties.DRYOPHYLLUM_WOOD_TYPE);
         Sheets.addWoodType(UP2BlockProperties.GINKGO_WOOD_TYPE);
@@ -162,9 +174,11 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.AEGIROCASSIS.get(), AegirocassisRenderer::new);
         event.registerEntityRenderer(UP2Entities.DELITZSCHALA.get(), DelitzschalaRenderer::new);
         event.registerEntityRenderer(UP2Entities.DESMATOSUCHUS.get(), DesmatosuchusRenderer::new);
+        event.registerEntityRenderer(UP2Entities.AMMONITE.get(), AmmoniteRenderer::new);
+        event.registerEntityRenderer(UP2Entities.CAMEROCERAS.get(), CamerocerasRenderer::new);
+        event.registerEntityRenderer(UP2Entities.GIANT_CAMPANILE.get(), GiantCampanileRenderer::new);
         event.registerEntityRenderer(UP2Entities.ZHANGSOLVA.get(), ZhangsolvaRenderer::new);
 
-        event.registerEntityRenderer(UP2Entities.ANTARCTOPELTA.get(), AntarctopeltaRenderer::new);
         event.registerEntityRenderer(UP2Entities.AQUILOLAMNA.get(), AquilolamnaRenderer::new);
         event.registerEntityRenderer(UP2Entities.ANUROGNATHUS.get(), AnurognathusRenderer::new);
         event.registerEntityRenderer(UP2Entities.NIHOHAE.get(), NihohaeRenderer::new);
@@ -255,11 +269,17 @@ public class ClientModEvents {
         event.registerLayerDefinition(UP2ModelLayers.AEGIROCASSIS, AegirocassisModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.AEGIROCASSIS_BABY, AegirocassisBabyModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.DESMATOSUCHUS, DesmatosuchusModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.AMMONITE_CRIOCERATITES, AmmoniteCrioceratitesModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.AMMONITE_HOPLITES, AmmoniteHoplitesModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.AMMONITE_NOSTOCERAS, AmmoniteNostocerasModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.AMMONITE_PINACOCERAS, AmmonitePinacocerasModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.AMMONITE_TROPITES, AmmoniteTropitesModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.CAMEROCERAS, CamerocerasModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.GIANT_CAMPANILE, GiantCampanileModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.DELITZSCHALA, DelitzschalaModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.PSILOPTERUS, PsilopterusModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.ZHANGSOLVA, ZhangsolvaModel::createBodyLayer);
 
-        event.registerLayerDefinition(UP2ModelLayers.ANTARCTOPELTA, AntarctopeltaModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.AQUILOLAMNA, AquilolamnaModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.ANUROGNATHUS, AnurognathusModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.NIHOHAE, NihohaeModel::createBodyLayer);

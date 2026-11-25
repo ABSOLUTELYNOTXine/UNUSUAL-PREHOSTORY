@@ -256,8 +256,10 @@ public class UP2Blocks {
     public static final RegistryObject<Block> PINK_REINFORCED_GLASS = registerBlock("pink_reinforced_glass", ()-> new ConnectedGlassBlock(UP2BlockProperties.reinforcedGlass(MapColor.COLOR_PINK)));
 
     // Update 5
+    public static final RegistryObject<Block> AMMONITE_EGGS = registerEggBlock("ammonite_eggs", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.AMMONITE::get, 4));
+    public static final RegistryObject<Block> CAMEROCERAS_EGGS = registerEggBlock("cameroceras_eggs", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.CAMEROCERAS::get, 1));
+    public static final RegistryObject<Block> GIANT_CAMPANILE_EGGS = registerEggBlock("giant_campanile_eggs", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.GIANT_CAMPANILE::get, 2));
     public static final RegistryObject<Block> AEGIROCASSIS_EGGS = registerEggBlock("aegirocassis_eggs", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.AEGIROCASSIS::get, 1));
-    public static final RegistryObject<Block> ANTARCTOPELTA_EGG = registerEggBlock("antarctopelta_egg", () -> new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(UP2BlockProperties.EGG, UP2Entities.ANTARCTOPELTA::get, 8, 14, false));
     public static final RegistryObject<Block> ARTHROPLEURA_EGGS = registerEggBlock("arthropleura_eggs", () -> new ArthropleuraEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.ARTHROPLEURA::get, 14, 6));
     public static final RegistryObject<Block> DESMATOSUCHUS_EGG = registerEggBlock("desmatosuchus_egg", () -> new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(UP2BlockProperties.EGG, UP2Entities.DESMATOSUCHUS::get, 8, 13, false));
 
