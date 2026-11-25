@@ -22,9 +22,16 @@ The first three source commits are followed by a compile-repair series on `fix/m
 - `ad5113fb3660997125b6615f3f153208c178d574` — Giant Campanile now imports `UP2ItemTags` from `registry.tags` and uses Forge 1.20.1's `BlockPathTypes.WATER`.
 - `565f686d8213bf5289e2bc10d2e5ece44fe9d55b` — the Giant Campanile multipart hit packet now carries both the parent entity ID and attacker ID; the server checks that the sending player matches the attacker before playing the hit sound.
 
-The previous session reported that Build #176 reached `compileJava` and failed with five diagnostics (three in Giant Campanile, two in Ammonite). The complete log/run metadata was not available in this handoff, so that count remains a previous-session report. The current repair branch addresses the concrete package/API and packet-constructor mismatches found by inspecting the live source. It remains **uncompile-verified until a fresh exact-HEAD full workflow passes**.
+The mollusk integration now also includes the missing clutch visuals and gameplay closure:
+- Three blockstate/model pairs for Ammonite, Cameroceras and Giant Campanile.
+- Three loot-table drop-self entries.
+- Three Spawn Eggs, three clutches and the Spiral/Rocket/Pillar Fossils in the Creative Tab.
+- Donor-derived `RandomUnderwaterSitGoal` restored for Giant Campanile after Build #177 exposed that missing target class.
+- Giant Campanile multipart hit packet carries the parent and attacker IDs and checks the sending player on the server.
 
-The earlier asset failures are historical and already repaired: Build #170 stopped at the model/texture manifest gate; Build #172 exposed Windows CRLF conversion in two locked Patchouli JSON files; Build #173 exposed one incorrect Hoplites PNG SHA lock. The JSON line-ending normalization, shell continuation and donor hash lock have since been corrected.
+The Ammonite import and Giant Campanile Forge 1.20.1 API imports were corrected in the focused repair series. Build #184 (run `45710110180`, exact HEAD `2d7808d5a9a1264187e386c3f3aa9bbc208a540e`) passed pinned donor identity, asset restore and strict model/renderer/atlas/UV source-pair gate. At the time of this update it was still running `runData`; DataGen, strict resource checks, final UV audit, Java compile, JAR verification and release publication remain pending. Do not label the mollusks build-accepted until those gates pass.
+
+The earlier asset failures are historical and repaired: Build #170 stopped at the model/texture manifest gate; Build #172 exposed Windows CRLF conversion in two locked Patchouli JSON files; Build #173 exposed one incorrect Hoplites PNG SHA lock. The JSON line-ending normalization, shell continuation and donor hash lock were corrected.
 
 Required completion gates: source/dependency audit against pinned `old-main`; exact asset restoration; model/renderer/atlas/UV gate; DataGen and strict resource checks; Java/Forge compile; packaged JAR inspection. Client model bake, dedicated-server startup, multipart synchronization and in-world behavior remain separate acceptance gates.
 
@@ -32,11 +39,24 @@ Required completion gates: source/dependency audit against pinned `old-main`; ex
 
 Antarctopelta was removed from active `main`, including the remaining 24 source/resource paths, by commit `4daab1584408918a3d08c54813b216da8a9809e0`. Its audit records are historical only. Do not restore its mob, registrations, textures, egg extension or related resources unless the developer explicitly requests it.
 
+## Full mob/content audit
+
+See `UP3_MOB_CONTENT_AUDIT.md` for the full static 49-mob inventory, source/AI, registration, models, animation, texture variants, audio, eggs/roe/sacs, fossils, recipes/tags, Creative Tab and Paleopedia checks.
+
 ## 2. Eryon — current species task
 
-Eryon is present in the target tree but is not complete. The current entity class has its goal registration commented out, its entity/renderer/model-layer registrations are commented out, and its offspring method currently creates a Lystrosaurus. It also points at Hibbertopterus food/sound identifiers. These are confirmed target-source issues, not evidence of intended Eryon behavior.
+Eryon is the next species decision, but it is **not ready to activate**. Full findings are in `UP3_MOB_CONTENT_AUDIT.md`.
 
-Audit the full available Eryon source/history and inherited `SemiAquaticMob` behavior first. Do not invent missing donor behavior. If no authoritative entity/AI/animation source exists, record the missing pieces instead of fabricating a replacement. Finish or explicitly retire Eryon before moving to the next species.
+Confirmed target WIP:
+- Entity, model, renderer, animation class and `eryon.png` exist.
+- The entity, attributes, renderer and model-layer registrations remain commented out.
+- `registerGoals()` is entirely commented out. Its shared base classes do not add Eryon-specific goals.
+- Its diet points at `HIBBERTOPTERUS_FOOD`; ambient/hurt/death/step use Hibbertopterus sounds; spawn checks the Hibbertopterus spawnable-on tag; offspring creates a Lystrosaurus.
+- The animation file declares 11 definitions but the model invokes only WALK and IDLE; blink, idle variants, float, escape, dig and attacks are not wired.
+
+Source search found no authoritative Eryon entity/model/renderer/animation bundle in pinned UP2 2.0.0 `old-main` or historical `old-future-stuff`; the latter contains only `eryon.png`. There is no source-backed Eryon Spawn Egg, fossil, clutch, diet tag, species sound set or Paleopedia entry in those snapshots.
+
+Do not invent Eryon's AI, diet, breeding, spawn substrate, sounds or acquisition. Keep it dormant until an authoritative source/specification is supplied or the developer explicitly retires it. **Coelophysis follows Eryon only after that decision.**
 
 ## 3. Coelophysis — immediately after Eryon
 
