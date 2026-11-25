@@ -298,7 +298,6 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         );
         this.tag(UP2ItemTags.MESOZOIC_FOSSILS).add(
                 IMPERVIOUS_FOSSIL.get(),
-                SNOW_SHOVEL_FOSSIL.get(),
                 SHORT_WING_FOSSIL.get(),
                 FLAT_BACK_FOSSIL.get(),
                 ARM_FOSSIL.get(),

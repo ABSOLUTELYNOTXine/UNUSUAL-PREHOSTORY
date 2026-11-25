@@ -195,7 +195,6 @@ public class UnusualPrehistory2Tab {
                         output.accept(CRYPTIC_FOSSIL.get()); // cryptoclidus
                         output.accept(DOLPHIN_FOSSIL.get()); // nihohae
                         output.accept(WING_FOSSIL.get()); // pterodactylus
-                        output.accept(SNOW_SHOVEL_FOSSIL.get()); // legacy standalone fossil
                         output.accept(SPIRAL_FOSSIL.get());
                         output.accept(ROCKET_FOSSIL.get());
                         output.accept(PILLAR_FOSSIL.get());

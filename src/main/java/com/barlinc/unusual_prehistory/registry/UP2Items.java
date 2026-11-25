@@ -65,7 +65,6 @@ public class UP2Items {
     public static final RegistryObject<Item> AMPYX_SPAWN_EGG = registerSpawnEggItem("ampyx", UP2Entities.AMPYX, 0x5c33d7, 0xf479f9);
     public static final RegistryObject<Item> SETAPEDITES_SPAWN_EGG = registerSpawnEggItem("setapedites", UP2Entities.SETAPEDITES, 0xd97ff2, 0xb12797);
     public static final RegistryObject<Item> SALTOPUS_SPAWN_EGG = registerSpawnEggItem("saltopus", UP2Entities.SALTOPUS, 0xbef2ec, 0x617392);
-    public static final RegistryObject<Item> SNOW_SHOVEL_FOSSIL = registerFossilItem("snow_shovel");
     public static final RegistryObject<Item> SPIRAL_FOSSIL = registerFossilItem("spiral");
     public static final RegistryObject<Item> ROCKET_FOSSIL = registerFossilItem("rocket");
     public static final RegistryObject<Item> PILLAR_FOSSIL = registerFossilItem("pillar");

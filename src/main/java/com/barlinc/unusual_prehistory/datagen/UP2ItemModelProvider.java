@@ -82,7 +82,6 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(UP2Blocks.GUANGDEDENDRON);
 
         // Update 1
-        this.item(SNOW_SHOVEL_FOSSIL);
         this.item(SPIRAL_FOSSIL);
         this.item(ROCKET_FOSSIL);
         this.item(PILLAR_FOSSIL);
