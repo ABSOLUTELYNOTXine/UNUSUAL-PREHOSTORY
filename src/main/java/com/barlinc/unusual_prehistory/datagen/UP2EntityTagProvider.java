@@ -197,7 +197,6 @@ public class UP2EntityTagProvider extends EntityTypeTagsProvider {
                 ONCHOPRISTIS.get(),
                 PACHYCEPHALOSAURUS.get(),
                 ULUGHBEGSAURUS.get(),
-                ANTARCTOPELTA.get(),
                 ANUROGNATHUS.get(),
                 AQUILOLAMNA.get(),
                 SALTOPUS.get(),
