@@ -1,90 +1,73 @@
-**CURRENT CORRECTION — 2026-11-24:** Anurognathus is integrated from the separate historical `old-future-stuff` archive, not from the pinned `old-main` donor. Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`; the user confirmed the final in-world behavior works correctly after the nighttime-only YAWN fix. Austroraptor, Dire Wolf and Grug remain intentionally removed. The pinned UP2 2.0.0 donor lock is unchanged.
+# UP3 current work order
 
 Last reconciled: 2026-11-25  
-Working branch: main  
-Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
-Behavior donor: pinned UP2 2.0.0 source subtree in `original-mods/Unusual-Prehistory-2-old-main/` (read-only)
+Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`  
+Branch: `main`  
+Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
-This file is the sole current task order. Historical next-task statements in the migration journal do not override it.
+This file intentionally does **not** maintain a long speculative future-mob list. Only species with a verified source bundle belong in the active sequence.
 
-## Current requested work — 2026-11-24
+## 1. Finish the interrupted three-mob integration
 
-The shared egg lifecycle now calls Forge finalization before insertion, then applies an `EggHatchable` fallback when Arthropleura still has no pending/current segments. Its ordinary donor-equivalent `finalizeSpawn` remains intact; `onAddedToWorld` creates the multipart chain after root insertion. Exact-HEAD Build #158 passed all CI/source/resource/Forge/JAR checks. In-game hatching and runtime acceptance remain pending.
+Ammonite, Cameroceras and Giant Campanile have been added to the target source and registries in the following published commits:
 
-Pachyrhinosaurus is source-integrated from the pinned `old-main` donor and passed exact-HEAD Build #158, including model/renderer/atlas/UV, DataGen, strict resource, Forge compile and JAR gates. All in-game behavior checks remain pending; see `UP3_PACHYRHINOSAURUS_PORT_AUDIT.md`.
+- `bfc603bdfc1b2ae13b1c287c80e25c792f448729` — entity classes and Forge multipart compatibility; also removed Hynerpeton's empty push/knockback overrides.
+- `6f108210403c77efaaa0c8f9c6a4a108efe4eab9` — models, animation definitions and renderers.
+- `b7ae24f66a971e4ab0a6a4f64ce475eed6a8cc7e` — entity/content registries and texture manifest entries.
+- `316a83c7971aef60540c72ec8d7620ada57d5941` — donor asset restoration workflow and manifest updates.
 
-## Recently accepted — Anurognathus
+These additions are **not compile-verified**. Build #170 failed at the model/texture manifest gate because Cameroceras and Giant Campanile were not yet declared. Build #172 passed the manifest gate but failed in the asset restore step: Windows checked out the two locked Patchouli JSON files with CRLF, so their raw byte sizes no longer matched Git blob locks. Java compilation and DataGen did not run. The restore helper and workflow are being corrected before another full build.
 
-The historical source integration, Build #145 source/resource/Forge/JAR gates and user-confirmed in-world behavior are complete. The user confirmation is dated 2026-11-24. Dedicated-server startup is not separately recorded and remains part of the shared server smoke checks. Do not return Anurognathus to the active port queue without a regression.
+Required completion gates: source/dependency audit against pinned `old-main`; exact asset restoration; model/renderer/atlas/UV gate; DataGen and strict resource checks; Java/Forge compile; packaged JAR inspection. Client model bake, dedicated-server startup and in-world behavior remain separate acceptance gates.
 
-## 1. Arthropleura — runtime acceptance
+## 2. Eryon — current species task
 
-Arthropleura is source-integrated, including the donor multipart root/segment behavior, models, renderer, rider layer and steering helper. Build #79 and later full-repository builds passed the relevant source/resource/package gates. Full runtime acceptance remains open.
+Eryon is present in the target tree but is not complete. The current entity class has its goal registration commented out, its entity/renderer/model-layer registrations are commented out, and its offspring method currently creates a Lystrosaurus. It also points at Hibbertopterus food/sound identifiers. These are confirmed target-source issues, not evidence of intended Eryon behavior.
 
-Required tests cover dedicated-server startup, multipart chain creation/linkage and synchronization, save/chunk reload and cleanup, five-variant rendering, model-layer bake, segment frustum behavior, animations/audio, wandering/panic/feeding, rider mounting/steering/boost/durability, passenger pose, dynamic segment spacing/turning and collision/damage forwarding. The user-requested ground egg workflow is a target-only extension and must be tested separately from donor parity.
+Audit the full available Eryon source/history and inherited `SemiAquaticMob` behavior first. Do not invent missing donor behavior. If no authoritative entity/AI/animation source exists, record the missing pieces instead of fabricating a replacement. Finish or explicitly retire Eryon before moving to the next species.
 
-See `UP3_ARTHROPLEURA_PORT_AUDIT.md` and the Arthropleura section in `UP3_RUNTIME_AUDIT_TASKS.md`.
+## 3. Coelophysis — immediately after Eryon
 
-## 2. Kimmeridgebrachypteraeschnidium — upgrade existing behavior to UP2 2.0.0
+A complete historical implementation bundle exists in the read-only `original-mods/Unusual-Prehistory-2-old-future-stuff/` archive at commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`:
 
-This is an existing UP3 species modernization task, separate from the 34-new-species migration denominator. The current target retains the older flying adult and a separate nymph entity. The pinned 2.0.0 donor uses `PrehistoricWallAttachingFlyingMob`: adult Kimmeridge can land on sturdy vertical walls, align its renderer to the attachment face, stay attached, then detach and resume flight. The baby/nymph stage is the same Kimmeridge entity with `isBaby()`, land/water movement and a dedicated baby model/texture; the donor does not register a separate nymph entity type.
+- Entity: `Coelophysis.java` — blob `56e4f8b339dd24b4b810f887affc5f06aa166713`
+- Model: `CoelophysisModel.java` — blob `27a2993b097cea530d8176a3e426a816dfd5e862`
+- Renderer: `CoelophysisRenderer.java` — blob `40ce8a21fd007969c0020f82ea9a84c4eb37e618`
+- Animations: `CoelophysisAnimations.java` — blob `032fe24198b3b9cc252ca24f6cfff0ae82c8c7a7`
+- Body texture: `textures/entity/mob/coelophysis.png` — blob `8062d99ce2345347f0e57e0d6b80ac53d7dbcd4f`
+- Paleopedia icon: `textures/gui/paleopedia/icons/coelophysis.png` — blob `d41d87bfce02d2f26deda2861911f813bf89e9a2`
 
-The port must include the wall-attachment base/state/goal/renderer integration, adult flight/landing behavior, baby movement/avoidance/water-seeking/growth lifecycle, animation state changes and Forge 1.20.1 adaptations. The current target has no wall-attaching base class, and its shared flying base differs from the 2.0.0 base; keep compatibility work species-local unless every shared flying-mob dependent has been audited.
+The archive also wires the entity type, Spawn Egg, model layer, renderer and recipe-mapping tag. This is a historical-source exception, **not** the pinned UP2 2.0.0 `old-main` donor. Preserve that provenance in the eventual port audit. The source uses a Dromaeosaurus sound set; no species-specific Coelophysis sound files were present in the archive scan.
 
-Do not simply delete the old `kimmeridgebrachypteraeschnidium_nymph` registry ID or orphan old-world entities. Define and test a legacy conversion/compatibility path before removing the standalone target entity. Full comparison and acceptance scope: `UP3_KIMMERIDGE_PORT_AUDIT.md`.
+## 4. Bananogmius — eligible after Coelophysis
 
-## 3. New pinned-donor species queue
+The same historical archive contains the complete primary implementation bundle:
 
-After Arthropleura runtime acceptance and the Kimmeridge 2.0.0 behavior update, continue the user preferred new-species order. Pachyrhinosaurus has already been source-integrated and passed exact-HEAD Build #158; its runtime checklist remains separate.
+- Entity: `Bananogmius.java` — blob `6f76f0ac1fb62b1b9f93b0aa7781aec1b7aa053e`
+- Model: `BananogmiusModel.java` — blob `e685dfa370bd273bca7c680e9d7b621682ddc09b`
+- Renderer: `BananogmiusRenderer.java` — blob `d5c038bce6037b007326e737606ad28ed9051921`
+- Animations: `BananogmiusAnimations.java` — blob `56298ee06f8a1d510e11edd5e85739e077a4e84f`
+- Body texture: `textures/entity/mob/bananogmius.png` — blob `b1dc23ad04ac9c96089ec7589a9525822a49cb20`
+- Paleopedia icon: `textures/gui/paleopedia/icons/bananogmius.png` — blob `6dfd932855d61fd98bc47d79799d72163ddd21a7`
 
-1. Woolly Mammoth
-2. Ammonite
-3. Brontoscorpio
-4. Cameroceras
-5. Concavenator
-6. Cotylorhynchus
-7. Gastric Brooding Frog
-8. Giant Campanile
-9. Henodus
-10. Ichthyosaurus
-11. King Lingcod
-12. Leedsichthys
-13. Lingcod
-14. Prognathodon
-15. Rhizodus
-16. Shringasaurus
-17. Spike-Toothed Salmon
-18. Therizinosaurus
-19. Thylacine
-20. Tusoteuthis
+The archive also wires the entity type, Spawn Egg, model layer, renderer and recipe-mapping tag. Bananogmius uses the existing Stethacanthus flop/hurt/death sound events; no Bananogmius-specific audio files or Paleopedia entry JSON were found in the historical archive scan. This is also a historical-source exception, not pinned `old-main`.
 
-These are the 20 not-yet-ported species from the pinned donor: 34 actual species total, minus 12 source-integrated species and two intentionally removed species (Austroraptor and Dire Wolf). Anurognathus is a separate historical-archive port; `arthropleura_part` is a helper entity, not a species.
+## 5. Completeness gate for every later candidate
 
-### Candidate notes
+Do not add a species to the active sequence merely because its name or spawn egg appears in a registry. First confirm, from an identified read-only source snapshot:
 
-- **Pachyrhinosaurus (source-integrated):** pinned-donor entity/model/renderer/animation and resources are integrated; exact-HEAD Build #158 passed. Its in-game runtime acceptance remains open. Preserved behavior includes headbutt, herd wandering, baby panic/follow-parent, herbivore temptation, swimming, breeding and variant inheritance.
-- **Woolly Mammoth:** use the donor distinct `WoollyMammoth` implementation and `woolly_mammoth` IDs. Do not enable or reuse the old inert `Mammoth.java` stub; its registration/AI are commented and its food, sounds and breeding implementation point to unrelated species.
-- **Ammonite:** second in the remaining user preferred order; audit the complete pinned-donor behavior and content closure before implementation.
+1. A real entity implementation with behavior and inherited dependencies.
+2. A model with a complete layer definition.
+3. A renderer whose model layer and texture path resolve.
+4. An animation class actually referenced by the model/entity, with the required animation states.
+5. Every required texture and other binary resource.
+6. Entity, attribute, renderer, model-layer and item registrations.
+7. Food/diet, entity/item tags, recipes, sounds, subtitles, language and Paleopedia content where the source provides them.
 
-## 4. Existing separate runtime QA
+If a required primary component (entity, model, renderer, animation or texture) is absent, do not port that mob and do not create a blank substitute. Record the exact source gap and move on only when the user changes the order.
 
-- **Cryptoclidus:** client model/render and dedicated-server acceptance remain open. Do not restart its source port.
-- **Previously integrated species:** follow `UP3_RUNTIME_AUDIT_TASKS.md`; source presence or an old build does not imply in-world acceptance.
+## Existing independent QA
 
-## 5. Archaeology loot tables — final UP2 content task
+Arthropleura, Cryptoclidus, Pachyrhinosaurus and previously integrated donor mobs retain their separate runtime checklists in `UP3_RUNTIME_AUDIT_TASKS.md`. A source commit or successful compile does not count as in-world acceptance.
 
-Only after all remaining mobs are ported and checked, add the donor-backed new fossil item pools to the appropriate existing archaeology loot sources and preserve their actual rarity/weighting. Do not port/rebuild archaeology structures, brushable suspicious blocks, reveal-stage blocks or brush interaction. Never invent fossil IDs or weights.
-
-## 6. Average Prehistory
-
-AP integration remains deferred until UP2 2.0.0 parity and stability are accepted and the developer explicitly starts AP work. Keep the AP snapshot read-only.
-
-## Shared rules
-
-- Work only on `main`; keep `original-mods` read-only.
-- Read the complete pinned donor implementation and inherited base behavior before every port.
-- Preserve donor mechanics and constants apart from necessary Forge 1.20.1 adaptation or a confirmed/documented donor defect.
-- Keep species-specific fixes local until shared effects are audited across all dependants.
-- Do not invent fossils, eggs, drops, loot, recipes, sounds, spawn rules or mechanics.
-- Track source parity, build/package, dedicated-server startup, client model/render and in-world behavior as separate evidence gates.
-- All GitHub Actions use GitHub-hosted `windows-2022` runners only; no Linux, Ubuntu, WSL2, self-hosted or local runners.
+Average Prehistory remains deferred. Keep `original-mods` read-only and use GitHub-hosted `windows-2022` runners only.

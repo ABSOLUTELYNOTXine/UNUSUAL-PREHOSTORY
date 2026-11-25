@@ -40,6 +40,29 @@ class RestoreMolluskAssetsTests(unittest.TestCase):
             finally:
                 restore_mollusk_assets.ASSETS = original
 
+    def test_normalizes_windows_crlf_for_locked_json_assets(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            donor = root / "donor"
+            project = root / "project"
+            relative = "patchouli_books/paleopedia/en_us/entries/mobs/ammonite.json"
+            canonical = b'{\n  "name": "Ammonite"\n}\n'
+            windows_checkout = canonical.replace(b"\n", b"\r\n")
+            source = donor / "src/main/resources/assets/unusual_prehistory" / relative
+            source.parent.mkdir(parents=True)
+            source.write_bytes(windows_checkout)
+            original = restore_mollusk_assets.ASSETS
+            restore_mollusk_assets.ASSETS = {
+                relative: [restore_mollusk_assets.git_blob_sha(canonical), len(canonical)]
+            }
+            try:
+                result = restore_mollusk_assets.restore_assets(donor, project)
+                target = project / "src/main/resources/assets/unusual_prehistory" / relative
+                self.assertEqual(target.read_bytes(), canonical)
+                self.assertEqual(result[0]["git_blob_sha"], restore_mollusk_assets.git_blob_sha(canonical))
+            finally:
+                restore_mollusk_assets.ASSETS = original
+
     def test_rejects_changed_donor_bytes(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

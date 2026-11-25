@@ -3,7 +3,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import shutil
 from pathlib import Path
 
 ASSETS = {
@@ -71,12 +70,14 @@ def restore_assets(donor_root: Path, project_root: Path) -> list[dict]:
         if not source.is_file():
             raise FileNotFoundError(f"Pinned donor asset is missing: {source}")
         content = source.read_bytes()
+        if relative.suffix.lower() in {".json", ".mcmeta"}:
+            content = content.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
         actual_sha = git_blob_sha(content)
         if len(content) != expected_size or actual_sha != expected_sha:
             raise ValueError(f"Donor asset differs from pinned lock: {relative_path} (size={len(content)}, blob={actual_sha})")
         target.parent.mkdir(parents=True, exist_ok=True)
         if not target.is_file() or target.read_bytes() != content:
-            shutil.copyfile(source, target)
+            target.write_bytes(content)
         restored = target.read_bytes()
         if len(restored) != expected_size or git_blob_sha(restored) != expected_sha:
             raise ValueError(f"Restored asset failed verification: {target}")

@@ -30,7 +30,7 @@ Twelve of the 34 pinned UP2 2.0.0 donor species have source integrations in the 
 
 This is a **source-integrated count**, not a count of species with every runtime gate complete. Anurognathus is a separate historical-archive port, outside the 34-species pinned-donor denominator. Its in-world behavior was accepted by the user on 2026-11-24; dedicated-server smoke has not been separately recorded.
 
-The 20 not-yet-ported pinned-donor species are listed in UP3_NEXT_PRIORITY.md. `arthropleura_part` is a multipart helper entity, not a separate species. Austroraptor, Dire Wolf and Grug are intentionally removed and must not be restored.
+A long fixed future-species backlog is intentionally no longer maintained. The active sequence is Eryon, then Coelophysis, then Bananogmius; the last two are sourced from the separately documented historical `old-future-stuff` archive after confirming complete entity/model/renderer/animation bundles. See `UP3_NEXT_PRIORITY.md`. `arthropleura_part` is a multipart helper entity, not a separate species. Austroraptor, Dire Wolf and Grug remain removed.
 
 ## Current exact build state
 
@@ -46,6 +46,12 @@ The 20 not-yet-ported pinned-donor species are listed in UP3_NEXT_PRIORITY.md. `
 Build #145 remains the exact-HEAD evidence for Anurognathus and its separate in-world confirmation; it is not the latest repository build.
 
 Dedicated-server startup remains a separate acceptance gate where no explicit server-side smoke result has been recorded; client/in-world acceptance is tracked per species and is not inferred from a build.
+
+## Current interrupted additions — Ammonite, Cameroceras and Giant Campanile
+
+The three entities, their models, animation definitions, renderers, Forge registrations and associated content registrations have been committed to `main` in commits `bfc603b`, `6f10821` and `b7ae24f`. The source/texture manifest work is in commit `316a83c`.
+
+The full workflow has not compiled these sources. Build #170 stopped at the model/texture manifest gate; Build #172 stopped in the asset restore helper after Windows CRLF conversion changed the two JSON page bytes. The workflow therefore did not reach DataGen, Java compilation or JAR packaging. The CRLF and shell continuation defects are being fixed before retrying. Treat all three as source-staged, not build-accepted or runtime-accepted.
 
 ## Kimmeridgebrachypteraeschnidium — requested UP2 2.0.0 behavior update
 

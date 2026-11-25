@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-25:** Austroraptor remains fully removed from active UP3 source/content/tooling and CI. Anurognathus is integrated from the separate historical `original-mods/Unusual-Prehistory-2-old-future-stuff` tree, not the pinned `old-main` donor. Build #145 (run `45466586505`) passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`; the user separately confirmed its final in-world behavior after the nighttime-only YAWN fix. Exact-HEAD Build #158 (run `45491828173`) passed on `bcb6f2349944ab0f27f52bc4e2285910b4411418`, including the Arthropleura egg-hatch fallback and source-integrated Pachyrhinosaurus. Later, exact-HEAD Build #164 (run `45655370381`) passed on `57373e43fe932cd1f691c01905569c80b6a9d01a`, including the three developer-supplied Pachyrhinosaurus hatch textures and their SHA-256 regression lock. Dedicated-server and species-specific runtime checks remain separately tracked.
+**CURRENT CORRECTION — 2026-11-25:** The older fixed future-species queue is retired. The active sequence is finish Eryon, then Coelophysis, then Bananogmius, subject to the source-completeness gate in `UP3_NEXT_PRIORITY.md`. Coelophysis and Bananogmius have complete entity/model/renderer/animation bundles in the historical `old-future-stuff` archive, not pinned `old-main`; keep that provenance explicit. Three current pinned-donor additions (Ammonite, Cameroceras, Giant Campanile) are staged in `main` but remain uncompiled. Build #172 (run `45695567229`, HEAD `316a83c7971aef60540c72ec8d7620ada57d5941`) stopped in asset restoration because Windows CRLF conversion changed the two text-JSON blob bytes; it did not reach Java compilation. Dedicated-server and species-specific runtime checks remain separate.
 
 Last reconciled: 2026-11-25  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -29,21 +29,22 @@ There are two different sources with different jobs.
 
 The original-mods branch has advanced since the lock was first written. Its current branch head was checked as aaa81c13796a0754745de3c67489fac787cb0e47; the UP2 donor subtree still has the exact pinned SHA above. UP3_REFERENCE_LOCK.json records the historical mirror commit and source-tree lock. Use the source-tree SHA to confirm the donor directory has not changed.
 
-**Never edit original-mods.** Take donor behavior and source from that snapshot, then adapt it to Forge 1.20.1. Do not copy NeoForge APIs or build configuration directly. The official 1.20.1 upstream branch is not the donor for new UP2 2.0.0 species.
+**Never edit original-mods.** By default, take donor behavior and source from the pinned `old-main` snapshot, then adapt it to Forge 1.20.1. Do not copy NeoForge APIs or build configuration directly. The official 1.20.1 upstream branch is not the donor for new UP2 2.0.0 species. A historical `old-future-stuff` source may be used only when the developer explicitly directs it and a complete source bundle is present; document its separate commit and never call it pinned `old-main` parity.
 
 AP source is also read-only in original-mods/Average-Prehistory-main/. AP integration is deferred until UP2 2.0.0 parity and stability are complete and the developer explicitly starts AP work.
 
 ## 3. Current work order
 
-1. Complete Arthropleura dedicated-server/client/in-world runtime acceptance.
-2. Upgrade the existing Kimmeridgebrachypteraeschnidium implementation to pinned UP2 2.0.0 behavior, including wall attachment and the unified baby/nymph life cycle. The donor audit is recorded in `UP3_KIMMERIDGE_PORT_AUDIT.md`; implementation has not started.
-3. Continue new pinned-donor ports in the user preferred order: Woolly Mammoth, then Ammonite. Pachyrhinosaurus is now source-integrated and passed exact-HEAD Build #158; its runtime acceptance remains a separate QA item. Use the pinned UP2 2.0.0 donor and intake findings.
-4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item; do not restart its port.
-5. Only after remaining mobs are ported and checked, add archaeology loot-table entries only. AP integration remains deferred until explicitly started.
+1. Finish and build-verify the interrupted Ammonite, Cameroceras and Giant Campanile source integration. Build #172 stopped at the Windows asset-restore step before Java compilation; do not treat the port as compile-verified yet.
+2. Complete the existing Eryon target only after auditing its available source and inherited behavior. Its current goals and entity/renderer/model-layer registrations are commented out, and its offspring currently points to Lystrosaurus; do not leave those placeholders as accepted behavior.
+3. Immediately after Eryon, port Coelophysis from the complete historical `old-future-stuff` source bundle.
+4. Then port Bananogmius from the same historical archive. Both historical ports must be labelled as such and must not be represented as pinned `old-main` donor parity.
+5. Apply the full entity/model/renderer/animation/texture and content-closure gate before considering any further species. No long future backlog is maintained.
+6. Keep existing client/server/runtime acceptance separate; archaeology and AP work remain deferred unless explicitly started.
 
 ## 4. Current implementation and verification state
 
-Twelve of the 34 pinned UP2 2.0.0 donor species are source-integrated in the Forge target, with Anurognathus ported separately from the historical old-future archive:
+Twelve of the 34 pinned UP2 2.0.0 donor species were previously source-integrated in the Forge target, with Anurognathus ported separately from the historical old-future archive. Ammonite, Cameroceras and Giant Campanile have since been added as additional source work in the current branch, but remain build-unverified because the most recent full workflow stopped in asset restoration before compilation:
 
 - Ampyx
 - Antarctopelta
@@ -59,7 +60,7 @@ Twelve of the 34 pinned UP2 2.0.0 donor species are source-integrated in the For
 - Arthropleura (source-integrated; exact-HEAD Build #158 passed with the egg-hatch correction; dedicated-server, client and in-world multipart/hatching/riding checks remain open)
 - Pachyrhinosaurus (mob source integrated from pinned old-main; the UP3-only Nose Bump Fossil → placed egg extension and three developer-supplied hatch textures passed exact-HEAD Build #164; in-game acceptance remains open)
 
-**Source-integrated does not mean runtime-accepted.** Build #167 (run `45663415356`, source HEAD `0deec882ca6f92fb7a0afbb4fb4120bef7848b02`) is the latest successful full-repository build. It passed the Forge/DataGen/resource/package pipeline including the initial Antarctopelta egg extension. Build #164 (run `45655370381`, source HEAD `57373e43fe932cd1f691c01905569c80b6a9d01a`) is the previous full gate. It passed the Windows-hosted Forge/DataGen/resource/package pipeline with the developer-supplied Pachyrhinosaurus egg-stage texture lock. Build #158 remains the previous full gate for the Arthropleura hatch fix and Pachyrhinosaurus source integration. Build #145 remains the evidence for Anurognathus; the user separately confirmed its in-world behavior, while dedicated-server smoke is not recorded.
+**Source-integrated does not mean runtime-accepted.** Build #167 (run `45663415356`, source HEAD `0deec882ca6f92fb7a0afbb4fb4120bef7848b02`) remains the latest successful full-repository build. Build #170 failed at the strict model/texture manifest gate; Build #172 (run `45695567229`, source HEAD `316a83c7971aef60540c72ec8d7620ada57d5941`) passed that gate but failed in donor asset restoration when Windows CRLF conversion changed the two Patchouli JSON files before their raw Git-blob checks. Neither run reached Java compilation. The asset helper now normalizes only text JSON line endings before checking and writing pinned LF bytes. Build #164 and #158 remain prior successful gates for Pachyrhinosaurus and Arthropleura respectively. Build #145 remains the evidence for Anurognathus; user-confirmed in-world behavior and server smoke are tracked separately.
 
 Arthropleura's egg extension now has an exact-HEAD build and regression coverage, but dedicated-server startup, client model bake/rendering and in-world multipart, five-variant hatching, AI and riding behavior remain open. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
 

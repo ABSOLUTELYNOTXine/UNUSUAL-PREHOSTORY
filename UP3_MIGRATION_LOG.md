@@ -1045,3 +1045,20 @@ Exact-HEAD build #27 (Actions run `45043892836`) passed on GitHub-hosted `window
 Private test Release: [UP3 Forge 1.20.1 test build #27](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45043892836-attempt-1). Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45043892836-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar). Main JAR SHA-256: `1c8f7c39571aaf5e99b03bf199a6258da8941dba774842551b1930b1ed1e2091`.
 
 Runtime work is explicitly not complete: dedicated-server startup, Forge client launch/model bake, visual atlas inspection, and all in-world AI/animation/interaction checks remain unchecked. The donor's fish-goal `findWater()` returns null on land; this observed behavior was intentionally preserved rather than silently changed. See `UP3_AUSTRORAPTOR_PORT_AUDIT.md`, `UP3_RUNTIME_AUDIT_TASKS.md` and `UP3_UV_MAPPING_RULES.md`.
+
+
+## 2026-11-25 — Three-mob continuation, source intake and build recovery
+
+Work continued directly on \`main\` from source HEAD \`f77b9122367242be0fdffc2750d60c980e5fd577\`.
+
+Published implementation commits:
+- \`bfc603bdfc1b2ae13b1c287c80e25c792f448729\` — added Ammonite, Cameroceras and Giant Campanile entity source; added the schooling-follow goal/helper/network support used by these ports; also removed Hynerpeton's empty \`push\`/\`knockback\` overrides.
+- \`6f108210403c77efaaa0c8f9c6a4a108efe4eab9\` — added all five Ammonite variant models, Cameroceras/Giant Campanile models, three animation classes and the corresponding renderers.
+- \`b7ae24f66a971e4ab0a6a4f64ce475eed6a8cc7e\` — added spawn eggs/egg blocks/sound/model-layer and client/attribute/data-generation registrations and item-tag content for the three species.
+- \`316a83c7971aef60540c72ec8d7620ada57d5941\` — added the donor asset restore integration and texture-manifest rows.
+
+The current implementation is staged but **not compile-verified**. Build #170 (run \`45694237371\`) stopped because Cameroceras and Giant Campanile were missing from the strict model/texture manifest. Build #172 (run \`45695567229\`) passed that gate but stopped in the Windows asset-restore step: CRLF checkout conversion changed the Ammonite and Giant Campanile Patchouli JSON byte streams, causing Git blob locks to reject otherwise equivalent text. Java compilation, DataGen, packaged-JAR inspection and runtime verification were not reached. The workflow's asset \`git add\` continuation also lacked a trailing backslash after the Woolly Mammoth step-2 sound path; both issues are fixed in the next recovery commit.
+
+The pinned UP2 2.0.0 \`old-main\` donor bundle was checked for Coelophysis and Bananogmius and does not contain their entity implementations. The historical \`old-future-stuff\` archive at source commit \`dee4e3a02a5ef460f213090be8ae4e10f58b3f1e\` does contain complete entity/model/renderer/animation files, texture atlases, spawn-egg registrations, entity/model-layer/renderer registrations and recipe-mapping tags for both. Coelophysis is next immediately after Eryon; Bananogmius follows Coelophysis. Both must be labelled historical-archive ports rather than pinned-donor parity. Bananogmius reuses Stethacanthus sounds; Coelophysis reuses Dromaeosaurus sounds. Neither archive scan surfaced species-specific audio files or Paleopedia entry JSON for these two mobs.
+
+The prior speculative 20-species queue was removed from \`UP3_NEXT_PRIORITY.md\`. The new intake gate admits a future species only when entity, model, renderer, animation and required textures are all present; no empty substitute mobs or invented mechanics are allowed.
