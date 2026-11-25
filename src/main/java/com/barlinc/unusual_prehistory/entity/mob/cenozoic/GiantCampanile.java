@@ -14,7 +14,7 @@
  import com.barlinc.unusual_prehistory.registry.UP2Entities;
  import com.barlinc.unusual_prehistory.registry.UP2MobEffects;
  import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
- import com.barlinc.unusual_prehistory.tags.UP2ItemTags;
+ import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
  import net.minecraft.core.BlockPos;
  import net.minecraft.nbt.CompoundTag;
  import net.minecraft.network.syncher.EntityDataAccessor;
@@ -42,7 +42,7 @@
  import net.minecraft.world.level.LevelReader;
  import net.minecraft.world.level.ServerLevelAccessor;
  import net.minecraft.world.level.block.state.BlockState;
- import net.minecraft.world.level.pathfinder.PathType;
+ import net.minecraft.world.level.pathfinder.BlockPathTypes;
  import net.minecraft.world.phys.Vec3;
  import net.minecraftforge.entity.PartEntity;
  import com.barlinc.unusual_prehistory.registry.UP2Network;
@@ -70,7 +70,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 
      public GiantCampanile(EntityType<? extends PrehistoricAmphibiousMob> entityType, Level level) {
          super(entityType, level);
-         this.setPathfindingMalus(PathType.WATER, 0.0F);
+         this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
          this.moveControl = new PrehistoricSwimmingMoveControl(this, 20, 85, 0.4F, 0.55F);
          this.shellPart1 = new GiantCampanilePart(this, 1.5F, 4.25F);
          this.shellPart2 = new GiantCampanilePart(this, 1.5F, 2.25F);
