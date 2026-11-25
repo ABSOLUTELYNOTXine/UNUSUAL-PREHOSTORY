@@ -22,6 +22,9 @@ public class UnusualPrehistory2Tab {
 
                         // Prehistoric
                         output.accept(AEGIROCASSIS_SPAWN_EGG.get());
+                        output.accept(AMMONITE_SPAWN_EGG.get());
+                        output.accept(CAMEROCERAS_SPAWN_EGG.get());
+                        output.accept(GIANT_CAMPANILE_SPAWN_EGG.get());
                         output.accept(ANUROGNATHUS_SPAWN_EGG.get());
                         output.accept(ARTHROPLEURA_SPAWN_EGG.get());
                         output.accept(AQUILOLAMNA_SPAWN_EGG.get());
@@ -192,7 +195,10 @@ public class UnusualPrehistory2Tab {
                         output.accept(CRYPTIC_FOSSIL.get()); // cryptoclidus
                         output.accept(DOLPHIN_FOSSIL.get()); // nihohae
                         output.accept(WING_FOSSIL.get()); // pterodactylus
-                        output.accept(SNOW_SHOVEL_FOSSIL.get()); // antarctopelta
+                        output.accept(SNOW_SHOVEL_FOSSIL.get()); // legacy standalone fossil
+                        output.accept(SPIRAL_FOSSIL.get());
+                        output.accept(ROCKET_FOSSIL.get());
+                        output.accept(PILLAR_FOSSIL.get());
                         output.accept(SHORT_WING_FOSSIL.get());
                         output.accept(FORCIPULE_FOSSIL.get()); // arthropleura
                         output.accept(ANVIL_FOSSIL.get()); // stethacanthus
@@ -222,6 +228,9 @@ public class UnusualPrehistory2Tab {
                         output.accept(METASEQUOIA_FOSSIL.get());
 
                         output.accept(UP2Blocks.AEGIROCASSIS_EGGS.get());
+                        output.accept(UP2Blocks.AMMONITE_EGGS.get());
+                        output.accept(UP2Blocks.CAMEROCERAS_EGGS.get());
+                        output.accept(UP2Blocks.GIANT_CAMPANILE_EGGS.get());
                         output.accept(UP2Blocks.ARTHROPLEURA_EGGS.get());
                         output.accept(ANUROGNATHUS_EGG.get());
                         output.accept(UP2Blocks.BRACHIOSAURUS_EGG.get());
