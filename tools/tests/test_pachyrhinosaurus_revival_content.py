@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import hashlib
 import json
+import struct
 import unittest
 from pathlib import Path
 
@@ -41,6 +43,29 @@ class PachyrhinosaurusRevivalContentTests(unittest.TestCase):
             model = json.loads((ASSETS / f"models/block/pachyrhinosaurus_egg{stage}.json").read_text(encoding="utf-8"))
             self.assertEqual(model["textures"]["egg"], f"unusual_prehistory:block/pachyrhinosaurus_egg{stage}")
             self.assertTrue((ASSETS / f"textures/block/pachyrhinosaurus_egg{stage}.png").is_file())
+
+    def test_pachyrhinosaurus_egg_stage_textures_match_submitted_art(self):
+        expected = {
+            "pachyrhinosaurus_egg.png": (
+                1019,
+                "ce2fd22470b7e90fca97afe49f96566392fe9e817e3efc54e59ff5fad4080328",
+            ),
+            "pachyrhinosaurus_egg_cracked.png": (
+                1184,
+                "b3c3fd2f5326818168350002ef2ad2e196f881a0c0f4526e769ec907c42a0df5",
+            ),
+            "pachyrhinosaurus_egg_very_cracked.png": (
+                1354,
+                "a4452e7e0a72329b2020755e4c0cc72a2adc33f7a61ed4b150662a5194be2eba",
+            ),
+        }
+        for filename, (expected_size, expected_sha256) in expected.items():
+            with self.subTest(filename=filename):
+                data = (ASSETS / "textures/block" / filename).read_bytes()
+                self.assertEqual(len(data), expected_size)
+                self.assertEqual(hashlib.sha256(data).hexdigest(), expected_sha256)
+                self.assertEqual(data[:8], b"\\x89PNG\\r\\n\\x1a\\n")
+                self.assertEqual(struct.unpack(">II", data[16:24]), (64, 64))
 
     def test_item_icon_assets_are_pinned_by_restore_helper(self):
         restore = self.read("tools/restore_pachyrhinosaurus_assets.py")

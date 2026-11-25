@@ -62,4 +62,9 @@ The pinned donor provides the original `nose_bump_fossil.png` and `pachyrhinosau
 - `pachyrhinosaurus_egg` is a placeable block item backed by the shared `EggBlock` lifecycle. It uses three hatch states, standard 24,000-tick incubation (12,000 ticks on an accelerating substrate), owner tracking and the existing PrehistoricMob-from-egg initialization. It does not trample.
 - The block has its own loot table, three stage models, cutout rendering, creative-tab entry, recipe-mapping tag and Cretaceous revival advancement.
 
-The three block-stage textures are an UP3 presentation adaptation from the donor's 16x16 egg icon; they are not donor-provided cracked-egg art. This extension does not alter the Pachyrhinosaurus mob source, add natural spawning or claim 1:1 donor parity for acquisition mechanics. Runtime hatch, rendering, save/reload and Transmogrifier interaction remain to be tested in-game.
+The three block-stage textures are UP3 presentation assets, not donor-provided block-stage art. On 2026-11-25 they were replaced with the developer-supplied 64×64 RGBA images, committed byte-for-byte without resizing or conversion:
+- `textures/block/pachyrhinosaurus_egg.png` — 1,019 bytes; SHA-256 `ce2fd22470b7e90fca97afe49f96566392fe9e817e3efc54e59ff5fad4080328`.
+- `textures/block/pachyrhinosaurus_egg_cracked.png` — 1,184 bytes; SHA-256 `b3c3fd2f5326818168350002ef2ad2e196f881a0c0f4526e769ec907c42a0df5`.
+- `textures/block/pachyrhinosaurus_egg_very_cracked.png` — 1,354 bytes; SHA-256 `a4452e7e0a72329b2020755e4c0cc72a2adc33f7a61ed4b150662a5194be2eba`.
+
+The two cracked-stage uploads were named with the Pachycephalosaurus prefix; they are mapped to the cracked Pachyrhinosaurus stages in this egg's blockstate. The separate `pachyrhinosaurus_egg_particle.png` and donor `textures/item/pachyrhinosaurus_egg.png` item icon are unchanged. This extension does not alter the Pachyrhinosaurus mob source, add natural spawning or claim 1:1 donor parity for acquisition mechanics. Runtime hatch, rendering, save/reload and Transmogrifier interaction remain to be tested in-game.
