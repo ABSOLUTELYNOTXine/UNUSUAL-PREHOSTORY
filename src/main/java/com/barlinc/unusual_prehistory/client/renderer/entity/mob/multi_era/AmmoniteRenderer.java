@@ -55,7 +55,7 @@ public class AmmoniteRenderer extends MobRenderer<Ammonite, UP2Model<Ammonite>> 
     }
 
     @Override
-    protected void setupRotations(Ammonite entity, PoseStack poseStack, float bob, float yBodyRot, float partialTicks, float scale) {
-        super.setupRotations(entity, poseStack, bob, yBodyRot + 180.0F, partialTicks, scale);
+    protected void setupRotations(Ammonite entity, PoseStack poseStack, float bob, float yBodyRot, float partialTicks) {
+        super.setupRotations(entity, poseStack, bob, yBodyRot + 180.0F, partialTicks);
     }
 }
