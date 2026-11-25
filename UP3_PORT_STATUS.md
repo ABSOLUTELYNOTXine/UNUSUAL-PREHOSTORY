@@ -51,7 +51,7 @@ Dedicated-server startup remains a separate acceptance gate where no explicit se
 
 The three entities, their models, animation definitions, renderers, Forge registrations and associated content registrations have been committed to `main` in commits `bfc603b`, `6f10821` and `b7ae24f`. The source/texture manifest work is in commit `316a83c`.
 
-The full workflow has not compiled these sources. Build #170 stopped at the model/texture manifest gate; Build #172 stopped in the asset restore helper after Windows CRLF conversion changed the two JSON page bytes. The workflow therefore did not reach DataGen, Java compilation or JAR packaging. The CRLF and shell continuation defects are being fixed before retrying. Treat all three as source-staged, not build-accepted or runtime-accepted.
+The full workflow has not compiled these sources. Build #170 stopped at the model/texture manifest gate; Build #172 stopped in the asset restore helper after Windows CRLF conversion changed the two JSON page bytes. The workflow therefore did not reach DataGen, Java compilation or JAR packaging. The JSON CRLF normalization and shell continuation are corrected. Build #173 then exposed one incorrect Hoplites PNG SHA lock; a direct comparison of all 40 entries against the pinned donor tree isolated and corrected it. Treat all three as source-staged, not build-accepted or runtime-accepted.
 
 ## Kimmeridgebrachypteraeschnidium — requested UP2 2.0.0 behavior update
 

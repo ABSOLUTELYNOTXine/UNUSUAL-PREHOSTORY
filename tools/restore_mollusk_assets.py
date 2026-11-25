@@ -25,7 +25,7 @@ ASSETS = {
     "textures/block/cameroceras_eggs.png": ["98900c8f52d582b768dd5488f6636437c963f8b4", 376],
     "textures/block/giant_campanile_eggs.png": ["84a4841470f7baca143e8dab50c770854828a26f", 400],
     "textures/entity/mob/ammonite/crioceratites.png": ["86cdc1286758820b52a4a8499772bc69010fad2b", 1985],
-    "textures/entity/mob/ammonite/hoplites.png": ["297fe1a4ecc8020b52a4a8499772bc69010fad2b", 3253],
+    "textures/entity/mob/ammonite/hoplites.png": ["297fe1a4ecc802e157f2f0d875931c1221d7f23d", 3253],
     "textures/entity/mob/ammonite/nostoceras.png": ["11df2232c18ca36e11d86998a513ac2c08fa3276", 2040],
     "textures/entity/mob/ammonite/pinacoceras.png": ["f7ca3889739e8d440175c0502b8cb9f470928318", 1852],
     "textures/entity/mob/ammonite/tropites.png": ["e8f515513a72b24ce24b1ca169ef6e8b3eb7c394", 2115],

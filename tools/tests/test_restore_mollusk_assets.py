@@ -18,6 +18,10 @@ class RestoreMolluskAssetsTests(unittest.TestCase):
                 self.assertRegex(lock[0], r"^[0-9a-f]{40}$")
                 self.assertGreater(lock[1], 0)
         self.assertFalse(any("plushie" in path.lower() for path in restore_mollusk_assets.ASSETS))
+        self.assertEqual(
+            restore_mollusk_assets.ASSETS["textures/entity/mob/ammonite/hoplites.png"],
+            ["297fe1a4ecc802e157f2f0d875931c1221d7f23d", 3253],
+        )
 
     def test_restores_locked_bytes_idempotently(self):
         with tempfile.TemporaryDirectory() as temporary:

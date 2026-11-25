@@ -16,7 +16,7 @@ Ammonite, Cameroceras and Giant Campanile have been added to the target source a
 - `b7ae24f66a971e4ab0a6a4f64ce475eed6a8cc7e` — entity/content registries and texture manifest entries.
 - `316a83c7971aef60540c72ec8d7620ada57d5941` — donor asset restoration workflow and manifest updates.
 
-These additions are **not compile-verified**. Build #170 failed at the model/texture manifest gate because Cameroceras and Giant Campanile were not yet declared. Build #172 passed the manifest gate but failed in the asset restore step: Windows checked out the two locked Patchouli JSON files with CRLF, so their raw byte sizes no longer matched Git blob locks. Java compilation and DataGen did not run. The restore helper and workflow are being corrected before another full build.
+These additions are **not compile-verified**. Build #170 failed at the model/texture manifest gate because Cameroceras and Giant Campanile were not yet declared. Build #172 passed the manifest gate but failed in the asset restore step: Windows checked out the two locked Patchouli JSON files with CRLF, so their raw byte sizes no longer matched Git blob locks. Java compilation and DataGen did not run. The JSON line-ending normalization and workflow shell continuation are corrected. Build #173 then exposed a single mistyped Hoplites PNG Git blob lock; all 40 lock entries were compared against the pinned donor tree and that one SHA is corrected before the next run.
 
 Required completion gates: source/dependency audit against pinned `old-main`; exact asset restoration; model/renderer/atlas/UV gate; DataGen and strict resource checks; Java/Forge compile; packaged JAR inspection. Client model bake, dedicated-server startup and in-world behavior remain separate acceptance gates.
 
