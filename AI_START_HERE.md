@@ -1,6 +1,6 @@
-**CURRENT CORRECTION — 2026-11-25:** The older fixed future-species queue is retired. The active sequence is finish Eryon, then Coelophysis, then Bananogmius, subject to the source-completeness gate in `UP3_NEXT_PRIORITY.md`. Coelophysis and Bananogmius have complete entity/model/renderer/animation bundles in the historical `old-future-stuff` archive, not pinned `old-main`; keep that provenance explicit. Three current pinned-donor additions (Ammonite, Cameroceras, Giant Campanile) are staged in `main` but remain uncompiled. Build #172 (run `45695567229`, HEAD `316a83c7971aef60540c72ec8d7620ada57d5941`) exposed Windows CRLF conversion in the two JSON assets; the helper now normalizes those text assets. Build #173 then exposed one incorrect Hoplites atlas SHA lock, found by comparing all 40 entries directly with the pinned donor Git tree; the single bad lock is corrected. Neither run reached Java compilation. Dedicated-server and species-specific runtime checks remain separate.
+**CURRENT CORRECTION — 2026-11-26:** The active short sequence is: finish and build-verify Ammonite, Cameroceras and Giant Campanile; then finish or explicitly retire Eryon; then port Coelophysis; then Bananogmius. Coelophysis and Bananogmius have complete primary entity/model/renderer/animation/texture bundles in the historical `old-future-stuff` archive, not pinned `old-main`; preserve that provenance. Bananogmius has no species-specific audio files or Paleopedia entry JSON in that archive, so retain the donor's existing sound references and do not invent a Paleopedia entry. No speculative future-species backlog is maintained. Hynerpeton's empty push/knockback overrides were removed, restoring inherited vanilla pushing and hit knockback. Antarctopelta has been removed from active target sources, registrations and assets; its audit files are historical only. The three mollusk integrations are source-staged. The previous session reported Build #176 reaching compileJava with five errors (three in Giant Campanile and two in Ammonite). The current repair branch fixes the confirmed package/API mismatches and multipart packet constructor/protocol; a fresh exact-HEAD full build is still required. Earlier Build #172/#173 asset-restore issues are historical and their workflow/manifest corrections are already in main. Dedicated-server, client-render and in-world acceptance remain separate.
 
-Last reconciled: 2026-11-25  
+Last reconciled: 2026-11-26  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main
 
@@ -35,7 +35,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Finish and build-verify the interrupted Ammonite, Cameroceras and Giant Campanile source integration. Build #172 stopped at the Windows asset-restore step before Java compilation; do not treat the port as compile-verified yet.
+1. Finish and full-build verify Ammonite, Cameroceras and Giant Campanile. Their entity/model/renderer/animation/registration work and donor assets are present. The current branch corrects the reported Build #176 compile failures; do not treat them as compile-verified until a fresh exact-HEAD workflow passes.
 2. Complete the existing Eryon target only after auditing its available source and inherited behavior. Its current goals and entity/renderer/model-layer registrations are commented out, and its offspring currently points to Lystrosaurus; do not leave those placeholders as accepted behavior.
 3. Immediately after Eryon, port Coelophysis from the complete historical `old-future-stuff` source bundle.
 4. Then port Bananogmius from the same historical archive. Both historical ports must be labelled as such and must not be represented as pinned `old-main` donor parity.
@@ -44,10 +44,9 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 4. Current implementation and verification state
 
-Twelve of the 34 pinned UP2 2.0.0 donor species were previously source-integrated in the Forge target, with Anurognathus ported separately from the historical old-future archive. Ammonite, Cameroceras and Giant Campanile have since been added as additional source work in the current branch, but remain build-unverified because the most recent full workflow stopped in asset restoration before compilation:
+Eleven of the 34 pinned UP2 2.0.0 donor species remain in the previously integrated baseline after Antarctopelta was retired. Ammonite, Cameroceras and Giant Campanile are three additional pinned-donor source integrations; their latest compile repairs still require exact-HEAD build verification. Anurognathus remains a separate historical old-future archive port:
 
 - Ampyx
-- Antarctopelta
 - Aquilolamna
 - Cryptoclidus
 - Hesperornis
@@ -56,17 +55,20 @@ Twelve of the 34 pinned UP2 2.0.0 donor species were previously source-integrate
 - Nihohae
 - Saltopus
 - Setapedites
+- Ammonite (entity, model, animation, renderer and registrations integrated; exact-HEAD build pending)
+- Cameroceras (entity, model, animation, renderer and registrations integrated; exact-HEAD build pending)
+- Giant Campanile (multipart entity, model, animation, renderer, registrations and packet integration present; exact-HEAD build pending)
 - Anurognathus (historical old-future source integrated; Build #145 passed on `f6df2be` including retaliation dive/flee and nighttime-only YAWN; the user confirmed its in-world behavior works correctly on 2026-11-24)
 - Arthropleura (source-integrated; exact-HEAD Build #158 passed with the egg-hatch correction; dedicated-server, client and in-world multipart/hatching/riding checks remain open)
 - Pachyrhinosaurus (mob source integrated from pinned old-main; the UP3-only Nose Bump Fossil → placed egg extension and three developer-supplied hatch textures passed exact-HEAD Build #164; in-game acceptance remains open)
 
-**Source-integrated does not mean runtime-accepted.** Build #167 (run `45663415356`, source HEAD `0deec882ca6f92fb7a0afbb4fb4120bef7848b02`) remains the latest successful full-repository build. Build #170 failed at the strict model/texture manifest gate; Build #172 (run `45695567229`, source HEAD `316a83c7971aef60540c72ec8d7620ada57d5941`) passed that gate but failed in donor asset restoration when Windows CRLF conversion changed the two Patchouli JSON files before their raw Git-blob checks. Neither run reached Java compilation. The asset helper now normalizes only text JSON line endings before checking and writing pinned LF bytes. Build #164 and #158 remain prior successful gates for Pachyrhinosaurus and Arthropleura respectively. Build #145 remains the evidence for Anurognathus; user-confirmed in-world behavior and server smoke are tracked separately.
+**Source-integrated does not mean runtime-accepted.** Build #167 (run `45663415356`, source HEAD `0deec882ca6f92fb7a0afbb4fb4120bef7848b02`) remains the latest confirmed successful full-repository build in the saved status. Build #170 failed at the strict model/texture manifest gate; Build #172 (run `45695567229`, source HEAD `316a83c7971aef60540c72ec8d7620ada57d5941`) failed in donor asset restoration after Windows CRLF conversion changed two Patchouli JSON files; Build #173 then exposed an incorrect Hoplites PNG SHA lock. Those asset/workflow issues were corrected. The prior session reported Build #176 reaching compileJava and failing with five diagnostics in Ammonite and Giant Campanile; that run's full log is not present in this handoff, so treat the count as previously reported rather than independently re-audited here. The current repair branch fixes the source-level incompatibilities found in those classes; a fresh exact-HEAD build is pending and must establish compile/package acceptance. Build #164 and #158 remain prior successful gates for Pachyrhinosaurus and Arthropleura respectively. Build #145 remains the evidence for Anurognathus; user-confirmed in-world behavior and server smoke are tracked separately.
 
 Arthropleura's egg extension now has an exact-HEAD build and regression coverage, but dedicated-server startup, client model bake/rendering and in-world multipart, five-variant hatching, AI and riding behavior remain open. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
 
 Pachyrhinosaurus is source-integrated from the pinned `old-main` donor and passed the source/resource/package gates in Build #158. On 2026-11-25 UP3 added a separate revival-acquisition extension: donor Nose Bump Fossil and egg icons, a Transmogrifier recipe, and a placed EggBlock with the shared incubation lifecycle. The donor itself does not contain that registration/recipe/block logic; this is documented as UP3-only. The new extension has not yet passed a build or in-game acceptance. Spawn Egg insertion, atlas rendering, egg rendering/hatching, Transmogrifier interaction, headbutt behavior, herd/baby AI, swimming, breeding and sound playback still require in-game acceptance. See `UP3_PACHYRHINOSAURUS_PORT_AUDIT.md`.
 
-Antarctopelta is source-integrated from pinned old-main. Its UP3-only Snow Shovel Fossil → placed egg extension passed Build #167. On 2026-11-25 the block/model height was corrected to 14 and a full old-main/old-future behavior/audio cross-check was recorded. The old-future-only 200-tick ambient interval is documented but not imported because it is absent from pinned old-main. See `UP3_ANTARCTOPELTA_PORT_AUDIT.md`; egg placement, all stages, incubation, save/reload, hatching and mob-hit response remain in-game QA.
+Antarctopelta was retired from the active target and its remaining source/resource paths were deleted in commit `4daab1584408918a3d08c54813b216da8a9809e0`. Keep its audit documents as historical records; do not restore the mob or revival extension unless explicitly requested.
 
 ### Current Arthropleura build state
 
@@ -156,4 +158,4 @@ Historical AP preparation documents are reference-only. Do not start AP integrat
 
 After a source, build or runtime milestone, update the appropriate current status document in the same focused commit. Put historical detail in the migration/resource journal, but keep the current status and next action only in the authoritative documents above. Do not append a new contradictory "current state" section to the bottom of an already stale file.
 
-Antarctopelta remains a pinned-donor mob integration. On 2026-11-25 the developer explicitly superseded the older "do not port" recommendation and requested a UP3-only revival extension using the donor's orphan egg artwork and the already-registered Snow Shovel Fossil. The target adds a placeable \`antarctopelta_egg\`, a BlockItem with the donor egg icon, three hatch-stage models/textures, particle texture, Snow Shovel Fossil Transmogrifier recipe, Mesozoic egg/recipe-mapping tags, loot, cutout rendering, creative-tab entry and Cretaceous revival advancement. The pinned donor still contains none of this registration/recipe/block lifecycle; its source branch remains read-only. The new extension's exact-HEAD build and all egg-specific runtime checks are pending. See \`UP3_ANTARCTOPELTA_RESOURCE_AUDIT.md\`.
+Antarctopelta is removed from the active UP3 target. The former mob and UP3-only revival experiment are historical and must not be restored implicitly. See the historical audit documents only when investigating the deletion.
