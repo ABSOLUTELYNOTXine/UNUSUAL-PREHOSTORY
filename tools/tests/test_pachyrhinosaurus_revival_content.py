@@ -64,7 +64,7 @@ class PachyrhinosaurusRevivalContentTests(unittest.TestCase):
                 data = (ASSETS / "textures/block" / filename).read_bytes()
                 self.assertEqual(len(data), expected_size)
                 self.assertEqual(hashlib.sha256(data).hexdigest(), expected_sha256)
-                self.assertEqual(data[:8], b"\\x89PNG\\r\\n\\x1a\\n")
+                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
                 self.assertEqual(struct.unpack(">II", data[16:24]), (64, 64))
 
     def test_item_icon_assets_are_pinned_by_restore_helper(self):
