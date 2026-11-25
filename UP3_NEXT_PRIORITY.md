@@ -1,6 +1,6 @@
 # UP3 current work order
 
-Last reconciled: 2026-11-25  
+Last reconciled: 2026-11-26  
 Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`  
 Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
@@ -16,9 +16,21 @@ Ammonite, Cameroceras and Giant Campanile have been added to the target source a
 - `b7ae24f66a971e4ab0a6a4f64ce475eed6a8cc7e` — entity/content registries and texture manifest entries.
 - `316a83c7971aef60540c72ec8d7620ada57d5941` — donor asset restoration workflow and manifest updates.
 
-These additions are **not compile-verified**. Build #170 failed at the model/texture manifest gate because Cameroceras and Giant Campanile were not yet declared. Build #172 passed the manifest gate but failed in the asset restore step: Windows checked out the two locked Patchouli JSON files with CRLF, so their raw byte sizes no longer matched Git blob locks. Java compilation and DataGen did not run. The JSON line-ending normalization and workflow shell continuation are corrected. Build #173 then exposed a single mistyped Hoplites PNG Git blob lock; all 40 lock entries were compared against the pinned donor tree and that one SHA is corrected before the next run.
+The first three source commits are followed by a compile-repair series on `fix/mollusk-forge-compile`:
 
-Required completion gates: source/dependency audit against pinned `old-main`; exact asset restoration; model/renderer/atlas/UV gate; DataGen and strict resource checks; Java/Forge compile; packaged JAR inspection. Client model bake, dedicated-server startup and in-world behavior remain separate acceptance gates.
+- `5f10855864eeb6c0591422d0ad55ddaa3fdf2748` — Ammonite now imports `SmoothAnimationState` from the actual target package `com.barlinc.unusual_prehistory.utils`.
+- `ad5113fb3660997125b6615f3f153208c178d574` — Giant Campanile now imports `UP2ItemTags` from `registry.tags` and uses Forge 1.20.1's `BlockPathTypes.WATER`.
+- `565f686d8213bf5289e2bc10d2e5ece44fe9d55b` — the Giant Campanile multipart hit packet now carries both the parent entity ID and attacker ID; the server checks that the sending player matches the attacker before playing the hit sound.
+
+The previous session reported that Build #176 reached `compileJava` and failed with five diagnostics (three in Giant Campanile, two in Ammonite). The complete log/run metadata was not available in this handoff, so that count remains a previous-session report. The current repair branch addresses the concrete package/API and packet-constructor mismatches found by inspecting the live source. It remains **uncompile-verified until a fresh exact-HEAD full workflow passes**.
+
+The earlier asset failures are historical and already repaired: Build #170 stopped at the model/texture manifest gate; Build #172 exposed Windows CRLF conversion in two locked Patchouli JSON files; Build #173 exposed one incorrect Hoplites PNG SHA lock. The JSON line-ending normalization, shell continuation and donor hash lock have since been corrected.
+
+Required completion gates: source/dependency audit against pinned `old-main`; exact asset restoration; model/renderer/atlas/UV gate; DataGen and strict resource checks; Java/Forge compile; packaged JAR inspection. Client model bake, dedicated-server startup, multipart synchronization and in-world behavior remain separate acceptance gates.
+
+## Antarctopelta — retired
+
+Antarctopelta was removed from active `main`, including the remaining 24 source/resource paths, by commit `4daab1584408918a3d08c54813b216da8a9809e0`. Its audit records are historical only. Do not restore its mob, registrations, textures, egg extension or related resources unless the developer explicitly requests it.
 
 ## 2. Eryon — current species task
 
