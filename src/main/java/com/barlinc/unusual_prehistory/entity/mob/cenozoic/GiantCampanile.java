@@ -79,7 +79,11 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
          this.allParts = new GiantCampanilePart[]{shellPart1, shellPart2, shellPart3, shellPart4};
      }
 
-     public static AttributeSupplier.Builder createAttributes() {
+     public float getAgeScale() {
+        return this.isBaby() ? 0.5F : 1.0F;
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
          return Mob.createMobAttributes()
                  .add(Attributes.MAX_HEALTH, 30.0D)
                  .add(Attributes.MOVEMENT_SPEED, 0.125F)
@@ -155,7 +159,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
          if (this.isInWaterOrBubble() && this.level().getGameTime() % 20 == 0) {
              for (LivingEntity living : this.level().getNearbyEntities(LivingEntity.class, TargetingConditions.forNonCombat().selector(entity -> entity instanceof Player || entity instanceof Mob).ignoreLineOfSight().ignoreInvisibilityTesting(), this, this.getBoundingBox().inflate(20.0D))) {
                  if (!this.level().isClientSide) {
-                     living.addEffect(new MobEffectInstance(UP2MobEffects.TRANQUILITY, 100, 0, true, false, true));
+                     living.addEffect(new MobEffectInstance(UP2MobEffects.TRANQUILITY.get(), 100, 0, true, false, true));
                  }
              }
          }
@@ -317,8 +321,8 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 
      @Nullable
      @Override
-     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
-         SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
+     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData, @Nullable CompoundTag compoundTag) {
+         SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData, compoundTag);
          this.pickVariantForSpawn(level);
          return data;
      }
