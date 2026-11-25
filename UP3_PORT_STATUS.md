@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 sources, registrations, resources, tests and CI. Anurognathus is source-integrated from the separate historical `old-future-stuff` archive. Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` (run `45466586505`) using GitHub-hosted `windows-2022` / Java 17; it verifies the retaliation-dive/flee extension and nighttime-only idle-YAWN through strict model/resource/UV gates, DataGen, Forge compilation and JAR packaging. The user confirmed the final in-world Anurognathus behavior works correctly after the YAWN fix. A separate dedicated-server smoke result has not been recorded. The pinned UP2 2.0.0 `old-main` donor and `UP3_REFERENCE_LOCK.json` remain unchanged.
+**CURRENT CORRECTION — 2026-11-26:** Full static audit is recorded in UP3_MOB_CONTENT_AUDIT.md. There are 49 active registered mob entity types; all 49 have entity source, attributes and renderer registrations. There are 71 registered model layers, 64 animation Java files, 320 mob texture PNGs, 333 custom sound files and 209 registered sound events with 209 source-provider definitions. Content inventory: 27 egg/roe/sac blocks, 12 non-block egg/embryo items, 49 Spawn Eggs, 58 fossil items, 59 Transmogrification recipe calls and 35 target Paleopedia pages. All active Spawn Eggs, egg/embryo items, fossils and clutch blocks are exposed in the Creative Tab. All 27 clutch blocks have blockstates, resolved model assets, loot handling and era tags. Ammonite/Cameroceras/Giant Campanile now have clutch models, loot and Creative Tab entries. Antarctopelta and its exclusive Snow Shovel Fossil plus dangling egg/render/loot/sound/language references are removed; the current tree has no Antarctopelta or Snow Shovel file paths. Eryon remains dormant and incomplete: it has a target WIP visual/source bundle but no active registration/goals and no authoritative entity/model/renderer/animation source in pinned old-main or historical old-future-stuff; its target placeholder still cross-references Hibbertopterus and Lystrosaurus. Build #184 passed the strict model/renderer/atlas/UV source-pair gate but failed compileJava during runData with 22 diagnostics; branch fix/build184-forge-api contains targeted repairs, not yet compile-verified.
 
 Last reconciled: 2026-11-26  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -49,12 +49,18 @@ Build #145 remains the exact-HEAD evidence for Anurognathus and its separate in-
 
 Dedicated-server startup remains a separate acceptance gate where no explicit server-side smoke result has been recorded; client/in-world acceptance is tracked per species and is not inferred from a build.
 
+## Full mob/content audit
+
+See `UP3_MOB_CONTENT_AUDIT.md` for the complete 49-type inventory and source/registration/model/renderer/animation/texture/audio/egg-roe-sac/fossil/recipe/tag/Creative Tab/Paleopedia checks, plus the Eryon blocker and removed Antarctopelta content.
+
 ## Current interrupted additions — Ammonite, Cameroceras and Giant Campanile
 
-The three entities, their models, animation definitions, renderers, Forge registrations and associated content registrations have been committed to `main` in commits `bfc603b`, `6f10821` and `b7ae24f`. The source/texture manifest work is in commit `316a83c`.
+The three entities, models, animations, renderers, Forge registrations and donor assets are source-integrated. Their clutch blockstates/models, loot-table behavior and Creative Tab entries were added in later focused commits. The Giant Campanile-specific donor `RandomUnderwaterSitGoal` was restored after Build #177 exposed the missing class. The Ammonite package/API and Giant Campanile Forge 1.20.1 API/multipart-packet repairs are also published.
 
-The full workflow has not compiled these sources. Build #170 stopped at the model/texture manifest gate; Build #172 stopped in the asset restore helper after Windows CRLF conversion changed the two JSON page bytes. The workflow therefore did not reach DataGen, Java compilation or JAR packaging. The JSON CRLF normalization and shell continuation are corrected. Build #173 then exposed one incorrect Hoplites PNG SHA lock; a direct comparison of all 40 entries against the pinned donor tree isolated and corrected it. Treat all three as source-staged, not build-accepted or runtime-accepted.
+Build #184 (run 45710110180, exact HEAD 2d7808d5a9a1264187e386c3f3aa9bbc208a540e) passed pinned donor identity, asset restoration and strict model/renderer/atlas/UV source-pair validation, then failed compileJava during runData with 22 diagnostics. DataGen did not complete; strict resource validation, final UV audit, JAR integrity and Release publication did not run. The branch fix/build184-forge-api contains focused target API and stale-reference repairs for all diagnostic groups, but these are not compile-verified. A fresh exact-HEAD workflow is required before the three mollusks count as build-accepted.
 
+The earlier manifest/asset issues (Builds #170, #172 and #173) are historical and corrected: the JSON line-ending normalization, shell continuation and Hoplites PNG SHA lock were fixed. See `UP3_NEXT_PRIORITY.md` for the exact current order.
+ 
 ## Kimmeridgebrachypteraeschnidium — requested UP2 2.0.0 behavior update
 
 The existing Forge target still uses its older implementation: the adult extends `PrehistoricFlyingMob`, has an empty `switchNavigator`, cannot walk normally while grounded, and has no wall-attachment state or wall-landing goal. The target also registers `kimmeridgebrachypteraeschnidium_nymph` as a separate entity type. In the pinned UP2 2.0.0 donor, wall attachment is implemented through `PrehistoricWallAttachingFlyingMob`; the nymph stage is represented by `isBaby()` on the same registered Kimmeridge entity, with a dedicated baby model/texture selected by the renderer.
@@ -106,7 +112,7 @@ That earlier build is not a build of the current Cryptoclidus-containing HEAD. L
 ## Other project decisions
 
 - Dire Wolf and Grug are intentionally removed from the active target. Do not restore their classes, registrations, assets, tags or content. Keep the independent Pummel and Snatch disc.
-- Antarctopelta is removed from the active UP3 target. Do not restore its former mob sources, registrations, or UP3-only revival experiment unless explicitly requested; its audit files are historical evidence.
+- Antarctopelta and its UP3-only revival/fossil experiment are fully removed from active source/resources. Its audit documents remain historical records only; current tree has no Antarctopelta or Snow Shovel paths.
 - Donor absences must remain absent: no invented fossils, laid eggs, drops, loot, recipes, sounds or natural-spawn rules.
 - UP3 uses the existing Unusual Prehistory creative tab; acquisition items should be placed in their correct item groups without mixing fossils, spawn eggs and embryos.
 
