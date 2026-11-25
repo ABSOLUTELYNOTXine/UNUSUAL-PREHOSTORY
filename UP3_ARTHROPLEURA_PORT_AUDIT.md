@@ -160,12 +160,13 @@ Distribution checksums: [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLU
 - Verify Forcipule Fossil/Spawn Egg/Brown Mushroom on a Stick models, creative tab and Paleopedia unlock/page in game.
 - Confirm Arthropleura eggs break instantly and use the same Frogspawn placement/break sounds as `diplocaulus_eggs`, while still placing only on the ground whitelist.
 
-Do not mark any runtime item complete until it is verified in the game on the exact Build #79 JAR.
+Do not mark any runtime item complete until it is verified in the game on the exact Build #158 JAR.
 
-## Egg-hatching lifecycle correction — 2026-11-24
+## Egg-hatching lifecycle correction — 2026-11-25
 
-The shared `EggBlock.spawnEntity` path previously inserted the mob into the world before calling Forge's `onFinalizeSpawn`. Arthropleura creates its segment chain in `onAddedToWorld` from the pending segment count prepared by `finalizeSpawn`; the previous order inserted only the head and assigned the count too late. The summoned-entity advancement also fired before insertion success was known.
+The shared `EggBlock.spawnEntity` path now calls Forge's `onFinalizeSpawn` hook before world insertion and awards the summoned-entity advancement only after insertion succeeds. Arthropleura creates its segment chain from `onAddedToWorld`, so the segment count and variant must be ready before the root is inserted.
 
-The order is now: set baby/from-egg state and position, call `onFinalizeSpawn`, insert the initialized mob into the world, and award the summoned-entity advancement only after successful insertion. This is a shared egg lifecycle correction, not an Arthropleura-only branch. Segment count and variant are initialized before multipart construction.
+The remaining head-only hatch gap is covered by a species-local `EggHatchable` contract. After the Forge finalization hook, the generic egg path invokes `ensureEggHatchInitialization()` for an implementing mob before `addFreshEntity`. Arthropleura's regular `finalizeSpawn` retains its donor-equivalent 3–7 segment and five-variant selection. The fallback only initializes when both the pending segment count and current segment count are empty; it does not reroll an already-initialized spawn. The root's `onAddedToWorld` then creates the multipart chain after root insertion.
 
-A regression test checks the ordering. CI and in-world confirmation of full hatching across the five variants remain pending.
+Regression tests cover the Forge-hook/fallback/insertion order, fallback guard and value ranges, original donor `finalizeSpawn` logic, and deferred multipart creation. Exact-HEAD Build #158 passed the source-parity, resource, UV, DataGen, Forge compile and JAR gates. In-game hatching across all five variants remains a separate runtime acceptance item.
+

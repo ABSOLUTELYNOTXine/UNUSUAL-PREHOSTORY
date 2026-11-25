@@ -1,6 +1,6 @@
 # Pachyrhinosaurus — UP2 2.0.0 pinned-donor port
 
-Status: source port integrated; build/resource/package checks pending; no in-game acceptance claimed.
+Status: source port integrated; exact-HEAD Build #158 passed all source/resource/Forge/JAR gates; in-game acceptance pending.
 
 ## Pinned source
 
@@ -37,6 +37,16 @@ UP3 registers the entity type, attributes, renderer/model layer, Spawn Egg, crea
 ## Asset lock
 
 The restore helper verifies pinned Git blob SHA-1 and byte size for the 256×256 body atlas, nine Pachyrhinosaurus audio files and two Woolly Mammoth footstep files. Existing Carnotaurus headbutt audio is reused without duplication.
+
+## Build verification
+
+Exact-HEAD Build #158 passed on source HEAD `bcb6f2349944ab0f27f52bc4e2285910b4411418` (run `45491828173`) using GitHub-hosted `windows-2022` / Java 17. Pinned donor identity, asset restoration, strict source/model/renderer/atlas/UV parity, DataGen, strict JSON/resource validation, exact ModelPart UV audit, Forge compilation, JAR integrity/checksums and private Release publication all passed.
+
+- Private Release: [UP3 Forge 1.20.1 test build #158](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45491828173-attempt-1).
+- Main JAR SHA-256: `b3744a708f4becaa0ff70f3a40e2418116a161ed777fe2557c517469a002ee64`.
+- All-in-one JAR SHA-256: `a979e58e2a6df917315b801e5a2324d0ec7120240e40100c731f8ceb72c99723`.
+- Checksums: [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45491828173-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt).
+
 
 ## Runtime acceptance still required
 

@@ -1,6 +1,6 @@
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 source/content/tooling and CI. Anurognathus is integrated from the separate historical `original-mods/Unusual-Prehistory-2-old-future-stuff` tree, not the pinned `old-main` donor. Build #145 (run `45466586505`) passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` with GitHub-hosted `windows-2022` / Java 17. It includes the retaliation-dive/flee extension and rare nighttime-only YAWN, and passed strict model/renderer/atlas/UV checks, DataGen, resource validation, Forge compilation, JAR integrity checks and private Release publication. The user confirmed that the final Anurognathus behavior works correctly in game after the YAWN fix (2026-11-24); a separate dedicated-server smoke result has not been recorded.
+**CURRENT CORRECTION — 2026-11-25:** Austroraptor remains fully removed from active UP3 source/content/tooling and CI. Anurognathus is integrated from the separate historical `original-mods/Unusual-Prehistory-2-old-future-stuff` tree, not the pinned `old-main` donor. Build #145 (run `45466586505`) passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`; the user separately confirmed its final in-world behavior after the nighttime-only YAWN fix. Exact-HEAD Build #158 (run `45491828173`) passed on `bcb6f2349944ab0f27f52bc4e2285910b4411418`, including the Arthropleura egg-hatch fallback and source-integrated Pachyrhinosaurus, with all strict source/resource/UV/DataGen/Forge/JAR gates and private Release publication. Dedicated-server and species-specific runtime checks remain separately tracked.
 
-Last reconciled: 2026-11-24  
+Last reconciled: 2026-11-25  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main
 
@@ -37,13 +37,13 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 1. Complete Arthropleura dedicated-server/client/in-world runtime acceptance.
 2. Upgrade the existing Kimmeridgebrachypteraeschnidium implementation to pinned UP2 2.0.0 behavior, including wall attachment and the unified baby/nymph life cycle. The donor audit is recorded in `UP3_KIMMERIDGE_PORT_AUDIT.md`; implementation has not started.
-3. Continue new pinned-donor ports in the user preferred order: Pachyrhinosaurus, then Woolly Mammoth, then Ammonite. Use the pinned UP2 2.0.0 donor and intake findings.
+3. Continue new pinned-donor ports in the user preferred order: Woolly Mammoth, then Ammonite. Pachyrhinosaurus is now source-integrated and passed exact-HEAD Build #158; its runtime acceptance remains a separate QA item. Use the pinned UP2 2.0.0 donor and intake findings.
 4. Keep Cryptoclidus client/server runtime acceptance open as a separate existing QA item; do not restart its port.
 5. Only after remaining mobs are ported and checked, add archaeology loot-table entries only. AP integration remains deferred until explicitly started.
 
 ## 4. Current implementation and verification state
 
-Eleven of the 34 pinned UP2 2.0.0 donor species are source-integrated in the Forge target, with Anurognathus ported separately from the historical old-future archive:
+Twelve of the 34 pinned UP2 2.0.0 donor species are source-integrated in the Forge target, with Anurognathus ported separately from the historical old-future archive:
 
 - Ampyx
 - Antarctopelta
@@ -56,13 +56,14 @@ Eleven of the 34 pinned UP2 2.0.0 donor species are source-integrated in the For
 - Saltopus
 - Setapedites
 - Anurognathus (historical old-future source integrated; Build #145 passed on `f6df2be` including retaliation dive/flee and nighttime-only YAWN; the user confirmed its in-world behavior works correctly on 2026-11-24)
-- Arthropleura (source-integrated; latest exact-HEAD Build #133 passed CI/JAR gates; dedicated-server, client and in-world runtime checks remain open)
+- Arthropleura (source-integrated; exact-HEAD Build #158 passed with the egg-hatch correction; dedicated-server, client and in-world multipart/hatching/riding checks remain open)
+- Pachyrhinosaurus (source-integrated from pinned old-main; exact-HEAD Build #158 passed all source/resource/Forge/JAR gates; in-game acceptance remains open)
 
-**Source-integrated does not mean runtime-accepted.** Build #145 (run `45466586505`, source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`) passed strict model/renderer/atlas/UV gates, DataGen, strict resource checks, Forge compilation, JAR integrity checks and private Release publication. The user subsequently confirmed Anurognathus works correctly in game after the final nighttime-only YAWN change. Its dedicated-server smoke result has not been separately recorded; other species retain their own independent runtime gates.
+**Source-integrated does not mean runtime-accepted.** Build #158 (run `45491828173`, source HEAD `bcb6f2349944ab0f27f52bc4e2285910b4411418`) is the latest successful full-repository build. It passed strict donor/source parity, model/renderer/atlas/UV checks, DataGen, strict resource validation, Forge compilation, JAR integrity and private Release publication for the current Arthropleura hatch fix and Pachyrhinosaurus source integration. Build #145 remains the evidence for Anurognathus; the user separately confirmed its in-world behavior, while dedicated-server smoke is not recorded.
 
-Build #133 (run `45281824479`) predates Anurognathus and is historical only. The latest successful full-repository baseline is Build #145; no fresh build is currently required for the Anurognathus code at HEAD `f6df2be`.
+Arthropleura's egg extension now has an exact-HEAD build and regression coverage, but dedicated-server startup, client model bake/rendering and in-world multipart, five-variant hatching, AI and riding behavior remain open. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
 
-Arthropleura passed exact-HEAD Build #79; the newer complete repository Build #142 also passed the Forge source/resource/package gates. Ten key source files were manually compared against the pinned donor after explicit Forge 1.20.1/base-class compatibility normalization. Full acceptance remains open until dedicated-server startup, client model bake/rendering and in-world multipart/AI/riding behavior are verified. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
+Pachyrhinosaurus is source-integrated from the pinned `old-main` donor and has passed all current source/resource/package gates in Build #158. Spawn Egg insertion, atlas rendering, headbutt behavior, herd/baby AI, swimming, breeding and sound playback still require in-game acceptance. See `UP3_PACHYRHINOSAURUS_PORT_AUDIT.md`.
 
 ### Current Arthropleura build state
 

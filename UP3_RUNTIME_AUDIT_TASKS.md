@@ -61,10 +61,11 @@ Donor boundary: Cryptoclidus has a spawn egg and `cryptoclidus_embryo` revival i
 - [x] Integrate Spawn Egg, Forcipule Fossil, Brown Mushroom on a Stick, item/entity tags, sounds, model layers, renderers, creative-tab entries and Paleopedia page.
 - [x] Lock 19 actual donor resources by Git blob SHA-1 and size for Windows CI restoration.
 - [x] Exact-HEAD Build #85 (run `45179100900`, source HEAD `d0e6da1ec469b405c2d5672a369afb1d12d99e82`) passed before the target egg extension on GitHub-hosted `windows-2022`, Java 17: pinned donor identity, asset restores, strict multipart model/renderer/atlas/UV and source-parity gates, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compilation, JAR inspection/checksums, Actions artifact upload and private Release publication.
-- [ ] The egg extension is newer than Build #85 and still needs an exact-HEAD build and runtime acceptance.
+- [x] Exact-HEAD Build #158 (run `45491828173`, source HEAD `bcb6f2349944ab0f27f52bc4e2285910b4411418`) passed strict donor parity, egg-hatch lifecycle regression tests, DataGen, strict resources/UV, Forge compilation, JAR checksums, Actions artifact upload and private Release publication.
+- [ ] The egg extension still needs in-game confirmation: hatch a clutch through all three phases and verify complete 3–7-part Arthropleura creation across all five variants.
 
 - [ ] Dedicated-server startup and common Mixin smoke; spawn from Spawn Egg and verify root entity attributes/size/health.
-- [ ] Verify 3–7 multipart body segments spawn, remain linked to the correct head, maintain order and synchronize IDs/UUIDs.
+- [ ] Verify 3–7 multipart body segments spawn, remain linked to the correct head, maintain order and synchronize IDs/UUIDs from a ground-laid egg as well as normal Spawn Egg/spawn paths.
 - [ ] Verify donor multipart spacing, not a constant interval: new links begin at `0.9 × living scale`; every server tick uses the original `1.35 × scale` base offset, final-link `0.19 × scale` shortening, smoothed `prevHeadSpeed` (`Mth.lerp(0.5D, ...)`) and clamped acceleration/index adjustment (`speedDelta * 6`, `1 + index * 0.08`). Compare head/body and every body/body interval against the pinned UP2 2.0.0 original during spawn, acceleration, steady movement, deceleration and stopping.
 - [ ] Save/reload, chunk unload/reload, dimension transfer, death/removal and entity cleanup: no detached, duplicated or orphaned parts; verify the root's donor-backed `Variant`/`Segments` values and every part's head/front/back UUID chain. The root NBT overrides intentionally match the donor and do not call `super`; do not add parent serialization casually because UP3's parent variant system also uses the `Variant` key.
 - [ ] Forge client startup and model-layer bake for head/body/tail; verify each segment selects body vs tail model correctly and is not culled when the head/adjacent segment is outside the frustum.
@@ -141,6 +142,7 @@ Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed dono
 
 ## Pachyrhinosaurus — runtime acceptance
 
+- [x] Exact-HEAD Build #158 passed donor/source parity, restored and byte-locked resources, strict model/renderer/atlas/UV checks, DataGen, strict resource validation, Forge compilation and distributable JAR integrity.
 - Confirm server startup, Spawn Egg creation, 2.9 × 3.8 entity dimensions and model-layer bake.
 - Verify adult headbutt target acquisition, donor reach equation, forward attack box, maximum three targets, damage, shield disable and knockback.
 - Verify baby panic/follow-parent, herbivore temptation, six-member herd regrouping and far-herd movement speed.

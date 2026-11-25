@@ -1,6 +1,6 @@
 **CURRENT CORRECTION — 2026-11-24:** Anurognathus is integrated from the separate historical `old-future-stuff` archive, not from the pinned `old-main` donor. Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`; the user confirmed the final in-world behavior works correctly after the nighttime-only YAWN fix. Austroraptor, Dire Wolf and Grug remain intentionally removed. The pinned UP2 2.0.0 donor lock is unchanged.
 
-Last reconciled: 2026-11-24  
+Last reconciled: 2026-11-25  
 Working branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Behavior donor: pinned UP2 2.0.0 source subtree in `original-mods/Unusual-Prehistory-2-old-main/` (read-only)
@@ -9,9 +9,9 @@ This file is the sole current task order. Historical next-task statements in the
 
 ## Current requested work — 2026-11-24
 
-The shared Arthropleura egg-hatching lifecycle now finalizes the mob before world insertion so the multipart chain can read its selected segment count and variant in `onAddedToWorld`. The summoned-entity advancement is awarded only after insertion succeeds. A regression test protects the order; CI and in-world confirmation are pending.
+The shared egg lifecycle now calls Forge finalization before insertion, then applies an `EggHatchable` fallback when Arthropleura still has no pending/current segments. Its ordinary donor-equivalent `finalizeSpawn` remains intact; `onAddedToWorld` creates the multipart chain after root insertion. Exact-HEAD Build #158 passed all CI/source/resource/Forge/JAR checks. In-game hatching and runtime acceptance remain pending.
 
-Pachyrhinosaurus is now source-integrated from the pinned `old-main` donor with registrations, original model and animation source. Build/resource/package checks and all runtime tests remain pending; see `UP3_PACHYRHINOSAURUS_PORT_AUDIT.md`.
+Pachyrhinosaurus is source-integrated from the pinned `old-main` donor and passed exact-HEAD Build #158, including model/renderer/atlas/UV, DataGen, strict resource, Forge compile and JAR gates. All in-game behavior checks remain pending; see `UP3_PACHYRHINOSAURUS_PORT_AUDIT.md`.
 
 ## Recently accepted — Anurognathus
 
@@ -35,37 +35,36 @@ Do not simply delete the old `kimmeridgebrachypteraeschnidium_nymph` registry ID
 
 ## 3. New pinned-donor species queue
 
-After Arthropleura runtime acceptance and the Kimmeridge 2.0.0 behavior update, continue the user preferred new-species order:
+After Arthropleura runtime acceptance and the Kimmeridge 2.0.0 behavior update, continue the user preferred new-species order. Pachyrhinosaurus has already been source-integrated and passed exact-HEAD Build #158; its runtime checklist remains separate.
 
-1. Pachyrhinosaurus
-2. Woolly Mammoth
-3. Ammonite
-4. Brontoscorpio
-5. Cameroceras
-6. Concavenator
-7. Cotylorhynchus
-8. Gastric Brooding Frog
-9. Giant Campanile
-10. Henodus
-11. Ichthyosaurus
-12. King Lingcod
-13. Leedsichthys
-14. Lingcod
-15. Prognathodon
-16. Rhizodus
-17. Shringasaurus
-18. Spike-Toothed Salmon
-19. Therizinosaurus
-20. Thylacine
-21. Tusoteuthis
+1. Woolly Mammoth
+2. Ammonite
+3. Brontoscorpio
+4. Cameroceras
+5. Concavenator
+6. Cotylorhynchus
+7. Gastric Brooding Frog
+8. Giant Campanile
+9. Henodus
+10. Ichthyosaurus
+11. King Lingcod
+12. Leedsichthys
+13. Lingcod
+14. Prognathodon
+15. Rhizodus
+16. Shringasaurus
+17. Spike-Toothed Salmon
+18. Therizinosaurus
+19. Thylacine
+20. Tusoteuthis
 
-These are the 21 not-yet-ported species from the pinned donor: 34 actual species total, minus 11 source-integrated species and two intentionally removed species (Austroraptor and Dire Wolf). Anurognathus is a separate historical-archive port; `arthropleura_part` is a helper entity, not a species.
+These are the 20 not-yet-ported species from the pinned donor: 34 actual species total, minus 12 source-integrated species and two intentionally removed species (Austroraptor and Dire Wolf). Anurognathus is a separate historical-archive port; `arthropleura_part` is a helper entity, not a species.
 
 ### Candidate notes
 
-- **Pachyrhinosaurus:** complete donor-backed entity/model/renderer/animation and resource set. Its donor behavior includes headbutt attack, herd wandering, baby panic/follow-parent, herbivore temptation, swimming/idle states, breeding and variant inheritance. Read all dependencies before porting.
+- **Pachyrhinosaurus (source-integrated):** pinned-donor entity/model/renderer/animation and resources are integrated; exact-HEAD Build #158 passed. Its in-game runtime acceptance remains open. Preserved behavior includes headbutt, herd wandering, baby panic/follow-parent, herbivore temptation, swimming, breeding and variant inheritance.
 - **Woolly Mammoth:** use the donor distinct `WoollyMammoth` implementation and `woolly_mammoth` IDs. Do not enable or reuse the old inert `Mammoth.java` stub; its registration/AI are commented and its food, sounds and breeding implementation point to unrelated species.
-- **Ammonite:** third in the user preferred order; audit the complete pinned-donor behavior and content closure before implementation.
+- **Ammonite:** second in the remaining user preferred order; audit the complete pinned-donor behavior and content closure before implementation.
 
 ## 4. Existing separate runtime QA
 

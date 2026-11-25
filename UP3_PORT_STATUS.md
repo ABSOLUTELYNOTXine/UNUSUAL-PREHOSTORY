@@ -1,6 +1,6 @@
 **CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 sources, registrations, resources, tests and CI. Anurognathus is source-integrated from the separate historical `old-future-stuff` archive. Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` (run `45466586505`) using GitHub-hosted `windows-2022` / Java 17; it verifies the retaliation-dive/flee extension and nighttime-only idle-YAWN through strict model/resource/UV gates, DataGen, Forge compilation and JAR packaging. The user confirmed the final in-world Anurognathus behavior works correctly after the YAWN fix. A separate dedicated-server smoke result has not been recorded. The pinned UP2 2.0.0 `old-main` donor and `UP3_REFERENCE_LOCK.json` remain unchanged.
 
-Last reconciled: 2026-11-24  
+Last reconciled: 2026-11-25  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
@@ -10,37 +10,40 @@ This file replaces the earlier long status history. Its counts and states are cu
 
 ## Source-integration inventory
 
-Eleven of the 34 pinned UP2 2.0.0 donor species have source integrations in the target; Anurognathus is an additional historical old-future port:
+Twelve of the 34 pinned UP2 2.0.0 donor species have source integrations in the target; Anurognathus is an additional historical old-future port:
 
 | Species | Source state | Important caveat |
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
 | Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
 | Anurognathus | Historical `old-future-stuff` source integrated; Build #145 passed on `f6df2be`; in-world behavior accepted by user (2026-11-24) | Five archived variants, flight/landing, flee panic, daytime rest, insectivore temptation, poison immunity, emissive eyes, egg/fossil recipe and nighttime-only YAWN are integrated. The UP3 defensive extension queues a living non-allied attacker, climbs about 15 blocks while offsetting about 3 blocks, dives at the attacker, performs the existing 1 HP HISS/BITE response within 2.5 blocks, then requests existing panic escape; it does not acquire a persistent combat target. Night-only idle-YAWN uses a 1-in-30,000 random chance per eligible grounded and stationary tick; there is no daytime YAWN because the mob rests during the day. The old donor hive, tame and hunting systems are absent/incomplete. The user confirmed the final in-game behavior works correctly; dedicated-server smoke is not separately recorded. |
-| Arthropleura | Donor multipart movement and spacing restored; latest exact-HEAD Build #133 CI/JAR gates passed; in-world runtime acceptance pending | Segment creation uses the original 0.9 × scale offset; runtime following uses the donor's smoothed-speed, acceleration and index-dependent 1.35 × scale algorithm. Original segment rotation and Build #79 collision dimensions remain intact. Dedicated-server, client model-layer bake, segment lifecycle and in-world multipart/riding/AI/render acceptance remain open |
+| Arthropleura | Donor multipart movement and spacing restored; exact-HEAD Build #158 passed with the egg-hatch fallback; in-world runtime acceptance pending | Segment creation uses the original 0.9 × scale offset; runtime following uses the donor's smoothed-speed, acceleration and index-dependent 1.35 × scale algorithm. The shared egg path runs an idempotent initialization fallback before insertion when the normal Forge finalization hook leaves no pending segments. Original segment rotation and collision dimensions remain intact. Dedicated-server, client model-layer bake, full-chain hatching, five-variant rendering and riding/AI acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
 | Hynerpeton | Integrated | Raft egg, bucket and reduced water speed are source-integrated; runtime QA remains |
 | Lorrainosaurus | Integrated | Texture client-confirmed; land pursuit/swimming/combat checks remain |
 | Nihohae | Integrated | Runtime behavior/acquisition checks remain |
+| Pachyrhinosaurus | Pinned-donor source integration complete; exact-HEAD Build #158 passed | Spawn Egg insertion, rendering, headbutt, herd/baby AI, swimming, breeding, sounds and save/reload need in-game acceptance |
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
 This is a **source-integrated count**, not a count of species with every runtime gate complete. Anurognathus is a separate historical-archive port, outside the 34-species pinned-donor denominator. Its in-world behavior was accepted by the user on 2026-11-24; dedicated-server smoke has not been separately recorded.
 
-The 21 not-yet-ported pinned-donor species are listed in UP3_NEXT_PRIORITY.md. `arthropleura_part` is a multipart helper entity, not a separate species. Austroraptor, Dire Wolf and Grug are intentionally removed and must not be restored.
+The 20 not-yet-ported pinned-donor species are listed in UP3_NEXT_PRIORITY.md. `arthropleura_part` is a multipart helper entity, not a separate species. Austroraptor, Dire Wolf and Grug are intentionally removed and must not be restored.
 
 ## Current exact build state
 
-**Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8`** (run `45466586505`) using GitHub-hosted `windows-2022` / Java 17. It verifies the Anurognathus retaliation-dive/flee extension and nighttime-only YAWN, including the updated 1-in-30,000 CI behavior test, strict model/renderer/atlas/UV gates, DataGen, strict resource validation, Forge compilation, JAR integrity and private Release publication. The user has since confirmed the in-world behavior; a separate dedicated-server smoke result has not been recorded.
+**Build #158 passed on exact source HEAD `bcb6f2349944ab0f27f52bc4e2285910b4411418`** (run `45491828173`) using GitHub-hosted `windows-2022` / Java 17. It passed pinned donor identity, asset restoration, strict source/model/renderer/atlas/UV parity, DataGen/generated-resource verification, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compilation, JAR integrity/checksums, Actions artifact upload and private Release publication. This build includes the Arthropleura egg-hatch fallback and the source-integrated Pachyrhinosaurus. Their in-world runtime acceptance remains separate and has not been inferred from CI.
 
-- Actions run: [Build #145](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45466586505).
-- UV audit #59: [passed on the same source HEAD](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45466586510).
-- Private Release: [UP3 Forge 1.20.1 test build #145](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45466586505-attempt-1).
-- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45466586505-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar) — SHA-256 `91ce1a839634a9641ebe1fadf8e0b3c8b347bbab9d83e7dc6400f930c0f93273`.
-- All-in-one JAR: [Unusual-Prehistory-2-1.20.1-1.4.3-all.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45466586505-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar) — SHA-256 `25efb14436cc41878e049077e4cb27df639e36b113c4d6dd098a4ec7f818b191`.
-- Checksums: [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45466586505-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt).
+- Actions run: [Build #158](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45491828173).
+- Private Release: [UP3 Forge 1.20.1 test build #158](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45491828173-attempt-1).
+- Main JAR: [Unusual-Prehistory-2-1.20.1-1.4.3.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45491828173-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar) — SHA-256 `b3744a708f4becaa0ff70f3a40e2418116a161ed777fe2557c517469a002ee64`.
+- All-in-one JAR: [Unusual-Prehistory-2-1.20.1-1.4.3-all.jar](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45491828173-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar) — SHA-256 `a979e58e2a6df917315b801e5a2324d0ec7120240e40100c731f8ceb72c99723`.
+- Checksums: [DISTRIBUTABLE_SHA256SUMS.txt](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45491828173-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt).
+- Supporting model/renderer report: [MODEL_TEXTURE_PAIR_AUDIT.json](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-45491828173-attempt-1/MODEL_TEXTURE_PAIR_AUDIT.json).
+
+Build #145 remains the exact-HEAD evidence for Anurognathus and its separate in-world confirmation; it is not the latest repository build.
 
 Dedicated-server startup remains a separate acceptance gate where no explicit server-side smoke result has been recorded; client/in-world acceptance is tracked per species and is not inferred from a build.
 
