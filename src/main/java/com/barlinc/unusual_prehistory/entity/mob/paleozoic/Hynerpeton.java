@@ -160,19 +160,7 @@ public class Hynerpeton extends PrehistoricAmphibiousMob {
 
     @Override
     public boolean isPushable() {
-        return false;
-    }
-
-    @Override
-    public void push(@NotNull Entity entity) {
-    }
-
-    @Override
-    public void push(double x, double y, double z) {
-    }
-
-    @Override
-    public void knockback(double strength, double x, double z) {
+        return !this.isSitting();
     }
 
     @Override

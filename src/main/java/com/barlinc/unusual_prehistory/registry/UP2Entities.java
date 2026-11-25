@@ -3,10 +3,12 @@ package com.barlinc.unusual_prehistory.registry;
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.misc.UP2Boat;
 import com.barlinc.unusual_prehistory.entity.misc.UP2ChestBoat;
-import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Antarctopelta;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Anurognathus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Cryptoclidus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Aquilolamna;
+import com.barlinc.unusual_prehistory.entity.mob.multi_era.Ammonite;
+import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Cameroceras;
+import com.barlinc.unusual_prehistory.entity.mob.cenozoic.GiantCampanile;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Pachyrhinosaurus;
@@ -104,7 +106,9 @@ public class UP2Entities {
 
 
     // UP2 2.0.0
-    public static final RegistryObject<EntityType<Antarctopelta>> ANTARCTOPELTA = registerLivingEntity("antarctopelta", Antarctopelta::new, MobCategory.CREATURE, builder -> builder.sized(1.4F, 1.4F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Ammonite>> AMMONITE = registerLivingEntity("ammonite", Ammonite::new, MobCategory.WATER_CREATURE, builder -> builder.sized(0.8F, 0.8F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Cameroceras>> CAMEROCERAS = registerLivingEntity("cameroceras", Cameroceras::new, MobCategory.WATER_CREATURE, builder -> builder.sized(1.6F, 8.5F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<GiantCampanile>> GIANT_CAMPANILE = registerLivingEntity("giant_campanile", GiantCampanile::new, MobCategory.CREATURE, builder -> builder.sized(1.25F, 5.15F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Aquilolamna>> AQUILOLAMNA = registerLivingEntity("aquilolamna", Aquilolamna::new, MobCategory.WATER_CREATURE, builder -> builder.sized(2.5F, 0.7F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Anurognathus>> ANUROGNATHUS = registerLivingEntity("anurognathus", Anurognathus::new, MobCategory.CREATURE, builder -> builder.sized(0.9F, 0.575F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Nihohae>> NIHOHAE = registerLivingEntity("nihohae", Nihohae::new, MobCategory.WATER_CREATURE, builder -> builder.sized(1.125F, 0.8F).setTrackingRange(10));
