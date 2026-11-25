@@ -47,11 +47,13 @@ class AntarctopeltaRevivalContentTests(unittest.TestCase):
         client = self.read("src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java")
         loot = self.read("src/main/java/com/barlinc/unusual_prehistory/datagen/UP2BlockLootTableProvider.java")
         advancements = self.read("src/main/java/com/barlinc/unusual_prehistory/datagen/UP2AdvancementProvider.java")
+        language = self.read("src/main/java/com/barlinc/unusual_prehistory/datagen/UP2LanguageProvider.java")
         state = json.loads((ASSETS / "blockstates/antarctopelta_egg.json").read_text(encoding="utf-8"))
         self.assertIn("ANTARCTOPELTA_EGG.get()", client)
         self.assertIn("RenderType.cutout()", client)
         self.assertIn("ANTARCTOPELTA_EGG.get()", loot)
         self.assertIn('reviveMobAdvancement("revive_antarctopelta"', advancements)
+        self.assertIn('translateAdvancement("revive_antarctopelta", "Snow Plow", "Revive an Antarctopelta")', language)
         self.assertEqual(set(state["variants"]), {"hatch=0", "hatch=1", "hatch=2"})
         for stage in ("", "_cracked", "_very_cracked"):
             model = json.loads((ASSETS / f"models/block/antarctopelta_egg{stage}.json").read_text(encoding="utf-8"))

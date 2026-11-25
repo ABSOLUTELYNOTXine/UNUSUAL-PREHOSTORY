@@ -510,6 +510,7 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.translateAdvancement("holocene_root", "Holocene Epoch", "Holocene epoch creatures");
 
         this.translateAdvancement("revive_arthropleura", "Ancient Armor", "Revive an Arthropleura");
+        this.translateAdvancement("revive_antarctopelta", "Snow Plow", "Revive an Antarctopelta");
         this.translateAdvancement("revive_aegirocassis", "Vessel of God", "Revive an Aegirocassis");
         this.translateAdvancement("revive_barinasuchus", "Croc and Roll", "Revive a Barinasuchus");
         this.translateAdvancement("revive_brachiosaurus", "Time of the Titans", "Revive a Brachiosaurus");
