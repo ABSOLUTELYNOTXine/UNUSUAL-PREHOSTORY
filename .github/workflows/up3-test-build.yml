@@ -42,6 +42,7 @@ on:
        - src/main/resources/assets/unusual_prehistory/models/block/pachyrhinosaurus_egg.json
        - src/main/resources/assets/unusual_prehistory/models/block/pachyrhinosaurus_egg_cracked.json
        - src/main/resources/assets/unusual_prehistory/models/block/pachyrhinosaurus_egg_very_cracked.json
+      - src/main/resources/assets/unusual_prehistory/textures/block/pachyrhinosaurus_egg_particle.png
       - src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/**
       - src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura/**
       - src/main/resources/assets/unusual_prehistory/patchouli_books/paleopedia/en_us/entries/mobs/arthropleura.json
