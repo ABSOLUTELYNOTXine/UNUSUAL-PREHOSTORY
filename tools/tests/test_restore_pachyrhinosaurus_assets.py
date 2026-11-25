@@ -11,7 +11,7 @@ import restore_pachyrhinosaurus_assets
 
 class RestorePachyrhinosaurusAssetsTests(unittest.TestCase):
     def test_all_pinned_assets_have_sha_and_size_locks(self):
-        self.assertEqual(len(restore_pachyrhinosaurus_assets.ASSETS), 12)
+        self.assertEqual(len(restore_pachyrhinosaurus_assets.ASSETS), 14)
         for path, lock in restore_pachyrhinosaurus_assets.ASSETS.items():
             with self.subTest(path=path):
                 self.assertEqual(len(lock), 2)

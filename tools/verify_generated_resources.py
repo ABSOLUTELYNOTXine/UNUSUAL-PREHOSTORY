@@ -341,6 +341,60 @@ def main() -> int:
     if not expected_nihohae_mappings.issubset(set(nihohae_mappings.get("values", []))):
         raise SystemExit("Nihohae recipe-mapping tag is incomplete")
 
+    pachyrhinosaurus_recipe = load_json(
+        root, "data/unusual_prehistory/recipes/transmogrification/pachyrhinosaurus_egg.json"
+    )
+    if pachyrhinosaurus_recipe.get("type") != "unusual_prehistory:transmogrification":
+        raise SystemExit("Pachyrhinosaurus recipe type mismatch")
+    if pachyrhinosaurus_recipe.get("input") != {"item": "unusual_prehistory:nose_bump_fossil"}:
+        raise SystemExit("Pachyrhinosaurus recipe input mismatch")
+    if pachyrhinosaurus_recipe.get("output") != {"item": "unusual_prehistory:pachyrhinosaurus_egg"}:
+        raise SystemExit("Pachyrhinosaurus recipe output mismatch")
+    if int(pachyrhinosaurus_recipe.get("processing_time", -1)) != 2400:
+        raise SystemExit("Pachyrhinosaurus recipe processing_time must be 2400")
+    if abs(float(pachyrhinosaurus_recipe.get("experience", 0.0)) - 1.0) > 1.0e-6:
+        raise SystemExit("Pachyrhinosaurus recipe experience must be 1.0")
+
+    mesozoic_eggs = load_json(root, "data/unusual_prehistory/tags/items/mesozoic_eggs.json")
+    if "unusual_prehistory:pachyrhinosaurus_egg" not in mesozoic_eggs.get("values", []):
+        raise SystemExit("Pachyrhinosaurus egg is missing from mesozoic_eggs")
+    mesozoic_fossils = load_json(root, "data/unusual_prehistory/tags/items/mesozoic_fossils.json")
+    if "unusual_prehistory:nose_bump_fossil" not in mesozoic_fossils.get("values", []):
+        raise SystemExit("Nose Bump Fossil is missing from mesozoic_fossils")
+    pachyrhinosaurus_mappings = load_json(
+        root, "data/unusual_prehistory/tags/items/recipe_mappings/pachyrhinosaurus.json"
+    )
+    expected_pachyrhinosaurus_mappings = {
+        "unusual_prehistory:pachyrhinosaurus_spawn_egg",
+        "unusual_prehistory:nose_bump_fossil",
+        "unusual_prehistory:pachyrhinosaurus_egg",
+    }
+    if not expected_pachyrhinosaurus_mappings.issubset(
+        set(pachyrhinosaurus_mappings.get("values", []))
+    ):
+        raise SystemExit("Pachyrhinosaurus recipe-mapping tag is incomplete")
+
+    pachyrhinosaurus_loot = load_json(
+        root, "data/unusual_prehistory/loot_tables/blocks/pachyrhinosaurus_egg.json"
+    )
+    loot_entries = pachyrhinosaurus_loot.get("pools", [{}])[0].get("entries", [])
+    if not any(entry.get("name") == "unusual_prehistory:pachyrhinosaurus_egg" for entry in loot_entries):
+        raise SystemExit("Pachyrhinosaurus egg block loot table does not drop its own item")
+
+    pachyrhinosaurus_advancement = load_json(
+        root, "data/unusual_prehistory/advancements/revive_pachyrhinosaurus.json"
+    )
+    if pachyrhinosaurus_advancement.get("parent") != "unusual_prehistory:revive_ulughbegsaurus":
+        raise SystemExit("Pachyrhinosaurus revival advancement parent mismatch")
+    if "revive_pachyrhinosaurus" not in pachyrhinosaurus_advancement.get("criteria", {}):
+        raise SystemExit("Pachyrhinosaurus revival advancement criterion is missing")
+
+    language = load_json(root, "assets/unusual_prehistory/lang/en_us.json")
+    if language.get("item.unusual_prehistory.nose_bump_fossil") != "Nose Bump Fossil":
+        raise SystemExit("Nose Bump Fossil translation mismatch")
+    if language.get("advancement.unusual_prehistory.revive_pachyrhinosaurus") != "Nose First!":
+        raise SystemExit("Pachyrhinosaurus revival advancement translation mismatch")
+
     print(f"Verified {len(animal_recipe_experience)} donor-matched animal recipe XP values, including Anurognathus and Nihohae.")
     print("Verified Anurognathus and Lorrainosaurus recipes, unlocks, tags, translations and sound events.")
     print(f"Verified {len(json_files)} generated JSON files.")

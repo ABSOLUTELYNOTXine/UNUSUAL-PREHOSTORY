@@ -64,6 +64,8 @@ import com.barlinc.unusual_prehistory.registry.*;
 import com.barlinc.unusual_prehistory.screens.TransmogrifierScreen;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.BiomeColors;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.item.BlockItem;
@@ -85,6 +87,7 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void init(final FMLClientSetupEvent event) {
         event.enqueueWork(UP2ItemProperties::registerItemProperties);
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.PACHYRHINOSAURUS_EGG.get(), RenderType.cutout()));
         Sheets.addWoodType(UP2BlockProperties.DRYOPHYLLUM_WOOD_TYPE);
         Sheets.addWoodType(UP2BlockProperties.GINKGO_WOOD_TYPE);
         Sheets.addWoodType(UP2BlockProperties.LEPIDODENDRON_WOOD_TYPE);

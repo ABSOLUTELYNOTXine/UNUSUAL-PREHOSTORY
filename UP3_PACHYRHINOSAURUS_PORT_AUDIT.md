@@ -51,3 +51,15 @@ Exact-HEAD Build #158 passed on source HEAD `bcb6f2349944ab0f27f52bc4e2285910b44
 ## Runtime acceptance still required
 
 Verify server startup, Spawn Egg insertion, atlas rendering, walk/run/swim/idle/sleep/attack animations, attack target acquisition and hitbox, maximum three affected targets, shield disable/knockback, baby panic/follow-parent, herbivore temptation, herd regrouping, water movement, breeding/inherited variant, sound playback and save/reload. A successful compile or JAR build alone does not establish these behaviors.
+
+
+## UP3-only revival acquisition extension (2026-11-25)
+
+The pinned donor provides the original `nose_bump_fossil.png` and `pachyrhinosaurus_egg.png` item icons, but does not register the Nose Bump Fossil, a Pachyrhinosaurus egg item/block, a Transmogrifier recipe or an incubation lifecycle for this species. UP3 wires those orphan donor icons into a target-only revival route:
+
+- `nose_bump_fossil` is registered as a fossil and classified as a Mesozoic mob fossil.
+- The Transmogrifier converts one Nose Bump Fossil into `pachyrhinosaurus_egg` in 2,400 ticks, with 1.0 recipe experience.
+- `pachyrhinosaurus_egg` is a placeable block item backed by the shared `EggBlock` lifecycle. It uses three hatch states, standard 24,000-tick incubation (12,000 ticks on an accelerating substrate), owner tracking and the existing PrehistoricMob-from-egg initialization. It does not trample.
+- The block has its own loot table, three stage models, cutout rendering, creative-tab entry, recipe-mapping tag and Cretaceous revival advancement.
+
+The three block-stage textures are an UP3 presentation adaptation from the donor's 16x16 egg icon; they are not donor-provided cracked-egg art. This extension does not alter the Pachyrhinosaurus mob source, add natural spawning or claim 1:1 donor parity for acquisition mechanics. Runtime hatch, rendering, save/reload and Transmogrifier interaction remain to be tested in-game.

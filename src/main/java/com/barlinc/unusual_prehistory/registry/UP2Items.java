@@ -169,6 +169,7 @@ public class UP2Items {
     public static final RegistryObject<Item> FISH_FOSSIL = registerFossilItem("fish"); // lobe finned fish
     public static final RegistryObject<Item> IMPERVIOUS_FOSSIL = registerFossilItem("impervious"); // lystrosaurus
     public static final RegistryObject<Item> CRANIUM_FOSSIL = registerFossilItem("cranium"); // pachycephalosaurus
+    public static final RegistryObject<Item> NOSE_BUMP_FOSSIL = registerFossilItem("nose_bump"); // pachyrhinosaurus
     public static final RegistryObject<Item> FLIPPER_FOSSIL = registerFossilItem("flipper"); // praepusa
     public static final RegistryObject<Item> WING_FOSSIL = registerFossilItem("wing"); // pterodactylus
     public static final RegistryObject<Item> DUBIOUS_FOSSIL = registerFossilItem("dubious"); // ulughbegsaurus

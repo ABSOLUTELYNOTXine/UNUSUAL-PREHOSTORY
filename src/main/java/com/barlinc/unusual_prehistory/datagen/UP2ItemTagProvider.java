@@ -311,6 +311,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 SURGE_FOSSIL.get(),
                 SAW_FOSSIL.get(),
                 CRANIUM_FOSSIL.get(),
+                NOSE_BUMP_FOSSIL.get(),
                 DUBIOUS_FOSSIL.get(),
                 CLAMP_JAW_FOSSIL.get(),
                 CRYPTIC_FOSSIL.get()
@@ -383,6 +384,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 METRIORHYNCHUS_EMBRYO.get(),
                 UP2Blocks.ONCHOPRISTIS_SAC.get().asItem(),
                 UP2Blocks.PACHYCEPHALOSAURUS_EGG.get().asItem(),
+                UP2Blocks.PACHYRHINOSAURUS_EGG.get().asItem(),
                 PTERODACTYLUS_EGG.get(),
                 UP2Blocks.ULUGHBEGSAURUS_EGG.get().asItem(),
                 LORRAINOSAURUS_EMBRYO.get(),
@@ -409,7 +411,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         this.tag(UP2ItemTags.ARTHROPLEURA_RECIPE_MAPPINGS).add(ARTHROPLEURA_SPAWN_EGG.get(), FORCIPULE_FOSSIL.get(), UP2Blocks.ARTHROPLEURA_EGGS.get().asItem());
         this.tag(UP2ItemTags.ANUROGNATHUS_RECIPE_MAPPINGS).add(ANUROGNATHUS_SPAWN_EGG.get(), SHORT_WING_FOSSIL.get(), ANUROGNATHUS_EGG.get());
         this.tag(UP2ItemTags.AQUILOLAMNA_RECIPE_MAPPINGS).add(AQUILOLAMNA_SPAWN_EGG.get());
-        this.tag(UP2ItemTags.PACHYRHINOSAURUS_RECIPE_MAPPINGS).add(PACHYRHINOSAURUS_SPAWN_EGG.get());
+        this.tag(UP2ItemTags.PACHYRHINOSAURUS_RECIPE_MAPPINGS).add(PACHYRHINOSAURUS_SPAWN_EGG.get(), NOSE_BUMP_FOSSIL.get(), UP2Blocks.PACHYRHINOSAURUS_EGG.get().asItem());
         this.tag(UP2ItemTags.SALTOPUS_RECIPE_MAPPINGS).add(SALTOPUS_SPAWN_EGG.get());
         this.tag(UP2ItemTags.NIHOHAE_RECIPE_MAPPINGS).add(NIHOHAE_SPAWN_EGG.get(), DOLPHIN_FOSSIL.get(), NIHOHAE_EMBRYO.get());
         this.tag(UP2ItemTags.HESPERORNIS_RECIPE_MAPPINGS).add(HESPERORNIS_SPAWN_EGG.get());

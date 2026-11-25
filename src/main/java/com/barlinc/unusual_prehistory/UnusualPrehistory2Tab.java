@@ -186,6 +186,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(SURGE_FOSSIL.get()); // prognathodon
                         output.accept(SAW_FOSSIL.get()); // onchopristis
                         output.accept(CRANIUM_FOSSIL.get()); // pachycephalosaurus
+                        output.accept(NOSE_BUMP_FOSSIL.get()); // pachyrhinosaurus
                         output.accept(FLIPPER_FOSSIL.get()); // praepusa
                         output.accept(CROOKED_BEAK_FOSSIL.get()); // desmatosuchus
                         output.accept(CLAMP_JAW_FOSSIL.get()); // lorrainosaurus
@@ -238,6 +239,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(UP2Blocks.MAJUNGASAURUS_EGG.get());
                         output.accept(UP2Blocks.MEGALANIA_EGG.get());
                         output.accept(UP2Blocks.PACHYCEPHALOSAURUS_EGG.get());
+                         output.accept(UP2Blocks.PACHYRHINOSAURUS_EGG.get());
                         output.accept(PSILOPTERUS_EGG.get());
                         output.accept(PTERODACTYLUS_EGG.get());
                         output.accept(TALPANAS_EGG.get());

@@ -33,8 +33,15 @@ on:
       - src/generated/resources/data/**
       - src/main/resources/assets/unusual_prehistory/textures/item/**
       - src/main/resources/assets/unusual_prehistory/textures/block/arthropleura_eggs.png
+       - src/main/resources/assets/unusual_prehistory/textures/block/pachyrhinosaurus_egg.png
+       - src/main/resources/assets/unusual_prehistory/textures/block/pachyrhinosaurus_egg_cracked.png
+       - src/main/resources/assets/unusual_prehistory/textures/block/pachyrhinosaurus_egg_very_cracked.png
       - src/main/resources/assets/unusual_prehistory/blockstates/arthropleura_eggs.json
       - src/main/resources/assets/unusual_prehistory/models/block/arthropleura_eggs.json
+       - src/main/resources/assets/unusual_prehistory/blockstates/pachyrhinosaurus_egg.json
+       - src/main/resources/assets/unusual_prehistory/models/block/pachyrhinosaurus_egg.json
+       - src/main/resources/assets/unusual_prehistory/models/block/pachyrhinosaurus_egg_cracked.json
+       - src/main/resources/assets/unusual_prehistory/models/block/pachyrhinosaurus_egg_very_cracked.json
       - src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/**
       - src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura/**
       - src/main/resources/assets/unusual_prehistory/patchouli_books/paleopedia/en_us/entries/mobs/arthropleura.json
@@ -43,6 +50,7 @@ on:
       - tools/verify_generated_resources.py
       - tools/model_texture_pair_manifest.json
       - tools/restore_arthropleura_assets.py
+       - tools/restore_pachyrhinosaurus_assets.py
       - tools/tests/test_restore_arthropleura_assets.py
       - AI_START_HERE.md
       - UP3_ANUROGNATHUS_PORT_AUDIT.md
@@ -107,6 +115,8 @@ jobs:
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/arthropleura.png
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/images/mob_renders/arthropleura.png
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/forcipule_fossil.png
+             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/nose_bump_fossil.png
+             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/pachyrhinosaurus_egg.png
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/brown_mushroom_on_a_stick.png
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/block/arthropleura_eggs.png
             Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/item/arthropleura_eggs.png
@@ -156,6 +166,7 @@ jobs:
           python -m unittest discover -s tools/tests -p 'test_arthropleura_following.py' -v
           python -m unittest discover -s tools/tests -p 'test_egg_hatch_spawn_lifecycle.py' -v
           python -m unittest discover -s tools/tests -p 'test_restore_pachyrhinosaurus_assets.py' -v
+          python -m unittest discover -s tools/tests -p 'test_pachyrhinosaurus_revival_content.py' -v
           python tools/restore_arthropleura_assets.py \
             --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \
             --project-root .
@@ -169,8 +180,13 @@ jobs:
             src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/arthropleura.png \
             src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/images/arthropleura.png \
             src/main/resources/assets/unusual_prehistory/textures/item/forcipule_fossil.png \
+             src/main/resources/assets/unusual_prehistory/textures/item/nose_bump_fossil.png \
+             src/main/resources/assets/unusual_prehistory/textures/item/pachyrhinosaurus_egg.png \
             src/main/resources/assets/unusual_prehistory/textures/item/brown_mushroom_on_a_stick.png \
             src/main/resources/assets/unusual_prehistory/textures/block/arthropleura_eggs.png \
+             src/main/resources/assets/unusual_prehistory/textures/block/pachyrhinosaurus_egg.png \
+             src/main/resources/assets/unusual_prehistory/textures/block/pachyrhinosaurus_egg_cracked.png \
+             src/main/resources/assets/unusual_prehistory/textures/block/pachyrhinosaurus_egg_very_cracked.png \
             src/main/resources/assets/unusual_prehistory/textures/item/arthropleura_eggs.png \
             src/main/resources/assets/unusual_prehistory/sounds/entity/mob/arthropleura \
             src/main/resources/assets/unusual_prehistory/textures/entity/mob/pachyrhinosaurus \

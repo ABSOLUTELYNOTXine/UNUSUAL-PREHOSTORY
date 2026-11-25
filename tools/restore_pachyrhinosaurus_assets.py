@@ -11,6 +11,14 @@ ASSETS = {
     "b6273078fb4f6dd20376df1290044625c139b38a",
     26405
   ],
+  "textures/item/nose_bump_fossil.png": [
+    "63843ee00f222992d581245e687b70aaeb766334",
+    469
+  ],
+  "textures/item/pachyrhinosaurus_egg.png": [
+    "7925fea70502a33195d7fb6d516bb76e0646c6f3",
+    444
+  ],
   "sounds/entity/mob/pachyrhinosaurus/attack1.ogg": [
     "d6500dae85e36f0720863e2b67d27a519360105a",
     10301

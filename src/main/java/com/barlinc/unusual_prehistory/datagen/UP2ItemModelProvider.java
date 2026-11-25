@@ -134,6 +134,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(FISH_FOSSIL);
         this.item(IMPERVIOUS_FOSSIL);
         this.item(CRANIUM_FOSSIL);
+        this.item(NOSE_BUMP_FOSSIL);
         this.item(FLIPPER_FOSSIL);
         this.item(WING_FOSSIL);
         this.item(DUBIOUS_FOSSIL);
@@ -149,6 +150,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(UP2Blocks.LOBE_FINNED_FISH_ROE);
         this.item(UP2Blocks.LYSTROSAURUS_EGG);
         this.item(UP2Blocks.PACHYCEPHALOSAURUS_EGG);
+        this.item(UP2Blocks.PACHYRHINOSAURUS_EGG);
         this.item(PRAEPUSA_EMBRYO);
         this.item(PTERODACTYLUS_EGG);
         this.item(UP2Blocks.ULUGHBEGSAURUS_EGG);

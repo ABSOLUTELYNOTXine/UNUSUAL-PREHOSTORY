@@ -162,6 +162,7 @@ public class UP2Blocks {
     public static final RegistryObject<Block> LOBE_FINNED_FISH_ROE = registerEggBlock("lobe_finned_fish_roe", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.LOBE_FINNED_FISH::get, 3));
     public static final RegistryObject<Block> LYSTROSAURUS_EGG = registerEggBlock("lystrosaurus_egg", () -> new MultipleEggBlock(UP2BlockProperties.EGG, UP2Entities.LYSTROSAURUS::get, 3, 6, 6, 12, 12, false));
     public static final RegistryObject<Block> PACHYCEPHALOSAURUS_EGG = registerEggBlock("pachycephalosaurus_egg", () -> new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(UP2BlockProperties.EGG, UP2Entities.PACHYCEPHALOSAURUS::get, 10, 10, false));
+    public static final RegistryObject<Block> PACHYRHINOSAURUS_EGG = registerEggBlock("pachyrhinosaurus_egg", () -> new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(UP2BlockProperties.EGG, UP2Entities.PACHYRHINOSAURUS::get, 10, 10, false));
     public static final RegistryObject<Block> ULUGHBEGSAURUS_EGG = registerEggBlock("ulughbegsaurus_egg", () -> new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(UP2BlockProperties.EGG, UP2Entities.ULUGHBEGSAURUS::get, 10, 14, false));
 
     public static final RegistryObject<Block> AETHOPHYLLUM = registerBlock("aethophyllum", () -> new PrehistoricTallFlowerBlock(UP2BlockProperties.TALL_PLANT));

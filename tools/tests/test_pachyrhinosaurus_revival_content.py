@@ -1,0 +1,54 @@
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+ASSETS = ROOT / "src/main/resources/assets/unusual_prehistory"
+
+
+class PachyrhinosaurusRevivalContentTests(unittest.TestCase):
+    def read(self, relative: str) -> str:
+        return (ROOT / relative).read_text(encoding="utf-8")
+
+    def test_fossil_and_incubating_egg_are_registered(self):
+        items = self.read("src/main/java/com/barlinc/unusual_prehistory/registry/UP2Items.java")
+        blocks = self.read("src/main/java/com/barlinc/unusual_prehistory/registry/UP2Blocks.java")
+        self.assertIn('NOSE_BUMP_FOSSIL = registerFossilItem("nose_bump")', items)
+        self.assertIn('PACHYRHINOSAURUS_EGG = registerEggBlock("pachyrhinosaurus_egg"', blocks)
+        self.assertIn("UP2Entities.PACHYRHINOSAURUS::get", blocks)
+        self.assertIn("UP2BlockProperties.EGG", blocks)
+        self.assertIn("10, 10, false", blocks)
+
+    def test_recipe_tags_and_advancement_are_connected(self):
+        recipes = self.read("src/main/java/com/barlinc/unusual_prehistory/datagen/UP2RecipeProvider.java")
+        tags = self.read("src/main/java/com/barlinc/unusual_prehistory/datagen/UP2ItemTagProvider.java")
+        advancements = self.read("src/main/java/com/barlinc/unusual_prehistory/datagen/UP2AdvancementProvider.java")
+        self.assertIn("NOSE_BUMP_FOSSIL.get(), PACHYRHINOSAURUS_EGG.get().asItem(), 1.0F, 2400", recipes)
+        self.assertIn("UP2Blocks.PACHYRHINOSAURUS_EGG.get().asItem()", tags)
+        self.assertIn("NOSE_BUMP_FOSSIL.get()", tags)
+        self.assertIn('reviveMobAdvancement("revive_pachyrhinosaurus"', advancements)
+
+    def test_block_has_loot_model_stages_and_cutout_rendering(self):
+        loot = self.read("src/main/java/com/barlinc/unusual_prehistory/datagen/UP2BlockLootTableProvider.java")
+        client = self.read("src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java")
+        state = json.loads((ASSETS / "blockstates/pachyrhinosaurus_egg.json").read_text(encoding="utf-8"))
+        self.assertIn("PACHYRHINOSAURUS_EGG.get()", loot)
+        self.assertIn("RenderType.cutout()", client)
+        self.assertEqual(set(state["variants"]), {"hatch=0", "hatch=1", "hatch=2"})
+        for stage in ("", "_cracked", "_very_cracked"):
+            model = json.loads((ASSETS / f"models/block/pachyrhinosaurus_egg{stage}.json").read_text(encoding="utf-8"))
+            self.assertEqual(model["textures"]["egg"], f"unusual_prehistory:block/pachyrhinosaurus_egg{stage}")
+            self.assertTrue((ASSETS / f"textures/block/pachyrhinosaurus_egg{stage}.png").is_file())
+
+    def test_item_icon_assets_are_pinned_by_restore_helper(self):
+        restore = self.read("tools/restore_pachyrhinosaurus_assets.py")
+        self.assertIn('"textures/item/nose_bump_fossil.png"', restore)
+        self.assertIn('"textures/item/pachyrhinosaurus_egg.png"', restore)
+        self.assertIn("63843ee00f222992d581245e687b70aaeb766334", restore)
+        self.assertIn("7925fea70502a33195d7fb6d516bb76e0646c6f3", restore)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -190,6 +190,7 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
         Advancement reviveOnchopristis = reviveMobAdvancement("revive_onchopristis", reviveMajungasaurus, UP2Blocks.ONCHOPRISTIS_SAC.get(), UP2Entities.ONCHOPRISTIS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_onchopristis"), helper);
         Advancement revivePachycephalosaurus = reviveMobAdvancement("revive_pachycephalosaurus", reviveOnchopristis, UP2Blocks.PACHYCEPHALOSAURUS_EGG.get(), UP2Entities.PACHYCEPHALOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_pachycephalosaurus"), helper);
         Advancement reviveUlughbegsaurus = reviveMobAdvancement("revive_ulughbegsaurus", revivePachycephalosaurus, UP2Blocks.ULUGHBEGSAURUS_EGG.get(), UP2Entities.ULUGHBEGSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_ulughbegsaurus"), helper);
+        Advancement revivePachyrhinosaurus = reviveMobAdvancement("revive_pachyrhinosaurus", reviveUlughbegsaurus, UP2Blocks.PACHYRHINOSAURUS_EGG.get(), UP2Entities.PACHYRHINOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_pachyrhinosaurus"), helper);
 
         // Paleogene
         Advancement reviveLeptictidium = reviveMobAdvancement("revive_leptictidium", paleogeneRoot, UP2Items.LEPTICTIDIUM_EMBRYO.get(), UP2Entities.LEPTICTIDIUM.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_leptictidium"), helper);

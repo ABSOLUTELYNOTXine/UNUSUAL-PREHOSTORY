@@ -57,13 +57,13 @@ Twelve of the 34 pinned UP2 2.0.0 donor species are source-integrated in the For
 - Setapedites
 - Anurognathus (historical old-future source integrated; Build #145 passed on `f6df2be` including retaliation dive/flee and nighttime-only YAWN; the user confirmed its in-world behavior works correctly on 2026-11-24)
 - Arthropleura (source-integrated; exact-HEAD Build #158 passed with the egg-hatch correction; dedicated-server, client and in-world multipart/hatching/riding checks remain open)
-- Pachyrhinosaurus (source-integrated from pinned old-main; exact-HEAD Build #158 passed all source/resource/Forge/JAR gates; in-game acceptance remains open)
+- Pachyrhinosaurus (mob source integrated from pinned old-main; Build #158 passed before the 2026-11-25 UP3-only Nose Bump Fossil → placed egg extension; new extension build and in-game acceptance remain open)
 
 **Source-integrated does not mean runtime-accepted.** Build #158 (run `45491828173`, source HEAD `bcb6f2349944ab0f27f52bc4e2285910b4411418`) is the latest successful full-repository build. It passed strict donor/source parity, model/renderer/atlas/UV checks, DataGen, strict resource validation, Forge compilation, JAR integrity and private Release publication for the current Arthropleura hatch fix and Pachyrhinosaurus source integration. Build #145 remains the evidence for Anurognathus; the user separately confirmed its in-world behavior, while dedicated-server smoke is not recorded.
 
 Arthropleura's egg extension now has an exact-HEAD build and regression coverage, but dedicated-server startup, client model bake/rendering and in-world multipart, five-variant hatching, AI and riding behavior remain open. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
 
-Pachyrhinosaurus is source-integrated from the pinned `old-main` donor and has passed all current source/resource/package gates in Build #158. Spawn Egg insertion, atlas rendering, headbutt behavior, herd/baby AI, swimming, breeding and sound playback still require in-game acceptance. See `UP3_PACHYRHINOSAURUS_PORT_AUDIT.md`.
+Pachyrhinosaurus is source-integrated from the pinned `old-main` donor and passed the source/resource/package gates in Build #158. On 2026-11-25 UP3 added a separate revival-acquisition extension: donor Nose Bump Fossil and egg icons, a Transmogrifier recipe, and a placed EggBlock with the shared incubation lifecycle. The donor itself does not contain that registration/recipe/block logic; this is documented as UP3-only. The new extension has not yet passed a build or in-game acceptance. Spawn Egg insertion, atlas rendering, egg rendering/hatching, Transmogrifier interaction, headbutt behavior, herd/baby AI, swimming, breeding and sound playback still require in-game acceptance. See `UP3_PACHYRHINOSAURUS_PORT_AUDIT.md`.
 
 ### Current Arthropleura build state
 

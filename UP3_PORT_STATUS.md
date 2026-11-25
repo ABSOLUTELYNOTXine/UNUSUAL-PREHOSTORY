@@ -24,7 +24,7 @@ Twelve of the 34 pinned UP2 2.0.0 donor species have source integrations in the 
 | Hynerpeton | Integrated | Raft egg, bucket and reduced water speed are source-integrated; runtime QA remains |
 | Lorrainosaurus | Integrated | Texture client-confirmed; land pursuit/swimming/combat checks remain |
 | Nihohae | Integrated | Runtime behavior/acquisition checks remain |
-| Pachyrhinosaurus | Pinned-donor source integration complete; exact-HEAD Build #158 passed | Spawn Egg insertion, rendering, headbutt, herd/baby AI, swimming, breeding, sounds and save/reload need in-game acceptance |
+| Pachyrhinosaurus | Pinned-donor mob source integrated; UP3-only Nose Bump Fossil → placed egg revival extension added (2026-11-25) | Build #158 predates the extension; egg rendering/hatching, Transmogrifier interaction, headbutt, herd/baby AI, swimming, breeding, sounds and save/reload need in-game acceptance |
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
@@ -68,7 +68,7 @@ See `UP3_ARTHROPLEURA_PORT_AUDIT.md` for the complete source/content comparison 
 
 ## Pachyrhinosaurus
 
-The pinned UP2 2.0.0 Pachyrhinosaurus class, herd AI, headbutt goal, model, keyframe animations and renderer are connected to UP3's entity, attribute, sound, Spawn Egg and creative-tab registries. The pinned class existed but was not wired into the donor entity/item registries. Its body atlas and audio are byte-locked and restored during CI. Compile/resource/package checks and in-game acceptance remain pending.
+The pinned UP2 2.0.0 Pachyrhinosaurus class, herd AI, headbutt goal, model, keyframe animations and renderer are connected to UP3's entity, attribute, sound, Spawn Egg and creative-tab registries. The pinned class existed but was not wired into the donor entity/item registries. Its body atlas and audio are byte-locked and restored during CI. On 2026-11-25 UP3 added a separately documented acquisition extension using the donor's orphan Nose Bump Fossil and egg item icons: Nose Bump Fossil → placeable Pachyrhinosaurus Egg → shared incubation lifecycle. This recipe/block lifecycle is UP3-only, not donor parity. Exact-HEAD build and in-game acceptance for the new extension are pending.
 
 See `UP3_PACHYRHINOSAURUS_PORT_AUDIT.md` for source closure and explicit Forge 1.20.1 adaptations.
 

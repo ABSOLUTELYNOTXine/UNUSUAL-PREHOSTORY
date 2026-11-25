@@ -535,6 +535,8 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.translateAdvancement("revive_metriorhynchus", "The Meltdown", "Revive a Metriorhynchus");
         this.translateAdvancement("revive_onchopristis", "Cretaceous Chainsaw Massacre", "Revive an Onchopristis");
         this.translateAdvancement("revive_pachycephalosaurus", "Thick-Headed", "Revive a Pachycephalosaurus");
+        this.translateAdvancement("revive_pachyrhinosaurus", "Nose First!", "Revive a Pachyrhinosaurus");
+        this.translateAdvancement("revive_pachyrhinosaurus", "Nose First!", "Revive a Pachyrhinosaurus");
         this.translateAdvancement("revive_praepusa", "Cumulative Cuteness", "Revive a Praepusa");
         this.translateAdvancement("revive_psilopterus", "Clever Girl", "Revive a Psilopterus");
         this.translateAdvancement("revive_pterodactylus", "Honey I Shrunk the Pterosaur", "Revive a Pterodactylus");
