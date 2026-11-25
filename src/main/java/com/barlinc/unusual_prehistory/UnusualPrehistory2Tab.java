@@ -22,7 +22,6 @@ public class UnusualPrehistory2Tab {
 
                         // Prehistoric
                         output.accept(AEGIROCASSIS_SPAWN_EGG.get());
-                        output.accept(ANTARCTOPELTA_SPAWN_EGG.get());
                         output.accept(ANUROGNATHUS_SPAWN_EGG.get());
                         output.accept(ARTHROPLEURA_SPAWN_EGG.get());
                         output.accept(AQUILOLAMNA_SPAWN_EGG.get());
@@ -224,7 +223,6 @@ public class UnusualPrehistory2Tab {
 
                         output.accept(UP2Blocks.AEGIROCASSIS_EGGS.get());
                         output.accept(UP2Blocks.ARTHROPLEURA_EGGS.get());
-                        output.accept(UP2Blocks.ANTARCTOPELTA_EGG.get());
                         output.accept(ANUROGNATHUS_EGG.get());
                         output.accept(UP2Blocks.BRACHIOSAURUS_EGG.get());
                         output.accept(UP2Blocks.CARNOTAURUS_EGG.get());
