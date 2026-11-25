@@ -114,7 +114,7 @@ Source audit: `UP3_KIMMERIDGE_PORT_AUDIT.md`. These are post-port runtime checks
 
 The following species have source integrations but their complete in-world behavior/render/resource matrix is not accepted merely from source presence:
 
-- [ ] Antarctopelta: health loss and hurt sound on valid survival melee hit; state interruption; separately confirm no retaliatory melee goal (this absence matches the donor).
+- [ ] Antarctopelta: health loss and hurt sound on valid survival melee hit; state interruption; separately confirm no retaliatory melee goal (this absence matches the donor). The UP3-only Snow Shovel Fossil → egg extension additionally needs item rendering, block placement, all three hatch-stage renders, incubation timing/acceleration, owner tracking, save/reload and baby hatching checked.
 - [ ] Aquilolamna: water steering, pitch/yaw, path following, deep/mid/shallow water behavior.
 - [ ] Ampyx and Setapedites: water crawling, idle, movement, collision and render.
 - [ ] Saltopus: normal land movement, random leap behavior and smooth navigation stability.

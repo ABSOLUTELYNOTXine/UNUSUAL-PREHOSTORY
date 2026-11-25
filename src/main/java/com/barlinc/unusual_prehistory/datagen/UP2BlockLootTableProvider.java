@@ -145,6 +145,7 @@ public class UP2BlockLootTableProvider extends BlockLootSubProvider {
         // Update 5
         this.dropSelf(AEGIROCASSIS_EGGS.get());
         this.dropSelf(ARTHROPLEURA_EGGS.get());
+        this.dropSelf(ANTARCTOPELTA_EGG.get());
         this.dropSelf(DESMATOSUCHUS_EGG.get());
 
         // Future

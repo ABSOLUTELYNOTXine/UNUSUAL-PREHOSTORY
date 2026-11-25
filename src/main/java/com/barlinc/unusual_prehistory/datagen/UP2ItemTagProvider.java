@@ -372,6 +372,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         );
         this.tag(UP2ItemTags.MESOZOIC_EGGS).add(
                 ANUROGNATHUS_EGG.get(),
+                UP2Blocks.ANTARCTOPELTA_EGG.get().asItem(),
                 UP2Blocks.BRACHIOSAURUS_EGG.get().asItem(),
                 UP2Blocks.CARNOTAURUS_EGG.get().asItem(),
                 UP2Blocks.DESMATOSUCHUS_EGG.get().asItem(),
@@ -407,7 +408,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         this.copy(UP2BlockTags.ACCELERATES_EGG_HATCHING, UP2ItemTags.ACCELERATES_EGG_HATCHING);
         this.copy(UP2BlockTags.PREVENTS_EGG_HATCHING, UP2ItemTags.PREVENTS_EGG_HATCHING);
 
-        this.tag(UP2ItemTags.ANTARCTOPELTA_RECIPE_MAPPINGS).add(ANTARCTOPELTA_SPAWN_EGG.get(), SNOW_SHOVEL_FOSSIL.get());
+        this.tag(UP2ItemTags.ANTARCTOPELTA_RECIPE_MAPPINGS).add(ANTARCTOPELTA_SPAWN_EGG.get(), SNOW_SHOVEL_FOSSIL.get(), UP2Blocks.ANTARCTOPELTA_EGG.get().asItem());
         this.tag(UP2ItemTags.ARTHROPLEURA_RECIPE_MAPPINGS).add(ARTHROPLEURA_SPAWN_EGG.get(), FORCIPULE_FOSSIL.get(), UP2Blocks.ARTHROPLEURA_EGGS.get().asItem());
         this.tag(UP2ItemTags.ANUROGNATHUS_RECIPE_MAPPINGS).add(ANUROGNATHUS_SPAWN_EGG.get(), SHORT_WING_FOSSIL.get(), ANUROGNATHUS_EGG.get());
         this.tag(UP2ItemTags.AQUILOLAMNA_RECIPE_MAPPINGS).add(AQUILOLAMNA_SPAWN_EGG.get());

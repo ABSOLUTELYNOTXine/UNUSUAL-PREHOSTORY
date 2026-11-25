@@ -15,7 +15,7 @@ Twelve of the 34 pinned UP2 2.0.0 donor species have source integrations in the 
 | Species | Source state | Important caveat |
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
-| Antarctopelta | Integrated | Hit response needs in-game test; no donor melee retaliation goal |
+| Antarctopelta | Donor mob integrated; UP3-only Snow Shovel Fossil → placeable egg extension added (2026-11-25) | Egg uses orphan donor art and the shared incubation lifecycle; exact-HEAD build plus placement/render/incubation/hatching QA pending. Mob hit response still needs in-game test; no donor melee retaliation goal |
 | Anurognathus | Historical `old-future-stuff` source integrated; Build #145 passed on `f6df2be`; in-world behavior accepted by user (2026-11-24) | Five archived variants, flight/landing, flee panic, daytime rest, insectivore temptation, poison immunity, emissive eyes, egg/fossil recipe and nighttime-only YAWN are integrated. The UP3 defensive extension queues a living non-allied attacker, climbs about 15 blocks while offsetting about 3 blocks, dives at the attacker, performs the existing 1 HP HISS/BITE response within 2.5 blocks, then requests existing panic escape; it does not acquire a persistent combat target. Night-only idle-YAWN uses a 1-in-30,000 random chance per eligible grounded and stationary tick; there is no daytime YAWN because the mob rests during the day. The old donor hive, tame and hunting systems are absent/incomplete. The user confirmed the final in-game behavior works correctly; dedicated-server smoke is not separately recorded. |
 | Arthropleura | Donor multipart movement and spacing restored; exact-HEAD Build #158 passed with the egg-hatch fallback; in-world runtime acceptance pending | Segment creation uses the original 0.9 × scale offset; runtime following uses the donor's smoothed-speed, acceleration and index-dependent 1.35 × scale algorithm. The shared egg path runs an idempotent initialization fallback before insertion when the normal Forge finalization hook leaves no pending segments. Original segment rotation and collision dimensions remain intact. Dedicated-server, client model-layer bake, full-chain hatching, five-variant rendering and riding/AI acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
@@ -24,7 +24,7 @@ Twelve of the 34 pinned UP2 2.0.0 donor species have source integrations in the 
 | Hynerpeton | Integrated | Raft egg, bucket and reduced water speed are source-integrated; runtime QA remains |
 | Lorrainosaurus | Integrated | Texture client-confirmed; land pursuit/swimming/combat checks remain |
 | Nihohae | Integrated | Runtime behavior/acquisition checks remain |
-| Pachyrhinosaurus | Pinned-donor mob source integrated; UP3-only Nose Bump Fossil → placed egg revival extension added (2026-11-25) | Build #158 predates the extension; egg rendering/hatching, Transmogrifier interaction, headbutt, herd/baby AI, swimming, breeding, sounds and save/reload need in-game acceptance |
+| Pachyrhinosaurus | Pinned-donor mob source integrated; UP3-only Nose Bump Fossil → placed egg revival extension added (2026-11-25); three developer-supplied hatch textures passed exact-HEAD Build #164 | Egg rendering/hatching, Transmogrifier interaction, headbutt, herd/baby AI, swimming, breeding, sounds and save/reload need in-game acceptance |
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 

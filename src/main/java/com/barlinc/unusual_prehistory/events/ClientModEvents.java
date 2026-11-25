@@ -88,6 +88,7 @@ public class ClientModEvents {
     public static void init(final FMLClientSetupEvent event) {
         event.enqueueWork(UP2ItemProperties::registerItemProperties);
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.PACHYRHINOSAURUS_EGG.get(), RenderType.cutout()));
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.ANTARCTOPELTA_EGG.get(), RenderType.cutout()));
         Sheets.addWoodType(UP2BlockProperties.DRYOPHYLLUM_WOOD_TYPE);
         Sheets.addWoodType(UP2BlockProperties.GINKGO_WOOD_TYPE);
         Sheets.addWoodType(UP2BlockProperties.LEPIDODENDRON_WOOD_TYPE);
