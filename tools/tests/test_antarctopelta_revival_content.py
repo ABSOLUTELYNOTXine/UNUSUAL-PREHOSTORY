@@ -30,6 +30,7 @@ class AntarctopeltaRevivalContentTests(unittest.TestCase):
         self.assertIn('ANTARCTOPELTA_EGG = registerEggBlock("antarctopelta_egg"', blocks)
         self.assertIn("UP2Entities.ANTARCTOPELTA::get", blocks)
         self.assertIn("UP2BlockProperties.EGG", blocks)
+        self.assertIn("new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(", blocks)
         self.assertIn("8, 15, false", blocks)
         self.assertIn("UP2Blocks.EGG_BLOCKS.stream().map(Supplier::get).toArray(Block[]::new)", block_entities)
         self.assertIn("SNOW_SHOVEL_FOSSIL.get(), ANTARCTOPELTA_EGG.get().asItem(), 1.0F, 2400", recipes)
