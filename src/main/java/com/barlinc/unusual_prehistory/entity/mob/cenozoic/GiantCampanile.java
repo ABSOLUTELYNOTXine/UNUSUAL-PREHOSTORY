@@ -384,7 +384,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
          public boolean hurt(@NotNull DamageSource source, float amount) {
              Entity attacker = source.getEntity();
              if (!this.isInvulnerableTo(source) && attacker != null && attacker.level().isClientSide) {
-                 UP2Network.sendPacketToServer(new GiantCampanilePartPacket(this.getParent().getId()));
+                 UP2Network.sendPacketToServer(new GiantCampanilePartPacket(this.getParent().getId(), attacker.getId()));
              }
              return false;
          }
