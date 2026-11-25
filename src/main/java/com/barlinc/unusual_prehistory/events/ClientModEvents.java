@@ -100,7 +100,6 @@ public class ClientModEvents {
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.AMMONITE_EGGS.get(), RenderType.cutout()));
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.CAMEROCERAS_EGGS.get(), RenderType.cutout()));
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.GIANT_CAMPANILE_EGGS.get(), RenderType.cutout()));
-        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.ANTARCTOPELTA_EGG.get(), RenderType.cutout()));
         Sheets.addWoodType(UP2BlockProperties.DRYOPHYLLUM_WOOD_TYPE);
         Sheets.addWoodType(UP2BlockProperties.GINKGO_WOOD_TYPE);
         Sheets.addWoodType(UP2BlockProperties.LEPIDODENDRON_WOOD_TYPE);
