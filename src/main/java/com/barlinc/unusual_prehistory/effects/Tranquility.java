@@ -11,7 +11,7 @@ public class Tranquility extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int level) {
+    public void applyEffectTick(LivingEntity entity, int level) {
         if (!entity.level().isClientSide) {
             if (entity instanceof Mob mob && mob.tickCount % 10 == 0) {
                 mob.setTarget(null);
@@ -21,11 +21,10 @@ public class Tranquility extends MobEffect {
                 entity.heal(1.0F);
             }
         }
-        return true;
     }
 
     @Override
-    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+    public boolean isDurationEffectTick(int duration, int amplifier) {
         return duration > 0;
     }
 }
