@@ -1,6 +1,6 @@
 **CURRENT CORRECTION — 2026-11-24:** Austroraptor remains fully removed from active UP3 sources, registrations, resources, tests and CI. Anurognathus is source-integrated from the separate historical `old-future-stuff` archive. Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` (run `45466586505`) using GitHub-hosted `windows-2022` / Java 17; it verifies the retaliation-dive/flee extension and nighttime-only idle-YAWN through strict model/resource/UV gates, DataGen, Forge compilation and JAR packaging. The user confirmed the final in-world Anurognathus behavior works correctly after the YAWN fix. A separate dedicated-server smoke result has not been recorded. The pinned UP2 2.0.0 `old-main` donor and `UP3_REFERENCE_LOCK.json` remain unchanged.
 
-Last reconciled: 2026-11-25  
+Last reconciled: 2026-11-26  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
@@ -10,18 +10,20 @@ This file replaces the earlier long status history. Its counts and states are cu
 
 ## Source-integration inventory
 
-Twelve of the 34 pinned UP2 2.0.0 donor species have source integrations in the target; Anurognathus is an additional historical old-future port:
+Eleven previously integrated species from the 34-species pinned UP2 2.0.0 donor set remain after Antarctopelta's removal. Ammonite, Cameroceras and Giant Campanile are three additional source integrations from the pinned donor, pending exact-HEAD build verification. Anurognathus is an additional historical old-future port:
 
 | Species | Source state | Important caveat |
 |---|---|---|
 | Ampyx | Integrated | Runtime acceptance remains separate |
-| Antarctopelta | Donor mob integrated; egg visual corrected to 8x14; old-main/old-future behavior and audio cross-check documented (2026-11-25) | All donor sounds already present; old-future-only 200-tick ambient interval is not in pinned old-main; target-only eye-height/base-tail-yaw differences are documented. Egg placement/render/incubation/hatching and mob hit response still need in-game QA. |
 | Anurognathus | Historical `old-future-stuff` source integrated; Build #145 passed on `f6df2be`; in-world behavior accepted by user (2026-11-24) | Five archived variants, flight/landing, flee panic, daytime rest, insectivore temptation, poison immunity, emissive eyes, egg/fossil recipe and nighttime-only YAWN are integrated. The UP3 defensive extension queues a living non-allied attacker, climbs about 15 blocks while offsetting about 3 blocks, dives at the attacker, performs the existing 1 HP HISS/BITE response within 2.5 blocks, then requests existing panic escape; it does not acquire a persistent combat target. Night-only idle-YAWN uses a 1-in-30,000 random chance per eligible grounded and stationary tick; there is no daytime YAWN because the mob rests during the day. The old donor hive, tame and hunting systems are absent/incomplete. The user confirmed the final in-game behavior works correctly; dedicated-server smoke is not separately recorded. |
 | Arthropleura | Donor multipart movement and spacing restored; exact-HEAD Build #158 passed with the egg-hatch fallback; in-world runtime acceptance pending | Segment creation uses the original 0.9 × scale offset; runtime following uses the donor's smoothed-speed, acceleration and index-dependent 1.35 × scale algorithm. The shared egg path runs an idempotent initialization fallback before insertion when the normal Forge finalization hook leaves no pending segments. Original segment rotation and collision dimensions remain intact. Dedicated-server, client model-layer bake, full-chain hatching, five-variant rendering and riding/AI acceptance remain open |
 | Aquilolamna | Integrated | Donor-derived swimming controller; runtime movement QA remains |
+| Ammonite | Source-integrated; compile repair committed, exact-HEAD build pending | Entity, hide behavior, schooling, model, animation, renderer, variants and donor assets are present; client rendering and in-world behavior remain unverified |
+| Cameroceras | Source-integrated; exact-HEAD build pending | Entity, swimming/crawling/rocket behavior, model, animations, renderer and donor assets are present; runtime acceptance remains open |
+| Giant Campanile | Source-integrated; multipart compile repair committed, exact-HEAD build pending | Four shell parts, model, animations, renderer, content registrations and hit-sound packet are present; multipart client/server synchronization and damage behavior remain unverified |
 | Cryptoclidus | Integrated; source/build/resource gates passed | Corrected body/glow atlas, renderer-layer wiring and post-package PNG checks passed in builds #19/#21; client rendering and dedicated-server runtime acceptance remain open |
 | Hesperornis | Integrated | Runtime movement/attack QA remains |
-| Hynerpeton | Integrated | Raft egg, bucket and reduced water speed are source-integrated; runtime QA remains |
+| Hynerpeton | Integrated; empty push/knockback overrides removed in `bfc603b` | Inherited vanilla pushing and hit knockback are restored outside sitting state; raft egg, bucket and reduced water speed are source-integrated; runtime QA remains |
 | Lorrainosaurus | Integrated | Texture client-confirmed; land pursuit/swimming/combat checks remain |
 | Nihohae | Integrated | Runtime behavior/acquisition checks remain |
 | Pachyrhinosaurus | Pinned-donor mob source integrated; UP3-only Nose Bump Fossil → placed egg revival extension added (2026-11-25); three developer-supplied hatch textures passed exact-HEAD Build #164 | Egg rendering/hatching, Transmogrifier interaction, headbutt, herd/baby AI, swimming, breeding, sounds and save/reload need in-game acceptance |
@@ -104,7 +106,7 @@ That earlier build is not a build of the current Cryptoclidus-containing HEAD. L
 ## Other project decisions
 
 - Dire Wolf and Grug are intentionally removed from the active target. Do not restore their classes, registrations, assets, tags or content. Keep the independent Pummel and Snatch disc.
-- The five Antarctopelta egg PNGs in the donor are orphaned assets; the donor has no egg item/block registration or egg lifecycle. Do not port an invented Antarctopelta egg.
+- Antarctopelta is removed from the active UP3 target. Do not restore its former mob sources, registrations, or UP3-only revival experiment unless explicitly requested; its audit files are historical evidence.
 - Donor absences must remain absent: no invented fossils, laid eggs, drops, loot, recipes, sounds or natural-spawn rules.
 - UP3 uses the existing Unusual Prehistory creative tab; acquisition items should be placed in their correct item groups without mixing fossils, spawn eggs and embryos.
 
