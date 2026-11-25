@@ -31,7 +31,7 @@ class AntarctopeltaRevivalContentTests(unittest.TestCase):
         self.assertIn("UP2Entities.ANTARCTOPELTA::get", blocks)
         self.assertIn("UP2BlockProperties.EGG", blocks)
         self.assertIn("new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(", blocks)
-        self.assertIn("8, 15, false", blocks)
+        self.assertIn("8, 14, false", blocks)
         self.assertIn("UP2Blocks.EGG_BLOCKS.stream().map(Supplier::get).toArray(Block[]::new)", block_entities)
         self.assertIn("SNOW_SHOVEL_FOSSIL.get(), ANTARCTOPELTA_EGG.get().asItem(), 1.0F, 2400", recipes)
         self.assertIn("UP2Blocks.ANTARCTOPELTA_EGG.get().asItem()", tags)
@@ -59,6 +59,17 @@ class AntarctopeltaRevivalContentTests(unittest.TestCase):
         for stage in ("", "_cracked", "_very_cracked"):
             model = json.loads((ASSETS / f"models/block/antarctopelta_egg{stage}.json").read_text(encoding="utf-8"))
             self.assertEqual(model["texture_size"], [32, 32])
+            self.assertEqual(model["elements"][0]["from"], [4, 0, 4])
+            self.assertEqual(model["elements"][0]["to"], [12, 14, 12])
+            for face in ("north", "east", "south", "west"):
+                self.assertEqual(model["elements"][0]["faces"][face]["uv"], {
+                    "north": [4, 4, 8, 11.0],
+                    "east": [0, 4, 4, 11.0],
+                    "south": [12, 4, 16, 11.0],
+                    "west": [8, 4, 12, 11.0],
+                }[face])
+            self.assertEqual(model["elements"][0]["faces"]["up"]["uv"], [8, 4, 4, 0])
+            self.assertEqual(model["elements"][0]["faces"]["down"]["uv"], [12, 0, 8, 4])
             self.assertEqual(model["textures"]["egg"], f"unusual_prehistory:block/antarctopelta_egg{stage}")
             self.assertEqual(model["textures"]["particle"], "unusual_prehistory:block/antarctopelta_egg_particle")
             self.assertTrue((ASSETS / f"textures/block/antarctopelta_egg{stage}.png").is_file())
@@ -79,6 +90,61 @@ class AntarctopeltaRevivalContentTests(unittest.TestCase):
                 self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
                 self.assertEqual(struct.unpack(">II", data[16:24]), dimensions)
 
+
+
+    def test_antarctopelta_sounds_match_the_donor_content(self):
+        sound_events = json.loads(
+            (ROOT / "src/generated/resources/assets/unusual_prehistory/sounds.json").read_text(encoding="utf-8")
+        )
+        expected = {
+            "antarctopelta_death": {
+                "sounds": ["unusual_prehistory:entity/mob/antarctopelta/death1"],
+                "subtitle": "subtitles.antarctopelta_death",
+            },
+            "antarctopelta_hurt": {
+                "sounds": ["unusual_prehistory:entity/mob/antarctopelta/hurt1"],
+                "subtitle": "subtitles.antarctopelta_hurt",
+            },
+            "antarctopelta_idle": {
+                "sounds": [
+                    "unusual_prehistory:entity/mob/antarctopelta/idle1",
+                    "unusual_prehistory:entity/mob/antarctopelta/idle2",
+                    "unusual_prehistory:entity/mob/antarctopelta/idle3",
+                ],
+                "subtitle": "subtitles.antarctopelta_idle",
+            },
+            "antarctopelta_step": {
+                "sounds": [
+                    {"name": f"mob/pig/step{index}", "pitch": 0.86}
+                    for index in range(1, 6)
+                ],
+                "subtitle": "subtitles.antarctopelta_step",
+            },
+        }
+        for event, definition in expected.items():
+            with self.subTest(event=event):
+                self.assertEqual(sound_events[event], definition)
+
+        expected_files = {
+            "death1.ogg": "04d25cf8931f538f788dc7a3d9a23964c1258305",
+            "hurt1.ogg": "da857609af216daa1a2be7f5cb96ec6caff7ea94",
+            "idle1.ogg": "ed8dcd9cba135ba3945ce3f24caf425cb40bc29c",
+            "idle2.ogg": "a864ef7364e71091bd4f2f0ce76b86ae309a9c94",
+            "idle3.ogg": "7474732f77af4ea0bc26a4d6d42a41c97b7222cf",
+        }
+        sound_directory = ASSETS / "sounds/entity/mob/antarctopelta"
+        for filename, expected_blob in expected_files.items():
+            with self.subTest(filename=filename):
+                self.assertEqual(git_blob_sha((sound_directory / filename).read_bytes()), expected_blob)
+
+        registry = self.read("src/main/java/com/barlinc/unusual_prehistory/registry/UP2SoundEvents.java")
+        entity = self.read("src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Antarctopelta.java")
+        for event in ("HURT", "DEATH", "IDLE", "STEP"):
+            self.assertIn(f"ANTARCTOPELTA_{event} = registerSoundEvent", registry)
+        self.assertIn("getAmbientSound()", entity)
+        self.assertIn("getHurtSound(", entity)
+        self.assertIn("getDeathSound()", entity)
+        self.assertIn("playStepSound(", entity)
 
 if __name__ == "__main__":
     unittest.main()

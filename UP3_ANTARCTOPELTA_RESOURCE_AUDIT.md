@@ -43,7 +43,7 @@ The earlier donor audit remains correct: pinned UP2 2.0.0 has orphan Antarctopel
 
 - Reuses the already-registered \`SNOW_SHOVEL_FOSSIL\` (\`snow_shovel\`), which is already mapped to Antarctopelta in \`ANTARCTOPELTA_RECIPE_MAPPINGS\`.
 - The Transmogrifier converts one Snow Shovel Fossil into \`antarctopelta_egg\` in 2,400 ticks with 1.0 recipe experience.
-- \`ANTARCTOPELTA_EGG\` is a placeable \`EggBlock\` for \`UP2Entities.ANTARCTOPELTA\`, using an 8×15 collision/model footprint and no trampling.
+- \`ANTARCTOPELTA_EGG\` is a placeable \`EggBlock\` for \`UP2Entities.ANTARCTOPELTA\`, using an 8×14 collision/model footprint. All three model cuboids end at Y=14; their four side-face UVs end at V=11.0 so the unused one-pixel atlas strip is not stretched onto the shorter geometry. The top/bottom UV islands and source PNGs are unchanged and no trampling.
 - The registered block automatically registers its \`BlockItem\`; the item-model provider uses the donor's separate 16×16 egg icon. It is added to the creative tab, Mesozoic egg tag and recipe-mapping tag.
 - The shared incubation lifecycle provides three hatch stages, 24,000-tick normal incubation (12,000 ticks on an accelerating substrate), owner tracking, and baby initialization. The egg uses standard block loot, cutout rendering and a Cretaceous revival advancement.
 - Three 32×32 stage textures, the 16×16 particle texture and the 16×16 item icon are committed byte-for-byte from the pinned donor. The donor's cracked source filename contains a literal space; UP3 normalizes only the target filename to \`antarctopelta_egg_cracked.png\`. The donor's \`antarctopelta_very_cracked.png\` is mapped to \`antarctopelta_egg_very_cracked.png\`.

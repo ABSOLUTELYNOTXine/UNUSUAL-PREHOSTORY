@@ -257,7 +257,7 @@ public class UP2Blocks {
 
     // Update 5
     public static final RegistryObject<Block> AEGIROCASSIS_EGGS = registerEggBlock("aegirocassis_eggs", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.AEGIROCASSIS::get, 1));
-    public static final RegistryObject<Block> ANTARCTOPELTA_EGG = registerEggBlock("antarctopelta_egg", () -> new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(UP2BlockProperties.EGG, UP2Entities.ANTARCTOPELTA::get, 8, 15, false));
+    public static final RegistryObject<Block> ANTARCTOPELTA_EGG = registerEggBlock("antarctopelta_egg", () -> new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(UP2BlockProperties.EGG, UP2Entities.ANTARCTOPELTA::get, 8, 14, false));
     public static final RegistryObject<Block> ARTHROPLEURA_EGGS = registerEggBlock("arthropleura_eggs", () -> new ArthropleuraEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.ARTHROPLEURA::get, 14, 6));
     public static final RegistryObject<Block> DESMATOSUCHUS_EGG = registerEggBlock("desmatosuchus_egg", () -> new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(UP2BlockProperties.EGG, UP2Entities.DESMATOSUCHUS::get, 8, 13, false));
 
