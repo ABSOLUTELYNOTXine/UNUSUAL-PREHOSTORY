@@ -21,8 +21,11 @@ public abstract class PrehistoricSchoolingAquaticMob extends PrehistoricAquaticM
     public void tick() {
         super.tick();
         if (this.hasFollowers() && this.getRandom().nextInt(200) == 1) {
-            List<? extends PrehistoricSchoolingAquaticMob> list = this.level().getEntitiesOfClass(this.getClass(), this.getBoundingBox().inflate(8.0D, 8.0D, 8.0D));
-            if (list.size() <= 1) {
+            List<? extends PrehistoricSchoolingAquaticMob> nearby = this.level().getEntitiesOfClass(this.getClass(), this.getBoundingBox().inflate(11.0D, 11.0D, 11.0D));
+            boolean hasActiveFollower = nearby.stream().anyMatch(entity -> entity.leader == this
+                    && entity.isAlive()
+                    && entity.distanceToSqr(this) <= 121.0D);
+            if (!hasActiveFollower) {
                 this.schoolSize = 1;
             }
         }
@@ -67,7 +70,7 @@ public abstract class PrehistoricSchoolingAquaticMob extends PrehistoricAquaticM
     }
 
     protected void removeFollower() {
-        this.schoolSize--;
+        this.schoolSize = Math.max(1, this.schoolSize - 1);
     }
 
     public boolean canBeFollowed() {
@@ -83,13 +86,13 @@ public abstract class PrehistoricSchoolingAquaticMob extends PrehistoricAquaticM
     }
 
     public void addFollowers(Stream<? extends PrehistoricSchoolingAquaticMob> entities) {
-        entities.limit(this.getMaxSchoolSize() - this.schoolSize)
-                .filter(entity -> entity != this)
-                .forEach(entity -> {
-                    if (!this.isBaby()) {
-                        entity.startFollowing(this);
-                    }
-                });
+        int availableSlots = this.getMaxSchoolSize() - this.schoolSize;
+        if (this.isBaby() || availableSlots <= 0) {
+            return;
+        }
+        entities.filter(entity -> entity != this)
+                .limit(availableSlots)
+                .forEach(entity -> entity.startFollowing(this));
     }
 
     public void pathToLeader() {

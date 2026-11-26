@@ -235,9 +235,9 @@ public class Cameroceras extends PrehistoricAquaticMob {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(CRAWLING, false);
-        this.entityData.define(CRAWL_COOLDOWN, 0);
+        this.entityData.define(CRAWL_COOLDOWN, 800 + this.getRandom().nextInt(800));
         this.entityData.define(ROCKETING, false);
-        this.entityData.define(ROCKET_COOLDOWN, 0);
+        this.entityData.define(ROCKET_COOLDOWN, 1200 + this.getRandom().nextInt(1200));
     }
 
     @Override

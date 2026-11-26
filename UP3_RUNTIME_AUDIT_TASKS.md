@@ -148,3 +148,19 @@ Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed dono
 - Verify baby panic/follow-parent, herbivore temptation, six-member herd regrouping and far-herd movement speed.
 - Verify land/water movement, swim threshold, adult/baby locomotion, idle, sleep and attack animations, and each sound event.
 - Verify breeding, variant inheritance and save/reload. Confirm natural spawn is absent unless a donor spawn rule is added separately.
+
+## P1 — mollusk follow-up corrections (source changed; exact-HEAD build pending)
+
+- [ ] Ammonite schools form only among identical variant IDs; unlike variants in the same 10-block search area must form and maintain separate groups.
+- [ ] Verify a school reaches the configured maximum of five, including when mixed variants and the leader occur first in entity-query order; candidate filtering must not waste free slots.
+- [ ] Verify a follower remains counted at 8–11 blocks while inRangeOfLeader() remains true, then leaves cleanly beyond 11 blocks; the leader's school count must never fall below one.
+- [ ] Verify babies can follow an adult leader but cannot become school leaders; save/reload and chunk unload/reload must not leave phantom school counts.
+- [ ] Bucket an Ammonite owned by a player, release it, and verify its owner/tame state, variant, age, FromEgg and PacifiedTicks survive the round-trip.
+- [ ] Spawn Cameroceras repeatedly and confirm it begins with the donor's crawl cooldown range (800–1599 ticks) and rocket cooldown range (1200–2399 ticks), rather than attempting those transitions immediately.
+- [ ] Click each Giant Campanile shell section with both hands and verify the server forwards the interaction to the parent exactly once and validates the sending player.
+- [ ] Verify shell-part pick/collision matches the parent, pushing affects the parent, culling does not clip the shell, parts are fire-immune and are never saved as standalone entities.
+- [ ] Hit shell sections and confirm the original sound-only response remains: the parent receives no shell-part damage.
+- [ ] Test Giant Campanile shell interactions/hit sounds in multiplayer; check packet handling while the player targets different shell sections near the 16-block boundary.
+- [ ] Verify Ammonite and Giant Campanile retain explicitly assigned variant NBT through spawn and bucket paths; no second random selection may overwrite it.
+
+Donor-only content note: the pinned Giant Campanile also implements PlushableMob and returns a plushie block item. The target currently has no corresponding Forge plushie infrastructure/registration; keep this visible as an outstanding content gap rather than treating the current multipart code as complete donor content.

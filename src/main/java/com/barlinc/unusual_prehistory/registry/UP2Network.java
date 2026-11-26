@@ -3,6 +3,7 @@ package com.barlinc.unusual_prehistory.registry;
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.network.ManipulatorOpenInventoryPacket;
 import com.barlinc.unusual_prehistory.network.GiantCampanilePartPacket;
+import com.barlinc.unusual_prehistory.network.GiantCampanilePartInteractionPacket;
 import com.barlinc.unusual_prehistory.network.MountedEntityKeyPacket;
 import com.barlinc.unusual_prehistory.network.ParticlePacket;
 import net.minecraft.core.BlockPos;
@@ -39,6 +40,7 @@ public class UP2Network {
         network.registerMessage(id(), ParticlePacket.class, ParticlePacket::encode, ParticlePacket::new, ParticlePacket.Handler::onMessage);
         network.registerMessage(id(), ManipulatorOpenInventoryPacket.class, ManipulatorOpenInventoryPacket::encode, ManipulatorOpenInventoryPacket::decode, ManipulatorOpenInventoryPacket::handle);
         network.registerMessage(id(), GiantCampanilePartPacket.class, GiantCampanilePartPacket::encode, GiantCampanilePartPacket::decode, GiantCampanilePartPacket::handle);
+        network.registerMessage(id(), GiantCampanilePartInteractionPacket.class, GiantCampanilePartInteractionPacket::encode, GiantCampanilePartInteractionPacket::decode, GiantCampanilePartInteractionPacket::handle);
     }
 
     public static <MSG> void sendPacketToServer(MSG message) {

@@ -1,10 +1,10 @@
 package com.barlinc.unusual_prehistory.entity.ai.goals;
 
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricSchoolingAquaticMob;
-import com.mojang.datafixers.DataFixUtils;
 import net.minecraft.world.entity.ai.goal.Goal;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Predicate;
 
 public class FollowPrehistoricVariantLeaderGoal extends Goal {
@@ -30,10 +30,15 @@ public class FollowPrehistoricVariantLeaderGoal extends Goal {
             return false;
         }
         this.nextStartTick = this.nextStartTick(this.mob);
-        Predicate<PrehistoricSchoolingAquaticMob> predicate = fish -> fish.canBeFollowed() || !fish.isFollower();
+        Predicate<PrehistoricSchoolingAquaticMob> predicate = fish ->
+                Objects.equals(this.mob.getVariantRawId(), fish.getVariantRawId())
+                        && (fish.canBeFollowed() || !fish.isFollower());
         List<? extends PrehistoricSchoolingAquaticMob> nearby = this.mob.level().getEntitiesOfClass(this.mob.getClass(), this.mob.getBoundingBox().inflate(10.0D), predicate);
-        PrehistoricSchoolingAquaticMob leader = DataFixUtils.orElse(nearby.stream().filter(PrehistoricSchoolingAquaticMob::canBeFollowed).findAny().stream().findFirst(), this.mob);
-        leader.addFollowers(nearby.stream().filter(fish -> !fish.isFollower()));
+        PrehistoricSchoolingAquaticMob leader = nearby.stream()
+                .filter(PrehistoricSchoolingAquaticMob::canBeFollowed)
+                .findAny()
+                .orElse(this.mob);
+        leader.addFollowers(nearby.stream().filter(fish -> fish != leader && !fish.isFollower()));
         return this.mob.isFollower();
     }
 

@@ -7,7 +7,7 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 This file intentionally does **not** maintain a long speculative future-mob list. Only species with a verified source bundle belong in the active sequence.
 
-## 1. Finish the interrupted three-mob integration
+## 1. Verify the three-mob follow-up corrections
 
 Ammonite, Cameroceras and Giant Campanile have been added to the target source and registries in the following published commits:
 
@@ -29,9 +29,9 @@ The mollusk integration now also includes the missing clutch visuals and gamepla
 - Donor-derived `RandomUnderwaterSitGoal` restored for Giant Campanile after Build #177 exposed that missing target class.
 - Giant Campanile multipart hit packet carries the parent and attacker IDs and checks the sending player on the server.
 
-Build #184 (run 45710110180, exact HEAD 2d7808d5a9a1264187e386c3f3aa9bbc208a540e) passed pinned donor identity, asset restore and the strict model/renderer/atlas/UV source-pair gate, then failed compileJava during runData with 22 diagnostics. DataGen did not complete; strict generated-resource validation, final UV audit, JAR verification and Release publication did not run. The complete diagnostic groups and their repairs are recorded in UP3_MOB_CONTENT_AUDIT.md.
+Build #185 (run 45711879349, exact HEAD 8246d1ac9d7b4f9ba980a5f54b2c40d5c049e7c6) passed the complete pinned-donor, asset, strict model/renderer/atlas/UV, DataGen/resource, Java/Forge compile, JAR/checksum and private Release pipeline on GitHub-hosted windows-2022 / Java 17. A focused source comparison then identified behaviour differences and the current main patch corrects them; its exact-HEAD build is pending.
 
-The branch fix/build184-forge-api contains target Forge 1.20.1 corrections: Giant Campanile now obtains the registered Tranquility effect, implements a 0.5 baby/adult age-scale helper for multipart offsets/dimensions and uses the Forge finalizeSpawn signature; Ammonite uses the Forge finalizeSpawn signature; AmmoniteRenderer uses the Forge setupRotations signature; the stale Antarctopelta entity-tag row is removed; UP2ItemTagProvider explicitly imports UP2Items; and Tranquility uses the Forge 1.20.1 MobEffect callback signatures. These changes are not compile-verified until a fresh exact-HEAD GitHub-hosted Windows workflow passes.
+The Forge 1.20.1 compile repairs previously held by fix/build184-forge-api were merged into main before Build #185 and are compile-verified by that run. The new follow-up correction set changes Ammonite leader selection/capacity/counting and bucket-owner persistence, removes duplicate variant reselection in Ammonite and Giant Campanile, restores Cameroceras' donor initial cooldowns, and restores Giant Campanile's multipart interaction and shared part helpers. The new exact-HEAD build must validate these changes.
 
 The earlier asset failures are historical and repaired: Build #170 stopped at the model/texture manifest gate; Build #172 exposed Windows CRLF conversion in two locked Patchouli JSON files; Build #173 exposed one incorrect Hoplites PNG SHA lock. The JSON line-ending normalization, shell continuation and donor hash lock were corrected.
 

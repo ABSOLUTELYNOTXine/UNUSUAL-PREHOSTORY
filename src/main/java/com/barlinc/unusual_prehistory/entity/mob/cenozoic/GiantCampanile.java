@@ -16,6 +16,9 @@
  import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
  import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
  import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.phys.AABB;
  import net.minecraft.nbt.CompoundTag;
  import net.minecraft.network.syncher.EntityDataAccessor;
  import net.minecraft.network.syncher.EntityDataSerializers;
@@ -25,8 +28,7 @@
  import net.minecraft.sounds.SoundEvent;
  import net.minecraft.tags.FluidTags;
  import net.minecraft.util.Mth;
- import net.minecraft.world.DifficultyInstance;
- import net.minecraft.world.damagesource.DamageSource;
+  import net.minecraft.world.damagesource.DamageSource;
  import net.minecraft.world.effect.MobEffectInstance;
  import net.minecraft.world.entity.*;
  import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -40,8 +42,7 @@
  import net.minecraft.world.item.crafting.Ingredient;
  import net.minecraft.world.level.Level;
  import net.minecraft.world.level.LevelReader;
- import net.minecraft.world.level.ServerLevelAccessor;
- import net.minecraft.world.level.block.state.BlockState;
+  import net.minecraft.world.level.block.state.BlockState;
  import net.minecraft.world.level.pathfinder.BlockPathTypes;
  import net.minecraft.world.phys.Vec3;
  import net.minecraftforge.entity.PartEntity;
@@ -318,16 +319,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
      public ResourceLocation fallbackVariantTexture() {
          return UnusualPrehistory2.modPrefix("textures/entity/mob/giant_campanile/giant_campanile.png");
      }
-
-     @Nullable
-     @Override
-     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData, @Nullable CompoundTag compoundTag) {
-         SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData, compoundTag);
-         this.pickVariantForSpawn(level);
-         return data;
-     }
-
-     public void playPartHitSound() {
+public void playPartHitSound() {
          this.playSound(UP2SoundEvents.GIANT_CAMPANILE_BLOCK.get(), 1.0F, this.getVoicePitch());
      }
 
@@ -339,6 +331,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
              super(parent);
              this.partWidth = width;
              this.partHeight = height;
+             this.blocksBuilding = true;
              this.refreshDimensions();
          }
 
@@ -361,12 +354,62 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
          }
 
          @Override
-         public boolean isPickable() {
+         public AABB getBoundingBoxForCulling() {
+             return this.getBoundingBox().inflate(1.0D);
+         }
+
+         @Override
+         public void push(double x, double y, double z) {
+             this.getParent().push(x, y, z);
+         }
+
+         @Override
+         public Entity getRootVehicle() {
+             return this.getParent().getRootVehicle();
+         }
+
+         @Override
+         public boolean fireImmune() {
              return true;
          }
 
          @Override
+         public InteractionResult interact(Player player, InteractionHand hand) {
+             GiantCampanile parent = this.getParent();
+             if (player.level().isClientSide) {
+                 UP2Network.sendPacketToServer(new GiantCampanilePartInteractionPacket(parent.getId(), player.getId(), hand));
+             }
+             return parent.interact(player, hand);
+         }
+
+         @Override
+         public boolean canBeCollidedWith() {
+             return this.getParent().canBeCollidedWith();
+         }
+
+         @Override
+         public boolean isPickable() {
+             return this.getParent().isPickable();
+         }
+
+         @Nullable
+         @Override
+         public ItemStack getPickResult() {
+             return this.getParent().getPickResult();
+         }
+
+         @Override
+         public boolean is(Entity entity) {
+             return this == entity || this.getParent() == entity;
+         }
+
+         @Override
          public boolean isPushable() {
+             return false;
+         }
+
+         @Override
+         public boolean save(@NotNull CompoundTag compoundTag) {
              return false;
          }
 

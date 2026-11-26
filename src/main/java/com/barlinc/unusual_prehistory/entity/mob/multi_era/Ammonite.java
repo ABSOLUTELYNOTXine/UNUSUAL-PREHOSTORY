@@ -23,7 +23,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -36,7 +35,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -155,12 +153,8 @@ public class Ammonite extends PrehistoricSchoolingAquaticMob {
     }
 
     @Override
-    public void addFollowers(Stream<? extends PrehistoricSchoolingAquaticMob> entity) {
-        entity.limit(this.getMaxSchoolSize() - this.schoolSize).filter((entity1) -> entity1 != this).forEach((entity2) -> {
-            if (Objects.equals(this.getVariantRawId(), entity2.getVariantRawId()) && !this.isBaby()) {
-                entity2.startFollowing(this);
-            }
-        });
+    public void addFollowers(Stream<? extends PrehistoricSchoolingAquaticMob> entities) {
+        super.addFollowers(entities.filter(entity -> Objects.equals(this.getVariantRawId(), entity.getVariantRawId())));
     }
 
     @Override
@@ -198,11 +192,18 @@ public class Ammonite extends PrehistoricSchoolingAquaticMob {
     @Override
     public void saveToBucketTag(@NotNull ItemStack bucket) {
         super.saveToBucketTag(bucket);
+        if (this.getOwnerUUID() != null) {
+            bucket.getOrCreateTag().putUUID("Owner", this.getOwnerUUID());
+        }
     }
 
     @Override
     public void loadFromBucketTag(@NotNull CompoundTag compoundTag) {
         super.loadFromBucketTag(compoundTag);
+        if (compoundTag.hasUUID("Owner")) {
+            this.setOwnerUUID(compoundTag.getUUID("Owner"));
+            this.setTame(true, false);
+        }
     }
 
     @Override
@@ -256,15 +257,4 @@ public class Ammonite extends PrehistoricSchoolingAquaticMob {
         return UnusualPrehistory2.modPrefix("textures/entity/mob/ammonite/hoplites.png");
     }
 
-    @Nullable
-    @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData, @Nullable CompoundTag compoundTag) {
-        SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData, compoundTag);
-        if (spawnType == MobSpawnType.BUCKET) {
-            return data;
-        } else {
-            this.pickVariantForSpawn(level);
-        }
-        return data;
-    }
 }

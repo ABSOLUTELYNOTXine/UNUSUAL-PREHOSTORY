@@ -63,6 +63,35 @@ Ammonite, Cameroceras, Giant Campanile, Aquilolamna, Anurognathus, Nihohae, Hesp
 
 Shared base classes supply significant behavior for aquatic, amphibious, prehistoric and tamable mobs. An absent local override is not automatically a missing feature when the required behavior is inherited. Runtime behavior still needs in-world acceptance.
 
+## Focused mollusk and Ammonite-school source comparison — 2026-11-26
+
+This source comparison uses main HEAD 8246d1ac9d7b4f9ba980a5f54b2c40d5c049e7c6 and the read-only pinned UP2 2.0.0 donor subtree 534107f09cf3b3ade3b0a29057ef3a5b63389e69. It is a focused code diff; the broad numeric inventory above retains its own audited-source marker and is not silently re-counted here.
+
+### Ammonite schooling corrections
+
+- The target's variant-aware Ammonite.addFollowers filtered variant IDs only after limit(maxSchoolSize - schoolSize). It therefore spent group slots on itself and mismatched variants before they were removed. It now filters to the same variant first and delegates capacity accounting to the shared base.
+- FollowPrehistoricVariantLeaderGoal previously searched all same-class ammonites and could choose a leader of another variant. The goal now restricts candidates and existing leaders to the current mob's variant before selecting the leader.
+- Shared schooling logic now removes the leader itself before applying the capacity limit, refuses to create a school with a baby leader or a full group, and clamps the school count at a minimum of one when followers leave.
+- The old cleanup checked for any same-class entity within an 8-block AABB. The actual inRangeOfLeader() contract is 11 blocks and requires a direct leader reference; cleanup now checks living entities actually following this leader within that same distance. This avoids resetting the count while a valid follower remains linked.
+- The target Ammonite bucket methods delegated to the Forge aquatic base but omitted the donor's Owner UUID. They now round-trip the owner UUID and restore tame ownership on bucket release; the Forge base continues to preserve its variant, age, FromEgg and PacifiedTicks fields.
+
+### Other mollusk source deltas
+
+- Cameroceras' target defineSynchedData initialized CRAWL_COOLDOWN and ROCKET_COOLDOWN to zero. The pinned donor initializes them to 800 + nextInt(800) and 1200 + nextInt(1200); the target now matches those ranges. The remaining entity source was otherwise effectively equivalent after Forge API normalization, including the crawl transition, rocket cooldown handling and movement logic.
+- The Forge PrehistoricMob.finalizeSpawn already loads an explicit variant and chooses a random variant when none is supplied (except bucket spawns). Ammonite and Giant Campanile both repeated pickVariantForSpawn after super.finalizeSpawn, potentially replacing an explicit variant and consuming RNG twice. Those redundant subclass overrides were removed; the shared Forge base is now the only selector.
+- Giant Campanile's multipart packet already validates the player ID and parent entity before playing the shell-hit sound; the donor's GiantCampanile-specific hit method is intentionally sound-only, not damage forwarding. The target shell parts did, however, omit inherited PrehistoricMobPart behaviour: parent interaction, parent-aware collision/push/root vehicle, fire immunity, culling bounds, parent pick result and identity, plus the building-block flag. These behaviours were restored, with a dedicated Forge interaction packet validating the sender and a 16-block parent range. The hit remains sound-only as in the donor.
+- Donor Giant Campanile implements PlushableMob, while the current Forge target has no corresponding plushie block/interface infrastructure or Giant Campanile plushie registration. This is a separate donor-content gap, not part of the runtime/packet corrections above; it remains unported rather than inventing a one-off item.
+
+### Source references
+
+- Ammonite target 9809a8097bbaee737f4cb8767ce77e93478ad59d; pinned donor dd1e2e140341b5adbfe92747230c7ead3698e7b0.
+- Schooling base target de2a363996b2a815089b32232f10f27d5f6eb67b; pinned donor 265fdcc4fa2c12c6e46a9f3ddf7768ad2de071b8.
+- Variant leader goal target 0f27bebee3f8b14e26363c5e3f9d0fea38aaeab7; pinned donor 3e326476636be0653e35aafe7e1b51914017e8cb.
+- Cameroceras target 1c9dbf88674643fee45731988cb08310c5ffaf7b; pinned donor 7c9e2a1913270fa964a2706f33997b33fa0d2cb2.
+- Giant Campanile target 525ce9676031cd04a2264db82950cb5d3e9669ab; pinned donor 2f7bfc14659b1c6d6edf4417388554c786418bfa.
+
+The current patch's exact-HEAD Windows build, package checks, multiplayer interaction and in-world flock behaviour remain separate verification gates.
+
 ## Models, animations and texture arrangements
 
 Every registered model layer resolves to an existing model class. The 64 animation Java files supply explicit animations for entity/model families; animated aquatic/amphibious states can also be inherited from shared bases.
@@ -206,11 +235,11 @@ Bananogmius also has a Paleopedia icon, but no species-specific sound files or P
 
 ## Verification boundary and next action
 
-Build #184 ran on GitHub-hosted windows-2022 / Java 17 at exact source HEAD 2d7808d5a9a1264187e386c3f3aa9bbc208a540e (run 45710110180). The strict model/renderer/atlas/UV source-pair gate passed. The run then failed compileJava as part of runData with 22 diagnostics; DataGen did not complete, and strict generated-resource validation, final UV audit, JAR verification and Release publication did not run.
+Build #185 ran on GitHub-hosted windows-2022 / Java 17 at exact source HEAD 8246d1ac9d7b4f9ba980a5f54b2c40d5c049e7c6 (run 45711879349). The pinned donor identity, restoration, strict model/renderer/atlas/UV gate, DataGen/generated resources, strict JSON/model/sound validation, UV audit, Forge compile, JAR checksums, Actions artifact and private Release publication all passed. The focused source corrections documented above were committed after this run; the next exact-HEAD workflow must verify them.
 
-The 22 diagnostics map to these source compatibility groups: Giant Campanile needed the registered Tranquility MobEffect instance, a baby/adult scale helper because the newer getAgeScale API is absent from the Forge 1.20.1 target, and the five-argument Forge finalizeSpawn override; Ammonite needed the same finalizeSpawn signature; AmmoniteRenderer needed the five-argument Forge setupRotations signature; UP2EntityTagProvider retained one removed Antarctopelta entity-tag reference; UP2ItemTagProvider needed an explicit UP2Items import; Tranquility used the newer boolean-returning applyEffectTick and shouldApplyEffectTickThisTick callbacks instead of Forge 1.20.1's void applyEffectTick and isDurationEffectTick.
+The earlier Build #184 diagnostics are historical. Their Forge API repairs were integrated into main and compile-verified by Build #185. This new patch addresses separate behaviour differences confirmed by direct donor comparison; it is not considered build-verified until the new exact-HEAD Windows workflow passes.
 
-Branch fix/build184-forge-api contains focused fixes for all those diagnostics. The exact fixes are not compile-verified until a fresh exact-HEAD GitHub-hosted Windows workflow passes.
+No compile or runtime result is inferred from source review alone. In particular, Ammonite school formation, bucket owner round-trip, Giant Campanile part interaction/synchronization and shell culling require client/server or in-world confirmation after the new build.
 
 Even if CI passes, these remain separate:
 - Dedicated-server startup.
