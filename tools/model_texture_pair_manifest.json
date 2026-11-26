@@ -352,6 +352,42 @@
           ]
         }
       ]
+    },
+    {
+      "id": "bananogmius",
+      "class": "Bananogmius",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/BananogmiusModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/BananogmiusRenderer.java",
+      "layer_constant": "BANANOGMIUS",
+      "layer_name": "bananogmius",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/bananogmius.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/bananogmius.png",
+      "source_kind": "historical",
+      "source_entity": "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Bananogmius.java",
+      "source_animations": "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/BananogmiusAnimations.java",
+      "historical_entity_adapter": "bananogmius",
+      "historical_source": "original-mods@dee4e3a02a5ef460f213090be8ae4e10f58b3f1e:Unusual-Prehistory-2-old-future-stuff",
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/bananogmius.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/bananogmius.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/BananogmiusRenderer.java"
+        },
+        {
+          "target_path": "textures/gui/paleopedia/icons/bananogmius.png",
+          "source": "historical",
+          "source_path": "textures/gui/paleopedia/icons/bananogmius.png",
+          "role": "paleopedia_icon",
+          "atlas_size": [
+            16,
+            16
+          ]
+        }
+      ]
     }
   ],
   "multipart_species": [
