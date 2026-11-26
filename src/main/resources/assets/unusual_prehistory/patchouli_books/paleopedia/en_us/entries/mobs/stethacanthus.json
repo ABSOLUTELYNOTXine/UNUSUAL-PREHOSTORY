@@ -1,0 +1,47 @@
+{
+  "name": "Stethacanthus",
+  "icon": "unusual_prehistory:textures/gui/paleopedia/icons/stethacanthus.png",
+  "category": "unusual_prehistory:mobs",
+  "advancement": "unusual_prehistory:revive_stethacanthus",
+  "extra_recipe_mappings": {
+    "unusual_prehistory:anvil_fossil": 0,
+    "unusual_prehistory:stethacanthus_sac": 0,
+    "unusual_prehistory:stethacanthus_spawn_egg": 0
+  },
+  "pages": [
+    {
+      "type": "unusual_prehistory:mob_entry_1",
+      "display_name": "Stethacanthus",
+      "id": "stethacanthus",
+      "flavor_text": "chest-spine",
+      "fossil_item": "unusual_prehistory:anvil_fossil",
+      "egg_item": "unusual_prehistory:stethacanthus_sac",
+      "variant_key": "",
+      "image_tooltip": "A shark-like fish with a bizarre brush on its head, Stethacanthus uses these spines to ward off would-be attackers.  "
+    },
+    {
+      "id": "stethacanthus",
+      "type": "unusual_prehistory:mob_entry_2",
+
+      "era_image": "late_carboniferous",
+      "era_tooltip_period": "Late Carboniferous Period",
+
+      "temperament.temperament_type": "passive",
+
+      "clone.clone_type": "aquatic_egg",
+      "clone.clone_tooltip_heading": "Aquatic Egg",
+      "clone.clone_tooltip": "Egg must be placed underwater to hatch",
+
+      "activity.activity_type": "sleepless",  
+      "activity.activity_tooltip": "Does not sleep",
+
+      "feature_2.item": "minecraft:cactus",
+      "feature_2.tooltip": "Stethacanthus is covered in spines, messing with them results in much pain",
+      "feature_2.title_two_line": "Watch your fingers!",
+
+      "feature_1.item": "unusual_prehistory:stethacanthus_bucket",
+      "feature_1.tooltip": "Stethacanthus can be collected and transported using a §aWater Bucket§7",
+      "feature_1.title_two_line": "Buckets of Bites"
+    }
+  ]
+}

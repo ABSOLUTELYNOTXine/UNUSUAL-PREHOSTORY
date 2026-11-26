@@ -1,0 +1,45 @@
+{
+  "name": "Hynerpeton",
+  "icon": "unusual_prehistory:textures/gui/paleopedia/icons/hynerpeton.png",
+  "category": "unusual_prehistory:mobs",
+  "advancement": "unusual_prehistory:revive_hynerpeton",
+  "extra_recipe_mappings": {
+    "unusual_prehistory:combustible_fossil": 0,
+    "unusual_prehistory:hynerpeton_eggs": 0,
+    "unusual_prehistory:hynerpeton_spawn_egg": 0,
+    "unusual_prehistory:hynerpeton_bucket": 0
+  },
+  "pages": [
+    {
+      "type": "unusual_prehistory:mob_entry_1",
+      "display_name": "Hynerpeton",
+      "id": "hynerpeton",
+      "flavor_text": "Hyner's-creeping-animal",
+      "fossil_item": "unusual_prehistory:combustible_fossil",
+      "egg_item": "unusual_prehistory:hynerpeton_eggs",
+      "variant_key": "",
+      "image_tooltip": "A small Late Devonian amphibian that moves between land and water, feeding on fish and resting in one of two basking poses."
+    },
+    {
+      "id": "hynerpeton",
+      "type": "unusual_prehistory:mob_entry_2",
+      "era_image": "late_devonian",
+      "era_tooltip_period": "Late Devonian Period",
+      "temperament.temperament_type": "passive",
+      "clone.clone_type": "raft_egg",
+      "clone.clone_tooltip_heading": "Raft Egg",
+      "clone.clone_tooltip": "Egg must be placed on-top of water to hatch",
+      "activity.activity_type": "sleepless",
+      "activity.activity_tooltip": "Does not sleep",
+      "feature_1.item": "unusual_prehistory:hynerpeton_bucket",
+      "feature_1.tooltip": "Hynerpeton can be collected and transported using a §aWater Bucket§7",
+      "feature_1.title_one_line": "Amphibious",
+      "feature_2.item": "minecraft:cod",
+      "feature_2.tooltip": "Hynerpeton is a piscivore and feeds on fish",
+      "feature_2.title_one_line": "Piscivore",
+      "feature_3.item": "minecraft:sunflower",
+      "feature_3.tooltip": "When resting, Hynerpeton can settle into one of two distinct basking poses",
+      "feature_3.title_one_line": "Basking"
+    }
+  ]
+}

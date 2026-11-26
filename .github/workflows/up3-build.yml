@@ -1,0 +1,152 @@
+name: UP3 Forge 1.20.1 build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.repository == 'ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY' && github.ref == 'refs/heads/main'
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out UP3 Forge source
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check out pinned UP2 2.0.0 source reference
+        uses: actions/checkout@v7
+        with:
+          ref: original-mods
+          path: _reference
+      - name: Install Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify Forge-safe custom navigation contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          interface='src/main/java/com/barlinc/unusual_prehistory/entity/ai/navigation/ExtendedNavigator.java'
+          if grep -Eq 'Path[[:space:]]+getPath[[:space:]]*[(]' "$interface"; then
+            echo 'ExtendedNavigator must not declare getPath() because it collides with Forge-remapped PathNavigation#getPath().' >&2
+            exit 1
+          fi
+          grep -q 'Path getNavigationPath();' "$interface"
+          for name in SmoothGroundNavigation SmoothWaterNavigation SmoothAmphibiousNavigation SmoothFlyingNavigation; do
+            file="src/main/java/com/barlinc/unusual_prehistory/entity/ai/navigation/${name}.java"
+            if ! grep -q 'Path getNavigationPath()' "$file"; then
+              echo "${name} does not implement the Forge-safe path accessor." >&2
+              exit 1
+            fi
+          done
+
+      - name: Regenerate and verify current Forge data and client resources
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p build/up3-verification
+          chmod +x gradlew
+          set +e
+          ./gradlew --no-daemon --max-workers=1 --console=plain --info --stacktrace -Dorg.gradle.internal.http.connectionTimeout=30000 -Dorg.gradle.internal.http.socketTimeout=120000 -Dorg.gradle.jvmargs='-Xmx2G -XX:MaxMetaspaceSize=512m' runData 2>&1 | tee build/up3-verification/RUNDATA.log
+          run_status=${PIPESTATUS[0]}
+          set -e
+          if (( run_status != 0 )); then
+            if ! grep -q 'All providers took:' build/up3-verification/RUNDATA.log || ! grep -q 'HashCache]: Caching:' build/up3-verification/RUNDATA.log; then
+              echo 'runData failed before all providers and HashCache completed; refusing to package stale generated resources.' >&2
+              exit "$run_status"
+            fi
+            echo 'Gradle daemon exited after DataGenerator and HashCache completed. Verifying the generated output on disk before continuing.'
+          fi
+          python tools/verify_generated_resources.py src/generated/resources
+
+      - name: Strictly validate target JSON and model/sound references
+        shell: bash
+        run: python tools/validate_resources.py --strict src/main/resources
+
+      - name: Build on Forge 1.20.1 without deleting ForgeGradle mapped cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon --console=plain --info --stacktrace -Dorg.gradle.internal.http.connectionTimeout=30000 -Dorg.gradle.internal.http.socketTimeout=120000 build
+      - name: Verify the built mod archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t jars < <(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*sources*' ! -name '*dev*' | sort)
+          if [ "${#jars[@]}" -lt 1 ]; then
+            echo 'No distributable mod JAR was produced.' >&2
+            exit 1
+          fi
+          mkdir -p build/up3-verification
+          for jar in "${jars[@]}"; do
+            name="$(basename "$jar")"
+            jar tf "$jar" > "build/up3-verification/$name.contents.txt"
+            contents="build/up3-verification/$name.contents.txt"
+            grep -q '^META-INF/mods.toml$' "$contents"
+            grep -q '^META-INF/accesstransformer.cfg$' "$contents"
+            grep -q '^unusual_prehistory.mixins.json$' "$contents"
+            grep -q '^assets/unusual_prehistory/' "$contents"
+            grep -q '^com/barlinc/unusual_prehistory/entity/utils/UP3Poses.class$' "$contents"
+            grep -q '^com/barlinc/unusual_prehistory/entity/ai/navigation/ExtendedNavigator.class$' "$contents"
+            grep -q '^com/barlinc/unusual_prehistory/entity/ai/navigation/SmoothGroundNavigation.class$' "$contents"
+            grep -q '^com/barlinc/unusual_prehistory/entity/ai/navigation/SmoothWaterNavigation.class$' "$contents"
+            grep -q '^com/barlinc/unusual_prehistory/entity/ai/navigation/SmoothAmphibiousNavigation.class$' "$contents"
+            sha256sum "$jar" | tee -a build/up3-verification/SHA256SUMS.txt
+          done
+          if grep -R -n 'net/neoforged\|net.neoforged' src/main/java; then
+            echo 'NeoForge API reference found in target Forge source.' >&2
+            exit 1
+          fi
+      - name: Validate source and reference resource JSON/texture/model/sound links
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/validate_resources.py src/main/resources _reference/Unusual-Prehistory-2-old-main/src/main/resources > build/up3-verification/RESOURCE_AUDIT.txt
+          cat build/up3-verification/RESOURCE_AUDIT.txt
+      - name: Publish private verified build to GitHub Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="up3-verified-${GITHUB_RUN_ID}-attempt-${GITHUB_RUN_ATTEMPT}"
+          mapfile -t jars < <(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*sources*' ! -name '*dev*' | sort)
+          mapfile -t reports < <(find build/up3-verification -maxdepth 1 -type f -name '*.txt' | sort)
+          if [ "${#jars[@]}" -lt 1 ]; then
+            echo 'No distributable JAR files were produced.' >&2
+            exit 1
+          fi
+          files=("${jars[@]}" "${reports[@]}")
+          max_bytes=$((2 * 1024 * 1024 * 1024))
+          for file in "${files[@]}"; do
+            size="$(stat -c '%s' "$file")"
+            if (( size >= max_bytes )); then
+              echo "GitHub Release assets must be smaller than 2 GiB: $file ($size bytes)." >&2
+              exit 1
+            fi
+          done
+          gh release create "$tag" "${files[@]}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "UP3 Forge 1.20.1 verified build #${GITHUB_RUN_NUMBER}" \
+            --notes "Automated private UP3 test build. Source commit: ${GITHUB_SHA}. Passed Forge build, distributable JAR content checks, and source/reference resource-link validation. Client rendering and in-game behavior still require manual testing." \
+            --prerelease
+          release_json="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,assets)"
+          expected="${#files[@]}"
+          actual="$(jq '.assets | length' <<< "$release_json")"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "Release contains $actual assets; expected $expected." >&2
+            jq -r '.assets[]? | [.name,.state,.size] | @tsv' <<< "$release_json" >&2
+            exit 1
+          fi
+          jq -r '"Private verified release: " + .url, (.assets[] | "\(.name) — \(.size) bytes")' <<< "$release_json"

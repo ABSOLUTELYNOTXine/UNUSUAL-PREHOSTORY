@@ -1,0 +1,5 @@
+Legacy full-verification workflow marker.
+
+Do not use this file to trigger the normal downloadable test build. The standard test-build trigger is `UP3_TEST_BUILD.flag` and `.github/workflows/up3-test-build.yml`.
+
+Runner policy: GitHub-hosted `windows-2022` only, with Bash for shell scripts. Ubuntu, Linux, WSL2 and self-hosted runners are not used by this project.

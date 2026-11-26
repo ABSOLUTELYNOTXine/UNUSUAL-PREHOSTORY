@@ -1,0 +1,118 @@
+name: UP3 donor-source and vanilla UV forensics
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/up3-uv-forensics.yml
+      - UV_DIAGNOSTIC.flag
+
+permissions:
+  contents: read
+
+jobs:
+  extract-donor-source-atlases:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 15
+    steps:
+      - name: Check out read-only UP2 2.0.0 source snapshot
+        uses: actions/checkout@v4
+        with:
+          repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
+          ref: original-mods
+          path: donor-source
+          sparse-checkout: |
+            Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/models/entity/mob
+            Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/renderer/entity/mob
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Copy source atlases and create immutable SHA inventory
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import shutil
+
+          root = Path("donor-source/Unusual-Prehistory-2-old-main/src/main/resources/assets/unusual_prehistory/textures/entity")
+          output = Path("build/uv-forensics/donor-source")
+          if not root.is_dir():
+              raise SystemExit(f"Donor entity texture root missing: {root}")
+          files = sorted(root.rglob("*.png"))
+          if not files:
+              raise SystemExit("No entity PNGs found in original-mods UP2 2.0.0 snapshot.")
+          rows = ["relative_path\tbytes\tsha256"]
+          for source in files:
+              rel = source.relative_to(root)
+              target = output / rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(source, target)
+              data = source.read_bytes()
+              rows.append(f"{rel.as_posix()}\t{len(data)}\t{hashlib.sha256(data).hexdigest()}")
+          output.parent.mkdir(parents=True, exist_ok=True)
+          (output.parent / "DONOR_SOURCE_PNG_INVENTORY.tsv").write_text(
+              "\n".join(rows) + "\n", encoding="utf-8"
+          )
+          for line in rows:
+              if "lorrainosaurus" in line.lower():
+                  print(line)
+          print(f"Copied {len(files)} PNGs from original-mods.")
+          PY
+      - name: Download exact vanilla client jars and inspect ModelPart UV bytecode
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/uv-forensics/vanilla
+          python - <<'PY'
+          import json
+          import urllib.request
+          from pathlib import Path
+
+          base = "https://piston-meta.mojang.com"
+          manifest = json.load(urllib.request.urlopen(base + "/mc/game/version_manifest_v2.json"))
+          wanted = {"1.20.1", "1.21.1"}
+          versions = {entry["id"]: entry["url"] for entry in manifest["versions"] if entry["id"] in wanted}
+          if set(versions) != wanted:
+              raise SystemExit(f"Could not resolve exact Minecraft versions: {versions}")
+          for version, metadata_url in versions.items():
+              metadata = json.load(urllib.request.urlopen(metadata_url))
+              url = metadata["downloads"]["client"]["url"]
+              Path(f"build/uv-forensics/vanilla/{version}.url.txt").write_text(url + "\n")
+              print(f"{version}: {url}")
+          PY
+          for version in 1.20.1 1.21.1; do
+            url="$(cat "build/uv-forensics/vanilla/$version.url.txt")"
+            curl --fail --location --retry 3 "$url" --output "build/uv-forensics/vanilla/$version-client.jar"
+          done
+          javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c 'fee$a' > build/uv-forensics/vanilla/1.20.1-ModelPart-Cube.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c 'fee$b' > build/uv-forensics/vanilla/1.20.1-ModelPart-Polygon.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c 'fee$c' > build/uv-forensics/vanilla/1.20.1-ModelPart-Vertex.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c feh > build/uv-forensics/vanilla/1.20.1-CubeDefinition.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.20.1-client.jar -p -c fej > build/uv-forensics/vanilla/1.20.1-CubeListBuilder.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c 'fyk$a' > build/uv-forensics/vanilla/1.21.1-ModelPart-Cube.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c 'fyk$b' > build/uv-forensics/vanilla/1.21.1-ModelPart-Polygon.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c 'fyk$c' > build/uv-forensics/vanilla/1.21.1-ModelPart-Vertex.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c fyn > build/uv-forensics/vanilla/1.21.1-CubeDefinition.javap.txt
+          javap -classpath build/uv-forensics/vanilla/1.21.1-client.jar -p -c fyp > build/uv-forensics/vanilla/1.21.1-CubeListBuilder.javap.txt
+          rm build/uv-forensics/vanilla/*-client.jar
+      - name: Upload donor source references and vanilla UV bytecode
+        uses: actions/upload-artifact@v4
+        with:
+          name: UP3-UP2-source-and-vanilla-UV-forensics
+          path: |
+            build/uv-forensics/
+            donor-source/Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/models/entity/mob/
+            donor-source/Unusual-Prehistory-2-old-main/src/main/java/com/barl_inc/unusual_prehistory/client/renderer/entity/mob/
+          if-no-files-found: error
+          retention-days: 14

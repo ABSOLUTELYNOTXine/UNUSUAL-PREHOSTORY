@@ -1,0 +1,86 @@
+{
+  "project": "UP3",
+  "target": {
+    "minecraft": "1.20.1",
+    "loader": "Forge",
+    "forge_baseline": "47.2.0",
+    "java": 17,
+    "mod_id": "unusual_prehistory",
+    "working_branch": "main"
+  },
+  "source_baseline": {
+    "repository": "platypushasnohat/Unusual-Prehistory-2-old",
+    "branch": "1.20.1",
+    "commit": "650280961b9d1c294bb5a2c1d210d977e0be5d09",
+    "tree": "53b7cda1b43325a9b06721b03d9e9fa4c339494e",
+    "version": "1.4.3",
+    "role": "forge_1_20_1_target_template"
+  },
+  "feature_reference": {
+    "repository": "ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY",
+    "branch": "original-mods",
+    "commit": "34c67daacb9e93ccbd1aaceec12a53b13e608fda",
+    "tree": "2d3a0cb6b4fe1163953222fa19ce560d2e943398",
+    "source_path": "Unusual-Prehistory-2-old-main/",
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "neoforge": "21.1.235",
+    "java": 21,
+    "version": "2.0.0",
+    "role": "read_only_up2_2_0_0_mob_and_content_donor",
+    "source_tree": "534107f09cf3b3ade3b0a29057ef3a5b63389e69",
+    "source_url": "https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main"
+  },
+  "ap_reference": {
+    "repository": "ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY",
+    "branch": "original-mods",
+    "commit": "34c67daacb9e93ccbd1aaceec12a53b13e608fda",
+    "source_path": "Average-Prehistory-main/",
+    "minecraft": "1.20.1",
+    "loader": "Forge",
+    "forge_baseline": "47.2.0",
+    "java": 17,
+    "version": "1.0.0",
+    "status": "deferred until UP2 2.0.0 feature parity on Forge 1.20.1"
+  },
+  "compatibility_policy": {
+    "newer_up2_behavior_is_authoritative": true,
+    "target_loader_api": "Forge 1.20.1",
+    "preserve_existing_registry_ids": true,
+    "no_silent_feature_drops": true,
+    "no_empty_stubs_for_missing_neoforge_apis": true,
+    "ap_is_not_a_separate_mod_in_final_combined_project": true,
+    "preserve_ap_resource_namespace": "average_prehistory",
+    "preserve_up2_resource_namespace": "unusual_prehistory",
+    "donor_snapshot_is_read_only": true,
+    "new_up2_mobs_must_be_sourced_from": "original-mods/Unusual-Prehistory-2-old-main/",
+    "external_1_20_1_branch_is_target_template_not_2_0_0_mob_source": true,
+    "historical_future_mob_exception": "Coelophysis (and any later explicitly approved historical-future species) may use original-mods/Unusual-Prehistory-2-old-future-stuff pinned at dee4e3a02a5ef460f213090be8ae4e10f58b3f1e; the archive remains read-only.",
+    "coelophysis_source_parity_gate": "CI compares the Forge-adapted Coelophysis entity, full model, renderer, animation definitions and textures byte-for-byte against the read-only historical-future archive pinned in historical_future_reference; only documented Forge API adaptations are normalized, including the additive Forge step-height mapping."
+  },
+  "supplemental_visual_asset_reference": {
+    "repository": "YoussefMEGA/Unusual-Prehistory-2",
+    "commit": "bf77ca04a6910892b09b7b6cf07ce7b2d4e1c42a",
+    "minecraft": "1.21.1",
+    "version": "2.0.0",
+    "role": "pinned_visual_asset_reference_only_for_exact_model_and_renderer_pairs",
+    "scope": [
+      "Cryptoclidus body texture",
+      "Cryptoclidus glow texture",
+      "Lorrainosaurus body texture"
+    ],
+    "policy": "Use only when the complete createBodyLayer() and renderer resource path are verified to match. This reference does not replace the original-mods donor for entity behavior, AI, data or gameplay content."
+  },
+  "historical_future_reference": {
+    "repository": "ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY",
+    "branch": "original-mods",
+    "commit": "dee4e3a02a5ef460f213090be8ae4e10f58b3f1e",
+    "source_path": "Unusual-Prehistory-2-old-future-stuff/",
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "neoforge": "21.1.234",
+    "java": 21,
+    "version": "2.0.0",
+    "role": "read_only_historical_source_for_Coelophysis_and_Bananogmius"
+  }
+}

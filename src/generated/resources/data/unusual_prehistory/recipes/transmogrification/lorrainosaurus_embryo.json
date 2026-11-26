@@ -1,0 +1,11 @@
+{
+  "type": "unusual_prehistory:transmogrification",
+  "input": {
+    "item": "unusual_prehistory:clamp_jaw_fossil"
+  },
+  "experience": 1.5,
+  "processing_time": 2400,
+  "output": {
+    "item": "unusual_prehistory:lorrainosaurus_embryo"
+  }
+}
