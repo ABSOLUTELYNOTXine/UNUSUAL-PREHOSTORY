@@ -55,6 +55,7 @@ public class UP2Items {
     public static final RegistryObject<Item> ANUROGNATHUS_SPAWN_EGG = registerSpawnEggItem("anurognathus", UP2Entities.ANUROGNATHUS, 0x3f5e30, 0xf2ba31);
     public static final RegistryObject<Item> NIHOHAE_SPAWN_EGG = registerSpawnEggItem("nihohae", UP2Entities.NIHOHAE, 0x5a3434, 0xfddb58);
     public static final RegistryObject<Item> HESPERORNIS_SPAWN_EGG = registerSpawnEggItem("hesperornis", UP2Entities.HESPERORNIS, 0x24274c, 0xf09f57);
+    public static final RegistryObject<Item> COELOPHYSIS_SPAWN_EGG = registerSpawnEggItem("coelophysis", UP2Entities.COELOPHYSIS, 0xb48547, 0x502a20);
     public static final RegistryObject<Item> LORRAINOSAURUS_SPAWN_EGG = registerSpawnEggItem("lorrainosaurus", UP2Entities.LORRAINOSAURUS, 0x4b3188, 0xcbdedd);
     public static final RegistryObject<Item> CRYPTOCLIDUS_SPAWN_EGG = registerSpawnEggItem("cryptoclidus", UP2Entities.CRYPTOCLIDUS, 0x786389, 0xb4d6d6);
     public static final RegistryObject<Item> HYNERPETON_SPAWN_EGG = registerSpawnEggItem("hynerpeton", UP2Entities.HYNERPETON, 0x292623, 0xefa32b);
