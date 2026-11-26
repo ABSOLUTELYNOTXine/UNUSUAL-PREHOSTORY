@@ -1,3 +1,11 @@
+## Current user-reported regressions — 2026-11-26
+
+- [ ] Ammonite: compare variant selection, persisted variant ID, model key and renderer texture/model selection against the user's latest working Minecraft 1.20.1 mod JAR.
+- [ ] Hesperornis: compare red/orange variant selection, NBT persistence and renderer texture selection against the same working JAR.
+- [ ] Hesperornis Egg: user reports the current item cannot be placed. Verify the intended block/item behavior from the supplied 1.20.1 source before implementing it; pinned source only proves the historical egg PNG exists.
+- [x] Fossilized Footprint tooltip source: remove the explanatory sentence and keep the MYA age as ordinary non-italic text. Exact-HEAD build/runtime verification remains pending.
+- [ ] Tranquility: verify the restored original post-processing shader loads while the effect is active and is removed when the effect ends.
+
 **CURRENT CORRECTION — 2026-11-24:** Austroraptor remains removed from active UP3. Anurognathus is source-integrated from the historical old-future-stuff tree; Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` (run `45466586505`) and validates the retaliation-dive/flee extension and nighttime-only idle-YAWN through compile/resource/JAR gates. The user confirmed the final in-world behavior works correctly on 2026-11-24. A separate dedicated-server startup/smoke result has not been recorded.
 
 Last reconciled: 2026-11-24  

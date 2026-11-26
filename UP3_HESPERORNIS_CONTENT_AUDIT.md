@@ -23,8 +23,10 @@ The archive also contains the generic `Fossilized Footprint` relic and original 
 
 This is an explicit UP3 acquisition-content extension based on historical art/item data, not donor parity for egg lifecycle behavior.
 
-## Verification boundary
+## Verification boundary and current user report
 
-Build #190 (run `45866956045`, source HEAD `fb9cb77e1e6aae25622721ba4b04c637d8741b26`) passed before this extension. This audit describes source changes that require a new exact-HEAD Windows/Java 17 build. After build acceptance, verify relic tooltip/archaeology drop, Transmogrifier conversion, egg item rendering, item tags and Creative Tab in game.
+Build #191 and #192 passed source/build gates for the plain-item acquisition extension. Build #194 later passed the full pipeline for Coelophysis, but it does not validate the current branch HEAD.
 
-Do not claim the egg can be placed, thrown, hatch or produce a Hesperornis. The identified historical source provides no such behavior.
+The user now reports that the Hesperornis Egg cannot be placed and that Hesperornis red/orange variants appear not to work in-game. These are open issues, not accepted behavior. The pinned `old-main` source and historical `old-future-stuff` archive contain the Hesperornis Egg PNG but no Hesperornis egg registration, block, entity or hatch lifecycle; neither contains Hesperornis mob-variant JSON. Do not invent placement or variant selection rules from incomplete assets. Compare the user's latest working Minecraft 1.20.1 mod JAR before changing these systems.
+
+The descriptive Fossilized Footprint tooltip sentence has now been removed in source; verify the age line is displayed as plain non-italic text after the next exact-HEAD build.

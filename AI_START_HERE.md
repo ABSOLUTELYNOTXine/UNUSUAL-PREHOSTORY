@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-26:** The latest completed successful baseline is Build #192 (run 45874876669, HEAD 50aca787b255afcf3452acc8f263b0e0cca748f1), passing the full Forge 1.20.1 / Java 17 pipeline on GitHub-hosted windows-2022. Hesperornis acquisition content is integrated: Fossilized Footprint (66–237 MYA) appears in Mesozoic rare archaeology and converts through the Transmogrifier into a plain Hesperornis Egg; no egg entity/block/hatch lifecycle exists in the archive. Eryon was explicitly retired by the user on 2026-11-26 and stays dormant. Coelophysis is now integrated from the separately pinned read-only historical archive; entity, model, renderer, animations, textures, registrations, Spawn Egg and recipe mapping are present. Build #194 is the authoritative full validation for the corrected Coelophysis source and its Forge attribute adaptation; until it passes, do not claim exact-HEAD compile/build verification. Next species after Coelophysis: Bananogmius.
+**CURRENT CORRECTION — 2026-11-26:** Build #194 (run 45879235036) passed the complete Forge 1.20.1 / Java 17 Windows 2022 pipeline for source commit `dece819bfe9ea628586cfae643bd4787ae6f3735`. Subsequent commits have advanced `main`; current source is not verified by that build. Current user priorities: remove the Fossilized Footprint descriptive tooltip line and italic styling; restore the original Tranquility post shader; fix Ammonite variants, Hesperornis variants and Hesperornis Egg placement by comparing against the user's latest working Minecraft 1.20.1 mod JAR. Coelophysis and Bananogmius are excluded from the active species sequence by user decision. Dimorphodon is deferred for a later file-based transfer from the user's existing 1.20.1 version. Eryon remains retired.
 
 Last reconciled: 2026-11-26  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -35,11 +35,12 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Hesperornis acquisition content is integrated and passed Build #191 (run 45873548693); Build #192 also passed the complete repository pipeline. Its separate in-world QA remains: Mesozoic rare archaeology drop, 66–237 MYA relic tooltip, Transmogrifier conversion (1 XP / 1,200 ticks), item rendering and recipe/tag behavior. This runtime acceptance does not block the species port sequence.
-2. Coelophysis is integrated from historical archive commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`. Build #194 is the authoritative full CI gate for the corrected Forge 1.20.1 port. Preserve the source's lack of melee attack behavior and do not wire unused attack/tail-whip animations.
-3. Next: Bananogmius from the same historical archive. Preserve its source-provided Stethacanthus sound set and do not fabricate missing fossil/egg/audio/Paleopedia content.
-4. Eryon was retired by the user on 2026-11-26. Keep its unfinished WIP dormant; it is not active and does not block the queue.
-5. Maintain no speculative future-mob backlog. Keep client/server/runtime acceptance separate from compile/resource acceptance.
+1. Finish the current user-reported regressions: Fossilized Footprint tooltip formatting and Tranquility post shader are restored in source; exact-HEAD CI and in-game verification remain. Ammonite variants, Hesperornis variants and Hesperornis Egg placement require source comparison with the user's latest working Minecraft 1.20.1 mod JAR. The pinned donor does not provide the required Ammonite/Hesperornis variant JSON or a placeable Hesperornis egg block/entity.
+2. Keep source changes, exact-HEAD CI, client rendering and in-world acceptance as separate evidence states.
+3. Dimorphodon is deferred. The user reports an existing working Minecraft 1.20.1 implementation; when resumed, transfer from that concrete source rather than activating the current incomplete WIP.
+4. Coelophysis is retired from the active sequence by the user. Keep the existing source dormant unless separately instructed to delete it.
+5. Bananogmius is excluded from the active sequence by the user. Do not schedule or continue its port. This is a project decision, not a claim that no similarly named files exist in the historical archive.
+6. Eryon remains retired and dormant.
 
 ## 4. Current implementation and verification state
 
