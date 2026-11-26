@@ -37,6 +37,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(DUNKLEOSTEUS_SPAWN_EGG.get());
                         output.accept(HIBBERTOPTERUS_SPAWN_EGG.get());
                         output.accept(HESPERORNIS_SPAWN_EGG.get());
+                        output.accept(COELOPHYSIS_SPAWN_EGG.get());
                         output.accept(LORRAINOSAURUS_SPAWN_EGG.get());
                         output.accept(CRYPTOCLIDUS_SPAWN_EGG.get());
                         output.accept(HYNERPETON_SPAWN_EGG.get());
