@@ -14,30 +14,30 @@ The target has **49 registered mob entity types**. All 49 resolve to entity sour
 
 | Area | Current static inventory |
 |---|---:|
-| Active registered mob entity types | 49 |
-| Entity attribute registrations | 49 |
-| Active mob renderer registrations | 49 |
-| Registered model-layer definitions | 71 |
-| Unique model classes referenced by those layers | 71 |
-| Mob model Java files including helper/dormant sources | 82 |
-| Animation Java source files | 64 |
-| Mob renderer Java files including support renderers | 80 |
-| Mob texture PNGs | 320 |
+| Active registered mob entity types | 50 |
+| Entity attribute registrations | 50 |
+| Active mob renderer registrations | 50 |
+| Registered model-layer definitions | 72 |
+| Unique model classes referenced by those layers | 72 |
+| Mob model Java files including helper/dormant sources | 83 |
+| Animation Java source files | 65 |
+| Mob renderer Java files including support renderers | 81 |
+| Mob texture PNGs | 321 |
 | Custom sound files (OGG/WAV) | 333 |
 | Registered sound events | 209 |
 | Sound definitions in source provider | 209 |
 | Registered egg/roe/sac blocks | 27 |
 | Registered non-block egg/embryo items | 13 |
-| Spawn Eggs for active mobs | 49 |
+| Spawn Eggs for active mobs | 50 |
 | Fossil item registrations | 59 |
 | Transmogrification recipe calls | 60 |
 | Mob Paleopedia entry JSON files | 35 |
 
-All 71 registered model-layer references resolve to existing model classes. Of those classes, 69 directly import/use animation definitions; the other two inherit their animated setup:
+All 72 registered model-layer references resolve to existing model classes. Of those classes, 70 directly import/use animation definitions; the other two inherit their animated setup:
 - `DiplocaulusTigerModel` extends `DiplocaulusModel`.
 - `UnicornSkeletonModel` extends `UnicornModel`.
 
-All 49 active entities have source, attributes and renderer registrations. The source tree also contains helper, alternate and dormant classes; file counts are therefore intentionally not treated as active entity counts.
+All 50 active entities have source, attributes and renderer registrations. The source tree also contains helper, alternate and dormant classes; file counts are therefore intentionally not treated as active entity counts.
 
 ## Active mob inventory
 
@@ -59,7 +59,7 @@ Brachiosaurus, Coelacanthus, Hibbertopterus, Kaprosuchus, Leptictidium, Lobe-Fin
 Aegirocassis, Desmatosuchus, Delitzschala, Psilopterus and Zhangsolva.
 
 ### Additional active integrations
-Ammonite, Cameroceras, Giant Campanile, Aquilolamna, Anurognathus, Nihohae, Hesperornis, Hynerpeton, Arthropleura, Lorrainosaurus, Cryptoclidus, Ampyx, Setapedites and Saltopus.
+Ammonite, Cameroceras, Giant Campanile, Aquilolamna, Anurognathus, Nihohae, Hesperornis, Hynerpeton, Arthropleura, Lorrainosaurus, Cryptoclidus, Ampyx, Setapedites, Saltopus and Coelophysis.
 
 Shared base classes supply significant behavior for aquatic, amphibious, prehistoric and tamable mobs. An absent local override is not automatically a missing feature when the required behavior is inherited. Runtime behavior still needs in-world acceptance.
 
@@ -225,17 +225,31 @@ Historical source: read-only `old-future-stuff` archive commit `dee4e3a02a5ef460
 
 This is an explicit UP3 acquisition-content extension based on historical art/item data, not donor parity for an egg lifecycle. Do not add a hatch block or egg entity without an authoritative behavior specification.
 
+## Coelophysis historical-source integration — 2026-11-26
+
+Historical source: read-only `original-mods/Unusual-Prehistory-2-old-future-stuff/` at commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`.
+
+- The complete entity, model, renderer and animation class are integrated. The entity source matches the archived source after the documented Forge 1.20.1 adapters: package moves for shared tags/animation state, Forge step-height addition, and the donor eye-height value.
+- The model and renderer are source-identical after the Dist API package adaptation. The full animation definitions are also source-identical after that import adaptation.
+- Body texture is the archived 128×128 PNG; Paleopedia icon is the archived 16×16 PNG.
+- Registered active entity, attributes, renderer, model layer, Spawn Egg (donor colors `0xb48547` / `0x502a20`), Creative Tab display, item model and the recipe-mapping tag. No fossil or ordinary egg item is in the historical source.
+- Attributes: 10 health, 8 attack damage, 0.3 movement speed and 1.2 total step height. The Forge 1.20.1 value is represented as an additive step-height modifier.
+- Diet uses `DIET_CARNIVORE`; target selection uses `DROMAEOSAURUS_TARGETS`, which currently contains only chickens. The donor has no melee AttackGoal; the target selector alone does not create an actual chase/attack behavior. The attack animation states and tail-whip animation definitions are declared but unused by the model. They remain unused to preserve the source implementation.
+- Ambient, hurt and death sounds reuse Dromaeosaurus events. No Coelophysis-specific audio, natural-spawn registration or Paleopedia entry JSON was found in the archive.
+
+Build #194 is the authoritative full CI validation after the Forge step-height adapter correction. Until it completes successfully, this static source audit must not be presented as a passed build. Dedicated-server/client startup, model bake, visual inspection and in-world acceptance remain separate.
+
 ## Historical next species bundles
 
-Coelophysis and Bananogmius are historical-source exceptions from read-only archive commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e` in `original-mods/Unusual-Prehistory-2-old-future-stuff/`. Both have complete primary entity/model/renderer/animation/body-texture bundles and must be labelled historical-source ports, not pinned `old-main` parity.
+Bananogmius is the remaining next historical-source candidate from read-only archive commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e` in `original-mods/Unusual-Prehistory-2-old-future-stuff/`. Both have complete primary entity/model/renderer/animation/body-texture bundles and must be labelled historical-source ports, not pinned `old-main` parity.
 
 Bananogmius also has a Paleopedia icon, but no species-specific sound files or Paleopedia entry JSON in the archive. Its source uses existing Stethacanthus sound events. Do not fabricate missing species-specific assets.
 
 ## Verification boundary and next action
 
-Build #191 ran on GitHub-hosted windows-2022 / Java 17 at exact source HEAD b455d5049f6030a7f9809c2eaa5d6117a0c44bf2 (run 45873548693). The pinned donor identity, asset restoration, strict model/renderer/atlas/UV gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compile, JAR checksums, Actions artifact and private Release publication all passed. The Hesperornis acquisition extension described above is included in this exact-HEAD build.
+Build #192 ran on GitHub-hosted windows-2022 / Java 17 at exact source HEAD 50aca787b255afcf3452acc8f263b0e0cca748f1 (run 45874876669). The pinned donor identity, asset restoration, strict model/renderer/atlas/UV gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compile, JAR checksums, Actions artifact and private Release publication all passed. The Hesperornis acquisition extension described above is included in this exact-HEAD build.
 
-Build #191 (run 45873548693, exact source HEAD b455d5049f6030a7f9809c2eaa5d6117a0c44bf2) now verifies the Hesperornis acquisition extension and the preceding mollusk/compatibility corrections. It passed the complete Windows/Java 17 donor, asset, model/renderer/atlas/UV, DataGen, strict resource, Forge compile, JAR/checksum and private Release pipeline. The exact source/build gate is passed; client, dedicated-server and in-world behavior remain separate.
+Build #192 (run 45874876669, exact source HEAD 50aca787b255afcf3452acc8f263b0e0cca748f1) verifies the Hesperornis acquisition extension and preceding mollusk/compatibility corrections. Build #194 is pending as the authoritative exact-HEAD gate for the Coelophysis historical-source integration. It passed the complete Windows/Java 17 donor, asset, model/renderer/atlas/UV, DataGen, strict resource, Forge compile, JAR/checksum and private Release pipeline. The exact source/build gate is passed; client, dedicated-server and in-world behavior remain separate.
 
 No compile or runtime result is inferred from source review alone. In particular, Ammonite school formation, bucket owner round-trip, Giant Campanile part interaction/synchronization and shell culling require client/server or in-world confirmation after the new build.
 
