@@ -54,7 +54,8 @@
     "preserve_up2_resource_namespace": "unusual_prehistory",
     "donor_snapshot_is_read_only": true,
     "new_up2_mobs_must_be_sourced_from": "original-mods/Unusual-Prehistory-2-old-main/",
-    "external_1_20_1_branch_is_target_template_not_2_0_0_mob_source": true
+    "external_1_20_1_branch_is_target_template_not_2_0_0_mob_source": true,
+    "historical_future_mob_exception": "Coelophysis (and any later explicitly approved historical-future species) may use original-mods/Unusual-Prehistory-2-old-future-stuff pinned at dee4e3a02a5ef460f213090be8ae4e10f58b3f1e; the archive remains read-only."
   },
   "supplemental_visual_asset_reference": {
     "repository": "YoussefMEGA/Unusual-Prehistory-2",
@@ -68,5 +69,17 @@
       "Lorrainosaurus body texture"
     ],
     "policy": "Use only when the complete createBodyLayer() and renderer resource path are verified to match. This reference does not replace the original-mods donor for entity behavior, AI, data or gameplay content."
+  },
+  "historical_future_reference": {
+    "repository": "ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY",
+    "branch": "original-mods",
+    "commit": "dee4e3a02a5ef460f213090be8ae4e10f58b3f1e",
+    "source_path": "Unusual-Prehistory-2-old-future-stuff/",
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "neoforge": "21.1.234",
+    "java": 21,
+    "version": "2.0.0",
+    "role": "read_only_historical_source_for_Coelophysis_and_Bananogmius"
   }
 }
