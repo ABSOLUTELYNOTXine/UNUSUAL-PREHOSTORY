@@ -120,6 +120,7 @@ The following species have source integrations but their complete in-world behav
 - [ ] Saltopus: normal land movement, random leap behavior and smooth navigation stability.
 - [ ] Nihohae: aquatic movement/breach, day/night, feeding/boat behavior, breeding and donor no-drowning-on-land behavior.
 - [ ] Hesperornis: land/water navigator switching, swimming, panic/target behavior, dimensions and animations.
+- [ ] Hesperornis acquisition extension: verify Fossilized Footprint model/texture and randomized 66–237 MYA tooltip; excavate it from Mesozoic rare archaeology loot; verify the Transmogrifier consumes one footprint and outputs one Hesperornis Egg at 1 XP / 1,200 ticks; check item rendering, Creative Tab, Mesozoic item tags and recipe mapping. The egg is intentionally a plain item: no placeable/throwable/hatch lifecycle exists in the historical source, so do not test for or assume hatching.
 - [ ] Hynerpeton: reduced water movement speed, land/water transitions, basking, bucket capture/placement with ownership/pacification, raft-egg placement/incubation pause/bubble acceleration/hatching.
 - [ ] Verify spawn/acquisition content, models, animations, sounds, subtitles, Paleopedia, creative-tab entries and resource links for each applicable species.
 

@@ -316,7 +316,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 NOSE_BUMP_FOSSIL.get(),
                 DUBIOUS_FOSSIL.get(),
                 CLAMP_JAW_FOSSIL.get(),
-                CRYPTIC_FOSSIL.get()
+                CRYPTIC_FOSSIL.get(),
+                FOSSILIZED_FOOTPRINT.get()
         );
         this.tag(UP2ItemTags.CENOZOIC_FOSSILS).add(
                 TRUNK_MOUSE_FOSSIL.get(),
@@ -376,6 +377,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 UP2Blocks.TARTUOSTEUS_ROE.get().asItem()
         );
         this.tag(UP2ItemTags.MESOZOIC_EGGS).add(
+                HESPERORNIS_EGG.get(),
                 ANUROGNATHUS_EGG.get(),
                 UP2Blocks.BRACHIOSAURUS_EGG.get().asItem(),
                 UP2Blocks.CARNOTAURUS_EGG.get().asItem(),
@@ -422,7 +424,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         this.tag(UP2ItemTags.PACHYRHINOSAURUS_RECIPE_MAPPINGS).add(PACHYRHINOSAURUS_SPAWN_EGG.get(), NOSE_BUMP_FOSSIL.get(), UP2Blocks.PACHYRHINOSAURUS_EGG.get().asItem());
         this.tag(UP2ItemTags.SALTOPUS_RECIPE_MAPPINGS).add(SALTOPUS_SPAWN_EGG.get());
         this.tag(UP2ItemTags.NIHOHAE_RECIPE_MAPPINGS).add(NIHOHAE_SPAWN_EGG.get(), DOLPHIN_FOSSIL.get(), NIHOHAE_EMBRYO.get());
-        this.tag(UP2ItemTags.HESPERORNIS_RECIPE_MAPPINGS).add(HESPERORNIS_SPAWN_EGG.get());
+        this.tag(UP2ItemTags.HESPERORNIS_RECIPE_MAPPINGS).add(HESPERORNIS_SPAWN_EGG.get(), FOSSILIZED_FOOTPRINT.get(), HESPERORNIS_EGG.get());
         this.tag(UP2ItemTags.HYNERPETON_RECIPE_MAPPINGS).add(HYNERPETON_SPAWN_EGG.get(), COMBUSTIBLE_FOSSIL.get(), UP2Blocks.HYNERPETON_EGGS.get().asItem(), HYNERPETON_BUCKET.get());
         this.tag(UP2ItemTags.LORRAINOSAURUS_RECIPE_MAPPINGS).add(LORRAINOSAURUS_SPAWN_EGG.get(), CLAMP_JAW_FOSSIL.get(), LORRAINOSAURUS_EMBRYO.get());
         this.tag(UP2ItemTags.CRYPTOCLIDUS_RECIPE_MAPPINGS).add(CRYPTOCLIDUS_SPAWN_EGG.get(), CRYPTIC_FOSSIL.get(), CRYPTOCLIDUS_EMBRYO.get());

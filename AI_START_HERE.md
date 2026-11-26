@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-26:** Build #189 (run 45864446506, exact source HEAD 1d1b4b2a785efc97a999dd64a35e3cd4976d938c) passed on GitHub-hosted windows-2022 / Java 17. It passed pinned UP2 donor identity, asset restoration, strict model/renderer/atlas/UV checks, DataGen and generated-resource verification, strict JSON/model/sound validation, the exact ModelPart UV audit, Forge compilation, distributable JAR/checksum verification, Actions artifact upload and private Release publication. Both distributable JARs contain the restored Tranquility icon and the generated Tranquility name/description; their packaged SHA-256 values are recorded below in UP3_PORT_STATUS.md. Source review after the build found one remaining Ammonite bucket compatibility gap: the Forge target restored UUID Owner tags but did not yet restore the donor's legacy string Owner conversion through OldUsersConverter. That narrow donor behavior is now restored in the source and requires its own exact-HEAD build before it is build-accepted. Build acceptance does not imply in-world acceptance. Eryon remains dormant: neither pinned old-main nor historical old-future-stuff contains an authoritative entity/model/renderer/animation source bundle; do not invent its behavior. Next after the focused Ammonite bucket compatibility build: Eryon source/retirement decision, Coelophysis, then Bananogmius. No speculative future-mob backlog.
+**CURRENT CORRECTION — 2026-11-26:** Build #190 (run 45866956045, exact source HEAD fb9cb77e1e6aae25622721ba4b04c637d8741b26) passed the complete Forge 1.20.1 / Java 17 pipeline on GitHub-hosted windows-2022: donor identity, asset restoration, model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compile, JAR checksums, Actions artifact and private Release. The Hesperornis acquisition extension is now in source: historical Fossilized Footprint relic (66–237 MYA), Mesozoic archaeology/tag membership, Transmogrifier recipe to the archived Hesperornis Egg artwork, item registrations/models/localization, Creative Tab and recipe mapping. It needs its own exact-HEAD build. Eryon was explicitly retired by the user on 2026-11-26; leave its unfinished WIP dormant and do not block work on it. Next species after Hesperornis is Coelophysis, then Bananogmius.
 
 Last reconciled: 2026-11-26  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -35,12 +35,11 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Verify the narrow Ammonite bucket compatibility follow-up on an exact-HEAD build. Build #189 passed the full Windows/Java 17 donor, assets, model/renderer/atlas/UV, DataGen, generated-resource, JSON, sound, UV, Forge compile, JAR/checksum, Actions artifact and private Release gates on exact source HEAD 1d1b4b2a785efc97a999dd64a35e3cd4976d938c. It also proves the four Build #188 compile failures are repaired. A post-build donor audit restored legacy string Owner conversion in Ammonite bucket release alongside the UUID path; this latest narrow patch still needs its own exact-HEAD build. Do not count it as build-accepted until that run passes.
-2. Eryon is the next species decision, but is not ready to activate. The target contains a WIP entity/model/renderer/animation/texture set, but has no active entity/attribute/renderer/model-layer registration and no active goals. It uses Hibbertopterus diet/sound/spawn-tag identifiers and Lystrosaurus offspring. Neither pinned `old-main` nor historical `old-future-stuff` contains an authoritative Eryon Java/model/renderer/animation source bundle; the historical archive has only the body texture. Do not invent missing behavior. Obtain an authoritative source/specification or explicitly retire Eryon.
-3. Immediately after Eryon is completed or explicitly retired, port Coelophysis from the complete historical `old-future-stuff` source bundle.
-4. Then port Bananogmius from the same historical archive. It has entity/model/renderer/animation/body texture/Paleopedia icon; no species-specific sound files or Paleopedia entry JSON exist in that archive. Preserve those donor absences.
-5. Maintain no speculative future-mob backlog. Apply the full source/asset/content closure gate to any later candidate.
-6. Keep client/server/runtime acceptance separate; archaeology and AP work remain deferred unless explicitly started.
+1. Complete exact-HEAD verification of the Hesperornis acquisition-content extension now in source: restore the generic Fossilized Footprint relic and its 66–237 MYA tooltip, add it to Mesozoic archaeology and fossil tags, and connect it through the Transmogrifier to a registered Hesperornis Egg item. Item models, localization, Mesozoic egg/fossil tags, recipe mapping and Creative Tab entries are included. The archived egg art has no donor egg entity, block or hatch lifecycle; do not invent one.
+2. Port Coelophysis from the complete historical `old-future-stuff` bundle. Preserve the donor's missing melee/attack implementation rather than inventing a new attack goal; see the detailed audit.
+3. Then port Bananogmius from the same historical archive, preserving the donor's absence of species-specific sounds and Paleopedia entry JSON.
+4. Eryon was retired by the user on 2026-11-26. Keep its unfinished WIP dormant; it is not active, must not be completed speculatively, and no longer blocks the queue.
+5. Maintain no speculative future-mob backlog. Keep client/server/runtime acceptance separate from compile/resource acceptance.
 
 ## 4. Current implementation and verification state
 
@@ -55,14 +54,14 @@ Eleven of the 34 pinned UP2 2.0.0 donor species remain in the previously integra
 - Nihohae
 - Saltopus
 - Setapedites
-- Ammonite (entity, model, animation, renderer and registrations integrated; Build #185 passed; follow-up schooling/bucket corrections await exact-HEAD build)
-- Cameroceras (entity, model, animation, renderer and registrations integrated; Build #185 passed; donor startup cooldown correction awaits exact-HEAD build)
-- Giant Campanile (multipart entity, model, animation, renderer, registrations and hit packet present; Build #185 passed; multipart interaction/helper corrections await exact-HEAD build)
+- Ammonite (entity/model/animation/renderer, schooling and bucket-owner corrections integrated; Build #190 passed source/build gates; runtime school and bucket round-trip checks remain)
+- Cameroceras (entity/model/animation/renderer and donor startup cooldown corrections integrated; Build #190 passed source/build gates; movement/rocket runtime checks remain)
+- Giant Campanile (multipart entity/model/animation/renderer, registrations, packet and donor interaction/helper corrections integrated; Build #190 passed source/build gates; in-world multipart checks remain)
 - Anurognathus (historical old-future source integrated; Build #145 passed on `f6df2be` including retaliation dive/flee and nighttime-only YAWN; the user confirmed its in-world behavior works correctly on 2026-11-24)
 - Arthropleura (source-integrated; exact-HEAD Build #158 passed with the egg-hatch correction; dedicated-server, client and in-world multipart/hatching/riding checks remain open)
 - Pachyrhinosaurus (mob source integrated from pinned old-main; the UP3-only Nose Bump Fossil → placed egg extension and three developer-supplied hatch textures passed exact-HEAD Build #164; in-game acceptance remains open)
 
-**Source-integrated does not mean runtime-accepted.** Build #185 (run 45711879349, exact source HEAD 8246d1ac9d7b4f9ba980a5f54b2c40d5c049e7c6) is the latest confirmed successful full-repository build; it passed donor identity, asset restoration, strict model/renderer/atlas/UV validation, DataGen/resource checks, Forge compilation, JAR checksums, Actions artifact upload and private Release publication. The focused correction commit following that source state requires a new exact-HEAD build. Builds #170, #172 and #173 are historical asset-gate failures and their manifest/line-ending/hash issues were corrected. Build #164 and #158 remain prior successful gates for Pachyrhinosaurus and Arthropleura respectively. Build #145 remains the evidence for Anurognathus; user-confirmed in-world behaviour and server smoke are tracked separately.
+**Source-integrated does not mean runtime-accepted.** Build #190 (run 45866956045, exact source HEAD fb9cb77e1e6aae25622721ba4b04c637d8741b26) is the latest confirmed successful full-repository build. It passed donor identity, asset restoration, strict model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict JSON/model/sound validation, exact ModelPart UV audit, Forge 1.20.1 compilation, JAR checksums, Actions artifact upload and private Release publication on GitHub-hosted windows-2022 / Java 17. The Hesperornis acquisition extension is a subsequent source change and needs its own exact-HEAD build. Runtime behavior remains a separate acceptance gate.
 
 Arthropleura's egg extension now has an exact-HEAD build and regression coverage, but dedicated-server startup, client model bake/rendering and in-world multipart, five-variant hatching, AI and riding behavior remain open. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
 
@@ -117,6 +116,10 @@ All GitHub Actions workflows use GitHub-hosted windows-2022 runners only.
 - A successful build proves compilation/packaging only, not correct client rendering or gameplay.
 
 When a fresh build succeeds, give the user the direct downloadable JAR asset link, not only the Actions run page. Never claim that a new artifact exists unless the exact Release asset has been verified.
+
+## Hesperornis acquisition extension — source added, build pending
+
+Historical `old-future-stuff` contains the Hesperornis egg PNG only as orphan art; no egg entity/block or hatch lifecycle is available. UP3 registers it as a plain item and restores the historical Fossilized Footprint relic (66–237 MYA), adds the footprint to Mesozoic archaeology, and connects Footprint → Hesperornis Egg through the Transmogrifier (1 XP / 1,200 ticks). Item models, localization, tags, recipe mapping and Creative Tab entries are included. Do not claim the egg can be placed, thrown or hatched.
 
 ## 6. Rules for every port and audit
 

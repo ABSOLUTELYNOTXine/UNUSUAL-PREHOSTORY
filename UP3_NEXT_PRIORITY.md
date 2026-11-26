@@ -5,62 +5,19 @@ Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`
 Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
-This file intentionally does **not** maintain a long speculative future-mob list. Only species with a verified source bundle belong in the active sequence.
+## 1. Hesperornis acquisition content extension
 
-## 1. Verify the final Ammonite bucket compatibility follow-up
+Build #190 (run `45866956045`, source HEAD `fb9cb77e1e6aae25622721ba4b04c637d8741b26`) passed the complete Windows/Java 17 CI pipeline. The user asked to connect Hesperornis' egg and footprint fossil rather than wait on Eryon.
 
-Ammonite, Cameroceras and Giant Campanile have been added to the target source and registries in the following published commits:
+The historical `old-future-stuff` archive contains the Hesperornis egg PNG but no item registration, egg entity, placeable clutch or hatch lifecycle. UP3 registers it as a plain item. The historical generic `Fossilized Footprint` relic and original texture are restored with its 66–237 MYA age behavior. The footprint joins the Mesozoic fossil tag and rare archaeology loot, then converts through the Transmogrifier to one Hesperornis Egg (1 XP / 1,200 ticks). Both items have item models, localization, Creative Tab entries, Mesozoic tags and Hesperornis recipe mapping.
 
-- `bfc603bdfc1b2ae13b1c287c80e25c792f448729` — entity classes and Forge multipart compatibility; also removed Hynerpeton's empty push/knockback overrides.
-- `6f108210403c77efaaa0c8f9c6a4a108efe4eab9` — models, animation definitions and renderers.
-- `b7ae24f66a971e4ab0a6a4f64ce475eed6a8cc7e` — entity/content registries and texture manifest entries.
-- `316a83c7971aef60540c72ec8d7620ada57d5941` — donor asset restoration workflow and manifest updates.
+The source extension requires its own exact-HEAD build on GitHub-hosted `windows-2022` / Java 17. Build success does not imply client, dedicated-server or in-world acceptance. Do not invent egg hatching without an authoritative lifecycle.
 
-The first three source commits are followed by a compile-repair series on `fix/mollusk-forge-compile`:
+## Eryon — retired by user
 
-- `5f10855864eeb6c0591422d0ad55ddaa3fdf2748` — Ammonite now imports `SmoothAnimationState` from the actual target package `com.barlinc.unusual_prehistory.utils`.
-- `ad5113fb3660997125b6615f3f153208c178d574` — Giant Campanile now imports `UP2ItemTags` from `registry.tags` and uses Forge 1.20.1's `BlockPathTypes.WATER`.
-- `565f686d8213bf5289e2bc10d2e5ece44fe9d55b` — the Giant Campanile multipart hit packet now carries both the parent entity ID and attacker ID; the server checks that the sending player matches the attacker before playing the hit sound.
+On 2026-11-26 the user explicitly retired Eryon from the active sequence. Its unfinished entity/model/renderer/animation/texture files remain dormant; do not activate or delete them implicitly. Eryon is not a blocker and no new behavior/content should be invented for it.
 
-The mollusk integration now also includes the missing clutch visuals and gameplay closure:
-- Three blockstate/model pairs for Ammonite, Cameroceras and Giant Campanile.
-- Three loot-table drop-self entries.
-- Three Spawn Eggs, three clutches and the Spiral/Rocket/Pillar Fossils in the Creative Tab.
-- Donor-derived `RandomUnderwaterSitGoal` restored for Giant Campanile after Build #177 exposed that missing target class.
-- Giant Campanile multipart hit packet carries the parent and attacker IDs and checks the sending player on the server.
-
-Build #189 (run 45864446506, exact HEAD 1d1b4b2a785efc97a999dd64a35e3cd4976d938c) passed the complete pinned-donor, asset, strict model/renderer/atlas/UV, DataGen/resource, Java/Forge compile, JAR/checksum, Actions artifact and private Release pipeline on GitHub-hosted windows-2022 / Java 17. The four compile errors first seen in Build #188 are resolved. Post-build donor review found that the target Ammonite bucket loader restored UUID Owner tags but omitted the donor's legacy string Owner lookup/conversion. The new target patch uses the Forge 1.20.1 OldUsersConverter path and preserves UUID handling; this narrow source change now needs an exact-HEAD CI pass.
-
-The Forge 1.20.1 compile repairs previously held by fix/build184-forge-api were merged into main before Build #185 and are compile-verified by that run. The new follow-up correction set changes Ammonite leader selection/capacity/counting and bucket-owner persistence, removes duplicate variant reselection in Ammonite and Giant Campanile, restores Cameroceras' donor initial cooldowns, and restores Giant Campanile's multipart interaction and shared part helpers. Build #189 validates the preceding focused changes. The current OldUsersConverter compatibility patch still needs its own exact-HEAD build.
-
-The earlier asset failures are historical and repaired: Build #170 stopped at the model/texture manifest gate; Build #172 exposed Windows CRLF conversion in two locked Patchouli JSON files; Build #173 exposed one incorrect Hoplites PNG SHA lock. The JSON line-ending normalization, shell continuation and donor hash lock were corrected.
-
-Required completion gates: source/dependency audit against pinned `old-main`; exact asset restoration; model/renderer/atlas/UV gate; DataGen and strict resource checks; Java/Forge compile; packaged JAR inspection. Client model bake, dedicated-server startup, multipart synchronization and in-world behavior remain separate acceptance gates.
-
-## Antarctopelta — retired
-
-Antarctopelta was removed from active `main`, including the remaining 24 source/resource paths, by commit `4daab1584408918a3d08c54813b216da8a9809e0`. Its audit records are historical only. Do not restore its mob, registrations, textures, egg extension or related resources unless the developer explicitly requests it.
-
-## Full mob/content audit
-
-See `UP3_MOB_CONTENT_AUDIT.md` for the full static 49-mob inventory, source/AI, registration, models, animation, texture variants, audio, eggs/roe/sacs, fossils, recipes/tags, Creative Tab and Paleopedia checks.
-
-## 2. Eryon — current species task
-
-Eryon is the next species decision, but it is **not ready to activate**. Full findings are in `UP3_MOB_CONTENT_AUDIT.md`.
-
-Confirmed target WIP:
-- Entity, model, renderer, animation class and `eryon.png` exist.
-- The entity, attributes, renderer and model-layer registrations remain commented out.
-- `registerGoals()` is entirely commented out. Its shared base classes do not add Eryon-specific goals.
-- Its diet points at `HIBBERTOPTERUS_FOOD`; ambient/hurt/death/step use Hibbertopterus sounds; spawn checks the Hibbertopterus spawnable-on tag; offspring creates a Lystrosaurus.
-- The animation file declares 11 definitions but the model invokes only WALK and IDLE; blink, idle variants, float, escape, dig and attacks are not wired.
-
-Source search found no authoritative Eryon entity/model/renderer/animation bundle in pinned UP2 2.0.0 `old-main` or historical `old-future-stuff`; the latter contains only `eryon.png`. There is no source-backed Eryon Spawn Egg, fossil, clutch, diet tag, species sound set or Paleopedia entry in those snapshots.
-
-Do not invent Eryon's AI, diet, breeding, spawn substrate, sounds or acquisition. Keep it dormant until an authoritative source/specification is supplied or the developer explicitly retires it. **Coelophysis follows Eryon only after that decision.**
-
-## 3. Coelophysis — immediately after Eryon
+## 2. Coelophysis — next after Hesperornis
 
 A complete historical implementation bundle exists in the read-only `original-mods/Unusual-Prehistory-2-old-future-stuff/` archive at commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`:
 
@@ -73,7 +30,8 @@ A complete historical implementation bundle exists in the read-only `original-mo
 
 The archive also wires the entity type, Spawn Egg, model layer, renderer and recipe-mapping tag. This is a historical-source exception, **not** the pinned UP2 2.0.0 `old-main` donor. Preserve that provenance in the eventual port audit. The source uses a Dromaeosaurus sound set; no species-specific Coelophysis sound files were present in the archive scan.
 
-## 4. Bananogmius — eligible after Coelophysis
+
+## 3. Bananogmius — after Coelophysis
 
 The same historical archive contains the complete primary implementation bundle:
 
@@ -86,7 +44,8 @@ The same historical archive contains the complete primary implementation bundle:
 
 The archive also wires the entity type, Spawn Egg, model layer, renderer and recipe-mapping tag. Bananogmius uses the existing Stethacanthus flop/hurt/death sound events; no Bananogmius-specific audio files or Paleopedia entry JSON were found in the historical archive scan. This is also a historical-source exception, not pinned `old-main`.
 
-## 5. Completeness gate for every later candidate
+
+## 4. Completeness gate for every later candidate
 
 Do not add a species to the active sequence merely because its name or spawn egg appears in a registry. First confirm, from an identified read-only source snapshot:
 

@@ -41,6 +41,7 @@ public class UP2LanguageProvider extends LanguageProvider {
 
         // items
         UP2Items.ITEM_TRANSLATIONS.forEach(this::forItem);
+        this.add("item.unusual_prehistory.fossilized_footprint.desc", "A preserved trace left by an ancient animal.");
 
         // Entities
         UP2Entities.ENTITY_TRANSLATIONS.forEach(this::forEntity);

@@ -178,10 +178,7 @@ There are 12 active non-block egg/embryo item registrations; all 12 are exposed 
 
 ### Fossils and acquisition recipes
 
-There are 58 active fossil item registrations after removal of the Antarctopelta-only Snow Shovel Fossil. All 58 are exposed in the Creative Tab. The recipe provider contains 59 Transmogrification recipe calls, including:
-- Spiral Fossil → Ammonite eggs.
-- Rocket Fossil → Cameroceras eggs.
-- Pillar Fossil → Giant Campanile eggs.
+There are now 59 active fossil item registrations after restoring Fossilized Footprint. All 59 are exposed in the Creative Tab. The recipe provider contains 60 Transmogrification recipe calls, including the existing Spiral/Rocket/Pillar Fossil recipes and the new Fossilized Footprint → Hesperornis Egg chain.
 
 Fossils, Spawn Eggs, embryos and placeable clutches are different content types. Do not conflate them or invent acquisition systems that are absent from the donor.
 
@@ -189,8 +186,8 @@ Fossils, Spawn Eggs, embryos and placeable clutches are different content types.
 
 A direct comparison of active registrations against `UnusualPrehistory2Tab` found no missing entries:
 - 49/49 active Spawn Eggs.
-- 12/12 egg/embryo items.
-- 58/58 fossils.
+- 13/13 egg/embryo items.
+- 59/59 fossils.
 - 27/27 egg/roe/sac block items.
 
 The four commented future Spawn Egg prototypes and unregistered `DIMORPHODON_EGG` are not active mob content and were not inserted into the tab.
@@ -209,23 +206,24 @@ Antarctopelta is no longer an active mob. The current main tree has no file path
 
 The historical Antarctopelta audit documents remain as historical records only. Do not restore the mob or its egg/fossil experiment implicitly.
 
-## Eryon blocker audit
+## Eryon — retired by user
 
-Eryon is **not one of the 49 active mob types**. Its current target WIP consists of an entity class, model, renderer, animation class and body texture, but its entity/attribute/renderer/model-layer registrations are commented out.
+Eryon is not one of the 49 active mob types. Its target WIP consists of an unregistered entity/model/renderer/animation/texture set with no working goals and multiple cross-species placeholder references. Neither pinned UP2 2.0.0 `old-main` nor historical `old-future-stuff` contains an authoritative source bundle.
 
-The target Eryon class has no active `registerGoals()` method. Its proposed goal list is commented out; its common ancestors (`SemiAquaticMob`, `PrehistoricAmphibiousMob` and `PrehistoricMob`) do not supply Eryon-specific goals.
+The user explicitly retired Eryon on 2026-11-26. Keep the WIP dormant; do not activate, fabricate missing behavior or delete the files without a separate request. Eryon no longer blocks the work order.
 
-Confirmed target-source cross-references:
-- `isFood` uses `HIBBERTOPTERUS_FOOD`.
-- Ambient/hurt/death/step sound overrides use Hibbertopterus sound events.
-- `canSpawn` uses `HIBBERTOPTERUS_SPAWNABLE_ON`.
-- `getBreedOffspring` creates a Lystrosaurus.
+## Hesperornis acquisition content extension — 2026-11-26
 
-`EryonAnimations` declares 11 definitions, but `EryonModel` currently invokes only `WALK` and `IDLE`. Blink, idle-quirk, idle-eat, idle-overlay, float, escape, dig and both attack blends are not wired into the entity/model animation-state setup.
+Historical source: read-only `old-future-stuff` archive commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`.
 
-Neither the pinned UP2 2.0.0 `old-main` snapshot nor the historical `old-future-stuff` archive contains an authoritative Eryon entity/model/renderer/animation source bundle. The historical archive contains only the Eryon body texture. There is no source-backed Eryon egg, fossil, diet tag, species-specific sound set or Paleopedia entry in those identified snapshots.
+- The archive contains `textures/item/hesperornis_egg.png` (360 bytes), but no Hesperornis egg item/entity/block, item model, recipe or hatch logic. UP3 registers this artwork as a plain stackable item; it is not throwable, placeable or hatchable.
+- The archive's generic `Fossilized Footprint` relic is restored as `fossilized_footprint`. Its original PNG blob is `0da8384f5b67c5db5beeb35f9cc7b1549241588d` (461 bytes), and its donor age range is 66–237 MYA. The Forge 1.20.1 `RelicItem` implementation stores the generated age per stack in NBT and displays it in the tooltip.
+- Fossilized Footprint is included in the Mesozoic fossil item tag and Mesozoic rare archaeology loot pool.
+- The Transmogrifier converts one Fossilized Footprint into one Hesperornis Egg for 1 XP over 1,200 processing ticks.
+- Both items have item models and English localization, appear in the Creative Tab, and are included in the relevant Mesozoic fossil/egg and Hesperornis recipe-mapping tags.
+- A Transmogrifier recipe-unlock advancement is generated for the footprint-to-egg recipe.
 
-Do not activate or "finish" Eryon by inventing AI, diet, sounds, breeding partner, spawning substrate or acquisition items. Keep it dormant until an authoritative source/specification is provided or the developer explicitly retires it. **Coelophysis remains after the Eryon decision.**
+This is an explicit UP3 acquisition-content extension based on historical art/item data, not donor parity for an egg lifecycle. Do not add a hatch block or egg entity without an authoritative behavior specification.
 
 ## Historical next species bundles
 
@@ -235,7 +233,7 @@ Bananogmius also has a Paleopedia icon, but no species-specific sound files or P
 
 ## Verification boundary and next action
 
-Build #185 ran on GitHub-hosted windows-2022 / Java 17 at exact source HEAD 8246d1ac9d7b4f9ba980a5f54b2c40d5c049e7c6 (run 45711879349). The pinned donor identity, restoration, strict model/renderer/atlas/UV gate, DataGen/generated resources, strict JSON/model/sound validation, UV audit, Forge compile, JAR checksums, Actions artifact and private Release publication all passed. The focused source corrections documented above were committed after this run; the next exact-HEAD workflow must verify them.
+Build #190 ran on GitHub-hosted windows-2022 / Java 17 at exact source HEAD fb9cb77e1e6aae25622721ba4b04c637d8741b26 (run 45866956045). The pinned donor identity, restoration, strict model/renderer/atlas/UV gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compile, JAR checksums, Actions artifact and private Release publication all passed. The Hesperornis acquisition extension described above is a post-Build #190 source change and must pass its own exact-HEAD build before it is build-accepted.
 
 The earlier Build #184 diagnostics are historical. Their Forge API repairs were integrated into main and compile-verified by Build #185. This new patch addresses separate behaviour differences confirmed by direct donor comparison; it is not considered build-verified until the new exact-HEAD Windows workflow passes.
 

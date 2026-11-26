@@ -86,6 +86,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(ROCKET_FOSSIL);
         this.item(PILLAR_FOSSIL);
         this.item(SHORT_WING_FOSSIL);
+        this.item(FOSSILIZED_FOOTPRINT);
         this.item(FORCIPULE_FOSSIL);
         this.item(FURY_FOSSIL);
         this.item(BOOMERANG_FOSSIL);
@@ -102,6 +103,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
 
         this.item(UP2Blocks.CARNOTAURUS_EGG);
         this.item(UP2Blocks.DIPLOCAULUS_EGGS);
+        this.item(HESPERORNIS_EGG);
         this.item(ANUROGNATHUS_EGG);
         this.item(DROMAEOSAURUS_EGG);
         this.item(UP2Blocks.DUNKLEOSTEUS_SAC);
