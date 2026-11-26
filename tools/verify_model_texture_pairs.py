@@ -256,9 +256,9 @@ def normalize_coelophysis_entity_source(source: str) -> str:
         "import com.barlinc.unusual_prehistory.tags.UP2ItemTags;",
     )
     for imported in (
-        "import net.minecraft.world.entity.EntityDimensions;\\n",
-        "import net.minecraft.world.entity.Pose;\\n",
-        "import net.minecraftforge.common.ForgeMod;\\n",
+        "import net.minecraft.world.entity.EntityDimensions;\n",
+        "import net.minecraft.world.entity.Pose;\n",
+        "import net.minecraftforge.common.ForgeMod;\n",
     ):
         if imported not in source:
             raise AssertionError("Coelophysis Forge adapter import is missing.")
