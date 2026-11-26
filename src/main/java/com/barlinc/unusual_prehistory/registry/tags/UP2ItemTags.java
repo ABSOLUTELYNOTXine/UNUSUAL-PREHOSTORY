@@ -166,6 +166,7 @@ public class UP2ItemTags {
     public static final TagKey<Item> SALTOPUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/saltopus");
     public static final TagKey<Item> NIHOHAE_RECIPE_MAPPINGS = modItemTag("recipe_mappings/nihohae");
     public static final TagKey<Item> HESPERORNIS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/hesperornis");
+    public static final TagKey<Item> COELOPHYSIS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/coelophysis");
     public static final TagKey<Item> LORRAINOSAURUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/lorrainosaurus");
     public static final TagKey<Item> CRYPTOCLIDUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/cryptoclidus");
     public static final TagKey<Item> HYNERPETON_RECIPE_MAPPINGS = modItemTag("recipe_mappings/hynerpeton");
