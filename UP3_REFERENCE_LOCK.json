@@ -56,7 +56,7 @@
     "new_up2_mobs_must_be_sourced_from": "original-mods/Unusual-Prehistory-2-old-main/",
     "external_1_20_1_branch_is_target_template_not_2_0_0_mob_source": true,
     "historical_future_mob_exception": "Coelophysis (and any later explicitly approved historical-future species) may use original-mods/Unusual-Prehistory-2-old-future-stuff pinned at dee4e3a02a5ef460f213090be8ae4e10f58b3f1e; the archive remains read-only.",
-    "coelophysis_source_parity_gate": "CI compares the Forge-adapted Coelophysis entity, full model, renderer, animation definitions and textures byte-for-byte against the read-only historical-future archive pinned in historical_future_reference; only documented Forge API adaptations are normalized."
+    "coelophysis_source_parity_gate": "CI compares the Forge-adapted Coelophysis entity, full model, renderer, animation definitions and textures byte-for-byte against the read-only historical-future archive pinned in historical_future_reference; only documented Forge API adaptations are normalized, including the additive Forge step-height mapping."
   },
   "supplemental_visual_asset_reference": {
     "repository": "YoussefMEGA/Unusual-Prehistory-2",
