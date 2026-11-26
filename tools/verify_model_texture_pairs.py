@@ -278,6 +278,45 @@ def normalize_coelophysis_entity_source(source: str) -> str:
     return source.replace(eye_height_adapter, "", 1)
 
 
+def normalize_bananogmius_entity_source(source: str) -> str:
+    source = source.replace(
+        "import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;",
+        "import com.barlinc.unusual_prehistory.entity.utils.SmoothAnimationState;",
+    )
+    source = source.replace(
+        "import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;",
+        "import com.barlinc.unusual_prehistory.tags.UP2ItemTags;",
+    )
+    source = source.replace(
+        "import com.barlinc.unusual_prehistory.entity.ai.goals.FollowPrehistoricVariantLeaderGoal;",
+        "import com.barlinc.unusual_prehistory.entity.ai.goals.FollowVariantLeaderGoal;",
+    )
+    source = source.replace(
+        "new FollowPrehistoricVariantLeaderGoal(this)",
+        "new FollowVariantLeaderGoal(this)",
+    )
+    source = source.replace(
+        "this.getSurfacePathfindingFavor(pos, level)",
+        "UP2MobUtils.getSurfacePathfindingFavor(pos, level)",
+    )
+    for imported in (
+        "import net.minecraft.world.entity.EntityDimensions;\\n",
+        "import net.minecraft.world.entity.Pose;\\n",
+    ):
+        if imported not in source:
+            raise AssertionError("Bananogmius eye-height adapter import is missing.")
+        source = source.replace(imported, "", 1)
+    eye_height_adapter = """    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return 0.625F;
+    }
+
+"""
+    if source.count(eye_height_adapter) != 1:
+        raise AssertionError("Bananogmius Forge eye-height adapter changed.")
+    return source.replace(eye_height_adapter, "", 1)
+
+
 def validate_uv_bounds(source: str, atlas_size: tuple[int, int], label: str) -> tuple[int, int]:
     boxes = verify_model_uvs.extract_boxes(source)
     if not boxes:
@@ -1420,7 +1459,14 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
                 target_entity = read_text(project_root / entry["source_entity"])
                 relative_entity = Path(entry["source_entity"]).relative_to("src/main/java/com/barlinc/unusual_prehistory")
                 source_entity = read_text(historical_prefix / relative_entity)
-                if normalize_coelophysis_entity_source(target_entity) != source_entity:
+                adapter = entry.get("historical_entity_adapter")
+                if adapter == "coelophysis":
+                    normalized_entity = normalize_coelophysis_entity_source(target_entity)
+                elif adapter == "bananogmius":
+                    normalized_entity = normalize_bananogmius_entity_source(target_entity)
+                else:
+                    raise AssertionError(f"{label}: unknown historical entity adapter {adapter!r}.")
+                if normalized_entity != source_entity:
                     raise AssertionError(f"{label}: target entity behavior differs from pinned historical source.")
                 historical_checks["entity"] = True
 
