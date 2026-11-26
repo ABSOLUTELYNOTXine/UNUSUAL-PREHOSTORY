@@ -202,7 +202,7 @@ public class Ammonite extends PrehistoricSchoolingAquaticMob {
         super.loadFromBucketTag(compoundTag);
         if (compoundTag.hasUUID("Owner")) {
             this.setOwnerUUID(compoundTag.getUUID("Owner"));
-            this.setTame(true, false);
+            this.setTame(true);
         }
     }
 

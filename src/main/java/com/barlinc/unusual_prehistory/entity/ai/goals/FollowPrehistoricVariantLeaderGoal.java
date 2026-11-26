@@ -35,6 +35,7 @@ public class FollowPrehistoricVariantLeaderGoal extends Goal {
                         && (fish.canBeFollowed() || (!fish.isFollower() && !fish.hasFollowers()));
         List<? extends PrehistoricSchoolingAquaticMob> nearby = this.mob.level().getEntitiesOfClass(this.mob.getClass(), this.mob.getBoundingBox().inflate(10.0D), predicate);
         PrehistoricSchoolingAquaticMob leader = nearby.stream()
+                .map(entity -> (PrehistoricSchoolingAquaticMob) entity)
                 .filter(PrehistoricSchoolingAquaticMob::canBeFollowed)
                 .findAny()
                 .orElse(this.mob);

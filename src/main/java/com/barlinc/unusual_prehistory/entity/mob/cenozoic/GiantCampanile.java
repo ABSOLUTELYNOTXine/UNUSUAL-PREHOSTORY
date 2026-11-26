@@ -9,7 +9,8 @@
  import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricAmphibiousMob;
  
  
- import com.barlinc.unusual_prehistory.network.GiantCampanilePartPacket;
+ import com.barlinc.unusual_prehistory.network.GiantCampanilePartInteractionPacket;
+import com.barlinc.unusual_prehistory.network.GiantCampanilePartPacket;
  
  import com.barlinc.unusual_prehistory.registry.UP2Entities;
  import com.barlinc.unusual_prehistory.registry.UP2MobEffects;
