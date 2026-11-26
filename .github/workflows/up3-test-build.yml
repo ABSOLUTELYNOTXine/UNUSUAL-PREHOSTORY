@@ -152,6 +152,35 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
+      - name: Check out pinned historical Coelophysis source archive
+        uses: actions/checkout@v7
+        with:
+          repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
+          ref: dee4e3a02a5ef460f213090be8ae4e10f58b3f1e
+          path: up3-historical-future-donor
+          sparse-checkout: |
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/CoelophysisModel.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/CoelophysisRenderer.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/CoelophysisAnimations.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/registry/UP2ModelLayers.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/coelophysis.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/coelophysis.png
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Verify pinned historical Coelophysis source revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(git -C up3-historical-future-donor rev-parse HEAD)"
+          expected='dee4e3a02a5ef460f213090be8ae4e10f58b3f1e'
+          if [[ "$actual" != "$expected" ]]; then
+            echo "Historical Coelophysis source mismatch: expected $expected, got $actual" >&2
+            exit 1
+          fi
+
       - name: Check out pinned independent UP2 2.0.0 visual references
         uses: actions/checkout@v7
         with:
@@ -262,6 +291,7 @@ jobs:
             --project-root . \
             --donor-root up3-pinned-donor/Unusual-Prehistory-2-old-main \
             --independent-root up2-independent-reference \
+            --historical-root up3-historical-future-donor/Unusual-Prehistory-2-old-future-stuff \
             --report build/up3-verification/MODEL_TEXTURE_PAIR_AUDIT.json
 
       - name: Check out pinned AP compatibility sources
