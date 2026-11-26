@@ -4,7 +4,7 @@ Last reconciled: 2026-11-26
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
-Audited source HEAD: 2d7808d5a9a1264187e386c3f3aa9bbc208a540e
+Audited source HEAD: b455d5049f6030a7f9809c2eaa5d6117a0c44bf2
 
 This is a static source/resource audit. It does not claim client rendering, dedicated-server startup or in-world behavior acceptance.
 
@@ -27,10 +27,10 @@ The target has **49 registered mob entity types**. All 49 resolve to entity sour
 | Registered sound events | 209 |
 | Sound definitions in source provider | 209 |
 | Registered egg/roe/sac blocks | 27 |
-| Registered non-block egg/embryo items | 12 |
+| Registered non-block egg/embryo items | 13 |
 | Spawn Eggs for active mobs | 49 |
-| Fossil item registrations | 58 |
-| Transmogrification recipe calls | 59 |
+| Fossil item registrations | 59 |
+| Transmogrification recipe calls | 60 |
 | Mob Paleopedia entry JSON files | 35 |
 
 All 71 registered model-layer references resolve to existing model classes. Of those classes, 69 directly import/use animation definitions; the other two inherit their animated setup:
@@ -233,9 +233,9 @@ Bananogmius also has a Paleopedia icon, but no species-specific sound files or P
 
 ## Verification boundary and next action
 
-Build #190 ran on GitHub-hosted windows-2022 / Java 17 at exact source HEAD fb9cb77e1e6aae25622721ba4b04c637d8741b26 (run 45866956045). The pinned donor identity, restoration, strict model/renderer/atlas/UV gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compile, JAR checksums, Actions artifact and private Release publication all passed. The Hesperornis acquisition extension described above is a post-Build #190 source change and must pass its own exact-HEAD build before it is build-accepted.
+Build #191 ran on GitHub-hosted windows-2022 / Java 17 at exact source HEAD b455d5049f6030a7f9809c2eaa5d6117a0c44bf2 (run 45873548693). The pinned donor identity, asset restoration, strict model/renderer/atlas/UV gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compile, JAR checksums, Actions artifact and private Release publication all passed. The Hesperornis acquisition extension described above is included in this exact-HEAD build.
 
-The earlier Build #184 diagnostics are historical. Their Forge API repairs were integrated into main and compile-verified by Build #185. This new patch addresses separate behaviour differences confirmed by direct donor comparison; it is not considered build-verified until the new exact-HEAD Windows workflow passes.
+Build #191 (run 45873548693, exact source HEAD b455d5049f6030a7f9809c2eaa5d6117a0c44bf2) now verifies the Hesperornis acquisition extension and the preceding mollusk/compatibility corrections. It passed the complete Windows/Java 17 donor, asset, model/renderer/atlas/UV, DataGen, strict resource, Forge compile, JAR/checksum and private Release pipeline. The exact source/build gate is passed; client, dedicated-server and in-world behavior remain separate.
 
 No compile or runtime result is inferred from source review alone. In particular, Ammonite school formation, bucket owner round-trip, Giant Campanile part interaction/synchronization and shell culling require client/server or in-world confirmation after the new build.
 

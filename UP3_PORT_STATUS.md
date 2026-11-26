@@ -1,4 +1,7 @@
-**CURRENT CORRECTION — 2026-11-26:** Build #190 (run 45866956045, exact HEAD fb9cb77e1e6aae25622721ba4b04c637d8741b26) passed all donor, asset, model/renderer/atlas/UV, DataGen/generated-resource, strict JSON/model/sound, exact ModelPart UV, Forge compile, JAR/checksum, Actions artifact and private Release gates on GitHub-hosted windows-2022 / Java 17. Main JAR SHA-256: `455e56415cc3c773fd9d9679d6df683aeddcd5c451619db435e905c59d44e951`; all-in-one JAR SHA-256: `963fb726d4500021abf1282ae431ca6ee0ebf3c4a1c640a8352eeda9d9dcad10`. The Hesperornis acquisition extension is a post-Build #190 source change and requires its own exact-HEAD build: Fossilized Footprint relic, Mesozoic archaeology/tags, Transmogrifier recipe to Hesperornis Egg, item models/localization and Creative Tab. The archived egg art has no egg entity/block/hatch lifecycle. Eryon was explicitly retired by the user on 2026-11-26 and no longer blocks the queue. After Hesperornis content validation, the next species is Coelophysis, then Bananogmius. Runtime acceptance remains separate from build acceptance.
+**CURRENT CORRECTION — 2026-11-26:** Build #191 (run 45873548693, exact HEAD b455d5049f6030a7f9809c2eaa5d6117a0c44bf2) passed all donor, asset, model/renderer/atlas/UV, DataGen/generated-resource, strict JSON/model/sound, exact ModelPart UV, Forge compile, JAR/checksum, Actions artifact and private Release gates on GitHub-hosted windows-2022 / Java 17. Main JAR SHA-256: `847327bad8208dbb1a9cdb480a7627cafe06bce4fbccd6fb2a4b13a7aad35c91`; all-in-one JAR SHA-256: `d449bf5a4208d09314911fdda2429c5c9a87219c462ea0913a2b61ef12da9a3e`. The Hesperornis content extension is build-verified: Fossilized Footprint relic, Mesozoic rare archaeology/tags, Transmogrifier recipe to Hesperornis Egg, models/localization and Creative Tab. The egg is a plain item; historical source has no egg entity/block/hatch lifecycle. Eryon was explicitly retired on 2026-11-26 and no longer blocks the queue. Next species after Hesperornis runtime QA is Coelophysis, then Bananogmius. Runtime acceptance remains separate from build acceptance.
+
+- Actions run: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45873548693
+- Private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45873548693-attempt-1
 
 Last reconciled: 2026-11-26  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -47,13 +50,13 @@ The Hesperornis acquisition extension is newer than Build #190 and remains pendi
 
 ## Full mob/content audit
 
-See `UP3_MOB_CONTENT_AUDIT.md` for the complete 49-type inventory and source/registration/model/renderer/animation/texture/audio/egg-roe-sac/fossil/recipe/tag/Creative Tab/Paleopedia checks, plus the Eryon blocker and removed Antarctopelta content.
+See `UP3_MOB_CONTENT_AUDIT.md` for the complete 49-type inventory and source/registration/model/renderer/animation/texture/audio/egg-roe-sac/fossil/recipe/tag/Creative Tab/Paleopedia checks, Eryon's retired state and removed Antarctopelta content.
 
 ## Current interrupted additions — Ammonite, Cameroceras and Giant Campanile
 
-The three entities, models, animations, renderers, Forge registrations, clutch blocks and donor assets passed the original exact-HEAD Build #185 integration gate. A focused parity pass then found source-level differences in variant re-selection, Cameroceras' initial cooldowns, Ammonite school grouping/owner bucket data and Giant Campanile multipart part forwarding; those corrections are now committed to main and require a new exact-HEAD build.
+The three entities, models, animations, renderers, Forge registrations, clutch blocks and donor assets passed the original Build #185 integration gate. The follow-up corrections to variant selection, Cameroceras' initial cooldowns, Ammonite school grouping/owner bucket data and Giant Campanile multipart part forwarding were all verified by Build #190.
 
-Build #185 (run 45711879349, exact HEAD 8246d1ac9d7b4f9ba980a5f54b2c40d5c049e7c6) passed pinned donor identity, asset restoration and strict model/renderer/atlas/UV source-pair validation, DataGen and generated-resource checks, strict resource/UV validation, Forge compilation, distributable JAR checksums, Actions artifact upload and private Release publication. The current follow-up fixes were added after that successful run, so the next exact-HEAD workflow is still required.
+Build #190 (run 45866956045, exact HEAD fb9cb77e1e6aae25622721ba4b04c637d8741b26) verified all focused mollusk and Ammonite owner-conversion corrections. Build #191 (run 45873548693, exact HEAD b455d5049f6030a7f9809c2eaa5d6117a0c44bf2) additionally verified the Hesperornis Footprint → Egg acquisition extension.
 
 The earlier manifest/asset issues (Builds #170, #172 and #173) are historical and corrected: the JSON line-ending normalization, shell continuation and Hoplites PNG SHA lock were fixed. See `UP3_NEXT_PRIORITY.md` for the exact current order.
  

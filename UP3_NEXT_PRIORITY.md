@@ -5,19 +5,26 @@ Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`
 Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
-## 1. Hesperornis acquisition content extension
+## 1. Hesperornis — source/build gates complete, runtime content QA pending
 
-Build #190 (run `45866956045`, source HEAD `fb9cb77e1e6aae25622721ba4b04c637d8741b26`) passed the complete Windows/Java 17 CI pipeline. The user asked to connect Hesperornis' egg and footprint fossil rather than wait on Eryon.
+Build #191 (run `45873548693`, exact source HEAD `b455d5049f6030a7f9809c2eaa5d6117a0c44bf2`) passed all donor identity, asset, model/renderer/atlas/UV, DataGen/generated-resource, strict JSON/model/sound, exact ModelPart UV, Forge 1.20.1 compilation, JAR/checksum, Actions artifact and private Release gates on GitHub-hosted windows-2022 / Java 17.
 
-The historical `old-future-stuff` archive contains the Hesperornis egg PNG but no item registration, egg entity, placeable clutch or hatch lifecycle. UP3 registers it as a plain item. The historical generic `Fossilized Footprint` relic and original texture are restored with its 66–237 MYA age behavior. The footprint joins the Mesozoic fossil tag and rare archaeology loot, then converts through the Transmogrifier to one Hesperornis Egg (1 XP / 1,200 ticks). Both items have item models, localization, Creative Tab entries, Mesozoic tags and Hesperornis recipe mapping.
+- Fossilized Footprint is registered as a relic item with the historical 66–237 MYA age range and original texture.
+- It is included in the Mesozoic fossil tag and Mesozoic rare archaeology loot.
+- Transmogrifier: one Fossilized Footprint → one Hesperornis Egg, 1 XP / 1,200 ticks.
+- Hesperornis Egg is a registered plain item using the historical egg PNG; item model, English localization, Creative Tab, Mesozoic egg tag and Hesperornis recipe mapping are included.
+- The source archive contains no Hesperornis egg entity, placeable block or hatch lifecycle. Do not add or claim hatching.
 
-The source extension requires its own exact-HEAD build on GitHub-hosted `windows-2022` / Java 17. Build success does not imply client, dedicated-server or in-world acceptance. Do not invent egg hatching without an authoritative lifecycle.
+Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45873548693  
+Private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45873548693-attempt-1
+
+Remaining Hesperornis gate: in-world archaeology drop, relic tooltip, Transmogrifier conversion and item rendering.
 
 ## Eryon — retired by user
 
 On 2026-11-26 the user explicitly retired Eryon from the active sequence. Its unfinished entity/model/renderer/animation/texture files remain dormant; do not activate or delete them implicitly. Eryon is not a blocker and no new behavior/content should be invented for it.
 
-## 2. Coelophysis — next after Hesperornis
+## 2. Coelophysis — next species after Hesperornis QA
 
 A complete historical implementation bundle exists in the read-only `original-mods/Unusual-Prehistory-2-old-future-stuff/` archive at commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`:
 
