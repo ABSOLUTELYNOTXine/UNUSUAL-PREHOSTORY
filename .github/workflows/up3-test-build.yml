@@ -152,7 +152,7 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
-      - name: Check out pinned historical Coelophysis source archive
+      - name: Check out pinned historical source archive
         uses: actions/checkout@v7
         with:
           repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
@@ -163,10 +163,16 @@ jobs:
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/CoelophysisRenderer.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/CoelophysisAnimations.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/BananogmiusModel.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/BananogmiusRenderer.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/BananogmiusAnimations.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Bananogmius.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/registry/UP2ModelLayers.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java
             Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/coelophysis.png
             Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/coelophysis.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/bananogmius.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/bananogmius.png
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
