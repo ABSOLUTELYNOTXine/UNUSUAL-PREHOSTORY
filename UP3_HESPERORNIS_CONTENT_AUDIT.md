@@ -10,7 +10,7 @@ Hesperornis' primary entity/model/renderer/animation bundle and body assets were
 
 The archive contains `textures/item/hesperornis_egg.png` (360 bytes), but no matching item registration, egg entity, placeable egg block, item model, recipe or hatch lifecycle. UP3 therefore exposes the existing art as a plain item and does not invent a throwable or incubating egg mechanic.
 
-The Hesperornis target override of `readAdditionalSaveData` was found to omit `super.readAdditionalSaveData(compoundTag)`. The shared `PrehistoricMob` reader is responsible for restoring its variant ID and other inherited state, so skipping it could lose the selected variant across a save/reload. The parent call has been restored; exact-HEAD build and save/reload verification remain pending. This does not supply the missing Hesperornis variant JSON, so the user's working 1.20.1 JAR is still required to reproduce the intended red/orange spawn selection.
+The Hesperornis target override of readAdditionalSaveData omitted the shared parent reader; this was restored in commit 629ce78. Its legacy finalizeSpawn also selected a variant a second time after the shared PrehistoricMob method had already selected one and processed explicit tags; that redundant override was removed in commit 76a6e92. Exact-HEAD build and save/reload/spawn verification remain pending. These fixes do not provide the missing red/orange mob_variant entries, so the user's working Minecraft 1.20.1 JAR is still required.
 
 The archive also contains the generic `Fossilized Footprint` relic and original 461-byte texture (blob `0da8384f5b67c5db5beeb35f9cc7b1549241588d`). Its original age range is 66–237 MYA. UP3 restores it as a relic item using the Forge 1.20.1 item/NBT API.
 

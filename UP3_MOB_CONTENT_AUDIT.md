@@ -241,7 +241,7 @@ Build #194 (run `45879235036`, source commit `dece819bfe9ea628586cfae643bd4787ae
 
 ## Historical next species bundles
 
-Bananogmius has an entity/model/renderer/animation/body-texture bundle and Paleopedia icon in the read-only historical archive at commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`. The user has excluded it from further active content work. Preserve the distinction between an already-present historical-source port and an approved task: do not expand its behavior or schedule a Bananogmius pass. The only allowed source touch at this time is the narrow `PathType` → `BlockPathTypes` Forge 1.20.1 compatibility correction needed to unblock project compilation. Its historical bundle reuses Stethacanthus sound events and has no separate sound files or Paleopedia entry JSON; do not fabricate missing assets.
+Bananogmius is excluded from the active scope by explicit user correction on 2026-11-26. The user states there is no usable complete code/animation/behavior implementation available to port. Although residual partial files with that name exist in the historical archive and current target branch, they are not an approved complete implementation and must not be turned into a species task. The only allowed source touch while those files remain is the narrow BlockPathTypes API compatibility fix required for the existing project to compile; do not extend Bananogmius behavior, models, animations or resources.
 
 ## Verification boundary and next action
 
