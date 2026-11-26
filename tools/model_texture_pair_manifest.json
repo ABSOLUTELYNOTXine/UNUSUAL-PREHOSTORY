@@ -317,6 +317,41 @@
           "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/cenozoic/GiantCampanileRenderer.java"
         }
       ]
+    },
+    {
+      "id": "coelophysis",
+      "class": "Coelophysis",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/CoelophysisModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/CoelophysisRenderer.java",
+      "layer_constant": "COELOPHYSIS",
+      "layer_name": "coelophysis",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/coelophysis.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/coelophysis.png",
+      "source_kind": "historical",
+      "source_entity": "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java",
+      "source_animations": "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/CoelophysisAnimations.java",
+      "historical_source": "original-mods@dee4e3a02a5ef460f213090be8ae4e10f58b3f1e:Unusual-Prehistory-2-old-future-stuff",
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/coelophysis.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/coelophysis.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/CoelophysisRenderer.java"
+        },
+        {
+          "target_path": "textures/gui/paleopedia/icons/coelophysis.png",
+          "source": "historical",
+          "source_path": "textures/gui/paleopedia/icons/coelophysis.png",
+          "role": "paleopedia_icon",
+          "atlas_size": [
+            16,
+            16
+          ]
+        }
+      ]
     }
   ],
   "multipart_species": [
