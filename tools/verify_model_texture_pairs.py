@@ -280,6 +280,11 @@ def normalize_coelophysis_entity_source(source: str) -> str:
 
 def normalize_bananogmius_entity_source(source: str) -> str:
     source = source.replace(
+        "import net.minecraft.world.level.pathfinder.BlockPathTypes;",
+        "import net.minecraft.world.level.pathfinder.PathType;",
+    )
+    source = source.replace("BlockPathTypes.WATER", "PathType.WATER")
+    source = source.replace(
         "import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;",
         "import com.barlinc.unusual_prehistory.entity.utils.SmoothAnimationState;",
     )
