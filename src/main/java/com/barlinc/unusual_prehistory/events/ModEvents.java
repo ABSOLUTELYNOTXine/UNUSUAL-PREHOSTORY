@@ -8,6 +8,7 @@ import com.barlinc.unusual_prehistory.entity.mob.multi_era.Ammonite;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Cameroceras;
 import com.barlinc.unusual_prehistory.entity.mob.cenozoic.GiantCampanile;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Coelophysis;
 import com.barlinc.unusual_prehistory.entity.mob.cenozoic.Nihohae;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Pachyrhinosaurus;
@@ -152,6 +153,7 @@ public class ModEvents {
         event.put(UP2Entities.AMPYX.get(), Ampyx.createAttributes().build());
         event.put(UP2Entities.SETAPEDITES.get(), Setapedites.createAttributes().build());
         event.put(UP2Entities.SALTOPUS.get(), Saltopus.createAttributes().build());
+        event.put(UP2Entities.COELOPHYSIS.get(), Coelophysis.createAttributes().build());
 
         // Future
 //        event.put(UP2Entities.BARINASUCHUS.get(), Barinasuchus.createAttributes().build());
