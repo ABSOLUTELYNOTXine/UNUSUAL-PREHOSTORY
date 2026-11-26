@@ -16,6 +16,7 @@ import com.barlinc.unusual_prehistory.client.models.entity.mob.update_1.*;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.AnurognathusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.AquilolamnaModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.SaltopusModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.CoelophysisModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.cenozoic.NihohaeModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.HesperornisModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.PachyrhinosaurusModel;
@@ -51,6 +52,7 @@ import com.barlinc.unusual_prehistory.client.renderer.entity.mob.update_1.*;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.AnurognathusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.AquilolamnaRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.SaltopusRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.CoelophysisRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.cenozoic.NihohaeRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.HesperornisRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.PachyrhinosaurusRenderer;
@@ -190,6 +192,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.AMPYX.get(), AmpyxRenderer::new);
         event.registerEntityRenderer(UP2Entities.SETAPEDITES.get(), SetapeditesRenderer::new);
         event.registerEntityRenderer(UP2Entities.SALTOPUS.get(), SaltopusRenderer::new);
+        event.registerEntityRenderer(UP2Entities.COELOPHYSIS.get(), CoelophysisRenderer::new);
 
         // Future
 //        event.registerEntityRenderer(UP2Entities.BARINASUCHUS.get(), BarinasuchusRenderer::new);
@@ -292,6 +295,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(UP2ModelLayers.AMPYX, AmpyxModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.SETAPEDITES, SetapeditesModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.SALTOPUS, SaltopusModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.COELOPHYSIS, CoelophysisModel::createBodyLayer);
 
         // Future
 //        event.registerLayerDefinition(UP2ModelLayers.BARINASUCHUS, BarinasuchusModel::createBodyLayer);
