@@ -249,3 +249,11 @@ Even if CI passes, these remain separate:
 - User in-world acceptance per species.
 
 Use GitHub-hosted `windows-2022` runners only. Keep `original-mods` read-only. Do not maintain a speculative future-mob backlog.
+
+## Tranquility effect resource closure — 2026-11-26
+
+The Forge 1.20.1 Tranquility class already preserves the pinned donor's gameplay after the callback-signature adaptation: every positive duration tick, target/last-attacker clearing every 10 ticks, and healing 1 HP every 50 entity ticks while below maximum health. Two donor resources were missing from the target:
+- The target UP2LanguageProvider registered Fury only, so the generated en_us.json lacked both effect.unusual_prehistory.tranquility and its .description key. The donor strings are now registered through the existing effect translation helper; DataGen must regenerate the generated language file.
+- The target resource tree lacked assets/unusual_prehistory/textures/mob_effect/tranquility.png. The exact pinned donor PNG blob (SHA cdcfd5500975bb8c81f0f686cae86f615f4bba85, 497 bytes) is restored unchanged.
+
+The follow-up Windows build must confirm the generated translation keys and package the icon. This is resource parity, not a change to Tranquility mechanics.

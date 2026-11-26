@@ -166,3 +166,5 @@ Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed dono
 - [ ] Verify Ammonite and Giant Campanile retain explicitly assigned variant NBT through spawn and bucket paths; no second random selection may overwrite it.
 
 Donor-only content note: the pinned Giant Campanile also implements PlushableMob and returns a plushie block item. The target currently has no corresponding Forge plushie infrastructure/registration; keep this visible as an outstanding content gap rather than treating the current multipart code as complete donor content.
+
+- [ ] Verify the Tranquility effect icon renders from textures/mob_effect/tranquility.png and the generated en_us.json contains both its display name and description.

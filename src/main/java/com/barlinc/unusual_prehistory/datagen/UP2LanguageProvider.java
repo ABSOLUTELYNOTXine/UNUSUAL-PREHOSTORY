@@ -561,6 +561,7 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.translateAdvancement("revive_ulughbegsaurus", "How Do You Pronounce That?", "Revive an Ulughbegsaurus");
 
         this.translateEffect(UP2MobEffects.FURY, "Gain increased speed and attack speed as your health gets lower");
+        this.translateEffect(UP2MobEffects.TRANQUILITY, "Heals over time and prevents mobs from targeting entities");
 
         // Book
         this.add("item.unusual_prehistory.paleopedia.landing", "This book acts as a guide to the revival process of various ancient plants and animals, along with any notable traits or uses that they may have.");
