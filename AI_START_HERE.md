@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-26:** Build #191 (run 45873548693, exact source HEAD b455d5049f6030a7f9809c2eaa5d6117a0c44bf2) passed the full Forge 1.20.1 / Java 17 pipeline on GitHub-hosted windows-2022: pinned donor identity, asset restoration, strict model/renderer/atlas/UV checks, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compilation, distributable JAR checksums, Actions artifact upload and private Release publication. The Hesperornis content extension is build-verified: Fossilized Footprint relic (66–237 MYA), Mesozoic rare archaeology and tags, Transmogrifier recipe to the registered Hesperornis Egg, item models/localization, Creative Tab and recipe mapping. The egg remains a plain item because the historical archive contains no egg entity/block or hatch lifecycle. Eryon was explicitly retired by the user on 2026-11-26; leave its unfinished WIP dormant and do not block work on it. Next species: Coelophysis, then Bananogmius.
+**CURRENT CORRECTION — 2026-11-26:** The latest completed successful baseline is Build #192 (run 45874876669, HEAD 50aca787b255afcf3452acc8f263b0e0cca748f1), passing the full Forge 1.20.1 / Java 17 pipeline on GitHub-hosted windows-2022. Hesperornis acquisition content is integrated: Fossilized Footprint (66–237 MYA) appears in Mesozoic rare archaeology and converts through the Transmogrifier into a plain Hesperornis Egg; no egg entity/block/hatch lifecycle exists in the archive. Eryon was explicitly retired by the user on 2026-11-26 and stays dormant. Coelophysis is now integrated from the separately pinned read-only historical archive; entity, model, renderer, animations, textures, registrations, Spawn Egg and recipe mapping are present. Build #194 is the authoritative full validation for the corrected Coelophysis source and its Forge attribute adaptation; until it passes, do not claim exact-HEAD compile/build verification. Next species after Coelophysis: Bananogmius.
 
 Last reconciled: 2026-11-26  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -35,10 +35,10 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Hesperornis acquisition content is implemented and Build #191 passed the exact-HEAD Windows/Java 17 pipeline. The next Hesperornis gate is in-world content QA: obtain the Footprint from Mesozoic rare archaeology, inspect its 66–237 MYA tooltip, run the Transmogrifier recipe (1 XP / 1,200 ticks), inspect the egg item model and confirm tags/Paleopedia mapping. No placeable/throwable/hatch behavior exists in the source bundle.
-2. Port Coelophysis from the complete historical `old-future-stuff` bundle. Preserve its donor behavior exactly, including its missing melee/attack implementation; do not invent an attack goal or wire unused attack animations as a feature.
-3. Then port Bananogmius from the same historical archive, preserving its absence of species-specific sound assets and Paleopedia entry JSON.
-4. Eryon was retired by the user on 2026-11-26. Keep its unfinished WIP dormant; it is not active, must not be completed speculatively, and no longer blocks the queue.
+1. Hesperornis acquisition content is integrated and passed Build #191 (run 45873548693); Build #192 also passed the complete repository pipeline. Its separate in-world QA remains: Mesozoic rare archaeology drop, 66–237 MYA relic tooltip, Transmogrifier conversion (1 XP / 1,200 ticks), item rendering and recipe/tag behavior. This runtime acceptance does not block the species port sequence.
+2. Coelophysis is integrated from historical archive commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`. Build #194 is the authoritative full CI gate for the corrected Forge 1.20.1 port. Preserve the source's lack of melee attack behavior and do not wire unused attack/tail-whip animations.
+3. Next: Bananogmius from the same historical archive. Preserve its source-provided Stethacanthus sound set and do not fabricate missing fossil/egg/audio/Paleopedia content.
+4. Eryon was retired by the user on 2026-11-26. Keep its unfinished WIP dormant; it is not active and does not block the queue.
 5. Maintain no speculative future-mob backlog. Keep client/server/runtime acceptance separate from compile/resource acceptance.
 
 ## 4. Current implementation and verification state
@@ -53,6 +53,7 @@ Eleven of the 34 pinned UP2 2.0.0 donor species remain in the previously integra
 - Lorrainosaurus
 - Nihohae
 - Saltopus
+- Coelophysis (historical old-future source port; full source-parity and Forge 1.20.1 validation in Build #194 pending)
 - Setapedites
 - Ammonite (entity/model/animation/renderer, schooling and bucket-owner corrections integrated; Build #190 passed source/build gates; runtime school and bucket round-trip checks remain)
 - Cameroceras (entity/model/animation/renderer and donor startup cooldown corrections integrated; Build #190 passed source/build gates; movement/rocket runtime checks remain)
@@ -61,7 +62,7 @@ Eleven of the 34 pinned UP2 2.0.0 donor species remain in the previously integra
 - Arthropleura (source-integrated; exact-HEAD Build #158 passed with the egg-hatch correction; dedicated-server, client and in-world multipart/hatching/riding checks remain open)
 - Pachyrhinosaurus (mob source integrated from pinned old-main; the UP3-only Nose Bump Fossil → placed egg extension and three developer-supplied hatch textures passed exact-HEAD Build #164; in-game acceptance remains open)
 
-**Source-integrated does not mean runtime-accepted.** Build #191 (run 45873548693, exact source HEAD b455d5049f6030a7f9809c2eaa5d6117a0c44bf2) is the latest confirmed successful full-repository build. It passed donor identity, asset restoration, strict model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict JSON/model/sound validation, exact ModelPart UV audit, Forge 1.20.1 compilation, JAR checksums, Actions artifact upload and private Release publication on GitHub-hosted windows-2022 / Java 17. The Hesperornis acquisition extension is included and packaged in this build. Dedicated-server startup, client item inspection and in-world Transmogrifier/archaeology verification remain separate runtime checks.
+**Source-integrated does not mean runtime-accepted.** Build #192 (run 45874876669, exact source HEAD 50aca787b255afcf3452acc8f263b0e0cca748f1) is the latest confirmed successful full-repository build before the Coelophysis integration. It passed donor identity, asset restoration, strict model/renderer/atlas/UV checks, DataGen/generated-resource verification, strict JSON/model/sound validation, exact ModelPart UV audit, Forge 1.20.1 compilation, JAR checksums, Actions artifact upload and private Release publication on GitHub-hosted windows-2022 / Java 17. The Hesperornis acquisition extension is included and packaged in this build. Dedicated-server startup, client item inspection and in-world Transmogrifier/archaeology verification remain separate runtime checks.
 
 Arthropleura's egg extension now has an exact-HEAD build and regression coverage, but dedicated-server startup, client model bake/rendering and in-world multipart, five-variant hatching, AI and riding behavior remain open. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
 
