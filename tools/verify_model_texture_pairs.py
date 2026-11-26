@@ -178,7 +178,7 @@ def safe_texture_path(rel: Path) -> bool:
     )
 
 
-def validate_asset(project_root: Path, donor_root: Path, independent_root: Path, asset: dict, atlas_size: tuple[int, int], label: str) -> dict:
+def validate_asset(project_root: Path, donor_root: Path, independent_root: Path, asset: dict, atlas_size: tuple[int, int], label: str, historical_root: Path | None = None) -> dict:
     target_rel, source_rel = Path(asset["target_path"]), Path(asset["source_path"])
     for rel in (target_rel, source_rel):
         if not safe_texture_path(rel):
@@ -189,6 +189,10 @@ def validate_asset(project_root: Path, donor_root: Path, independent_root: Path,
         source_root = donor_root / "src/main/resources/assets/unusual_prehistory"
     elif asset["source"] == "independent":
         source_root = independent_root / "src/main/resources/assets/unusual_prehistory"
+    elif asset["source"] == "historical":
+        if historical_root is None:
+            raise AssertionError(f"{label}: historical asset source requires --historical-root.")
+        source_root = historical_root / "src/main/resources/assets/unusual_prehistory"
     else:
         raise AssertionError(f"{label}: unsupported asset source {asset['source']!r}.")
     source = source_root / source_rel
@@ -213,8 +217,9 @@ def validate_asset(project_root: Path, donor_root: Path, independent_root: Path,
         raise AssertionError(f"{label}: invalid PNG {target}: {exc}") from exc
     if image_format != "PNG":
         raise AssertionError(f"{label}: asset is {image_format}, not PNG.")
-    if dimensions != atlas_size:
-        raise AssertionError(f"{label}: atlas dimensions {dimensions} do not match model {atlas_size}.")
+    expected_dimensions = tuple(asset.get("atlas_size", atlas_size))
+    if dimensions != expected_dimensions:
+        raise AssertionError(f"{label}: atlas dimensions {dimensions} do not match expected {expected_dimensions}.")
 
     owner = asset.get("resource_owner")
     if owner:
@@ -235,6 +240,42 @@ def validate_asset(project_root: Path, donor_root: Path, independent_root: Path,
     if asset.get("render_type"):
         result["render_type"] = asset["render_type"]
     return result
+
+
+def normalize_coelophysis_entity_source(source: str) -> str:
+    source = source.replace(
+        "import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;",
+        "import com.barlinc.unusual_prehistory.entity.utils.SmoothAnimationState;",
+    )
+    source = source.replace(
+        "import com.barlinc.unusual_prehistory.registry.tags.UP2EntityTags;",
+        "import com.barlinc.unusual_prehistory.tags.UP2EntityTags;",
+    )
+    source = source.replace(
+        "import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;",
+        "import com.barlinc.unusual_prehistory.tags.UP2ItemTags;",
+    )
+    for imported in (
+        "import net.minecraft.world.entity.EntityDimensions;\\n",
+        "import net.minecraft.world.entity.Pose;\\n",
+        "import net.minecraftforge.common.ForgeMod;\\n",
+    ):
+        if imported not in source:
+            raise AssertionError("Coelophysis Forge adapter import is missing.")
+        source = source.replace(imported, "", 1)
+    step_height = ".add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 1.2D)"
+    if source.count(step_height) != 1:
+        raise AssertionError("Coelophysis Forge step-height adapter changed.")
+    source = source.replace(step_height, ".add(Attributes.STEP_HEIGHT, 1.2D)", 1)
+    eye_height_adapter = """    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return 1.1F;
+    }
+
+"""
+    if source.count(eye_height_adapter) != 1:
+        raise AssertionError("Coelophysis Forge eye-height adapter changed.")
+    return source.replace(eye_height_adapter, "", 1)
 
 
 def validate_uv_bounds(source: str, atlas_size: tuple[int, int], label: str) -> tuple[int, int]:
@@ -1311,7 +1352,7 @@ def validate_historical_model(project_root: Path, target_layers: str, target_eve
 
 
 
-def verify(project_root: Path, donor_root: Path, independent_root: Path, manifest_path: Path) -> dict:
+def verify(project_root: Path, donor_root: Path, independent_root: Path, manifest_path: Path, historical_root: Path | None = None) -> dict:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("schema") != 1:
         raise AssertionError("Unsupported manifest schema.")
@@ -1351,13 +1392,58 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
         target_renderer = read_text(project_root / entry["target_renderer"])
         relative_model = Path(entry["target_model"]).relative_to("src/main/java/com/barlinc/unusual_prehistory")
         relative_renderer = Path(entry["target_renderer"]).relative_to("src/main/java/com/barlinc/unusual_prehistory")
-        donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
-        donor_model = read_text(donor_prefix / relative_model)
-        donor_renderer = read_text(donor_prefix / relative_renderer)
+        source_kind = entry.get("source_kind", "pinned_donor")
+        historical_checks = {}
+
+        if source_kind == "historical":
+            if historical_root is None:
+                raise AssertionError(f"{label}: historical source requires --historical-root.")
+            historical_prefix = historical_root / "src/main/java/com/barlinc/unusual_prehistory"
+            donor_model = read_text(historical_prefix / relative_model)
+            donor_renderer = read_text(historical_prefix / relative_renderer)
+            donor_layers = read_text(historical_prefix / "registry/UP2ModelLayers.java")
+            donor_events = read_text(historical_prefix / "events/ClientModEvents.java")
+
+            for component, target_source, source_source in (
+                ("model", target_model, donor_model),
+                ("renderer", target_renderer, donor_renderer),
+            ):
+                normalized = target_source.replace(
+                    "net.minecraftforge.api.distmarker.",
+                    "net.neoforged.api.distmarker.",
+                )
+                if normalized != source_source:
+                    raise AssertionError(f"{label}: target {component} differs from its pinned historical source.")
+                historical_checks[component] = True
+
+            if entry.get("source_entity"):
+                target_entity = read_text(project_root / entry["source_entity"])
+                relative_entity = Path(entry["source_entity"]).relative_to("src/main/java/com/barlinc/unusual_prehistory")
+                source_entity = read_text(historical_prefix / relative_entity)
+                if normalize_coelophysis_entity_source(target_entity) != source_entity:
+                    raise AssertionError(f"{label}: target entity behavior differs from pinned historical source.")
+                historical_checks["entity"] = True
+
+            if entry.get("source_animations"):
+                target_animations = read_text(project_root / entry["source_animations"])
+                relative_animations = Path(entry["source_animations"]).relative_to("src/main/java/com/barlinc/unusual_prehistory")
+                source_animations = read_text(historical_prefix / relative_animations)
+                normalized = target_animations.replace(
+                    "net.minecraftforge.api.distmarker.",
+                    "net.neoforged.api.distmarker.",
+                )
+                if normalized != source_animations:
+                    raise AssertionError(f"{label}: target animations differ from pinned historical source.")
+                historical_checks["animations"] = True
+        else:
+            donor_prefix = donor_root / "src/main/java/com/barl_inc/unusual_prehistory"
+            donor_model = read_text(donor_prefix / relative_model)
+            donor_renderer = read_text(donor_prefix / relative_renderer)
 
         target_builder = create_body_layer(target_model)
         if target_builder != create_body_layer(donor_model):
-            raise AssertionError(f"{label}: createBodyLayer() differs from pinned UP2 donor.")
+            source_label = "historical source" if source_kind == "historical" else "pinned UP2 donor"
+            raise AssertionError(f"{label}: createBodyLayer() differs from {source_label}.")
         independent_model_source = None
         if entry.get("independent_model"):
             independent_model_source = read_text(independent_root / entry["independent_model"])
@@ -1366,15 +1452,15 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
 
         atlas_size = verify_model_uvs.texture_size(target_model)
         if not atlas_size or verify_model_uvs.texture_size(donor_model) != atlas_size:
-            raise AssertionError(f"{label}: target and pinned donor LayerDefinition dimensions differ.")
+            raise AssertionError(f"{label}: target and declared source LayerDefinition dimensions differ.")
         if independent_model_source and verify_model_uvs.texture_size(independent_model_source) != atlas_size:
             raise AssertionError(f"{label}: independent reference LayerDefinition dimensions differ.")
 
         validate_layer(target_layers, target_events, entry, f"{label}/target")
-        validate_layer(donor_layers, donor_events, entry, f"{label}/donor")
+        validate_layer(donor_layers, donor_events, entry, f"{label}/source")
 
         target_refs = validate_renderer(target_renderer, entry, f"{label}/target", "target_renderer_mode")
-        donor_refs = validate_renderer(donor_renderer, entry, f"{label}/donor", "donor_renderer_mode")
+        donor_refs = validate_renderer(donor_renderer, entry, f"{label}/source", "donor_renderer_mode")
 
         if entry["target_renderer_mode"] == "static":
             if target_refs != [entry["target_resource"]]:
@@ -1384,15 +1470,16 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
                 raise AssertionError(f"{label}: variant renderer has no declared fallback texture.")
             validate_fallback(project_root, entry, label)
 
+        source_asset_root = historical_root if source_kind == "historical" else donor_root
         if entry.get("renderer_path_override"):
             override = entry["renderer_path_override"]
             if not override.get("reason"):
                 raise AssertionError(f"{label}: renderer path override has no reason.")
-            orphan = donor_root / "src/main/resources/assets/unusual_prehistory" / override["donor_resource"]
+            orphan = source_asset_root / "src/main/resources/assets/unusual_prehistory" / override["donor_resource"]
             if orphan.exists():
                 raise AssertionError(f"{label}: donor path override is no longer justified; source path now exists.")
         elif entry["donor_renderer_mode"] == "static" and entry["donor_renderer_resource"] != entry.get("target_resource"):
-            raise AssertionError(f"{label}: donor/target renderer paths differ without a documented override.")
+            raise AssertionError(f"{label}: source/target renderer paths differ without a documented override.")
 
         if entry.get("independent_renderer"):
             independent_renderer = read_text(independent_root / entry["independent_renderer"])
@@ -1400,7 +1487,8 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
 
         fallback = entry.get("fallback")
         if fallback and fallback.get("source_owner") and fallback.get("literal"):
-            source_owner = read_text(donor_root / fallback["source_owner"])
+            source_owner_root = historical_root if source_kind == "historical" else donor_root
+            source_owner = read_text(source_owner_root / fallback["source_owner"])
             source_method = extract_method(source_owner, r"public\s+ResourceLocation\s+fallbackVariantTexture\s*\(\s*\)")
             if fallback["literal"] not in resource_refs(source_method):
                 raise AssertionError(f"{label}: donor fallback texture path differs from the manifest.")
@@ -1415,7 +1503,7 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
                 layer_source = read_text(project_root / asset["resource_owner"])
                 validate_renderer_layer(target_renderer, layer_source, entry, asset, asset_label)
             assets.append(
-                validate_asset(project_root, donor_root, independent_root, asset, atlas_size, asset_label)
+                validate_asset(project_root, donor_root, independent_root, asset, atlas_size, asset_label, historical_root=historical_root)
             )
         if not assets:
             raise AssertionError(f"{label}: no texture assets registered.")
@@ -1439,7 +1527,11 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
             "donor_renderer_refs": donor_refs,
             "assets": assets,
             "renderer_path_override": entry.get("renderer_path_override"),
-            "matches_pinned_donor_createBodyLayer": True,
+            "source_kind": source_kind,
+            "historical_source": entry.get("historical_source"),
+            "historical_checks": historical_checks,
+            "matches_pinned_donor_createBodyLayer": source_kind != "historical",
+            "matches_declared_source_createBodyLayer": True,
             "matches_independent_createBodyLayer": bool(independent_model_source),
         })
 
@@ -1462,10 +1554,12 @@ def main() -> int:
     parser.add_argument("--independent-root", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, default=Path("tools/model_texture_pair_manifest.json"))
     parser.add_argument("--report", type=Path)
+    parser.add_argument("--historical-root", type=Path)
     args = parser.parse_args()
 
     root = args.project_root.resolve()
-    report = verify(root, args.donor_root.resolve(), args.independent_root.resolve(), (root / args.manifest).resolve())
+    historical_root = args.historical_root.resolve() if args.historical_root else None
+    report = verify(root, args.donor_root.resolve(), args.independent_root.resolve(), (root / args.manifest).resolve(), historical_root)
     rendered = json.dumps(report, indent=2)
     if args.report:
         output = (root / args.report).resolve()
