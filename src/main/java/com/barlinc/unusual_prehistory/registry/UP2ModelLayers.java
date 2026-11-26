@@ -100,6 +100,7 @@ public class UP2ModelLayers {
     public static final ModelLayerLocation SETAPEDITES = mainLayer("setapedites");
     public static final ModelLayerLocation SALTOPUS = mainLayer("saltopus");
     public static final ModelLayerLocation COELOPHYSIS = mainLayer("coelophysis");
+    public static final ModelLayerLocation BANANOGMIUS = mainLayer("bananogmius");
 
     private static ModelLayerLocation registerLayer(String id, String name) {
         return new ModelLayerLocation(UnusualPrehistory2.modPrefix(id), name);
