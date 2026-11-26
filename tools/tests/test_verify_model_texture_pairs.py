@@ -11,23 +11,8 @@ import verify_model_texture_pairs as pairs
 
 class ModelTexturePairTests(unittest.TestCase):
     def test_bananogmius_forge_pathfinding_type_is_normalized_to_historical_source(self):
-        target = """
-import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
-import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
-import com.barlinc.unusual_prehistory.entity.ai.goals.FollowVariantLeaderGoal;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Pose;
-public class Bananogmius {
-    public void setup() {
-        this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
-    }
-    @Override
-    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return 0.625F;
-    }
-}
-"""
+        project_root = Path(__file__).resolve().parents[2]
+        target = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Bananogmius.java").read_text(encoding="utf-8")
         normalized = pairs.normalize_bananogmius_entity_source(target)
         self.assertIn("import net.minecraft.world.level.pathfinder.PathType;", normalized)
         self.assertIn("PathType.WATER", normalized)
@@ -39,7 +24,7 @@ public class Bananogmius {
         hesperornis = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Hesperornis.java").read_text(encoding="utf-8")
         prehistoric_mob = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/base/PrehistoricMob.java").read_text(encoding="utf-8")
         self.assertNotIn("finalizeSpawn(", hesperornis)
-        shared_finalize = pairs.extract_braced_declaration(prehistoric_mob, "public SpawnGroupData finalizeSpawn")
+        shared_finalize = pairs.extract_braced_declaration(prehistoric_mob, "finalizeSpawn(")
         self.assertIn("this.pickVariantForSpawn(level)", shared_finalize)
         self.assertIn("hasExplicitVariant", shared_finalize)
 
