@@ -263,7 +263,7 @@ def normalize_coelophysis_entity_source(source: str) -> str:
         if imported not in source:
             raise AssertionError("Coelophysis Forge adapter import is missing.")
         source = source.replace(imported, "", 1)
-    step_height = ".add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 1.2D)"
+    step_height = ".add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.6D)"
     if source.count(step_height) != 1:
         raise AssertionError("Coelophysis Forge step-height adapter changed.")
     source = source.replace(step_height, ".add(Attributes.STEP_HEIGHT, 1.2D)", 1)
