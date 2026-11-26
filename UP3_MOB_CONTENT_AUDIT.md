@@ -234,16 +234,14 @@ Historical source: read-only `original-mods/Unusual-Prehistory-2-old-future-stuf
 - Body texture is the archived 128×128 PNG; Paleopedia icon is the archived 16×16 PNG.
 - Registered active entity, attributes, renderer, model layer, Spawn Egg (donor colors `0xb48547` / `0x502a20`), Creative Tab display, item model and the recipe-mapping tag. No fossil or ordinary egg item is in the historical source.
 - Attributes: 10 health, 8 attack damage, 0.3 movement speed and 1.2 total step height. The Forge 1.20.1 value is represented as an additive step-height modifier.
-- Diet uses `DIET_CARNIVORE`; target selection uses `DROMAEOSAURUS_TARGETS`, which currently contains only chickens. The donor has no melee AttackGoal; the target selector alone does not create an actual chase/attack behavior. The attack animation states and tail-whip animation definitions are declared but unused by the model. They remain unused to preserve the source implementation.
+- Diet uses `DIET_CARNIVORE`; target selection uses `DROMAEOSAURUS_TARGETS`, which currently contains only chickens. The donor has no melee AttackGoal; the target selector alone does not create an actual chase/attack behavior. The attack animation states and tail-whip animation definitions are declared but unused by the model. These are recorded source gaps for the newly reactivated Coelophysis audit; do not silently add unrelated mechanics before checking the full donor behavior and user intent.
 - Ambient, hurt and death sounds reuse Dromaeosaurus events. No Coelophysis-specific audio, natural-spawn registration or Paleopedia entry JSON was found in the archive.
 
-Build #194 is the authoritative full CI validation after the Forge step-height adapter correction. Until it completes successfully, this static source audit must not be presented as a passed build. Dedicated-server/client startup, model bake, visual inspection and in-world acceptance remain separate.
+Build #194 (run `45879235036`, source commit `dece819bfe9ea628586cfae643bd4787ae6f3735`) passed the full CI pipeline after the Forge step-height adapter correction. Later commits advanced `main`; the current source still needs a new exact-HEAD build. Dedicated-server/client startup, model bake, visual inspection and in-world acceptance remain separate.
 
 ## Historical next species bundles
 
-Bananogmius is the remaining next historical-source candidate from read-only archive commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e` in `original-mods/Unusual-Prehistory-2-old-future-stuff/`. Both have complete primary entity/model/renderer/animation/body-texture bundles and must be labelled historical-source ports, not pinned `old-main` parity.
-
-Bananogmius also has a Paleopedia icon, but no species-specific sound files or Paleopedia entry JSON in the archive. Its source uses existing Stethacanthus sound events. Do not fabricate missing species-specific assets.
+Bananogmius has an entity/model/renderer/animation/body-texture bundle and Paleopedia icon in the read-only historical archive at commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`. The user has excluded it from further active content work. Preserve the distinction between an already-present historical-source port and an approved task: do not expand its behavior or schedule a Bananogmius pass. The only allowed source touch at this time is the narrow `PathType` → `BlockPathTypes` Forge 1.20.1 compatibility correction needed to unblock project compilation. Its historical bundle reuses Stethacanthus sound events and has no separate sound files or Paleopedia entry JSON; do not fabricate missing assets.
 
 ## Verification boundary and next action
 

@@ -213,6 +213,7 @@ public class Hesperornis extends PrehistoricAmphibiousMob {
 
     @Override
     public void readAdditionalSaveData(@NotNull CompoundTag compoundTag) {
+        super.readAdditionalSaveData(compoundTag);
         this.setSwimType(compoundTag.getInt("SwimType"));
     }
 

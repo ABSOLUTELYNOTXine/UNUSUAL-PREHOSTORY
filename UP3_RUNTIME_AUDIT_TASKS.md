@@ -1,14 +1,14 @@
 ## Current user-reported regressions — 2026-11-26
 
 - [ ] Ammonite: compare variant selection, persisted variant ID, model key and renderer texture/model selection against the user's latest working Minecraft 1.20.1 mod JAR.
-- [ ] Hesperornis: compare red/orange variant selection, NBT persistence and renderer texture selection against the same working JAR.
+- [ ] Hesperornis: compare red/orange variant selection and renderer texture selection against the same working JAR; verify the restored shared NBT reader preserves the selected variant after save/reload.
 - [ ] Hesperornis Egg: user reports the current item cannot be placed. Verify the intended block/item behavior from the supplied 1.20.1 source before implementing it; pinned source only proves the historical egg PNG exists.
 - [x] Fossilized Footprint tooltip source: remove the explanatory sentence and keep the MYA age as ordinary non-italic text. Exact-HEAD build/runtime verification remains pending.
-- [ ] Tranquility: verify the restored original post-processing shader loads while the effect is active and is removed when the effect ends.
+- [ ] Tranquility: compare the active client effect path with the user's working JAR and verify the restored post-processing shader loads while the effect is active and is removed when the effect ends. `ClientProxy.clientInit()` registers the `ClientForgeEvents` instance; do not assume the event listener is unregistered.
 
-**CURRENT CORRECTION — 2026-11-24:** Austroraptor remains removed from active UP3. Anurognathus is source-integrated from the historical old-future-stuff tree; Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` (run `45466586505`) and validates the retaliation-dive/flee extension and nighttime-only idle-YAWN through compile/resource/JAR gates. The user confirmed the final in-world behavior works correctly on 2026-11-24. A separate dedicated-server startup/smoke result has not been recorded.
+**CURRENT CORRECTION — 2026-11-26:** Coelophysis was explicitly returned to active work by the user; preserve its existing historical-source integration and complete a full audit/finish after the current P0 fixes. Its body atlas and Paleopedia icon exist, but no closed-eyes texture/overlay is present; the user may supply art later. Bananogmius remains excluded from content work; only its existing invalid Forge pathfinder type import may be corrected to unblock CI. Austroraptor remains removed. Anurognathus is source-integrated from the historical old-future-stuff tree; Build #145 passed on exact source HEAD `f6df2be0063b9e021078c23270bdcf2bf6e29be8` (run `45466586505`) and validates the retaliation-dive/flee extension and nighttime-only idle-YAWN through compile/resource/JAR gates. The user confirmed the final in-world behavior works correctly on 2026-11-24. A separate dedicated-server startup/smoke result has not been recorded.
 
-Last reconciled: 2026-11-24  
+Last reconciled: 2026-11-26  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Working branch: main  
 Pinned donor: UP2 2.0.0 source subtree SHA 534107f09cf3b3ade3b0a29057ef3a5b63389e69 (original-mods, read-only)
@@ -26,6 +26,14 @@ Track each of these independently:
 6. In-world interaction, AI, animation, movement and rendering.
 
 Passing one gate never implies another has passed. Never mark a test complete without a current exact-commit build or user-side evidence matching the test.
+
+## P1 — Coelophysis return to active work (2026-11-26)
+
+- [ ] Complete a full source and behavior audit against the pinned historical archive: entity inheritance, attributes, goals/targets, movement, attack/chase behavior, breeding, save/reload, sounds, registrations, model, renderer, animations and assets.
+- [ ] Review the historical gaps documented in `UP3_MOB_CONTENT_AUDIT.md` rather than treating them as permanent limitations: no melee AttackGoal, no dedicated sound set, no natural-spawn entry, no species fossil/ordinary egg and no Paleopedia entry JSON were found in the archive.
+- [ ] Verify that the existing idle/walk/run/sleep/attack/tail-whip animations are actually connected to model state as intended; do not invent behavior before the source audit.
+- [ ] Re-check the body atlas and texture mapping. No closed-eyes texture/overlay is present in the current tree; the user may provide a hand-drawn asset later.
+- [ ] Exact-HEAD build, dedicated-server startup, client model bake/render and in-world movement/AI/animation acceptance remain separate gates.
 
 ## P0 — unblock Cryptoclidus
 
