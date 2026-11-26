@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/door_bottom_left",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "bottom": "unusual_prehistory:block/dryophyllum_door_bottom",
-    "top": "unusual_prehistory:block/dryophyllum_door_top"
-  }
-}

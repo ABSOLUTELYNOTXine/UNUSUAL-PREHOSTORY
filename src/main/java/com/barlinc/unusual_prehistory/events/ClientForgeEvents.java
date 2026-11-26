@@ -6,17 +6,22 @@ import com.barlinc.unusual_prehistory.entity.mob.future.Manipulator;
 import com.barlinc.unusual_prehistory.entity.mob.update_1.Megalania;
 import com.barlinc.unusual_prehistory.entity.mob.update_4.Ulughbegsaurus;
 import com.barlinc.unusual_prehistory.network.ManipulatorOpenInventoryPacket;
+import com.barlinc.unusual_prehistory.registry.UP2MobEffects;
 import com.barlinc.unusual_prehistory.screens.ManipulatorContainer;
 import com.barlinc.unusual_prehistory.screens.ManipulatorInventoryScreen;
 import com.barlinc.unusual_prehistory.utils.ClientProxy;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.RenderLivingEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
@@ -30,6 +35,9 @@ import java.util.List;
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(modid = UnusualPrehistory2.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientForgeEvents {
+
+    private static final ResourceLocation TRANQUILITY_SHADER = UnusualPrehistory2.modPrefix("shaders/post/tranquility.json");
+    private static int shaderLoadAttemptCooldown;
 
     private static float shakeAmount;
     private static float prevShakeAmount;
@@ -51,6 +59,9 @@ public class ClientForgeEvents {
     public void clientTick(TickEvent.ClientTickEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
         if (event.phase == TickEvent.Phase.END) {
+            if (shaderLoadAttemptCooldown > 0) {
+                shaderLoadAttemptCooldown--;
+            }
             Entity cameraEntity = minecraft.getCameraEntity();
             prevShakeAmount = shakeAmount;
             float shake = 0.0F;
@@ -66,6 +77,37 @@ public class ClientForgeEvents {
                 }
             }
             shakeAmount = shake * minecraft.options.screenEffectScale().get().floatValue();
+        }
+    }
+
+    @SubscribeEvent
+    public void postRenderStage(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY) {
+            return;
+        }
+
+        Entity cameraEntity = Minecraft.getInstance().getCameraEntity();
+        GameRenderer renderer = Minecraft.getInstance().gameRenderer;
+
+        if (cameraEntity instanceof LivingEntity livingEntity && livingEntity.hasEffect(UP2MobEffects.TRANQUILITY.get())) {
+            if (renderer.currentEffect() == null || !TRANQUILITY_SHADER.toString().equals(renderer.currentEffect().getName())) {
+                attemptLoadShader(TRANQUILITY_SHADER);
+            }
+        } else if (renderer.currentEffect() != null && TRANQUILITY_SHADER.toString().equals(renderer.currentEffect().getName())) {
+            renderer.checkEntityPostEffect(null);
+        }
+    }
+
+    private static void attemptLoadShader(ResourceLocation resourceLocation) {
+        if (shaderLoadAttemptCooldown > 0) {
+            return;
+        }
+
+        GameRenderer renderer = Minecraft.getInstance().gameRenderer;
+        renderer.loadEffect(resourceLocation);
+        if (renderer.currentEffect() == null || !resourceLocation.toString().equals(renderer.currentEffect().getName())) {
+            shaderLoadAttemptCooldown = 12000;
+            UnusualPrehistory2.LOGGER.warn("Unusual Prehistory could not load the shader {}, will attempt to load shader in 30 seconds", resourceLocation);
         }
     }
 
