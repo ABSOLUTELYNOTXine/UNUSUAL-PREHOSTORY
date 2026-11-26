@@ -24,21 +24,22 @@ Remaining Hesperornis gate: in-world archaeology drop, relic tooltip, Transmogri
 
 On 2026-11-26 the user explicitly retired Eryon from the active sequence. Its unfinished entity/model/renderer/animation/texture files remain dormant; do not activate or delete them implicitly. Eryon is not a blocker and no new behavior/content should be invented for it.
 
-## 2. Coelophysis — next species after Hesperornis QA
+## 2. Coelophysis — integrated, full CI verification pending
 
-A complete historical implementation bundle exists in the read-only `original-mods/Unusual-Prehistory-2-old-future-stuff/` archive at commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`:
+Coelophysis is now integrated from the read-only historical archive at commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`. The archive remains untouched. The Forge port includes:
 
-- Entity: `Coelophysis.java` — blob `56e4f8b339dd24b4b810f887affc5f06aa166713`
-- Model: `CoelophysisModel.java` — blob `27a2993b097cea530d8176a3e426a816dfd5e862`
-- Renderer: `CoelophysisRenderer.java` — blob `40ce8a21fd007969c0020f82ea9a84c4eb37e618`
-- Animations: `CoelophysisAnimations.java` — blob `032fe24198b3b9cc252ca24f6cfff0ae82c8c7a7`
-- Body texture: `textures/entity/mob/coelophysis.png` — blob `8062d99ce2345347f0e57e0d6b80ac53d7dbcd4f`
-- Paleopedia icon: `textures/gui/paleopedia/icons/coelophysis.png` — blob `d41d87bfce02d2f26deda2861911f813bf89e9a2`
+- Entity class, exact 128×128 model geometry, renderer, full animation definitions, body texture and 16×16 Paleopedia icon.
+- Entity registration at `0.7 × 1.2`, model-layer and client renderer registrations, attributes, Spawn Egg, Creative Tab entry, item model and recipe-mapping tag.
+- Donor attributes preserved: 10 health, 8 attack damage, 0.3 movement speed and 1.2 total step height. The Forge 1.20.1 step-height adapter uses the additive attribute.
+- Diet remains `DIET_CARNIVORE`; target selector retains the donor's `DROMAEOSAURUS_TARGETS` tag. Sounds reuse the Dromaeosaurus idle/hurt/death events.
 
-The archive also wires the entity type, Spawn Egg, model layer, renderer and recipe-mapping tag. This is a historical-source exception, **not** the pinned UP2 2.0.0 `old-main` donor. Preserve that provenance in the eventual port audit. The source uses a Dromaeosaurus sound set; no species-specific Coelophysis sound files were present in the archive scan.
+The new CI gate checks the complete entity source after only documented Forge/package/API adaptations, plus full model, renderer, animation source and both PNG files against the exact archived commit. Build #194 is the first full build for the corrected final source; do not mark the port build-verified until it passes.
 
+Important source limitation, deliberately preserved: the donor has no melee/attack goal. Its target selector can select chickens, but there is no actual melee chase/attack implementation. The two attack animation states and tail-whip definitions are declared but never called by the model. Do not invent an attack goal or activate those animations without a separate design decision.
 
-## 3. Bananogmius — after Coelophysis
+The archive contains no Coelophysis fossil, ordinary egg, hatchable egg entity/block, species-specific sound files, natural-spawn registration or Paleopedia entry JSON. The 16×16 icon is present; the only egg item is the Spawn Egg. No extra content has been fabricated.
+
+## 3. Bananogmius — next after Coelophysis
 
 The same historical archive contains the complete primary implementation bundle:
 
