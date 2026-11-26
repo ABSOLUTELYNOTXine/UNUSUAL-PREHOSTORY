@@ -201,6 +201,7 @@ public class UP2EntityTagProvider extends EntityTypeTagsProvider {
                 AQUILOLAMNA.get(),
                 SALTOPUS.get(),
                 HESPERORNIS.get(),
+                BANANOGMIUS.get(),
                 LORRAINOSAURUS.get(),
                 CRYPTOCLIDUS.get()
         );
