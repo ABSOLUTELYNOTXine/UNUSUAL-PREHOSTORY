@@ -10,6 +10,7 @@ import com.barlinc.unusual_prehistory.entity.mob.multi_era.Ammonite;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Cameroceras;
 import com.barlinc.unusual_prehistory.entity.mob.cenozoic.GiantCampanile;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Coelophysis;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Pachyrhinosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Lorrainosaurus;
@@ -122,6 +123,7 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<Ampyx>> AMPYX = registerLivingEntity("ampyx", Ampyx::new, MobCategory.WATER_AMBIENT, builder -> builder.sized(0.4F, 0.2F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Setapedites>> SETAPEDITES = registerLivingEntity("setapedites", Setapedites::new, MobCategory.WATER_AMBIENT, builder -> builder.sized(0.4F, 0.2F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Saltopus>> SALTOPUS = registerLivingEntity("saltopus", Saltopus::new, MobCategory.CREATURE, builder -> builder.sized(0.8F, 1.2F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Coelophysis>> COELOPHYSIS = registerLivingEntity("coelophysis", Coelophysis::new, MobCategory.CREATURE, builder -> builder.sized(0.7F, 1.2F).setTrackingRange(10));
 
     public static final RegistryObject<EntityType<ThrowableEgg>> ANUROGNATHUS_EGG = registerEntity("anurognathus_egg", (entityType, level) -> new ThrowableEgg(entityType, level, UP2Items.ANUROGNATHUS_EGG, UP2Entities.ANUROGNATHUS::get), MobCategory.MISC, 0.25F, 0.25F);
     public static final RegistryObject<EntityType<ThrowableEgg>> PSILOPTERUS_EGG = registerEntity("psilopterus_egg", (entityType, level) -> new ThrowableEgg(entityType, level , UP2Items.PSILOPTERUS_EGG, UP2Entities.PSILOPTERUS::get), MobCategory.MISC, 0.25F, 0.25F);
