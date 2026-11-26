@@ -300,8 +300,8 @@ def normalize_bananogmius_entity_source(source: str) -> str:
         "UP2MobUtils.getSurfacePathfindingFavor(pos, level)",
     )
     for imported in (
-        "import net.minecraft.world.entity.EntityDimensions;\\n",
-        "import net.minecraft.world.entity.Pose;\\n",
+        "import net.minecraft.world.entity.EntityDimensions;\n",
+        "import net.minecraft.world.entity.Pose;\n",
     ):
         if imported not in source:
             raise AssertionError("Bananogmius eye-height adapter import is missing.")
