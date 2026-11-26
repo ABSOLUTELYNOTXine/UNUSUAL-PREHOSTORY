@@ -153,6 +153,8 @@ Update this file and UP3_PORT_STATUS.md when evidence changes. Add detailed dono
 
 - [ ] Ammonite schools form only among identical variant IDs; unlike variants in the same 10-block search area must form and maintain separate groups.
 - [ ] Verify a school reaches the configured maximum of five, including when mixed variants and the leader occur first in entity-query order; candidate filtering must not waste free slots.
+- [ ] Place two established same-variant schools within the 10-block search radius; their leaders must not become followers of one another, and every school member must retain one consistent leader.
+- [ ] Remove one or more followers while another remains, then verify the periodic 200-tick recount corrects the exact school size and allows new followers to fill the freed capacity.
 - [ ] Verify a follower remains counted at 8–11 blocks while inRangeOfLeader() remains true, then leaves cleanly beyond 11 blocks; the leader's school count must never fall below one.
 - [ ] Verify babies can follow an adult leader but cannot become school leaders; save/reload and chunk unload/reload must not leave phantom school counts.
 - [ ] Bucket an Ammonite owned by a player, release it, and verify its owner/tame state, variant, age, FromEgg and PacifiedTicks survive the round-trip.

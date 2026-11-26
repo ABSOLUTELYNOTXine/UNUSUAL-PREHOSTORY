@@ -32,13 +32,13 @@ public class FollowPrehistoricVariantLeaderGoal extends Goal {
         this.nextStartTick = this.nextStartTick(this.mob);
         Predicate<PrehistoricSchoolingAquaticMob> predicate = fish ->
                 Objects.equals(this.mob.getVariantRawId(), fish.getVariantRawId())
-                        && (fish.canBeFollowed() || !fish.isFollower());
+                        && (fish.canBeFollowed() || (!fish.isFollower() && !fish.hasFollowers()));
         List<? extends PrehistoricSchoolingAquaticMob> nearby = this.mob.level().getEntitiesOfClass(this.mob.getClass(), this.mob.getBoundingBox().inflate(10.0D), predicate);
         PrehistoricSchoolingAquaticMob leader = nearby.stream()
                 .filter(PrehistoricSchoolingAquaticMob::canBeFollowed)
                 .findAny()
                 .orElse(this.mob);
-        leader.addFollowers(nearby.stream().filter(fish -> fish != leader && !fish.isFollower()));
+        leader.addFollowers(nearby.stream().filter(fish -> fish != leader && !fish.isFollower() && !fish.hasFollowers()));
         return this.mob.isFollower();
     }
 

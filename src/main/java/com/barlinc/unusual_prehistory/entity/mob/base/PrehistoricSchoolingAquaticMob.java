@@ -22,12 +22,10 @@ public abstract class PrehistoricSchoolingAquaticMob extends PrehistoricAquaticM
         super.tick();
         if (this.hasFollowers() && this.getRandom().nextInt(200) == 1) {
             List<? extends PrehistoricSchoolingAquaticMob> nearby = this.level().getEntitiesOfClass(this.getClass(), this.getBoundingBox().inflate(11.0D, 11.0D, 11.0D));
-            boolean hasActiveFollower = nearby.stream().anyMatch(entity -> entity.leader == this
+            int activeFollowers = (int) nearby.stream().filter(entity -> entity.leader == this
                     && entity.isAlive()
-                    && entity.distanceToSqr(this) <= 121.0D);
-            if (!hasActiveFollower) {
-                this.schoolSize = 1;
-            }
+                    && entity.distanceToSqr(this) <= 121.0D).count();
+            this.schoolSize = 1 + activeFollowers;
         }
     }
 
@@ -54,6 +52,12 @@ public abstract class PrehistoricSchoolingAquaticMob extends PrehistoricAquaticM
     }
 
     public void startFollowing(PrehistoricSchoolingAquaticMob entity) {
+        if (this.leader == entity) {
+            return;
+        }
+        if (this.leader != null) {
+            this.stopFollowing();
+        }
         this.leader = entity;
         entity.addFollower();
     }
@@ -90,7 +94,7 @@ public abstract class PrehistoricSchoolingAquaticMob extends PrehistoricAquaticM
         if (this.isBaby() || availableSlots <= 0) {
             return;
         }
-        entities.filter(entity -> entity != this)
+        entities.filter(entity -> entity != this && !entity.isFollower() && !entity.hasFollowers())
                 .limit(availableSlots)
                 .forEach(entity -> entity.startFollowing(this));
     }
