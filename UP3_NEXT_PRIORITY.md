@@ -7,7 +7,7 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 This file intentionally does **not** maintain a long speculative future-mob list. Only species with a verified source bundle belong in the active sequence.
 
-## 1. Verify the three-mob follow-up corrections
+## 1. Verify the final Ammonite bucket compatibility follow-up
 
 Ammonite, Cameroceras and Giant Campanile have been added to the target source and registries in the following published commits:
 
@@ -29,9 +29,9 @@ The mollusk integration now also includes the missing clutch visuals and gamepla
 - Donor-derived `RandomUnderwaterSitGoal` restored for Giant Campanile after Build #177 exposed that missing target class.
 - Giant Campanile multipart hit packet carries the parent and attacker IDs and checks the sending player on the server.
 
-Build #185 (run 45711879349, exact HEAD 8246d1ac9d7b4f9ba980a5f54b2c40d5c049e7c6) passed the complete pinned-donor, asset, strict model/renderer/atlas/UV, DataGen/resource, Java/Forge compile, JAR/checksum and private Release pipeline on GitHub-hosted windows-2022 / Java 17. A focused source comparison then identified behaviour differences and the current main patch corrects them; its exact-HEAD build is pending.
+Build #189 (run 45864446506, exact HEAD 1d1b4b2a785efc97a999dd64a35e3cd4976d938c) passed the complete pinned-donor, asset, strict model/renderer/atlas/UV, DataGen/resource, Java/Forge compile, JAR/checksum, Actions artifact and private Release pipeline on GitHub-hosted windows-2022 / Java 17. The four compile errors first seen in Build #188 are resolved. Post-build donor review found that the target Ammonite bucket loader restored UUID Owner tags but omitted the donor's legacy string Owner lookup/conversion. The new target patch uses the Forge 1.20.1 OldUsersConverter path and preserves UUID handling; this narrow source change now needs an exact-HEAD CI pass.
 
-The Forge 1.20.1 compile repairs previously held by fix/build184-forge-api were merged into main before Build #185 and are compile-verified by that run. The new follow-up correction set changes Ammonite leader selection/capacity/counting and bucket-owner persistence, removes duplicate variant reselection in Ammonite and Giant Campanile, restores Cameroceras' donor initial cooldowns, and restores Giant Campanile's multipart interaction and shared part helpers. The new exact-HEAD build must validate these changes.
+The Forge 1.20.1 compile repairs previously held by fix/build184-forge-api were merged into main before Build #185 and are compile-verified by that run. The new follow-up correction set changes Ammonite leader selection/capacity/counting and bucket-owner persistence, removes duplicate variant reselection in Ammonite and Giant Campanile, restores Cameroceras' donor initial cooldowns, and restores Giant Campanile's multipart interaction and shared part helpers. Build #189 validates the preceding focused changes. The current OldUsersConverter compatibility patch still needs its own exact-HEAD build.
 
 The earlier asset failures are historical and repaired: Build #170 stopped at the model/texture manifest gate; Build #172 exposed Windows CRLF conversion in two locked Patchouli JSON files; Build #173 exposed one incorrect Hoplites PNG SHA lock. The JSON line-ending normalization, shell continuation and donor hash lock were corrected.
 

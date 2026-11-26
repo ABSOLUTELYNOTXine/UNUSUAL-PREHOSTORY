@@ -21,6 +21,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.players.OldUsersConverter;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -40,6 +41,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
+import java.util.UUID;
 import java.util.stream.Stream;
 
 public class Ammonite extends PrehistoricSchoolingAquaticMob {
@@ -200,8 +202,11 @@ public class Ammonite extends PrehistoricSchoolingAquaticMob {
     @Override
     public void loadFromBucketTag(@NotNull CompoundTag compoundTag) {
         super.loadFromBucketTag(compoundTag);
-        if (compoundTag.hasUUID("Owner")) {
-            this.setOwnerUUID(compoundTag.getUUID("Owner"));
+        UUID owner = compoundTag.hasUUID("Owner")
+                ? compoundTag.getUUID("Owner")
+                : OldUsersConverter.convertMobOwnerIfNecessary(Objects.requireNonNull(this.getServer()), compoundTag.getString("Owner"));
+        if (owner != null) {
+            this.setOwnerUUID(owner);
             this.setTame(true);
         }
     }
