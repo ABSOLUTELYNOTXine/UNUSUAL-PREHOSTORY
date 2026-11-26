@@ -63,7 +63,7 @@ public class Coelophysis extends PrehistoricMob {
                 .add(Attributes.MAX_HEALTH, 10.0D)
                 .add(Attributes.ATTACK_DAMAGE, 8.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.3F)
-                .add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 1.2D);
+                .add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.6D);
     }
 
     @Override
