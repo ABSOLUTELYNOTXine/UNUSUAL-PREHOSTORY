@@ -1,6 +1,6 @@
 # UP3 current work order
 
-Last reconciled: 2026-11-26  
+Last reconciled: 2026-11-28  
 Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`  
 Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
@@ -17,7 +17,7 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 ## Explicit species decisions
 
-- **Coelophysis — active again by explicit user reversal on 2026-11-26.** Preserve its source/registrations. Once the P0 fixes are finished, perform a full source, AI, behavior, model, animation, texture, audio and runtime audit. No closed-eyes texture/overlay exists; user may supply it later.
+- **Coelophysis — active again by explicit user reversal on 2026-11-26.** Preserve its source/registrations. Once the P0 fixes are finished, perform a full source, AI, behavior, model, animation, audio and runtime audit. The user supplied body and closed-eyes atlases; renderer sleep switching is wired, pending exact-HEAD build and in-game verification.
 - **Bananogmius — excluded from the active project scope.** The user states there is no usable complete implementation with the required code, animations and behavior to port. Residual partial files in the archive/current target do not make it an approved port; do not schedule or extend it. Only keep the minimal compile API correction while those WIP files remain.
 - **Dimorphodon — deferred.** The user states a working Minecraft 1.20.1 implementation already exists and that the later task should transfer those existing files. Do not activate the current incomplete UP3 WIP now. When resumed, use the actual supplied 1.20.1 source as the basis.
 - **Eryon — retired by the user on 2026-11-26.** Keep the unfinished WIP dormant.

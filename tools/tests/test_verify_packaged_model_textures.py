@@ -59,6 +59,34 @@ class PackagedModelTextureTests(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 packaged.verify(root, manifest, [jar])
 
+    def test_historical_model_textures_are_verified_in_jars(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            texture = b"historical-eepy-png-bytes"
+            texture_path = "textures/entity/mob/coelophysis/coelophysis_eepy.png"
+            source = root / "src/main/resources/assets/unusual_prehistory" / texture_path
+            source.parent.mkdir(parents=True)
+            source.write_bytes(texture)
+
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({
+                "schema": 1,
+                "species": [],
+                "historical_models": [{
+                    "id": "coelophysis",
+                    "assets": [{"target_path": texture_path}]
+                }]
+            }), encoding="utf-8")
+
+            jar = root / "historical.jar"
+            with zipfile.ZipFile(jar, "w") as archive:
+                archive.writestr("assets/unusual_prehistory/" + texture_path, texture)
+
+            report = packaged.verify(root, manifest, [jar])
+            self.assertEqual(report["acceptance"], "PASS")
+            self.assertEqual(report["manifest_texture_count"], 1)
+            self.assertEqual(report["jars"][0]["checked_texture_count"], 1)
+
     def test_parent_traversal_texture_path_fails(self):
         with self.assertRaises(AssertionError):
             packaged.normalized_texture_path("textures/../outside.png")

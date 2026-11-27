@@ -14,7 +14,8 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class CoelophysisRenderer extends MobRenderer<Coelophysis, CoelophysisModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/coelophysis.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/coelophysis/coelophysis.png");
+    private static final ResourceLocation TEXTURE_EEPY = UnusualPrehistory2.modPrefix("textures/entity/mob/coelophysis/coelophysis_eepy.png");
 
     public CoelophysisRenderer(EntityRendererProvider.Context context) {
         super(context, new CoelophysisModel(context.bakeLayer(UP2ModelLayers.COELOPHYSIS)), 0.5F);
@@ -22,6 +23,6 @@ public class CoelophysisRenderer extends MobRenderer<Coelophysis, CoelophysisMod
 
     @Override
     public @NotNull ResourceLocation getTextureLocation(@NotNull Coelophysis entity) {
-        return TEXTURE;
+        return entity.isEepy() ? TEXTURE_EEPY : TEXTURE;
     }
 }

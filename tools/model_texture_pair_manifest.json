@@ -325,8 +325,8 @@
       "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/CoelophysisRenderer.java",
       "layer_constant": "COELOPHYSIS",
       "layer_name": "coelophysis",
-      "target_renderer_mode": "static",
-      "target_resource": "textures/entity/mob/coelophysis.png",
+      "target_renderer_mode": "sleep",
+      "target_resource": "textures/entity/mob/coelophysis/coelophysis.png",
       "donor_renderer_mode": "static",
       "donor_renderer_resource": "textures/entity/mob/coelophysis.png",
       "source_kind": "historical",
@@ -335,9 +335,9 @@
       "historical_source": "original-mods@dee4e3a02a5ef460f213090be8ae4e10f58b3f1e:Unusual-Prehistory-2-old-future-stuff",
       "assets": [
         {
-          "target_path": "textures/entity/mob/coelophysis.png",
-          "source": "historical",
-          "source_path": "textures/entity/mob/coelophysis.png",
+          "target_path": "textures/entity/mob/coelophysis/coelophysis.png",
+          "source": "user_supplied",
+          "source_path": "textures/entity/mob/coelophysis/coelophysis.png",
           "role": "body",
           "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/CoelophysisRenderer.java"
         },
@@ -350,9 +350,27 @@
             16,
             16
           ]
+        },
+        {
+          "target_path": "textures/entity/mob/coelophysis/coelophysis_eepy.png",
+          "source": "user_supplied",
+          "source_path": "textures/entity/mob/coelophysis/coelophysis_eepy.png",
+          "role": "sleep",
+          "atlas_size": [
+            128,
+            128
+          ],
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/CoelophysisRenderer.java"
         }
       ],
-      "historical_entity_adapter": "coelophysis"
+      "historical_entity_adapter": "coelophysis",
+      "sleep_resource": "textures/entity/mob/coelophysis/coelophysis_eepy.png",
+      "historical_renderer_adapter": "coelophysis_eepy",
+      "renderer_path_override": {
+        "donor_resource": "textures/entity/mob/coelophysis.png",
+        "allow_existing_donor_resource": true,
+        "reason": "The user-supplied Coelophysis atlases are organized in a lowercase species folder; the historical renderer keeps its original flat texture path."
+      }
     },
     {
       "id": "bananogmius",

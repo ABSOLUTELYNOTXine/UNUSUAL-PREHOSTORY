@@ -3,7 +3,7 @@
 - Actions run: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45873548693
 - Private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45873548693-attempt-1
 
-Last reconciled: 2026-11-26  
+Last reconciled: 2026-11-28  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
@@ -31,7 +31,7 @@ Eleven previously integrated species from the 34-species pinned UP2 2.0.0 donor 
 | Nihohae | Integrated | Runtime behavior/acquisition checks remain |
 | Pachyrhinosaurus | Pinned-donor mob source integrated; UP3-only Nose Bump Fossil → placed egg revival extension added (2026-11-25); three developer-supplied hatch textures passed exact-HEAD Build #164 | Egg rendering/hatching, Transmogrifier interaction, headbutt, herd/baby AI, swimming, breeding, sounds and save/reload need in-game acceptance |
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
-| Coelophysis | Historical `old-future-stuff` source integrated; reactivated by user on 2026-11-26 and retained in active work plan | Entity/model/renderer/animations, textures/icon, registration, attributes, Spawn Egg and recipe mapping are present. Full behavior audit/finish follows current P0 regressions. Existing historical-source gaps (melee AttackGoal, dedicated audio, natural spawn, fossil/ordinary egg and Paleopedia entry) must be assessed rather than treated as a reason to retire it. No closed-eyes texture/overlay exists in the current tree. |
+| Coelophysis | Historical `old-future-stuff` source integrated; active | Entity/model/renderer/animations, registration, attributes, Spawn Egg and recipe mapping are present. Developer-supplied 128x128 body and sleep atlases are stored under `textures/entity/mob/coelophysis/`; renderer selects sleep art through `isEepy()`. Exact-HEAD build and in-game texture switching remain pending. Full behavior audit remains open; historical gaps (melee AttackGoal, dedicated audio, natural spawn, fossil/ordinary egg and Paleopedia entry) still require assessment. |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
 This is a **source-integrated count**, not a count of species with every runtime gate complete. Anurognathus is a separate historical-archive port, outside the 34-species pinned-donor denominator. Its in-world behavior was accepted by the user on 2026-11-24; dedicated-server smoke has not been separately recorded.

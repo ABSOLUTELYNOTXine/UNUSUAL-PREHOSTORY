@@ -81,6 +81,14 @@ def validate_renderer(source: str, entry: dict, label: str, mode_key: str) -> li
         expected = entry["target_resource"] if mode_key != "donor_renderer_mode" else entry["donor_renderer_resource"]
         if refs != [expected]:
             raise AssertionError(f"{label}: expected renderer path [{expected}], found {refs}.")
+    elif mode == "sleep":
+        if mode_key != "target_renderer_mode":
+            raise AssertionError(f"{label}: sleep texture selection is a target-only extension.")
+        expected = [entry["target_resource"], entry["sleep_resource"]]
+        if refs != expected:
+            raise AssertionError(f"{label}: expected body/sleep renderer paths {expected}, found {refs}.")
+        if not re.search(r"return\s+entity\.isEepy\s*\(\s*\)\s*\?\s*TEXTURE_EEPY\s*:\s*TEXTURE\s*;", source):
+            raise AssertionError(f"{label}: sleep renderer must select TEXTURE_EEPY while entity.isEepy() is true.")
     elif mode == "variant":
         if not re.search(r"return\s+entity\.getVariantTexture\s*\(\s*\)\s*;", source):
             raise AssertionError(f"{label}: variant renderer must return entity.getVariantTexture().")
@@ -193,6 +201,8 @@ def validate_asset(project_root: Path, donor_root: Path, independent_root: Path,
         if historical_root is None:
             raise AssertionError(f"{label}: historical asset source requires --historical-root.")
         source_root = historical_root / "src/main/resources/assets/unusual_prehistory"
+    elif asset["source"] == "user_supplied":
+        source_root = project_root / "src/main/resources/assets/unusual_prehistory"
     else:
         raise AssertionError(f"{label}: unsupported asset source {asset['source']!r}.")
     source = source_root / source_rel
@@ -276,6 +286,21 @@ def normalize_coelophysis_entity_source(source: str) -> str:
     if source.count(eye_height_adapter) != 1:
         raise AssertionError("Coelophysis Forge eye-height adapter changed.")
     return source.replace(eye_height_adapter, "", 1)
+
+
+def normalize_coelophysis_renderer_source(source: str) -> str:
+    """Remove only the target's sleep-texture/path extension for historical renderer parity."""
+    source = source.replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
+    target_base = '    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/coelophysis/coelophysis.png");'
+    donor_base = '    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/coelophysis.png");'
+    eepy_texture = '    private static final ResourceLocation TEXTURE_EEPY = UnusualPrehistory2.modPrefix("textures/entity/mob/coelophysis/coelophysis_eepy.png");\n'
+    sleep_selector = "return entity.isEepy() ? TEXTURE_EEPY : TEXTURE;"
+    if source.count(target_base) != 1 or source.count(eepy_texture) != 1 or source.count(sleep_selector) != 1:
+        raise AssertionError("Coelophysis sleep-renderer extension changed; review the historical adapter.")
+    source = source.replace(target_base, donor_base, 1)
+    source = source.replace(eepy_texture, "", 1)
+    source = source.replace(sleep_selector, "return TEXTURE;", 1)
+    return source
 
 
 def normalize_bananogmius_entity_source(source: str) -> str:
@@ -1456,6 +1481,8 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
                     "net.minecraftforge.api.distmarker.",
                     "net.neoforged.api.distmarker.",
                 )
+                if component == "renderer" and entry.get("historical_renderer_adapter") == "coelophysis_eepy":
+                    normalized = normalize_coelophysis_renderer_source(normalized)
                 if normalized != source_source:
                     raise AssertionError(f"{label}: target {component} differs from its pinned historical source.")
                 historical_checks[component] = True
@@ -1513,8 +1540,8 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
         target_refs = validate_renderer(target_renderer, entry, f"{label}/target", "target_renderer_mode")
         donor_refs = validate_renderer(donor_renderer, entry, f"{label}/source", "donor_renderer_mode")
 
-        if entry["target_renderer_mode"] == "static":
-            if target_refs != [entry["target_resource"]]:
+        if entry["target_renderer_mode"] in ("static", "sleep"):
+            if entry["target_renderer_mode"] == "static" and target_refs != [entry["target_resource"]]:
                 raise AssertionError(f"{label}: target renderer/manifest ResourceLocation mismatch.")
         else:
             if not entry.get("fallback"):
@@ -1527,8 +1554,9 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
             if not override.get("reason"):
                 raise AssertionError(f"{label}: renderer path override has no reason.")
             orphan = source_asset_root / "src/main/resources/assets/unusual_prehistory" / override["donor_resource"]
-            if orphan.exists():
-                raise AssertionError(f"{label}: donor path override is no longer justified; source path now exists.")
+            donor_resource_is_present = bool(override.get("allow_existing_donor_resource"))
+            if orphan.exists() != donor_resource_is_present:
+                raise AssertionError(f"{label}: donor path override presence does not match its explicit manifest declaration.")
         elif entry["donor_renderer_mode"] == "static" and entry["donor_renderer_resource"] != entry.get("target_resource"):
             raise AssertionError(f"{label}: source/target renderer paths differ without a documented override.")
 
@@ -1558,10 +1586,14 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
             )
         if not assets:
             raise AssertionError(f"{label}: no texture assets registered.")
-        if entry["target_renderer_mode"] == "static":
+        if entry["target_renderer_mode"] in ("static", "sleep"):
             resource_asset = next((a for a in assets if a["target_path"] == entry["target_resource"]), None)
             if not resource_asset:
-                raise AssertionError(f"{label}: static renderer resource has no matching texture asset.")
+                raise AssertionError(f"{label}: renderer body resource has no matching texture asset.")
+            if entry["target_renderer_mode"] == "sleep":
+                sleep_asset = next((a for a in assets if a["target_path"] == entry["sleep_resource"]), None)
+                if not sleep_asset:
+                    raise AssertionError(f"{label}: sleep renderer resource has no matching texture asset.")
         if entry["target_renderer_mode"] == "variant":
             fallback = entry["fallback"]
             fallback_path = fallback.get("literal") or fallback.get("resolved")

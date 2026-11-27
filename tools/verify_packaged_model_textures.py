@@ -29,7 +29,12 @@ def expected_assets(project_root: Path, manifest_path: Path) -> dict[str, bytes]
         raise AssertionError("Unsupported model texture manifest schema.")
 
     expected: dict[str, bytes] = {}
-    for species in manifest.get("species", []):
+    texture_entries = list(manifest.get("species", []))
+    texture_entries.extend(
+        entry for entry in manifest.get("historical_models", [])
+        if entry.get("assets")
+    )
+    for species in texture_entries:
         species_id = species.get("id", "<unknown>")
         assets = species.get("assets", [])
         if not assets:

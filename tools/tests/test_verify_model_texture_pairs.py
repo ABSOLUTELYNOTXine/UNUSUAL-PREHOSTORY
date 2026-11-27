@@ -42,6 +42,24 @@ class ModelTexturePairTests(unittest.TestCase):
         source = 'UnusualPrehistory2.modPrefix("textures/entity/mob/example.png")'
         self.assertEqual(pairs.resource_refs(source), ["textures/entity/mob/example.png"])
 
+    def test_coelophysis_eepy_texture_is_selected_and_historical_renderer_is_normalized(self):
+        import json
+        project_root = Path(__file__).resolve().parents[2]
+        renderer_path = project_root / "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/CoelophysisRenderer.java"
+        renderer = renderer_path.read_text(encoding="utf-8")
+        manifest = json.loads((project_root / "tools/model_texture_pair_manifest.json").read_text(encoding="utf-8"))
+        entry = next(item for item in manifest["species"] if item["id"] == "coelophysis")
+
+        self.assertEqual(
+            pairs.validate_renderer(renderer, entry, "Coelophysis/target", "target_renderer_mode"),
+            [entry["target_resource"], entry["sleep_resource"]],
+        )
+        normalized = pairs.normalize_coelophysis_renderer_source(renderer)
+        self.assertIn('textures/entity/mob/coelophysis.png', normalized)
+        self.assertIn('return TEXTURE;', normalized)
+        self.assertNotIn('coelophysis_eepy.png', normalized)
+        self.assertNotIn('entity.isEepy()', normalized)
+
     def test_future_model_without_manifest_entry_is_discovered(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

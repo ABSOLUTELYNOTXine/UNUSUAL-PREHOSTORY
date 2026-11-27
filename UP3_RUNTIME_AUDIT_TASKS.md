@@ -6,9 +6,9 @@
 - [x] Fossilized Footprint tooltip source: remove the explanatory sentence and keep the MYA age as ordinary non-italic text. Exact-HEAD build/runtime verification remains pending.
 - [ ] Tranquility: compare the active client effect path with the user's working JAR and verify the restored post-processing shader loads while the effect is active and is removed when the effect ends. `ClientProxy.clientInit()` registers the `ClientForgeEvents` instance; do not assume the event listener is unregistered.
 
-**CURRENT CORRECTION — 2026-11-26:** Coelophysis was explicitly returned to active work by the user; preserve its existing historical-source integration and complete a full behavior/animation/AI audit after P0 regressions. Its 128x128 body atlas and Paleopedia icon exist, but there is no closed-eyes texture or alternate renderer texture path; the user may supply artwork later. Bananogmius is excluded because the required usable complete code/animation/behavior implementation is not available; residual partial WIP files must not be expanded. Dimorphodon remains deferred. The strict source-pair gate and separate UV audit passed on commit 94d917c; exact-HEAD Forge DataGen is still in progress in run 45888348179.
+**CURRENT CORRECTION — 2026-11-28:** Coelophysis remains active. The developer supplied both 128x128 body and closed-eyes atlases in `textures/entity/mob/coelophysis/`; the renderer selects the closed-eyes atlas when `isEepy()` is true. The exact-HEAD build and in-game rendering check for this source/asset extension are pending. Build #202 (run 45888348179) completed successfully on earlier source commit `94d917c`. Bananogmius remains excluded, Dimorphodon deferred and Eryon retired.
 
-Last reconciled: 2026-11-26  
+Last reconciled: 2026-11-28  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Working branch: main  
 Pinned donor: UP2 2.0.0 source subtree SHA 534107f09cf3b3ade3b0a29057ef3a5b63389e69 (original-mods, read-only)
@@ -32,7 +32,7 @@ Passing one gate never implies another has passed. Never mark a test complete wi
 - [ ] Complete a full source and behavior audit against the pinned historical archive: entity inheritance, attributes, goals/targets, movement, attack/chase behavior, breeding, save/reload, sounds, registrations, model, renderer, animations and assets.
 - [ ] Review the historical gaps documented in `UP3_MOB_CONTENT_AUDIT.md` rather than treating them as permanent limitations: no melee AttackGoal, no dedicated sound set, no natural-spawn entry, no species fossil/ordinary egg and no Paleopedia entry JSON were found in the archive.
 - [ ] Verify that the existing idle/walk/run/sleep/attack/tail-whip animations are actually connected to model state as intended; do not invent behavior before the source audit.
-- [ ] Re-check the body atlas and texture mapping. No closed-eyes texture/overlay is present in the current tree; the user may provide a hand-drawn asset later.
+- [x] Developer supplied the 128x128 `coelophysis.png` and `coelophysis_eepy.png` atlases; the renderer switches to the latter while `isEepy()` is true. Exact-HEAD build/package verification and in-world rendering remain pending.
 - [ ] Exact-HEAD build, dedicated-server startup, client model bake/render and in-world movement/AI/animation acceptance remain separate gates.
 
 ## P0 — unblock Cryptoclidus
