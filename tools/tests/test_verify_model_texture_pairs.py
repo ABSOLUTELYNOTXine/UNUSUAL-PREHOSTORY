@@ -65,6 +65,9 @@ class ModelTexturePairTests(unittest.TestCase):
         entity = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java").read_text(encoding="utf-8")
         normalized = pairs.normalize_coelophysis_entity_source(entity)
 
+        self.assertIn("Coelophysis.this.getTarget() == player", entity)
+        self.assertIn("!Coelophysis.this.isOnFire()", entity)
+        self.assertIn("!Coelophysis.this.isFreezing()", entity)
         self.assertIn("UP2EntityTags.DROMAEOSAURUS_TARGETS", normalized)
         self.assertIn("import com.barlinc.unusual_prehistory.tags.UP2EntityTags;", normalized)
         self.assertNotIn("CoelophysisAttackGoal", normalized)
