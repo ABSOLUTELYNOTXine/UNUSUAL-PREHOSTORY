@@ -1,4 +1,4 @@
-**CURRENT CORRECTION — 2026-11-28:** Build #202 (run `45888348179`) completed successfully on exact source commit `94d917c4ee511b715dafbaff6c9b57cad10dc2e0` using GitHub-hosted `windows-2022` / Java 17. The current branch has since advanced. The developer supplied new 128x128 Coelophysis body and closed-eyes atlases under `textures/entity/mob/coelophysis/`; the renderer now selects `coelophysis_eepy.png` while `entity.isEepy()` is true. The current source/asset changes still require a new exact-HEAD build and in-game rendering check. Recent CI fixes: `629ce78` changed Bananogmius' obsolete PathType name to BlockPathTypes for Forge 1.20.1 and restored Hesperornis parent NBT loading; `76a6e92` removed Hesperornis' duplicate variant selection and taught the source verifier to normalize the pathfinding API difference; `94d917c` corrected two regression-test fixtures. Fossilized Footprint now displays only the plain gray MYA line. Ammonite and Hesperornis variant registry JSON is still absent, Hesperornis Egg remains a plain item, and Tranquility's missing in-game post-effect still requires comparison with the user's working 1.20.1 JAR. Coelophysis remains active. Bananogmius remains excluded, Dimorphodon deferred and Eryon retired.
+**CURRENT CORRECTION — 2026-11-28:** Build #204 (run `46075576431`) completed successfully on exact source commit `3bf021cc89a57b33068f0bc660373117a3d6ea94` using GitHub-hosted `windows-2022` / Java 17. It includes the developer-supplied Coelophysis body and closed-eyes atlases plus the renderer sleep switch. The current Coelophysis combat change adds rabbit hunting, player-only retaliation, the panic-priority exception, randomized left/right tail-whip attacks and entity/model animation-state wiring. Its exact-HEAD build and package verification are pending. Dedicated-server startup, client animation playback and in-world combat remain separate acceptance gates.
 
 Last reconciled: 2026-11-28  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
@@ -38,7 +38,7 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 1. Finish the current user-reported regressions. Fossilized Footprint's RelicItem now adds only the ordinary gray MYA age line. Tranquility's post-chain JSON matches the pinned donor and ClientProxy manually registers the ClientForgeEvents instance, but the reported no-shader behavior still needs a working 1.20.1 reference and runtime diagnosis. Ammonite and Hesperornis have no mob_variant JSON entries in the current target; Hesperornis also had missing parent NBT loading and duplicate spawn-variant selection, both now corrected. The intended variant records and Hesperornis Egg placement behavior require the user's latest working 1.20.1 JAR.
 2. Keep source changes, exact-HEAD CI, client rendering and in-world acceptance as separate evidence states.
 3. Dimorphodon is deferred. The user reports an existing working Minecraft 1.20.1 implementation; when resumed, transfer from that concrete source rather than activating the current incomplete WIP.
-4. **Coelophysis is active again by the user's explicit reversal on 2026-11-26.** Do not delete or retire it. Keep the historical source port and complete its full source/behavior audit after P0 regressions; the developer supplied the closed-eyes atlas; the renderer uses it while Coelophysis sleeps.
+4. **Coelophysis is active.** The 2026-11-28 species-local combat extension adds rabbit hunting, retaliation only against an eligible player attacker, both randomized tail-whip variants, damage/cooldown handling and synchronized model animation wiring. See `UP3_COELOPHYSIS_COMBAT_AUDIT.md`. Keep source/build/client/runtime evidence separate; do not claim in-world acceptance until tested.
 5. Bananogmius is excluded from the active project scope. The user has clarified that there is no usable complete code/animation/behavior implementation available to port. Partial residual files in the archive/current target are not an approved or complete port; do not schedule or extend them. The only change allowed while those files remain is the narrow BlockPathTypes API correction needed for the existing project to compile.
 6. Eryon remains retired and dormant.
 
@@ -54,7 +54,7 @@ Eleven of the 34 pinned UP2 2.0.0 donor species remain in the previously integra
 - Lorrainosaurus
 - Nihohae
 - Saltopus
-- Coelophysis (historical old-future source port; explicitly active again on 2026-11-26; existing entity/model/renderer/animation/assets remain; full behavior audit and finish follow the P0 regressions; the body and closed-eyes atlases are present in `textures/entity/mob/coelophysis/`, and the renderer selects the latter through `isEepy()`)
+- Coelophysis (historical old-future source port; active; developer-supplied body and closed-eyes atlases are wired; species-local rabbit prey/player retaliation and two randomized tail-whip attacks are source-integrated; exact-HEAD build and runtime acceptance are tracked separately)
 - Setapedites
 - Ammonite (entity/model/animation/renderer, schooling and bucket-owner corrections integrated; Build #190 passed source/build gates; runtime school and bucket round-trip checks remain)
 - Cameroceras (entity/model/animation/renderer and donor startup cooldown corrections integrated; Build #190 passed source/build gates; movement/rocket runtime checks remain)
@@ -63,7 +63,7 @@ Eleven of the 34 pinned UP2 2.0.0 donor species remain in the previously integra
 - Arthropleura (source-integrated; exact-HEAD Build #158 passed with the egg-hatch correction; dedicated-server, client and in-world multipart/hatching/riding checks remain open)
 - Pachyrhinosaurus (mob source integrated from pinned old-main; the UP3-only Nose Bump Fossil → placed egg extension and three developer-supplied hatch textures passed exact-HEAD Build #164; in-game acceptance remains open)
 
-**Source-integrated does not mean runtime-accepted.** Build #202 (run `45888348179`, source commit `94d917c4ee511b715dafbaff6c9b57cad10dc2e0`) passed the full Windows 2022 / Java 17 Forge pipeline. Current HEAD `3bf021cc89a57b33068f0bc660373117a3d6ea94` adds the user-supplied Coelophysis body/sleep atlases, renderer selection and strict asset/package checks. Exact-HEAD Build #204 (run `46075576431`) is at Forge DataGen after the strict model/renderer/atlas/UV source-pair gate passed. Do not claim compilation, packaging or a downloadable JAR for current HEAD until that workflow completes. Dedicated-server startup, client rendering and in-world acceptance remain separate gates.
+**Source-integrated does not mean runtime-accepted.** Build #204 (run `46075576431`, source commit `3bf021cc89a57b33068f0bc660373117a3d6ea94`) passed the full Windows 2022 / Java 17 Forge pipeline, including the Coelophysis body/sleep atlases and renderer selection. The new Coelophysis combat source and regression tests are newer than Build #204 and require their own exact-HEAD build and package verification. Do not claim compilation, packaging or a downloadable JAR for the combat change until that workflow completes.
 
 Arthropleura's egg extension now has an exact-HEAD build and regression coverage, but dedicated-server startup, client model bake/rendering and in-world multipart, five-variant hatching, AI and riding behavior remain open. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
 
@@ -165,3 +165,8 @@ Historical AP preparation documents are reference-only. Do not start AP integrat
 After a source, build or runtime milestone, update the appropriate current status document in the same focused commit. Put historical detail in the migration/resource journal, but keep the current status and next action only in the authoritative documents above. Do not append a new contradictory "current state" section to the bottom of an already stale file.
 
 Antarctopelta is removed from the active UP3 target. The former mob and UP3-only revival experiment are historical and must not be restored implicitly. See the historical audit documents only when investigating the deletion.
+
+
+## Coelophysis combat implementation
+
+See `UP3_COELOPHYSIS_COMBAT_AUDIT.md` for the species-local target rules, randomized tail-whip implementation, damage/cooldowns, animation wiring and remaining verification gates.

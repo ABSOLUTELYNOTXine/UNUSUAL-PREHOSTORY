@@ -6,7 +6,7 @@
 - [x] Fossilized Footprint tooltip source: remove the explanatory sentence and keep the MYA age as ordinary non-italic text. Exact-HEAD build/runtime verification remains pending.
 - [ ] Tranquility: compare the active client effect path with the user's working JAR and verify the restored post-processing shader loads while the effect is active and is removed when the effect ends. `ClientProxy.clientInit()` registers the `ClientForgeEvents` instance; do not assume the event listener is unregistered.
 
-**CURRENT CORRECTION — 2026-11-28:** Coelophysis remains active. The developer supplied both 128x128 body and closed-eyes atlases in `textures/entity/mob/coelophysis/`; the renderer selects the closed-eyes atlas when `isEepy()` is true. The exact-HEAD build and in-game rendering check for this source/asset extension are pending. Build #202 (run 45888348179) completed successfully on earlier source commit `94d917c`. Bananogmius remains excluded, Dimorphodon deferred and Eryon retired.
+**CURRENT CORRECTION — 2026-11-28:** Build #204 (run 46075576431) passed on exact HEAD `3bf021cc89a57b33068f0bc660373117a3d6ea94`, verifying the Coelophysis body/sleep atlases and renderer switch. A newer Coelophysis combat change now adds rabbit hunting, eligible-player-only retaliation, panic-priority handling, two randomized tail-whip attacks and animation wiring; exact-HEAD CI/package checks and in-game acceptance for this newer source are pending. Bananogmius remains excluded, Dimorphodon deferred and Eryon retired.
 
 Last reconciled: 2026-11-28  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
@@ -29,11 +29,13 @@ Passing one gate never implies another has passed. Never mark a test complete wi
 
 ## P1 — Coelophysis return to active work (2026-11-26)
 
-- [ ] Complete a full source and behavior audit against the pinned historical archive: entity inheritance, attributes, goals/targets, movement, attack/chase behavior, breeding, save/reload, sounds, registrations, model, renderer, animations and assets.
-- [ ] Review the historical gaps documented in `UP3_MOB_CONTENT_AUDIT.md` rather than treating them as permanent limitations: no melee AttackGoal, no dedicated sound set, no natural-spawn entry, no species fossil/ordinary egg and no Paleopedia entry JSON were found in the archive.
-- [ ] Verify that the existing idle/walk/run/sleep/attack/tail-whip animations are actually connected to model state as intended; do not invent behavior before the source audit.
-- [x] Developer supplied the 128x128 `coelophysis.png` and `coelophysis_eepy.png` atlases; the renderer switches to the latter while `isEepy()` is true. Exact-HEAD build/package verification and in-world rendering remain pending.
-- [ ] Exact-HEAD build, dedicated-server startup, client model bake/render and in-world movement/AI/animation acceptance remain separate gates.
+- [x] Source-reviewed the existing Coelophysis entity, shared `PrehistoricMob` state, generic `AttackGoal`, panic/target goals, model and both historical tail-whip definitions before adding species-local combat.
+- [x] Added passive prey selection for rabbits only; removed Coelophysis' use of the shared Dromaeosaurus target tag so no other species' targets change.
+- [x] Added player retaliation only through `HurtByTargetGoal` after the player is the last attacker; creative/spectator players and baby, tamed or pacified Coelophysis are excluded. The existing panic goal remains active for non-player damage.
+- [x] Connected both synchronized attack states to `TAIL_WHIP_BLEND1` and `TAIL_WHIP_BLEND2`; attacks are randomly selected, with one server-side hit at tick 3, 17-tick animation duration, distinct damage/knockback/recovery and a 32-block player chase limit.
+- [x] Developer-supplied 128x128 `coelophysis.png` and `coelophysis_eepy.png` atlases; Build #204 verified their renderer wiring and package inclusion.
+- [ ] Exact-HEAD build/package verification for the new combat source.
+- [ ] Dedicated-server startup, Forge client model bake/animation playback and in-world rabbit hunting, player retaliation, hit range/damage and attack randomization.
 
 ## P0 — unblock Cryptoclidus
 

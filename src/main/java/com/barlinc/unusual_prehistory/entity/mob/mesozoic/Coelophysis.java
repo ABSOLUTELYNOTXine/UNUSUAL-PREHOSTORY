@@ -1,5 +1,6 @@
 package com.barlinc.unusual_prehistory.entity.mob.mesozoic;
 
+import com.barlinc.unusual_prehistory.entity.ai.goals.CoelophysisAttackGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.EepyGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.PrehistoricNearestAttackableTargetGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.PrehistoricPanicGoal;
@@ -8,7 +9,6 @@ import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricMob;
 import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
 import com.barlinc.unusual_prehistory.registry.UP2Entities;
 import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
-import com.barlinc.unusual_prehistory.registry.tags.UP2EntityTags;
 import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -27,6 +27,8 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -49,13 +51,49 @@ public class Coelophysis extends PrehistoricMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new PrehistoricPanicGoal(this, 1.0D));
+        this.goalSelector.addGoal(1, new PrehistoricPanicGoal(this, 1.0D) {
+            @Override
+            public boolean canUse() {
+                LivingEntity attacker = Coelophysis.this.getLastHurtByMob();
+                if (attacker instanceof Player player && Coelophysis.this.canRetaliateAgainst(player)) {
+                    return false;
+                }
+                return super.canUse();
+            }
+        });
         this.goalSelector.addGoal(2, new EepyGoal(this));
+        this.goalSelector.addGoal(3, new CoelophysisAttackGoal(this));
         this.goalSelector.addGoal(6, new TemptGoal(this, 1.0D, Ingredient.of(UP2ItemTags.DIET_CARNIVORE), false));
         this.goalSelector.addGoal(7, new PrehistoricWanderGoal(this, 1.0D));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(0, new PrehistoricNearestAttackableTargetGoal<>(this, LivingEntity.class, 300, true, false, entity -> entity.getType().is(UP2EntityTags.DROMAEOSAURUS_TARGETS)));
+
+        this.targetSelector.addGoal(0, new HurtByTargetGoal(this) {
+            @Override
+            public boolean canUse() {
+                LivingEntity attacker = Coelophysis.this.getLastHurtByMob();
+                return attacker instanceof Player player
+                        && Coelophysis.this.canRetaliateAgainst(player)
+                        && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return super.canContinueToUse()
+                        && Coelophysis.this.getTarget() instanceof Player player
+                        && Coelophysis.this.canRetaliateAgainst(player);
+            }
+        });
+        this.targetSelector.addGoal(1, new PrehistoricNearestAttackableTargetGoal<>(this, Rabbit.class, true));
+    }
+
+    public boolean canRetaliateAgainst(Player player) {
+        return player.isAlive()
+                && !player.isCreative()
+                && !player.isSpectator()
+                && !this.isBaby()
+                && !this.isTame()
+                && !this.isPacified();
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -84,8 +122,10 @@ public class Coelophysis extends PrehistoricMob {
 
     @Override
     public void setupAnimationStates() {
-        this.idleAnimationState.animateWhen(!this.isEepy(), tickCount);
+        this.idleAnimationState.animateWhen(!this.isEepy() && this.getAttackState() == 0, tickCount);
         this.eepyAnimationState.animateWhen(this.isEepy(), tickCount);
+        this.attack1AnimationState.animateWhen(this.getAttackState() == 1, tickCount);
+        this.attack2AnimationState.animateWhen(this.getAttackState() == 2, tickCount);
     }
 
     @Override

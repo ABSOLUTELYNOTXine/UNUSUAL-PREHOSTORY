@@ -13,11 +13,11 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 4. **Hesperornis variants.** The two atlases exist but there are no Hesperornis mob_variant JSON records, so the renderer falls back to orange. Two code bugs are fixed: readAdditionalSaveData now calls the shared parent reader (commit 629ce78), and the redundant subclass finalizeSpawn variant selection was removed in commit 76a6e92. The actual red/orange variant entries and spawn conditions still require the user's working 1.20.1 JAR.
 5. **Hesperornis Egg placement.** Current UP3 registers the egg as a plain item, and the original archives only prove the egg PNG exists. It cannot be placed in this implementation. Inspect the intended 1.20.1 behavior in the user's working JAR before implementing the correct block/item behavior. Do not substitute an invented hatch lifecycle.
 
-6. **Exact-HEAD CI.** The obsolete Bananogmius PathType import was changed to BlockPathTypes in 629ce78. The source-comparison adapter was corrected in 76a6e92, and its regression tests were fixed in 94d917c. The strict source-pair gate and standalone UV audit now pass on 94d917c; Forge DataGen is still running in Actions run 45888348179.
+6. **Exact-HEAD CI.** Build #204 (run `46075576431`) passed on commit `3bf021cc89a57b33068f0bc660373117a3d6ea94` using GitHub-hosted `windows-2022` / Java 17. The newer Coelophysis combat implementation and regression tests require a fresh exact-HEAD run before it is considered build-verified.
 
 ## Explicit species decisions
 
-- **Coelophysis — active again by explicit user reversal on 2026-11-26.** Preserve its source/registrations. Once the P0 fixes are finished, perform a full source, AI, behavior, model, animation, audio and runtime audit. The user supplied body and closed-eyes atlases; renderer sleep switching is wired, pending exact-HEAD build and in-game verification.
+- **Coelophysis — active.** The user requested combat implementation now: species-local AI hunts rabbits, retaliates only against an eligible player attacker, and randomly selects either existing mirrored tail-whip animation. Both attack states are connected to the entity and model; damage, hit timing, recovery, pathing and player chase limits are documented in `UP3_COELOPHYSIS_COMBAT_AUDIT.md`. The source commit still needs exact-HEAD build/package verification and in-world runtime acceptance.
 - **Bananogmius — excluded from the active project scope.** The user states there is no usable complete implementation with the required code, animations and behavior to port. Residual partial files in the archive/current target do not make it an approved port; do not schedule or extend it. Only keep the minimal compile API correction while those WIP files remain.
 - **Dimorphodon — deferred.** The user states a working Minecraft 1.20.1 implementation already exists and that the later task should transfer those existing files. Do not activate the current incomplete UP3 WIP now. When resumed, use the actual supplied 1.20.1 source as the basis.
 - **Eryon — retired by the user on 2026-11-26.** Keep the unfinished WIP dormant.
@@ -26,7 +26,7 @@ Dimorphodon remains deferred for a later transfer from the user's existing worki
 
 ## Build/source reference
 
-Build #202 (run `45888348179`) passed the complete Windows 2022 / Java 17 Forge build pipeline for source commit `94d917c4ee511b715dafbaff6c9b57cad10dc2e0`. Current HEAD `3bf021cc89a57b33068f0bc660373117a3d6ea94` is being checked by exact-HEAD Build #204 (run `46075576431`); the strict source-pair gate has passed and Forge DataGen is in progress. Do not claim a current distributable until Build #204 completes.
+Build #204 (run `46075576431`) passed the complete Windows 2022 / Java 17 Forge pipeline for exact source commit `3bf021cc89a57b33068f0bc660373117a3d6ea94`, including the Coelophysis atlas/renderer checks. The newer Coelophysis combat commit is pending its own exact-HEAD build; do not claim its distributable until that run publishes and its assets are verified.
 
 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45879235036  
 Private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45879235036-attempt-1
