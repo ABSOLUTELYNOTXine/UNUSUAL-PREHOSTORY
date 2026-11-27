@@ -55,7 +55,11 @@ public class Coelophysis extends PrehistoricMob {
             @Override
             public boolean canUse() {
                 LivingEntity attacker = Coelophysis.this.getLastHurtByMob();
-                if (attacker instanceof Player player && Coelophysis.this.canRetaliateAgainst(player)) {
+                if (attacker instanceof Player player
+                        && Coelophysis.this.getTarget() == player
+                        && Coelophysis.this.canRetaliateAgainst(player)
+                        && !Coelophysis.this.isOnFire()
+                        && !Coelophysis.this.isFreezing()) {
                     return false;
                 }
                 return super.canUse();

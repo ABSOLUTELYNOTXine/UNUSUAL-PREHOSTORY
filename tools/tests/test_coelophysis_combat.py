@@ -30,9 +30,12 @@ class CoelophysisCombatTest(unittest.TestCase):
         ):
             self.assertIn(requirement, predicate)
 
-    def test_player_hit_bypasses_panic_and_combat_goal_is_registered(self):
+    def test_player_hit_bypasses_panic_only_for_current_attacker_and_not_environmental_panic(self):
         source = ENTITY.read_text(encoding="utf-8")
         self.assertIn("Coelophysis.this.getLastHurtByMob()", source)
+        self.assertIn("Coelophysis.this.getTarget() == player", source)
+        self.assertIn("!Coelophysis.this.isOnFire()", source)
+        self.assertIn("!Coelophysis.this.isFreezing()", source)
         self.assertIn("this.goalSelector.addGoal(3, new CoelophysisAttackGoal(this))", source)
         self.assertIn("return super.canUse();", source)
 
