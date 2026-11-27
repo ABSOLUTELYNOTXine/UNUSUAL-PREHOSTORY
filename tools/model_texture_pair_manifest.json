@@ -364,6 +364,8 @@
         }
       ],
       "historical_entity_adapter": "coelophysis",
+      "historical_model_adapter": "coelophysis_attack_state_hooks",
+      "target_combat_extension": "rabbit_prey_player_retaliation_random_tail_whips",
       "sleep_resource": "textures/entity/mob/coelophysis/coelophysis_eepy.png",
       "historical_renderer_adapter": "coelophysis_eepy",
       "renderer_path_override": {

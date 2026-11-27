@@ -252,14 +252,122 @@ def validate_asset(project_root: Path, donor_root: Path, independent_root: Path,
     return result
 
 
+def replace_coelophysis_extension(source: str, target: str, restored: str, label: str) -> str:
+    if source.count(target) != 1:
+        raise AssertionError(f"Coelophysis {label} extension changed; review its historical adapter.")
+    return source.replace(target, restored, 1)
+
+
 def normalize_coelophysis_entity_source(source: str) -> str:
+    """Normalize only known Forge adapters and explicitly documented UP3 combat additions."""
+    for imported in (
+        "import com.barlinc.unusual_prehistory.entity.ai.goals.CoelophysisAttackGoal;\n",
+        "import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;\n",
+        "import net.minecraft.world.entity.animal.Rabbit;\n",
+    ):
+        if source.count(imported) != 1:
+            raise AssertionError("Coelophysis combat-extension import changed; review the historical adapter.")
+        source = source.replace(imported, "", 1)
+
+    sound_import = "import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;\n"
+    if source.count(sound_import) != 1:
+        raise AssertionError("Coelophysis historical sound import anchor changed.")
+    source = source.replace(
+        sound_import,
+        sound_import + "import com.barlinc.unusual_prehistory.tags.UP2EntityTags;\n",
+        1,
+    )
+
+    target_goals = """    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new PrehistoricPanicGoal(this, 1.0D) {
+            @Override
+            public boolean canUse() {
+                LivingEntity attacker = Coelophysis.this.getLastHurtByMob();
+                if (attacker instanceof Player player && Coelophysis.this.canRetaliateAgainst(player)) {
+                    return false;
+                }
+                return super.canUse();
+            }
+        });
+        this.goalSelector.addGoal(2, new EepyGoal(this));
+        this.goalSelector.addGoal(3, new CoelophysisAttackGoal(this));
+        this.goalSelector.addGoal(6, new TemptGoal(this, 1.0D, Ingredient.of(UP2ItemTags.DIET_CARNIVORE), false));
+        this.goalSelector.addGoal(7, new PrehistoricWanderGoal(this, 1.0D));
+        this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 10.0F));
+        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+
+        this.targetSelector.addGoal(0, new HurtByTargetGoal(this) {
+            @Override
+            public boolean canUse() {
+                LivingEntity attacker = Coelophysis.this.getLastHurtByMob();
+                return attacker instanceof Player player
+                        && Coelophysis.this.canRetaliateAgainst(player)
+                        && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return super.canContinueToUse()
+                        && Coelophysis.this.getTarget() instanceof Player player
+                        && Coelophysis.this.canRetaliateAgainst(player);
+            }
+        });
+        this.targetSelector.addGoal(1, new PrehistoricNearestAttackableTargetGoal<>(this, Rabbit.class, true));
+    }
+
+"""
+    historical_goals = """    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new PrehistoricPanicGoal(this, 1.0D));
+        this.goalSelector.addGoal(2, new EepyGoal(this));
+        this.goalSelector.addGoal(6, new TemptGoal(this, 1.0D, Ingredient.of(UP2ItemTags.DIET_CARNIVORE), false));
+        this.goalSelector.addGoal(7, new PrehistoricWanderGoal(this, 1.0D));
+        this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 10.0F));
+        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        this.targetSelector.addGoal(0, new PrehistoricNearestAttackableTargetGoal<>(this, LivingEntity.class, 300, true, false, entity -> entity.getType().is(UP2EntityTags.DROMAEOSAURUS_TARGETS)));
+    }
+
+"""
+    source = replace_coelophysis_extension(source, target_goals, historical_goals, "goal")
+
+    target_retaliation_method = """    public boolean canRetaliateAgainst(Player player) {
+        return player.isAlive()
+                && !player.isCreative()
+                && !player.isSpectator()
+                && !this.isBaby()
+                && !this.isTame()
+                && !this.isPacified();
+    }
+
+"""
+    source = replace_coelophysis_extension(source, target_retaliation_method, "", "retaliation predicate")
+
+    target_animation_states = """    @Override
+    public void setupAnimationStates() {
+        this.idleAnimationState.animateWhen(!this.isEepy() && this.getAttackState() == 0, tickCount);
+        this.eepyAnimationState.animateWhen(this.isEepy(), tickCount);
+        this.attack1AnimationState.animateWhen(this.getAttackState() == 1, tickCount);
+        this.attack2AnimationState.animateWhen(this.getAttackState() == 2, tickCount);
+    }
+
+"""
+    historical_animation_states = """    @Override
+    public void setupAnimationStates() {
+        this.idleAnimationState.animateWhen(!this.isEepy(), tickCount);
+        this.eepyAnimationState.animateWhen(this.isEepy(), tickCount);
+    }
+
+"""
+    source = replace_coelophysis_extension(
+        source, target_animation_states, historical_animation_states, "animation-state",
+    )
+
     source = source.replace(
         "import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;",
         "import com.barlinc.unusual_prehistory.entity.utils.SmoothAnimationState;",
-    )
-    source = source.replace(
-        "import com.barlinc.unusual_prehistory.registry.tags.UP2EntityTags;",
-        "import com.barlinc.unusual_prehistory.tags.UP2EntityTags;",
     )
     source = source.replace(
         "import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;",
@@ -286,6 +394,18 @@ def normalize_coelophysis_entity_source(source: str) -> str:
     if source.count(eye_height_adapter) != 1:
         raise AssertionError("Coelophysis Forge eye-height adapter changed.")
     return source.replace(eye_height_adapter, "", 1)
+
+
+def normalize_coelophysis_model_source(source: str) -> str:
+    """Remove only the two approved UP3 attack-state animation calls before historical model comparison."""
+    for call in (
+        "        this.animateSmooth(entity.attack1AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND1, ageInTicks);\n",
+        "        this.animateSmooth(entity.attack2AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND2, ageInTicks);\n",
+    ):
+        if source.count(call) != 1:
+            raise AssertionError("Coelophysis tail-whip model extension changed; review the historical adapter.")
+        source = source.replace(call, "", 1)
+    return source
 
 
 def normalize_coelophysis_renderer_source(source: str) -> str:
@@ -1481,6 +1601,8 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
                     "net.minecraftforge.api.distmarker.",
                     "net.neoforged.api.distmarker.",
                 )
+                if component == "model" and entry.get("historical_model_adapter") == "coelophysis_attack_state_hooks":
+                    normalized = normalize_coelophysis_model_source(normalized)
                 if component == "renderer" and entry.get("historical_renderer_adapter") == "coelophysis_eepy":
                     normalized = normalize_coelophysis_renderer_source(normalized)
                 if normalized != source_source:

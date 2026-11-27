@@ -60,6 +60,34 @@ class ModelTexturePairTests(unittest.TestCase):
         self.assertNotIn('coelophysis_eepy.png', normalized)
         self.assertNotIn('entity.isEepy()', normalized)
 
+    def test_coelophysis_combat_entity_extension_is_strictly_normalized_for_historical_parity(self):
+        project_root = Path(__file__).resolve().parents[2]
+        entity = (project_root / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java").read_text(encoding="utf-8")
+        normalized = pairs.normalize_coelophysis_entity_source(entity)
+
+        self.assertIn("UP2EntityTags.DROMAEOSAURUS_TARGETS", normalized)
+        self.assertIn("import com.barlinc.unusual_prehistory.tags.UP2EntityTags;", normalized)
+        self.assertNotIn("CoelophysisAttackGoal", normalized)
+        self.assertNotIn("HurtByTargetGoal", normalized)
+        self.assertNotIn("Rabbit.class", normalized)
+        self.assertNotIn("canRetaliateAgainst", normalized)
+        self.assertNotIn("attack1AnimationState.animateWhen", normalized)
+
+        changed_extension = entity.replace("new CoelophysisAttackGoal(this)", "new OtherGoal(this)", 1)
+        with self.assertRaises(AssertionError):
+            pairs.normalize_coelophysis_entity_source(changed_extension)
+
+    def test_coelophysis_attack_state_model_adapter_removes_only_the_two_approved_calls(self):
+        project_root = Path(__file__).resolve().parents[2]
+        model = (project_root / "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/CoelophysisModel.java").read_text(encoding="utf-8")
+        normalized = pairs.normalize_coelophysis_model_source(model)
+        self.assertNotIn("TAIL_WHIP_BLEND1", normalized)
+        self.assertNotIn("TAIL_WHIP_BLEND2", normalized)
+
+        changed_extension = model.replace("TAIL_WHIP_BLEND2", "UNKNOWN_ATTACK", 1)
+        with self.assertRaises(AssertionError):
+            pairs.normalize_coelophysis_model_source(changed_extension)
+
     def test_future_model_without_manifest_entry_is_discovered(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
