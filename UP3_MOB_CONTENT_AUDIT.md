@@ -238,7 +238,7 @@ Historical source: read-only `original-mods/Unusual-Prehistory-2-old-future-stuf
 - The user later supplied a revised 128x128 body atlas and a matching closed-eyes atlas. UP3 stores them at `textures/entity/mob/coelophysis/coelophysis.png` and `coelophysis_eepy.png`; the renderer selects the sleep atlas while `isEepy()` is true. These are target-side assets, not historical-donor byte parity.
 - Ambient, hurt and death sounds reuse Dromaeosaurus events. No Coelophysis-specific audio, natural-spawn registration or Paleopedia entry JSON was found in the archive.
 
-Build #194 (run `45879235036`, source commit `dece819bfe9ea628586cfae643bd4787ae6f3735`) passed the full CI pipeline after the Forge step-height adapter correction. Later commits advanced `main`; the current source still needs a new exact-HEAD build. Dedicated-server/client startup, model bake, visual inspection and in-world acceptance remain separate.
+Build #202 (run `45888348179`, source commit `94d917c4ee511b715dafbaff6c9b57cad10dc2e0`) passed the full CI pipeline. Current HEAD `3bf021cc89a57b33068f0bc660373117a3d6ea94` adds the user-supplied Coelophysis body/sleep atlases and the `isEepy()` texture switch; exact-HEAD Build #204 (run `46075576431`) passed the strict source-pair gate and is at Forge DataGen. Dedicated-server/client startup, model bake, visual inspection and in-world acceptance remain separate.
 
 ## Historical next species bundles
 
@@ -248,7 +248,7 @@ Bananogmius is excluded from the active scope by explicit user correction on 202
 
 Build #192 ran on GitHub-hosted windows-2022 / Java 17 at exact source HEAD 50aca787b255afcf3452acc8f263b0e0cca748f1 (run 45874876669). The pinned donor identity, asset restoration, strict model/renderer/atlas/UV gate, DataGen/generated resources, strict JSON/model/sound validation, exact ModelPart UV audit, Forge compile, JAR checksums, Actions artifact and private Release publication all passed. The Hesperornis acquisition extension described above is included in this exact-HEAD build.
 
-Build #192 (run 45874876669, exact source HEAD 50aca787b255afcf3452acc8f263b0e0cca748f1) verifies the Hesperornis acquisition extension and preceding mollusk/compatibility corrections. Build #194 is pending as the authoritative exact-HEAD gate for the Coelophysis historical-source integration. It passed the complete Windows/Java 17 donor, asset, model/renderer/atlas/UV, DataGen, strict resource, Forge compile, JAR/checksum and private Release pipeline. The exact source/build gate is passed; client, dedicated-server and in-world behavior remain separate.
+Build #192 (run 45874876669, exact source HEAD 50aca787b255afcf3452acc8f263b0e0cca748f1) verifies the Hesperornis acquisition extension and preceding mollusk/compatibility corrections. Build #202 later passed on exact source HEAD `94d917c4ee511b715dafbaff6c9b57cad10dc2e0`. Build #204 is now checking the current Coelophysis sleep-texture integration on HEAD `3bf021cc89a57b33068f0bc660373117a3d6ea94`; its strict source-pair gate passed and Forge DataGen is in progress. Client, dedicated-server and in-world behavior remain separate.
 
 No compile or runtime result is inferred from source review alone. In particular, Ammonite school formation, bucket owner round-trip, Giant Campanile part interaction/synchronization and shell culling require client/server or in-world confirmation after the new build.
 

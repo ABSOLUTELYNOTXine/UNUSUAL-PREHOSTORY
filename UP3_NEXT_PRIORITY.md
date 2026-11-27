@@ -26,7 +26,7 @@ Dimorphodon remains deferred for a later transfer from the user's existing worki
 
 ## Build/source reference
 
-Build #194 (run `45879235036`) passed the complete Windows 2022 / Java 17 Forge build pipeline for source commit `dece819bfe9ea628586cfae643bd4787ae6f3735`. Subsequent changes on `main` are not covered by that build. The current branch must receive a new exact-HEAD build before claiming current compile/package validation.
+Build #202 (run `45888348179`) passed the complete Windows 2022 / Java 17 Forge build pipeline for source commit `94d917c4ee511b715dafbaff6c9b57cad10dc2e0`. Current HEAD `3bf021cc89a57b33068f0bc660373117a3d6ea94` is being checked by exact-HEAD Build #204 (run `46075576431`); the strict source-pair gate has passed and Forge DataGen is in progress. Do not claim a current distributable until Build #204 completes.
 
 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/45879235036  
 Private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-45879235036-attempt-1
