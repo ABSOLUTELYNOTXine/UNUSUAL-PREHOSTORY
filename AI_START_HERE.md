@@ -1,17 +1,15 @@
-**LATEST SOURCE UPDATE — 2026-11-28:** Build #245 (run `46148199673`, source `c33003919a2aaf4714c60c71591dc822ad711d07`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published a JAR. The user's in-game test then exposed a stationary-attack animation bug: the AI RUNNING flag stayed true while actual limb-swing inputs were zero, so `animateWalk(RUN)` applied no base pose and the IDLE animation state was inactive. The current source correction selects RUN only when the actual limb-swing inputs are non-zero, otherwise selects the full IDLE body/limb base, and keeps IDLE active during the attack even while the AI RUNNING flag remains true. The original tail-only clip and chase-during-strike behavior are unchanged. Exact-HEAD CI and a new downloadable JAR for this correction are pending; Build #245 does not contain this fix.
+**LATEST SOURCE UPDATE — 2026-11-28:** Build #245 (run `46148199673`, source `c33003919a2aaf4714c60c71591dc822ad711d07`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published a JAR. The user's in-game test then exposed a stationary-attack animation bug: the AI RUNNING flag stayed true while actual limb-swing inputs were zero, so `animateWalk(RUN)` applied no base pose and the IDLE animation state was inactive. Commit `373527a2f3c6876ffa099900c9dcf75e4cc4516f` corrects this: RUN is selected only when the actual limb-swing inputs are non-zero, otherwise the full IDLE body/limb base is selected; IDLE is kept active during the attack even while the AI RUNNING flag remains true. The original tail-only clips and chase-during-strike behavior are unchanged. Exact-HEAD Forge CI and a new distributable JAR for this correction are pending; Build #245 does not contain this fix.
 
-**LAST SUCCESSFUL BUILD — 2026-11-28:** Build #236 (run `46143565672`, exact source commit `819eeadf75f5871946e5676e67d9d7b6b4be50fc`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline. The Coelophysis suite passed 7/7; user-reported regressions passed 5/5; strict historical model/renderer/atlas validation passed 27/27; packaged-texture and UV regression tests passed 5/5 each. Forge DataGen, strict JSON/resource checks, ModelPart UV audit, Forge compilation, JAR integrity/checksum validation, Actions artifact upload and private Release publication all succeeded.
+**LAST SUCCESSFUL BUILD — 2026-11-28:** Build #245 (run `46148199673`, exact source commit `c33003919a2aaf4714c60c71591dc822ad711d07`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline.
 
-- Private test Release:
+- Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46148199673-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46148199673-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46148199673-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+- Main JAR SHA-256: `34841a8113d07be9af5f22e2a0a8903ab1eb8975a2ec962713277ddc1d686fec`
+- All-in-one JAR SHA-256: `4163c1556762bfd2399430bed193eed58ed78c2f4e238faa067732ae77a03d41`
+- Build #245 passed the strict historical model/renderer/atlas gate, Coelophysis combat tests (7/7), user-reported regression tests (5/5), packaged texture checks, UV tests, DataGen, strict resource checks, Forge build, distributable JAR integrity/checksums, Actions artifact upload and private Release publication.
 
-- Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46140324323-attempt-1
-- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
-- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
-- Main JAR SHA-256: `f068bf8fc44ac68a91131707b80bca776477cb4e853688e46732c1bcc41c6444`
-- All-in-one JAR SHA-256: `e611d2d4c159a27b9b2a6bb168782a8e31faf51986340733f325d0131191a4a0`
-
-Build verification covers source, tests, DataGen, compilation and packaging. It does not replace client/server gameplay testing in Minecraft.
-
+Build #245 predates commit `373527a2f3c6876ffa099900c9dcf75e4cc4516f` and therefore does **not** contain the latest stationary-attack IDLE fix described above. In-world client testing remains necessary; a successful source/build pipeline is not proof of correct gameplay.
 Last reconciled: 2026-11-28  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main
