@@ -67,9 +67,14 @@ No shared entity tags, shared `AttackGoal`, other species, spawn rules, sounds, 
 
 ## Verification status
 
-- Build #252 (run `46155506246`, tested source `24e28c988faec6a6c99469fa70de9202d5e19044`) passed the GitHub-hosted `windows-2022` / Java 17 source, DataGen, resource, UV, Forge build, JAR integrity, checksum and Release gates.
+- Build #253 (run `46163153606`, tested source `4d3c69eff103e655edcea7f9194ecbd7d412a152`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline, including source/model/renderer/atlas/UV gates, DataGen, resource validation, Forge build, JAR integrity/checksums and private Release publication. The user confirmed in-game that the Coelophysis chase → stop → tail-whip sequence now works correctly.
 - The user's in-game test of Build #252 showed that the attack-only IDLE complement was insufficient: T-pose could still appear during aggressive approach and around attack recovery. The current source correction keeps IDLE active throughout non-sleeping ticks and applies the complementary locomotion/IDLE base whenever RUNNING or attacking. This correction is committed as `6e0c0fbb30cfadf2a38c6f09bc1749d86b0c3830` and still needs exact-HEAD CI plus in-game acceptance.
 - Hesperornis land behavior remains restored to `PrehistoricMoveControl` / `PrehistoricLookControl` and inherited `PrehistoricBodyRotationControl`; water controls are unchanged. The newly reported wandering jerk is not modified in this Coelophysis-only pass.
 - Static Coelophysis combat and user-reported regression tests are executed by the strict source-pair CI gate.
 - The source/build pipeline does not prove launched-client animation playback, dedicated-server behavior or in-world combat. Re-test the full Coelophysis chase → stop → tail-whip → recovery sequence in the Forge client after a build of the new source.
 - Build #248 and earlier remain historical baselines; Build #252 is the last successful package before this latest source correction.
+
+
+## Post-fix runtime acceptance — 2026-11-28
+
+The user tested Build #253 and confirmed the aggressive approach, stop, tail-whip and recovery presentation is now correct. This is in-game acceptance of the Coelophysis pose fix, not evidence for any later revival-content changes. Fossil/egg acquisition is documented separately in `UP3_COELOPHYSIS_REVIVAL_AUDIT.md`.

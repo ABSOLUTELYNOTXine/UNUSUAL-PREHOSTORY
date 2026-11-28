@@ -130,6 +130,7 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<ThrowableEgg>> HESPERORNIS_EGG = registerEntity("hesperornis_egg", (entityType, level) -> new ThrowableEgg(entityType, level, UP2Items.HESPERORNIS_EGG, UP2Entities.HESPERORNIS::get), MobCategory.MISC, 0.25F, 0.25F);
     public static final RegistryObject<EntityType<ThrowableEgg>> ANUROGNATHUS_EGG = registerEntity("anurognathus_egg", (entityType, level) -> new ThrowableEgg(entityType, level, UP2Items.ANUROGNATHUS_EGG, UP2Entities.ANUROGNATHUS::get), MobCategory.MISC, 0.25F, 0.25F);
     public static final RegistryObject<EntityType<ThrowableEgg>> PSILOPTERUS_EGG = registerEntity("psilopterus_egg", (entityType, level) -> new ThrowableEgg(entityType, level , UP2Items.PSILOPTERUS_EGG, UP2Entities.PSILOPTERUS::get), MobCategory.MISC, 0.25F, 0.25F);
+    public static final RegistryObject<EntityType<ThrowableEgg>> COELOPHYSIS_EGG = registerEntity("coelophysis_egg", (entityType, level) -> new ThrowableEgg(entityType, level, UP2Items.COELOPHYSIS_EGG, UP2Entities.COELOPHYSIS::get), MobCategory.MISC, 0.25F, 0.25F);
 
     // Future
 //    public static final RegistryObject<EntityType<Barinasuchus>> BARINASUCHUS = registerLivingEntity("barinasuchus", Barinasuchus::new, MobCategory.CREATURE, 1.5F, 2.1F);
