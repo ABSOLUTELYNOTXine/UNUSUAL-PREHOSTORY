@@ -1,31 +1,32 @@
-# Coelophysis revival acquisition
+# Coelophysis revival acquisition — cancelled
 
 Last updated: 2026-11-28  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Working branch: main
 
-## Developer-supplied art
+## Decision
 
-The developer supplied two 16×16, 8-bit RGBA PNG item icons. Both are committed byte-for-byte without resizing, palette conversion or recompression:
+The developer rejected the custom Coelophysis revival content because the supplied Long Fossil artwork was unsatisfactory and requested that the ordinary Coelophysis Egg be removed as well.
 
-- `textures/item/long_fossil.png` — 512 bytes; SHA-256 `4b25a52da833d99bc9ac259546930542c1f42686a8994895d4f32751ba1de33a`.
-- `textures/item/coelophysis_egg.png` — 386 bytes; SHA-256 `c5d5581cadc425ecb986ad87061dad03ae4c4a4dbf3de3f3db6cbdb80c6c0d7d`.
+The following UP3-only acquisition chain has been removed from active source/resources:
 
-## Acquisition chain
+- `unusual_prehistory:long_fossil` item registration, Mesozoic fossil tag entry, Creative Tab entry and item-model generation.
+- `unusual_prehistory:coelophysis_egg` item registration and projectile entity registration.
+- Long Fossil → Coelophysis Egg Transmogrifier recipe.
+- Coelophysis Egg item-tag entry, recipe-mapping entries and Creative Tab entry.
+- Coelophysis Egg projectile renderer registration.
+- Developer-supplied `long_fossil.png` and `coelophysis_egg.png` item textures.
+- The former positive acquisition test was replaced with a regression test asserting that this chain stays absent.
 
-The implemented UP3-only chain is:
+## What remains
 
-1. `unusual_prehistory:long_fossil` is registered as a fossil item and included in the Mesozoic fossil tag and creative tab.
-2. The Transmogrifier recipe consumes one Long Fossil and produces `unusual_prehistory:coelophysis_egg`, using the same 1.0 XP / 1,200 tick recipe parameters as comparable throwable fossil-to-egg revivals.
-3. The Coelophysis Egg is a `ThrowableEggItem` registered against its own `ThrowableEgg` projectile entity. It uses the supplied `coelophysis_egg.png` item model.
-4. On projectile impact, the existing shared `ThrowableEgg` path creates a baby `UP2Entities.COELOPHYSIS`. The Coelophysis projectile renderer is registered with `ThrownItemRenderer`.
-5. Coelophysis' existing Spawn Egg remains unchanged. Its per-species `recipe_mappings/coelophysis` tag now contains the Spawn Egg, Long Fossil and Coelophysis Egg.
+- `unusual_prehistory:coelophysis` entity registration, entity class, attributes, model, renderer, original animations and combat implementation remain.
+- `unusual_prehistory:coelophysis_spawn_egg` remains registered and exposed in the Creative Tab.
+- The Coelophysis recipe-mapping tag contains only its Spawn Egg.
+- No ordinary Coelophysis Egg, fossil or fossil-to-egg recipe is present.
 
-The egg follows the existing throwable-item lifecycle (matching Hesperornis/Anurognathus), not the placeable/incubating `EggBlock` lifecycle. Only one 16×16 item icon was supplied; a placeable block egg would also need dedicated block-stage/cracked-stage textures and corresponding models. No such art or behavior is invented here.
+## Work status and verification
 
-## Scope
+Coelophysis remains integrated but is temporarily paused. Its chase → stop → tail-whip presentation was accepted by the developer in Build #253 before this acquisition experiment. Do not resume Coelophysis development until explicitly requested.
 
-- No Coelophysis model, animation, AI, attributes, sounds, natural-spawn rules or combat behavior were changed.
-- No Hesperornis behavior was changed.
-- The user accepted Coelophysis' chase/stop/tail-whip presentation in Build #253 before this acquisition extension.
-- The acquisition changes and new focused source tests require a new exact-HEAD GitHub Actions build and in-game validation. Build #253 predates these changes and must not be used to validate them.
+The removal and regression-test changes are source edits made after Build #253. They have not yet passed a new exact-HEAD CI build or in-game validation. Build #253 must not be treated as verification of this cleanup.
