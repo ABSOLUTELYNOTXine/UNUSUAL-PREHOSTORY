@@ -401,7 +401,14 @@ def normalize_coelophysis_entity_source(source: str) -> str:
 
 
 def normalize_coelophysis_model_source(source: str) -> str:
-    """Remove only the two approved UP3 attack-state animation calls before historical model comparison."""
+    """Remove only the UP3 attack base pose and two tail-whip calls before historical model comparison."""
+    attack_base = """        if (entity.getAttackState() != 0) {
+            this.animateWalk(CoelophysisAnimations.RUN, ageInTicks, 1.0F, 1.0F, 2.5F);
+        } else if (entity.isRunning()) {
+"""
+    if source.count(attack_base) != 1:
+        raise AssertionError("Coelophysis attack base-pose adapter changed; review historical parity.")
+    source = source.replace(attack_base, "        if (entity.isRunning()) {\n", 1)
     for call in (
         "        this.animateSmooth(entity.attack1AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND1, ageInTicks);\n",
         "        this.animateSmooth(entity.attack2AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND2, ageInTicks);\n",

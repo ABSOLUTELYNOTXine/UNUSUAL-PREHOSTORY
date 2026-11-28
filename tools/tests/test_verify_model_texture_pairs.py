@@ -86,6 +86,12 @@ class ModelTexturePairTests(unittest.TestCase):
         normalized = pairs.normalize_coelophysis_model_source(model)
         self.assertNotIn("TAIL_WHIP_BLEND1", normalized)
         self.assertNotIn("TAIL_WHIP_BLEND2", normalized)
+        self.assertNotIn("getAttackState() != 0", normalized)
+        self.assertNotIn("ageInTicks, 1.0F, 1.0F, 2.5F", normalized)
+
+        changed_base_pose = model.replace("ageInTicks, 1.0F, 1.0F, 2.5F", "ageInTicks, 0.5F, 1.0F, 2.5F", 1)
+        with self.assertRaises(AssertionError):
+            pairs.normalize_coelophysis_model_source(changed_base_pose)
 
         changed_extension = model.replace("TAIL_WHIP_BLEND2", "UNKNOWN_ATTACK", 1)
         with self.assertRaises(AssertionError):

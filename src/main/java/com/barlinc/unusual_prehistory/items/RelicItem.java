@@ -25,7 +25,7 @@ public class RelicItem extends Item {
     private final int maxAge;
 
     public RelicItem(int ageType, int minAge, int maxAge, Properties properties) {
-        super(properties.stacksTo(64).rarity(Rarity.RARE));
+        super(properties.stacksTo(64).rarity(Rarity.COMMON));
         this.ageType = ageType;
         this.minAge = minAge;
         this.maxAge = maxAge;

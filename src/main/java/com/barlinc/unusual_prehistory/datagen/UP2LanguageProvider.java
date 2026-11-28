@@ -660,7 +660,11 @@ public class UP2LanguageProvider extends LanguageProvider {
     }
 
     private void forItem(Supplier<? extends Item> item) {
-        this.addItem(item, UP2TextUtils.createTranslation(Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(item.get())).getPath()));
+        String itemPath = Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(item.get())).getPath();
+        String translation = itemPath.equals("fossilized_footprint")
+                ? "Footprint Fossil"
+                : UP2TextUtils.createTranslation(itemPath);
+        this.addItem(item, translation);
     }
 
     private void forEntity(Supplier<? extends EntityType<?>> entity) {

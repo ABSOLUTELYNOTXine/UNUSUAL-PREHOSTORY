@@ -91,7 +91,7 @@ public class UP2Items {
     public static final RegistryObject<Item> CRYPTIC_FOSSIL = registerFossilItem("cryptic");
     public static final RegistryObject<Item> DOLPHIN_FOSSIL = registerFossilItem("dolphin"); // nihohae
 
-    public static final RegistryObject<Item> HESPERORNIS_EGG = registerItem("hesperornis_egg", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> HESPERORNIS_EGG = registerEggItem("hesperornis", UP2Entities.HESPERORNIS_EGG);
     public static final RegistryObject<Item> ANUROGNATHUS_EGG = registerEggItem("anurognathus", UP2Entities.ANUROGNATHUS_EGG);
     public static final RegistryObject<Item> DROMAEOSAURUS_EGG = registerEggItem("dromaeosaurus", UP2Entities.DROMAEOSAURUS_EGG);
     public static final RegistryObject<Item> TALPANAS_EGG = registerEggItem("talpanas", UP2Entities.TALPANAS_EGG);

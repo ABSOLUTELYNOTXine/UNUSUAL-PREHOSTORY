@@ -127,6 +127,7 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<Coelophysis>> COELOPHYSIS = registerLivingEntity("coelophysis", Coelophysis::new, MobCategory.CREATURE, builder -> builder.sized(0.7F, 1.2F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Bananogmius>> BANANOGMIUS = registerLivingEntity("bananogmius", Bananogmius::new, MobCategory.WATER_CREATURE, builder -> builder.sized(1.25F, 1.25F).setTrackingRange(10));
 
+    public static final RegistryObject<EntityType<ThrowableEgg>> HESPERORNIS_EGG = registerEntity("hesperornis_egg", (entityType, level) -> new ThrowableEgg(entityType, level, UP2Items.HESPERORNIS_EGG, UP2Entities.HESPERORNIS::get), MobCategory.MISC, 0.25F, 0.25F);
     public static final RegistryObject<EntityType<ThrowableEgg>> ANUROGNATHUS_EGG = registerEntity("anurognathus_egg", (entityType, level) -> new ThrowableEgg(entityType, level, UP2Items.ANUROGNATHUS_EGG, UP2Entities.ANUROGNATHUS::get), MobCategory.MISC, 0.25F, 0.25F);
     public static final RegistryObject<EntityType<ThrowableEgg>> PSILOPTERUS_EGG = registerEntity("psilopterus_egg", (entityType, level) -> new ThrowableEgg(entityType, level , UP2Items.PSILOPTERUS_EGG, UP2Entities.PSILOPTERUS::get), MobCategory.MISC, 0.25F, 0.25F);
 
