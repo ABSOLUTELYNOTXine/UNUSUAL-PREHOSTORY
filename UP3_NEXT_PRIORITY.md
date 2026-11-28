@@ -11,7 +11,7 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 2. **Footprint Fossil.** It uses common rarity and the English display name "Footprint Fossil". Registry ID, age NBT and gray MYA tooltip remain unchanged.
 3. **Ammonite and Hesperornis variants.** Five Ammonite records map to the existing models/textures (Hoplites default, Crioceratites, Nostoceras, Pinacoceras and Tropites), plus Hesperornis orange-default and red records. They use equal default weights with no extra biome/time/weather restrictions. This restores functional selection, not verified legacy weighting parity.
 4. **Tranquility shader.** The post-chain JSON matches the pinned donor and `ClientProxy.clientInit()` registers `ClientForgeEvents`; the reported no-shader behavior still needs client runtime diagnosis.
-5. **Hesperornis land behavior.** The original `PrehistoricMoveControl` / `PrehistoricLookControl` pair and inherited `PrehistoricBodyRotationControl` are restored. Continue to treat sharp wandering turns as a separate runtime issue.
+5. **Hesperornis land behavior.** The donor `PrehistoricMoveControl` / `PrehistoricLookControl` pair remains unchanged. A species-local `HesperornisBodyRotationControl` now uses vanilla `BodyRotationControl` instead of the UP3 displacement-smoothed shared controller, while retaining the sleep/sit look guard. Verify in-game that the torso no longer snaps sideways during ordinary land wandering; the correction has not yet passed exact-HEAD CI or runtime testing.
 
 ## Explicit species decisions
 
