@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/CoelophysisModel.java"
+HESPERORNIS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Hesperornis.java"
 ANIMATIONS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/CoelophysisAnimations.java"
 ENTITIES = ROOT / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2Entities.java"
 ITEMS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2Items.java"
@@ -37,6 +38,15 @@ class UserReportedRegressionsTest(unittest.TestCase):
         for clip_source in clips:
             bones = set(re.findall(r'addAnimation\("([^"]+)"', clip_source))
             self.assertEqual(bones, {"tail1", "tail2", "tail3"})
+
+    def test_hesperornis_ground_wander_turning_is_smoothed_without_changing_swimming(self):
+        source = HESPERORNIS.read_text(encoding="utf-8")
+        self.assertIn("LAND_TURN_MAX_YAW_CHANGE = 10.0F", source)
+        self.assertIn("new AmphibiousWanderGoal(this, 1.0D)", source)
+        self.assertIn("new PrehistoricMoveControl(this, LAND_TURN_MAX_YAW_CHANGE)", source)
+        self.assertIn("new PrehistoricLookControl(this)", source)
+        self.assertNotIn("new PrehistoricMoveControl(this);", source)
+        self.assertIn("new PrehistoricSwimmingMoveControl(this, 85, 10, 0.4F)", source)
 
     def test_hesperornis_egg_uses_talpanas_throwable_item_entity_and_renderer_path(self):
         items = ITEMS.read_text(encoding="utf-8")
