@@ -3,10 +3,15 @@
 - [ ] Ammonite: verify all five new data records select the corresponding existing model and texture; check school separation and persisted variant ID after save/reload.
 - [ ] Hesperornis: verify orange-default/red selection, renderer texture and persisted variant after save/reload.
 - [ ] Hesperornis Egg: verify the Talpanas-style item throw, projectile renderer, hit particles and baby Hesperornis spawn on impact. It is not a placeable egg.
-- [x] Footprint Fossil source: common rarity removes blue title formatting; generated display name is "Footprint Fossil"; age NBT and gray MYA tooltip are retained. Exact-HEAD build/runtime verification remains pending.
+- [x] Footprint Fossil source: common rarity removes blue title formatting; generated display name is "Footprint Fossil"; age NBT and gray MYA tooltip are retained. Exact-HEAD Build #224 passed; item display/tooltip runtime verification remains pending.
 - [ ] Tranquility: compare the active client effect path with the user's working JAR and verify the restored post-processing shader loads while the effect is active and is removed when the effect ends. `ClientProxy.clientInit()` registers the `ClientForgeEvents` instance; do not assume the event listener is unregistered.
 
-**CURRENT CORRECTION — 2026-11-28:** Build #209 (run 46081186883, exact source `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed on GitHub-hosted `windows-2022` / Java 17. The Coelophysis combat tests passed 5/5; strict historical source-pair, DataGen, resource validation, UV audit, Forge build, JAR/checksum verification, artifact upload and private test Release all passed. Dedicated-server startup, client model/animation playback and in-world rabbit hunting/player retaliation remain to be checked. Bananogmius remains excluded, Dimorphodon deferred and Eryon retired.
+**CURRENT BUILD — 2026-11-28:** Build #224 (run 46133410251, exact source `171616b5fcee7a4b371779f06dab1a57bc3396d4`) passed on GitHub-hosted `windows-2022` / Java 17. Coelophysis combat tests passed 6/6; user-reported regressions passed 5/5 including Hesperornis ground turning; strict model/renderer/atlas validation passed 27/27; packaged-texture checks 5/5; UV tests 5/5. DataGen, strict resource checks, Forge build, JAR/checksum verification, Actions artifact upload and private Release publication all passed. In-world client/server acceptance remains open. Bananogmius remains excluded, Dimorphodon deferred and Eryon retired.
+
+- Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46133410251
+- Private Release: ${release}
+- Main JAR: ${mainJar}
+- All-in-one JAR: ${allJar}
 
 Last reconciled: 2026-11-28  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  

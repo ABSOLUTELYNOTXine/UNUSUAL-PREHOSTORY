@@ -59,8 +59,12 @@ No shared entity tags, shared `AttackGoal`, other species, spawn rules, sounds, 
 
 ## Verification status
 
-- Combat source wiring and the five original regression tests passed in Build #209. The stationary attack-pose base layer passed that build. The new five-tick pre-attack stop phase and its regression test are source-integrated but await an exact-HEAD build plus client playback check.
-- Exact-HEAD Build #209 (run `46081186883`, commit `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed on GitHub-hosted Windows 2022 / Java 17, including DataGen, strict source-pair validation, JSON/resource validation, UV audit, Gradle build, distributable JAR checksums, Actions artifact and private Release.
-- In-world AI, combat hit-area feel, client animation playback and dedicated-server behavior remain untested and must not be inferred from CI.
+- Initial combat wiring and its five original regression tests passed in Build #209. The stationary attack-pose base layer was also checked there. The five-tick pre-attack stop phase then passed the additional Coelophysis regression in Build #224; the full focused Coelophysis suite passed 6/6 at exact HEAD.
+- Previous baseline Build #209 (run `46081186883`, commit `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed on GitHub-hosted Windows 2022 / Java 17, including DataGen, strict source-pair validation, JSON/resource validation, UV audit, Gradle build, distributable JAR checksums, Actions artifact and private Release.
+- Exact-HEAD Build #224 (run `46133410251`, source commit `171616b5fcee7a4b371779f06dab1a57bc3396d4`) passed on GitHub-hosted `windows-2022` / Java 17. The Coelophysis suite passed 6/6; strict source-pair and resource checks, DataGen, JSON validation, UV audit, Forge build, JAR texture/integrity/checksum checks, Actions artifact upload and private Release publication all passed.
+- In-world AI, combat hit-area feel, client animation playback and dedicated-server behavior remain untested and must not be inferred from CI. Build #224 verifies source and packaging, not actual gameplay.
 - Static Coelophysis combat regression tests are executed by the strict source-pair CI gate.
-- Dedicated-server startup, Forge client model bake, client animation playback and actual in-world AI/damage behavior: separate runtime checks; not inferred from source or CI alone.
+- Dedicated-server startup, Forge client model bake, client animation playback and actual in-world AI/damage behavior remain separate runtime checks; not inferred from source or CI alone.
+- Build #224 private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46133410251-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46133410251-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46133410251-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar

@@ -10,7 +10,7 @@ Hesperornis' primary entity/model/renderer/animation bundle and body assets were
 
 The archive contains `textures/item/hesperornis_egg.png` (360 bytes), but no matching UP2 item, projectile registration, placeable egg block or incubation lifecycle. UP3 now adds a deliberate target-side projectile extension matching the working Talpanas pattern: the existing `hesperornis_egg` item creates a `ThrowableEgg`, is rendered with `ThrownItemRenderer`, and spawns a baby Hesperornis on impact. It remains non-placeable; no incubation block is invented.
 
-The Hesperornis target override of readAdditionalSaveData omitted the shared parent reader; this was restored in commit 629ce78. Its legacy finalizeSpawn also selected a variant a second time after the shared PrehistoricMob method had already selected one and processed explicit tags; that redundant override was removed in commit 76a6e92. Exact-HEAD build and save/reload/spawn verification remain pending. These fixes do not provide the missing red/orange mob_variant entries, so the user's working Minecraft 1.20.1 JAR is still required.
+The Hesperornis target override of readAdditionalSaveData omitted the shared parent reader; this was restored in commit 629ce78. Its legacy finalizeSpawn also selected a variant a second time after the shared PrehistoricMob method had already selected one and processed explicit tags; that redundant override was removed in commit 76a6e92. Exact-HEAD Build #224 passed current source/resource/packaging gates; save/reload/spawn verification remains pending. These fixes do not provide the missing original red/orange `mob_variant` data from the unavailable working 1.20.1 JAR, so exact legacy distribution parity remains unverified.
 
 The archive also contains the generic `Fossilized Footprint` relic and original 461-byte texture (blob `0da8384f5b67c5db5beeb35f9cc7b1549241588d`). Its original age range is 66–237 MYA. UP3 restores it as a relic item using the Forge 1.20.1 item/NBT API; the display name is now "Footprint Fossil" and common rarity removes the blue name formatting.
 
@@ -18,7 +18,7 @@ The archive also contains the generic `Fossilized Footprint` relic and original 
 
 The land wander goal itself does not directly rotate the head. `AmphibiousWanderGoal` delegates to `PrehistoricWanderGoal` / vanilla `RandomStrollGoal`, which chooses a land destination through `LandRandomPos`. The abrupt turn originates in the land movement controller: `PrehistoricMoveControl(PrehistoricMob)` defaults to a maximum body-yaw change of 90 degrees per tick, and `rotateBody()` applies that limit while following each `MOVE_TO` destination. Because the model expresses head yaw relative to body yaw, a one-tick body snap can look like the head jerking sideways.
 
-UP3 now gives Hesperornis' land-only `PrehistoricMoveControl` a 10-degree-per-tick turn limit. The change is local to Hesperornis: the wander goal, destination search radius/height/interval, look control, amphibious navigation and swimming movement/look controllers are unchanged. This is an UP3 smoothing adjustment from the historical default, not a claim that the donor used the 10-degree limit. In-world turning still needs verification.
+UP3 now gives Hesperornis' land-only `PrehistoricMoveControl` a 10-degree-per-tick turn limit. The change is local to Hesperornis: the wander goal, destination search radius/height/interval, look control, amphibious navigation and swimming movement/look controllers are unchanged. This is an UP3 smoothing adjustment from the historical default, not a claim that the donor used the 10-degree limit. The focused Hesperornis land-turn regression passed in exact-HEAD Build #224; the actual in-world turning still needs verification.
 
 ## UP3 acquisition chain
 
@@ -30,6 +30,16 @@ UP3 now gives Hesperornis' land-only `PrehistoricMoveControl` a 10-degree-per-ti
 - A Transmogrifier recipe-unlock advancement is generated for the footprint-to-egg recipe.
 
 This is an explicit UP3 acquisition-content extension based on historical art/item data, not donor parity for egg lifecycle behavior.
+
+## Build #224 verification — 2026-11-28
+
+Exact-HEAD Build #224 (run `46133410251`, source commit `171616b5fcee7a4b371779f06dab1a57bc3396d4`) passed on GitHub-hosted `windows-2022` / Java 17. The Hesperornis land-turn regression passed as part of the 5/5 user-reported regression suite. DataGen, strict resource/JSON validation, UV audit, Forge compilation, packaged-texture checks, distributable JAR checksums, Actions artifact upload and private Release publication also passed.
+
+The Hesperornis code path is build-verified, not runtime-accepted. Ground turning, swimming, variant persistence and egg projectile/impact behavior still need client/server in-world checks.
+
+- Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46133410251-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46133410251-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46133410251-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
 
 ## Verification boundary and current user report
 
