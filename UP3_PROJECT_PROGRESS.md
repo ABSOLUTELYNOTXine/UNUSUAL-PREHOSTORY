@@ -8,10 +8,10 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 ## Current count
 
 - **16 species source-integrated** into the UP3 work. This counts species with their mob/entity implementation connected to the project, not every pre-existing registration in the base mod.
-- **1 species temporarily paused due to current development-skill/capability limits and implementation complexity:** Coelophysis.
+- **2 species temporarily paused:** Coelophysis and Austroraptor.
 - **3 other species are not active for separate reasons:** Bananogmius is excluded because no usable complete implementation is available; Eryon was retired by the developer; Dimorphodon is deferred until the developer's existing working Minecraft 1.20.1 implementation is supplied.
 
-The pause count deliberately does not combine unrelated reasons. Only Coelophysis is counted as a skill/capability-and-complexity pause. Bananogmius, Eryon and Dimorphodon are tracked separately, not counted as skill-related pauses.
+Coelophysis is source-integrated but paused because its recent development work became disproportionately complex. Austroraptor was removed from the active integration queue because of persistent 360-degree wandering/turning behavior; it remains paused, not an approved active port. Neither pause should be confused with Bananogmius' lack of a complete donor implementation, Eryon's retirement or Dimorphodon's later source-transfer plan.
 
 ## Integrated roster (16)
 
@@ -39,6 +39,7 @@ The pause count deliberately does not combine unrelated reasons. Only Coelophysi
 | Species | State | Reason / boundary |
 |---|---|---|
 | Coelophysis | Temporarily paused; remains integrated | The user accepted its chase → stop → tail-whip sequence in Build #253, but further work has consumed disproportionate development effort. Leave the mob, model, renderer, animations, behavior and Spawn Egg intact. Do not continue work until explicitly resumed. Its rejected Long Fossil and ordinary throwable egg acquisition chain has been removed. |
+| Austroraptor | Temporarily paused; not part of the current 16-species integration count | Removed from the active integration queue because of persistent 360-degree wandering/turning behavior. Keep it on hold; do not reactivate or treat it as integrated until explicitly requested and its behavior can be addressed. Anurognathus was selected as the replacement port at that time. |
 | Bananogmius | Excluded | No usable complete code, animation and behavior implementation is available to port. Partial residual files do not count as an integrated species. |
 | Eryon | Retired | Explicit developer decision on 2026-11-26. Keep the unfinished WIP dormant. |
 | Dimorphodon | Deferred | The developer reports an existing working Minecraft 1.20.1 implementation; resume only by transferring that concrete source. |
