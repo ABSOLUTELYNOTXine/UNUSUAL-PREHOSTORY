@@ -146,6 +146,7 @@ public class CoelophysisAttackGoal extends AttackGoal {
     private void tickTailWhip() {
         LivingEntity target = this.attackTarget;
         if (target != null
+                && target.isAlive()
                 && this.isValidTarget(target)
                 && target.level() == this.coelophysis.level()
                 && this.isWithinPlayerChaseDistance(target)) {

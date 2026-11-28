@@ -201,7 +201,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(ROCKET_FOSSIL.get());
                         output.accept(PILLAR_FOSSIL.get());
                         output.accept(SHORT_WING_FOSSIL.get());
-                        output.accept(FOSSILIZED_FOOTPRINT.get());
+                        output.accept(FOOTPRINT_FOSSIL.get());
                         output.accept(FORCIPULE_FOSSIL.get()); // arthropleura
                         output.accept(ANVIL_FOSSIL.get()); // stethacanthus
                         output.accept(AGED_FEATHER.get()); // talpanas
