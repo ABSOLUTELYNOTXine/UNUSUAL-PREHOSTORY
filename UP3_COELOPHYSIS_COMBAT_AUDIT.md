@@ -13,7 +13,7 @@ Working branch: main
 - Combat reuses the shared `AttackGoal` base. The species-specific goal handles rabbit pursuit, player retaliation pursuit, path recalculation, attack timing and damage; no shared goal implementation or shared Dromaeosaurus target tag was modified.
 - Player pursuit is limited to 32 blocks from Coelophysis. Attacks require line of sight and a target within the 3.5-block tail reach (plus half the target width).
 - The two tail-whip clips are independently and uniformly selected at each attack. Consecutive repeats are allowed; there is no forced alternating sequence.
-- Damage is applied once, server-side, on animation tick 3 after a separate five-tick stationary preparation pause. The original animation is 17 ticks long. The mirrored clips share this wind-up/strike timing.
+- Damage is applied once, server-side, on attack tick 3 of the locked 17-tick tail-whip clip. There is no pending five-tick preparation state: when the target enters tail reach, the goal stops navigation and horizontal motion first, then sets the selected attack state in that same tick. The original two clips retain their keyframes.
 - Tail-whip 1 uses 50% of the 8-point attack attribute (4 damage), 0.35 knockback and a random 9–13 tick recovery.
 - Tail-whip 2 uses 62.5% of the attack attribute (5 damage), 0.45 knockback and a random 14–20 tick recovery.
 - Existing synchronized `ATTACK_STATE` drives client animation selection. Both already-declared `SmoothAnimationState` fields are now updated by the entity and both animation definitions are invoked by the model.
@@ -45,9 +45,12 @@ The goal stops navigation during the strike, so the movement animation normally 
 
 The strict historical model adapter removes only this exact attack-state RUN base branch and the two approved tail-whip calls before comparing the remaining model. The regression test fails closed if the new branch or either clip hook drifts.
 
-## Pre-attack stop phase — 2026-11-28
+## Stop-and-tail-whip state machine — 2026-11-28
 
-When a valid target enters tail range, Coelophysis now stops navigation, clears horizontal motion and holds its move-control destination at its current position with zero speed. It waits five server ticks before changing the synchronized attack state. Only then does one of the two original tail-whip clips begin. The existing hit remains on animation tick 3, the clip remains 17 ticks long, and the original randomized left/right choice, damage, knockback and recovery values are unchanged. If the target leaves range or changes during the pause, the pending attack is cancelled and pursuit resumes. The pause does not add or modify an animation definition or keyframe; the existing idle animation supplies the stationary preparation pose.
+The old pending five-tick pause was removed. When the target enters tail reach, `beginTailWhip` chooses one of the two mirrored clips, locks its state and target, stops navigation, clears horizontal velocity and holds the move-control destination at the current position. Only after the stop is applied does it set the synchronized attack state, in the same goal tick. The goal then remains in that attack state for the full 17 ticks; a target switch or temporary range loss does not abort the clip or trigger a new selection. The stored target receives one server-side hit on attack tick 3 only if it is still alive and within reach/line of sight; otherwise the swing completes and can miss. After the clip, the existing attack-specific recovery is used.
+
+During the swing, the entity keeps its existing `IDLE` animation state active and the model plays `IDLE` as the stationary body/limb base, then applies the original tail-only `TAIL_WHIP_BLEND1/2` overlay. The forced RUN base pose from the prior iteration is removed. Neither original tail-whip keyframe definition was changed.
+
 
 ## Historical parity gate
 
@@ -59,12 +62,12 @@ No shared entity tags, shared `AttackGoal`, other species, spawn rules, sounds, 
 
 ## Verification status
 
-- Initial combat wiring and its five original regression tests passed in Build #209. The stationary attack-pose base layer was also checked there. The five-tick pre-attack stop phase then passed the additional Coelophysis regression in Build #224; the full focused Coelophysis suite passed 6/6 at exact HEAD.
+- Initial combat wiring and its five original regression tests passed in Build #209. The later five-tick pending pause was superseded after the user's in-game report. The current single-clip stop-and-whip state machine and IDLE-base layering passed 7/7 focused combat tests in exact-HEAD Build #231.
 - Previous baseline Build #209 (run `46081186883`, commit `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed on GitHub-hosted Windows 2022 / Java 17, including DataGen, strict source-pair validation, JSON/resource validation, UV audit, Gradle build, distributable JAR checksums, Actions artifact and private Release.
-- Exact-HEAD Build #224 (run `46133410251`, source commit `171616b5fcee7a4b371779f06dab1a57bc3396d4`) passed on GitHub-hosted `windows-2022` / Java 17. The Coelophysis suite passed 6/6; strict source-pair and resource checks, DataGen, JSON validation, UV audit, Forge build, JAR texture/integrity/checksum checks, Actions artifact upload and private Release publication all passed.
-- In-world AI, combat hit-area feel, client animation playback and dedicated-server behavior remain untested and must not be inferred from CI. Build #224 verifies source and packaging, not actual gameplay.
+- Exact-HEAD Build #231 (run `46140324323`, source commit `55cc44f823cb3d2fbdc45770181ef778810cfc47`) passed on GitHub-hosted `windows-2022` / Java 17. The Coelophysis suite passed 7/7; strict source-pair, resource, DataGen, JSON, UV, Forge build, packaged-texture, JAR integrity/checksum, artifact upload and private Release gates all passed.
+- In-world AI, actual stop/animation timing, tail hit-area feel, client animation playback and dedicated-server behavior remain untested and must not be inferred from CI. Build #231 verifies source and packaging, not actual gameplay.
 - Static Coelophysis combat regression tests are executed by the strict source-pair CI gate.
 - Dedicated-server startup, Forge client model bake, client animation playback and actual in-world AI/damage behavior remain separate runtime checks; not inferred from source or CI alone.
-- Build #224 private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46133410251-attempt-1
-- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46133410251-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
-- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46133410251-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+- Build #231 private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46140324323-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar

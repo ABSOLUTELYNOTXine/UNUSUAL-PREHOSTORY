@@ -18,7 +18,7 @@ The archive also contains the generic `Fossilized Footprint` relic and original 
 
 The land wander goal itself does not directly rotate the head. `AmphibiousWanderGoal` delegates to `PrehistoricWanderGoal` / vanilla `RandomStrollGoal`, which chooses a land destination through `LandRandomPos`. The abrupt turn originates in the land movement controller: `PrehistoricMoveControl(PrehistoricMob)` defaults to a maximum body-yaw change of 90 degrees per tick, and `rotateBody()` applies that limit while following each `MOVE_TO` destination. Because the model expresses head yaw relative to body yaw, a one-tick body snap can look like the head jerking sideways.
 
-UP3 now gives Hesperornis' land-only `PrehistoricMoveControl` a 10-degree-per-tick turn limit. The change is local to Hesperornis: the wander goal, destination search radius/height/interval, look control, amphibious navigation and swimming movement/look controllers are unchanged. This is an UP3 smoothing adjustment from the historical default, not a claim that the donor used the 10-degree limit. The focused Hesperornis land-turn regression passed in exact-HEAD Build #224; the actual in-world turning still needs verification.
+The earlier UP3 experiment set Hesperornis' land `PrehistoricMoveControl` turn limit to 10 degrees per tick. The user then reported that birds began walking in circles. The cap was removed: `switchNavigator(true)` again constructs the standard `new PrehistoricMoveControl(this)`, whose default 90-degree turn step lets the controller follow the current land path waypoint. The land wander goal, destination search radius/height/interval, look control, amphibious navigation and swimming controllers remain unchanged. The 10-degree experiment is rejected, not retained as current behavior. The standard-controller reversion passed the exact-HEAD Build #231 regression and Forge build; actual in-world pathing still needs user verification.
 
 ## UP3 acquisition chain
 
@@ -31,16 +31,17 @@ UP3 now gives Hesperornis' land-only `PrehistoricMoveControl` a 10-degree-per-ti
 
 This is an explicit UP3 acquisition-content extension based on historical art/item data, not donor parity for egg lifecycle behavior.
 
-## Build #224 verification — 2026-11-28
+## Build #231 verification — 2026-11-28
 
-Exact-HEAD Build #224 (run `46133410251`, source commit `171616b5fcee7a4b371779f06dab1a57bc3396d4`) passed on GitHub-hosted `windows-2022` / Java 17. The Hesperornis land-turn regression passed as part of the 5/5 user-reported regression suite. DataGen, strict resource/JSON validation, UV audit, Forge compilation, packaged-texture checks, distributable JAR checksums, Actions artifact upload and private Release publication also passed.
+Exact-HEAD Build #231 (run `46140324323`, source commit `55cc44f823cb3d2fbdc45770181ef778810cfc47`) passed on GitHub-hosted `windows-2022` / Java 17. The user-reported regression suite passed 5/5, including a test asserting Hesperornis uses its standard land movement controller and unchanged swimming controller. DataGen, strict resource/JSON validation, UV audit, Forge compilation, packaged-texture checks, distributable JAR checksums, Actions artifact upload and private Release publication also passed.
 
-The Hesperornis code path is build-verified, not runtime-accepted. Ground turning, swimming, variant persistence and egg projectile/impact behavior still need client/server in-world checks.
+This verifies the standard controller is wired and compiles; the actual circle-walking regression still needs in-world verification. Swimming, variant persistence and egg projectile/impact behavior also remain separate client/server checks.
 
-- Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46133410251-attempt-1
-- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46133410251-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
-- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46133410251-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+- Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46140324323-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
 
+## Verification boundary and current user report
 ## Verification boundary and current user report
 
 Build #191 and #192 passed source/build gates for the plain-item acquisition extension. Build #194 later passed the full pipeline for Coelophysis, but it does not validate the current branch HEAD.

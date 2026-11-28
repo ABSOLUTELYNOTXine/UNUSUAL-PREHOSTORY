@@ -6,12 +6,12 @@
 - [x] Footprint Fossil source: common rarity removes blue title formatting; generated display name is "Footprint Fossil"; age NBT and gray MYA tooltip are retained. Exact-HEAD Build #224 passed; item display/tooltip runtime verification remains pending.
 - [ ] Tranquility: compare the active client effect path with the user's working JAR and verify the restored post-processing shader loads while the effect is active and is removed when the effect ends. `ClientProxy.clientInit()` registers the `ClientForgeEvents` instance; do not assume the event listener is unregistered.
 
-**CURRENT BUILD — 2026-11-28:** Build #224 (run 46133410251, exact source `171616b5fcee7a4b371779f06dab1a57bc3396d4`) passed on GitHub-hosted `windows-2022` / Java 17. Coelophysis combat tests passed 6/6; user-reported regressions passed 5/5 including Hesperornis ground turning; strict model/renderer/atlas validation passed 27/27; packaged-texture checks 5/5; UV tests 5/5. DataGen, strict resource checks, Forge build, JAR/checksum verification, Actions artifact upload and private Release publication all passed. In-world client/server acceptance remains open. Bananogmius remains excluded, Dimorphodon deferred and Eryon retired.
+**CURRENT BUILD — 2026-11-28:** Build #231 (run 46140324323, exact source `55cc44f823cb3d2fbdc45770181ef778810cfc47`) passed on GitHub-hosted `windows-2022` / Java 17. Coelophysis combat tests passed 7/7; user-reported regressions passed 5/5; strict model/renderer/atlas validation passed 27/27; packaged-texture checks 5/5; UV tests 5/5. DataGen, strict resource checks, Forge build, JAR/checksum verification, Actions artifact upload and private Release publication all passed. In-world client/server acceptance remains open. Bananogmius remains excluded, Dimorphodon deferred and Eryon retired.
 
-- Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46133410251
-- Private Release: ${release}
-- Main JAR: ${mainJar}
-- All-in-one JAR: ${allJar}
+- Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46140324323
+- Private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46140324323-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
 
 Last reconciled: 2026-11-28  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
@@ -143,8 +143,8 @@ The following species have source integrations but their complete in-world behav
 - [ ] Saltopus: normal land movement, random leap behavior and smooth navigation stability.
 - [ ] Nihohae: aquatic movement/breach, day/night, feeding/boat behavior, breeding and donor no-drowning-on-land behavior.
 - [ ] Hesperornis: land/water navigator switching, swimming, panic/target behavior, dimensions and animations.
-- [ ] Hesperornis: verify ground-wander turns stay smooth with the new 10-degree-per-tick land body-yaw limit; check sharp direction reversals and whether the head still snaps right.
-- [ ] Coelophysis: verify the five-tick stop before the tail-whip clip, no horizontal sliding during preparation/strike, cancellation when the target leaves reach, and damage on animation tick 3.
+- [ ] Hesperornis: verify ground wandering reaches changing land waypoints and no longer walks in circles with the standard 90-degree `PrehistoricMoveControl`; also check sharp direction reversals and head yaw. Swimming remains separate.
+- [ ] Coelophysis: observe chase → immediate stop → IDLE body/limb pose with one tail-whip overlay; verify it does not switch back to RUN or reselect while the 17-tick clip is active, no horizontal sliding occurs, one hit is applied on attack tick 3 to the locked target if still in reach, and recovery then resumes chase.
 - [ ] Hesperornis acquisition extension: verify Footprint Fossil model/texture and randomized 66–237 MYA tooltip; excavate it from Mesozoic rare archaeology loot; verify the Transmogrifier consumes one footprint and outputs one Hesperornis Egg at 1 XP / 1,200 ticks; check item rendering, Creative Tab, Mesozoic item tags and recipe mapping. Then throw the egg and verify the projectile renderer and baby spawn on impact; do not expect a placeable incubation block.
 - [ ] Hynerpeton: reduced water movement speed, land/water transitions, basking, bucket capture/placement with ownership/pacification, raft-egg placement/incubation pause/bubble acceleration/hatching.
 - [ ] Verify spawn/acquisition content, models, animations, sounds, subtitles, Paleopedia, creative-tab entries and resource links for each applicable species.
