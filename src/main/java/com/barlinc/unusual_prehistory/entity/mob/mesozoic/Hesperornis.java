@@ -2,6 +2,7 @@ package com.barlinc.unusual_prehistory.entity.mob.mesozoic;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.ai.control.HesperornisLandLookControl;
+import com.barlinc.unusual_prehistory.entity.ai.control.HesperornisLandBodyRotationControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.HesperornisLandMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricSwimmingLookControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricSwimmingMoveControl;
@@ -31,6 +32,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraftforge.common.ForgeMod;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -68,6 +70,11 @@ public class Hesperornis extends PrehistoricAmphibiousMob {
                 .add(Attributes.MOVEMENT_SPEED, 0.25F)
                 .add(Attributes.ATTACK_DAMAGE, 2.0F)
                 .add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.6D);
+    }
+
+    @Override
+    protected @NotNull BodyRotationControl createBodyControl() {
+        return new HesperornisLandBodyRotationControl(this);
     }
 
     @Override

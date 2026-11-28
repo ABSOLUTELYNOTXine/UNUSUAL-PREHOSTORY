@@ -9,6 +9,7 @@ MODEL = ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/models/entit
 COELOPHYSIS_GOAL = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/goals/CoelophysisAttackGoal.java"
 HESPERORNIS_MOVE = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandMoveControl.java"
 HESPERORNIS_LOOK = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandLookControl.java"
+HESPERORNIS_BODY = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandBodyRotationControl.java"
 HESPERORNIS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Hesperornis.java"
 ANIMATIONS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/CoelophysisAnimations.java"
 ENTITIES = ROOT / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2Entities.java"
@@ -92,6 +93,28 @@ class UserReportedRegressionsTest(unittest.TestCase):
         self.assertIn("!this.mob.getNavigation().isDone()", look)
         self.assertIn("this.mob.setYHeadRot(this.mob.yBodyRot)", look)
         self.assertIn("super.tick()", look)
+
+    def test_hesperornis_locks_all_yaw_axes_while_walking_on_land(self):
+        source = HESPERORNIS.read_text(encoding="utf-8")
+        body = HESPERORNIS_BODY.read_text(encoding="utf-8")
+
+        self.assertIn("new HesperornisLandBodyRotationControl(this)", source)
+        self.assertIn("protected @NotNull BodyRotationControl createBodyControl()", source)
+
+        walking_branch = body.split("if (!this.hesperornis.isInWaterOrBubble() && this.isWalking())", 1)[1].split(
+            "return;", 1
+        )[0]
+        self.assertIn("this.hesperornis.setYRot(this.walkingYaw)", walking_branch)
+        self.assertIn("this.hesperornis.setYBodyRot(this.walkingYaw)", walking_branch)
+        self.assertIn("this.hesperornis.setYHeadRot(this.walkingYaw)", walking_branch)
+        self.assertNotIn("super.clientTick()", walking_branch)
+
+        self.assertIn("this.walkingYaw = this.hesperornis.getYRot()", body)
+        self.assertIn("this.walkingYawLocked = false;", body)
+        self.assertIn("super.clientTick();", body)
+        self.assertIn("private boolean isWalking()", body)
+        self.assertIn("this.hesperornis.getX() - this.hesperornis.xo", body)
+        self.assertIn("this.hesperornis.getZ() - this.hesperornis.zo", body)
 
     def test_hesperornis_egg_uses_talpanas_throwable_item_entity_and_renderer_path(self):
         items = ITEMS.read_text(encoding="utf-8")
