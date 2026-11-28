@@ -1,24 +1,25 @@
-Fresh exact-HEAD test build for the Arthropleura egg extension.
+Fresh exact-HEAD test build for Coelophysis aggro/attack pose correction.
 
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17.
 Runner: GitHub-hosted windows-2022 only. Use Bash (shell: bash). No Ubuntu, Linux, WSL2, self-hosted or local runners.
 
 Run the complete UP3 workflow on the exact main HEAD:
 - Verify pinned UP2 donor identity and locked donor resources.
-- Run strict Arthropleura model/renderer/atlas/UV and multipart source-parity gates.
-- Verify the documented target-only Arthropleura ground egg extension separately from donor parity.
-- Run Python restore and source-validation unit tests.
+- Run strict historical model/renderer/atlas/source-pair gates.
+- Run the Coelophysis combat regression suite.
+- Run user-reported regression tests, including the full aggressive chase -> braking/stop -> tail-whip -> recovery pose lifecycle.
+- Run strict historical Coelophysis model normalization; reject any change to geometry, UVs, animation keyframes or renderer wiring.
 - Run Forge DataGen and generated-resource checks.
-- Validate blockstates/models, JSON, item model, block/item tags, recipe, advancement, Paleopedia, language and sound/resource references.
+- Validate JSON, model/sound/resource references.
 - Run exact ModelPart UV audits and Forge compilation.
 - Inspect distributable JARs, compute SHA-256 checksums and publish a private test Release only after all required gates pass.
 
-Arthropleura-specific extension under test:
-- Existing forcipule_fossil produces arthropleura_eggs in the Transmogrifier. Preserve all existing item IDs; do not rename the fossil or Brown Mushroom on a Stick.
-- Egg clutch uses the donor's original orphan egg textures.
-- Place only on dirt-family ground, podzol, grass, moss, mud and the mod's Mossy Dirt. Stone/cobblestone must be rejected.
-- Three normal hatch phases total about 24,000 ticks; existing egg accelerators reduce this to about 12,000 ticks.
-- Paleopedia uses the standard revivable entry and the existing Forcipule Fossil.
-- This is an explicitly approved UP3 target extension. Do not misrepresent it as UP2 donor parity.
+Coelophysis correction under test:
+- Keep idleAnimationState active for every non-sleeping tick, including aggression/chase/attack recovery.
+- Apply RUN/WALK plus complementary IDLE whenever isRunning() or attackState != 0.
+- locomotionWeight matches animateWalk (limbSwingAmount * 2.5, clamped) and becomes zero when limbSwing is zero, leaving IDLE at full weight on no-stride frames.
+- Keep original tail-only clips last; do not alter their keyframes, 17-tick duration, tick-3 hit, chase-during-strike or recovery timing.
 
-CI success is not runtime acceptance. Dedicated-server startup, client rendering, real placement surfaces, hatch timing/spawn, collision interactions and save/reload remain separate in-game checks.
+Hesperornis is unchanged in this build. Its restored original land controls are present; the separately reported wandering-turn jerk is explicitly out of scope.
+
+CI success is not in-game acceptance. Test the complete Coelophysis chase -> stop -> strike -> recovery sequence in the Forge client after packaging.
