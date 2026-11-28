@@ -1,14 +1,13 @@
-**CURRENT BUILD — 2026-11-28:** Build #231 (run `46140324323`, exact source commit `55cc44f823cb3d2fbdc45770181ef778810cfc47`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline. Coelophysis combat tests passed 7/7; user-reported regressions passed 5/5; strict historical model/renderer/atlas validation passed 27/27; packaged-texture checks passed 5/5; UV regression tests passed 5/5. Forge DataGen, strict JSON/resource checks, ModelPart UV audit, Forge compilation, JAR integrity/checksum validation, Actions artifact upload and private Release publication all succeeded.
+**LAST SUCCESSFUL BUILD — 2026-11-28:** Build #253 (run `46163153606`, exact source `4d3c69eff103e655edcea7f9194ecbd7d412a152`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline. The user tested and accepted the Coelophysis chase → stop → tail-whip sequence in-game.
 
-- Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46140324323-attempt-1
-- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
-- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
-- Main JAR SHA-256: `f068bf8fc44ac68a91131707b80bca776477cb4e853688e46732c1bcc41c6444`
-- All-in-one JAR SHA-256: `e611d2d4c159a27b9b2a6bb168782a8e31faf51986340733f325d0131191a4a0`
+- Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46163153606-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46163153606-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46163153606-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+- Main JAR SHA-256: `67ca5a16aeac9b678e66b491411ada4bcccb16c1168225f88a84758da3bf484b`
+- All-in-one JAR SHA-256: `89fab5bc4dbfe96bdd2b507c8bb67aee84e77f38c5a1dd1e173a311cc62a2b1e`
 
-Build verification covers source, tests, DataGen, compilation and packaging. It does not replace client/server gameplay testing in Minecraft.
+The current source contains post-Build-#253 cleanup of the rejected Coelophysis Long Fossil / ordinary Egg experiment. That cleanup and its regression test have not been covered by a new exact-HEAD build. No build was requested or triggered for this change.
 
-**PREVIOUS BUILD RECORD — 2026-11-27:**
 **PREVIOUS BUILD RECORD — 2026-11-27:** Build #209 (run `46081186883`, source commit `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed its complete GitHub-hosted `windows-2022` / Java 17 pipeline and five original Coelophysis combat regressions. It predates the stop-before-strike and Hesperornis turn-smoothing changes documented below.
 
 Last reconciled: 2026-11-28  
@@ -39,12 +38,12 @@ Eleven previously integrated species from the 34-species pinned UP2 2.0.0 donor 
 | Nihohae | Integrated | Runtime behavior/acquisition checks remain |
 | Pachyrhinosaurus | Pinned-donor mob source integrated; UP3-only Nose Bump Fossil → placed egg revival extension added (2026-11-25); three developer-supplied hatch textures passed exact-HEAD Build #164 | Egg rendering/hatching, Transmogrifier interaction, headbutt, herd/baby AI, swimming, breeding, sounds and save/reload need in-game acceptance |
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
-| Coelophysis | Historical `old-future-stuff` source integrated; rewritten immediate stop/IDLE-base tail-whip sequence passed exact-HEAD Build #231 | Entity/model/renderer/animations, registration, attributes, Spawn Egg and recipe mapping are present. All seven original animation definitions and tail-whip keyframes are preserved. Coelophysis stops navigation and horizontal motion before setting one synchronized attack state; that clip plays for 17 ticks over the existing IDLE body/limb pose, with one tick-3 hit against the locked target and attack-specific recovery. It does not abort/reselect during the swing when target selection or range changes. Combat tests passed 7/7 and the full Windows 2022 / Java 17 Forge, historical source-pair, resource, UV, JAR and Release gates passed. Client launch, dedicated-server startup and in-world AI/animation acceptance remain open. No Coelophysis-specific attack sound, natural spawn, fossil/ordinary egg or Paleopedia entry was added. See `UP3_COELOPHYSIS_COMBAT_AUDIT.md`. |
+| Coelophysis | Historical `old-future-stuff` source integrated; development temporarily paused after the user accepted the Build #253 chase/stop/tail-whip sequence | Entity/model/renderer/animations, attributes and Spawn Egg remain. All seven original animation definitions and tail-whip keyframes are preserved. The custom Long Fossil, ordinary throwable Coelophysis Egg, Transmogrifier recipe, projectile registration and renderer were removed at the developer's request. Keep the mob and Spawn Egg; do not resume work until explicitly requested. See `UP3_COELOPHYSIS_COMBAT_AUDIT.md` and `UP3_COELOPHYSIS_REVIVAL_AUDIT.md`. |
 | Setapedites | Integrated | Runtime movement/render QA remains |
 
 This is a **source-integrated count**, not a count of species with every runtime gate complete. Anurognathus is a separate historical-archive port, outside the 34-species pinned-donor denominator. Its in-world behavior was accepted by the user on 2026-11-24; dedicated-server smoke has not been separately recorded.
 
-A long fixed future-species backlog is intentionally no longer maintained. Coelophysis is active again by explicit user reversal on 2026-11-26; do not retire or delete it. Bananogmius is excluded from the scope because no usable complete implementation is available to port, despite residual partial files in the branch/archive. Dimorphodon is deferred for later transfer from the user's existing 1.20.1 source, and Eryon remains retired. See UP3_NEXT_PRIORITY.md. arthropleura_part is a multipart helper entity, not a separate species. Austroraptor, Dire Wolf and Grug remain removed.
+Coelophysis remains source-integrated but is temporarily paused; do not remove it or resume development until explicitly requested. Bananogmius is excluded because no usable complete implementation is available to port. Dimorphodon is deferred until the developer supplies the existing working 1.20.1 source, and Eryon remains retired. The current counts and reasons are recorded in `UP3_PROJECT_PROGRESS.md`. See `UP3_NEXT_PRIORITY.md`. `arthropleura_part` is a multipart helper entity, not a separate species. Austroraptor, Dire Wolf and Grug remain removed.
 
 ## Current exact build state
 
