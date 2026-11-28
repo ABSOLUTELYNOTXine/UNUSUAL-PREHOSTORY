@@ -426,7 +426,7 @@ def normalize_coelophysis_model_source(source: str) -> str:
 
     target_idle_call = """        this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, idleLimbSwingAmount, 2.5F);
 """
-    historical_idle_call = """        this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);
+    historical_idle_call = """		this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);
 """
     if source.count(target_idle_call) != 1:
         raise AssertionError("Coelophysis Idle-base animation blend changed; review historical parity.")
