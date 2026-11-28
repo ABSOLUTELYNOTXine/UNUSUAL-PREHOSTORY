@@ -12,6 +12,7 @@ public class CoelophysisAttackGoal extends AttackGoal {
     private static final int ATTACK_LEFT = 1;
     private static final int ATTACK_RIGHT = 2;
     private static final int HIT_TICK = 3;
+    private static final int PRE_ATTACK_PAUSE_TICKS = 5;
     private static final int ATTACK_LENGTH = 17;
     private static final int FIRST_RECOVERY = 9;
     private static final int SECOND_RECOVERY = 14;
@@ -24,6 +25,7 @@ public class CoelophysisAttackGoal extends AttackGoal {
     private BlockPos lastPathTarget;
     private int pathRecalculationDelay;
     private int attackCooldown;
+    private int pendingAttackState;
     private boolean hitApplied;
 
     public CoelophysisAttackGoal(Coelophysis coelophysis) {
@@ -66,6 +68,7 @@ public class CoelophysisAttackGoal extends AttackGoal {
         this.lastPathTarget = null;
         this.pathRecalculationDelay = 0;
         this.attackCooldown = 0;
+        this.pendingAttackState = 0;
         this.hitApplied = false;
     }
 
@@ -76,6 +79,7 @@ public class CoelophysisAttackGoal extends AttackGoal {
         this.lastPathTarget = null;
         this.pathRecalculationDelay = 0;
         this.attackCooldown = 0;
+        this.pendingAttackState = 0;
         this.hitApplied = false;
         this.timer = 0;
     }
@@ -91,8 +95,7 @@ public class CoelophysisAttackGoal extends AttackGoal {
 
         int attackState = this.coelophysis.getAttackState();
         if (attackState == ATTACK_LEFT || attackState == ATTACK_RIGHT) {
-            this.coelophysis.getNavigation().stop();
-            this.coelophysis.setRunning(false);
+            this.stopHorizontalMovement();
             this.timer++;
 
             if (this.timer == HIT_TICK && !this.hitApplied) {
@@ -106,7 +109,33 @@ public class CoelophysisAttackGoal extends AttackGoal {
                 this.coelophysis.setAttackState(0);
                 this.timer = 0;
                 this.attackTarget = null;
+                this.pendingAttackState = 0;
                 this.hitApplied = false;
+            }
+            return;
+        }
+
+        if (this.attackTarget != null) {
+            if (this.attackTarget != target
+                    || !this.isValidTarget(target)
+                    || !target.isAlive()
+                    || target.level() != this.coelophysis.level()
+                    || !this.isInTailRange(target)) {
+                this.attackTarget = null;
+                this.pendingAttackState = 0;
+                this.timer = 0;
+                this.hitApplied = false;
+                this.coelophysis.setRunning(true);
+                this.updatePathToTarget(target);
+                return;
+            }
+
+            this.stopHorizontalMovement();
+            this.timer++;
+            if (this.timer >= PRE_ATTACK_PAUSE_TICKS) {
+                this.timer = 0;
+                this.coelophysis.setAttackState(this.pendingAttackState);
+                this.pendingAttackState = 0;
             }
             return;
         }
@@ -116,10 +145,10 @@ public class CoelophysisAttackGoal extends AttackGoal {
         }
 
         if (this.isInTailRange(target)) {
-            this.coelophysis.getNavigation().stop();
-            this.coelophysis.setRunning(false);
             if (this.attackCooldown == 0) {
                 this.beginRandomAttack(target);
+            } else {
+                this.stopHorizontalMovement();
             }
             return;
         }
@@ -129,15 +158,21 @@ public class CoelophysisAttackGoal extends AttackGoal {
     }
 
     private void beginRandomAttack(LivingEntity target) {
-        int state = this.coelophysis.getRandom().nextBoolean() ? ATTACK_LEFT : ATTACK_RIGHT;
+        this.pendingAttackState = this.coelophysis.getRandom().nextBoolean() ? ATTACK_LEFT : ATTACK_RIGHT;
         this.attackTarget = target;
         this.timer = 0;
         this.hitApplied = false;
         this.lastPathTarget = null;
         this.pathRecalculationDelay = 0;
+        this.stopHorizontalMovement();
+    }
+
+    private void stopHorizontalMovement() {
         this.coelophysis.getNavigation().stop();
         this.coelophysis.setRunning(false);
-        this.coelophysis.setAttackState(state);
+        this.coelophysis.setSpeed(0.0F);
+        this.coelophysis.setDeltaMovement(
+                this.coelophysis.getDeltaMovement().multiply(0.0D, 1.0D, 0.0D));
     }
 
     private void applyStrike(int attackState) {
