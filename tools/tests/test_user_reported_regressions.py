@@ -99,6 +99,10 @@ class UserReportedRegressionsTest(unittest.TestCase):
         self.assertNotIn("rarity(Rarity.RARE)", relic)
         self.assertIn('itemPath.equals("fossilized_footprint")', language)
         self.assertIn('"Footprint Fossil"', language)
+        self.assertNotIn("fossilized_footprint.desc", language)
+
+        generated = json.loads((ROOT / "src/generated/resources/assets/unusual_prehistory/lang/en_us.json").read_text(encoding="utf-8"))
+        self.assertNotIn("item.unusual_prehistory.fossilized_footprint.desc", generated)
 
 
 if __name__ == "__main__":
