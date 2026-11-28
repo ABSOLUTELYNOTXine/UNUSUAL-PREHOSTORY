@@ -13,11 +13,27 @@ Working branch: main
 - Combat reuses the shared `AttackGoal` base. The species-specific goal handles rabbit pursuit, player retaliation pursuit, path recalculation, attack timing and damage; no shared goal implementation or shared Dromaeosaurus target tag was modified.
 - Player pursuit is limited to 32 blocks from Coelophysis. Attacks require line of sight and a target within the 3.5-block tail reach (plus half the target width).
 - The two tail-whip clips are independently and uniformly selected at each attack. Consecutive repeats are allowed; there is no forced alternating sequence.
-- Damage is applied once, server-side, on attack tick 3. The animation is 17 ticks long. The mirrored clips share this wind-up/strike timing.
+- Damage is applied once, server-side, on animation tick 3 after a separate five-tick stationary preparation pause. The original animation is 17 ticks long. The mirrored clips share this wind-up/strike timing.
 - Tail-whip 1 uses 50% of the 8-point attack attribute (4 damage), 0.35 knockback and a random 9–13 tick recovery.
 - Tail-whip 2 uses 62.5% of the attack attribute (5 damage), 0.45 knockback and a random 14–20 tick recovery.
 - Existing synchronized `ATTACK_STATE` drives client animation selection. Both already-declared `SmoothAnimationState` fields are now updated by the entity and both animation definitions are invoked by the model.
 - Existing Dromaeosaurus-derived ambient, hurt and death sounds are unchanged. No Coelophysis attack sound/resource exists, so this change does not register or play an unrelated species sound.
+
+## Historical animation inventory
+
+The complete animation-definition list was checked against the read-only `old-future-stuff` archive at commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`. All seven original definitions remain present in UP3 without renaming or keyframe edits:
+
+| Animation | Duration |
+|---|---:|
+| `BABY_TRANSFORM` | Static pose |
+| `IDLE` | 4.0 s |
+| `WALK` | 1.0 s |
+| `RUN` | 0.5 s |
+| `SLEEP` | 1.0 s |
+| `TAIL_WHIP_BLEND1` | 0.8333 s |
+| `TAIL_WHIP_BLEND2` | 0.8333 s |
+
+The two tail-whip definitions are mirrored alternatives and retain their original tail-only channels.
 
 ## Existing animation evidence
 
@@ -29,6 +45,10 @@ The goal stops navigation during the strike, so the movement animation normally 
 
 The strict historical model adapter removes only this exact attack-state RUN base branch and the two approved tail-whip calls before comparing the remaining model. The regression test fails closed if the new branch or either clip hook drifts.
 
+## Pre-attack stop phase — 2026-11-28
+
+When a valid target enters tail range, Coelophysis now stops navigation, clears horizontal motion and holds its move-control destination at its current position with zero speed. It waits five server ticks before changing the synchronized attack state. Only then does one of the two original tail-whip clips begin. The existing hit remains on animation tick 3, the clip remains 17 ticks long, and the original randomized left/right choice, damage, knockback and recovery values are unchanged. If the target leaves range or changes during the pause, the pending attack is cancelled and pursuit resumes. The pause does not add or modify an animation definition or keyframe; the existing idle animation supplies the stationary preparation pose.
+
 ## Historical parity gate
 
 The historical-source verifier remains strict. Its Coelophysis entity adapter removes only the exact UP3 goal registration, player-retaliation predicate, attack-state setup and their added imports before comparing with the pinned historical entity. Its model adapter removes only the two approved tail-whip animation calls before comparing the remaining model source. Each adapter fails closed if an expected fragment is absent, duplicated or changed; geometry, UVs, textures, renderer code and all unrelated source remain compared normally.
@@ -39,7 +59,7 @@ No shared entity tags, shared `AttackGoal`, other species, spawn rules, sounds, 
 
 ## Verification status
 
-- Combat source wiring and the five original regression tests: passed in Build #209. The stationary attack-pose base layer is a new source correction and awaits its exact-HEAD build plus client playback check.
+- Combat source wiring and the five original regression tests passed in Build #209. The stationary attack-pose base layer passed that build. The new five-tick pre-attack stop phase and its regression test are source-integrated but await an exact-HEAD build plus client playback check.
 - Exact-HEAD Build #209 (run `46081186883`, commit `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed on GitHub-hosted Windows 2022 / Java 17, including DataGen, strict source-pair validation, JSON/resource validation, UV audit, Gradle build, distributable JAR checksums, Actions artifact and private Release.
 - In-world AI, combat hit-area feel, client animation playback and dedicated-server behavior remain untested and must not be inferred from CI.
 - Static Coelophysis combat regression tests are executed by the strict source-pair CI gate.
