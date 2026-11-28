@@ -1,32 +1,19 @@
-Fresh exact-HEAD test build for Coelophysis revival-acquisition chain.
+Fresh exact-HEAD test build for current UP3 main.
 
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17.
 Runner: GitHub-hosted windows-2022 only. Use Bash (shell: bash). No Ubuntu, Linux, WSL2, self-hosted or local runners.
 
 Run the complete UP3 workflow on the exact main HEAD:
-- Verify pinned UP2 donor identity and locked donor resources.
+- Verify the pinned UP2 donor subtree identity and locked donor resources.
 - Run strict historical model/renderer/atlas/source-pair gates.
-- Run Coelophysis combat and user-reported regression suites.
-- Run the focused Coelophysis revival-acquisition regression suite.
-- Verify Long Fossil and Coelophysis Egg registration, Paleopedia recipe mapping, creative-tab inclusion and item models.
-- Verify the Transmogrifier recipe converts Long Fossil to Coelophysis Egg.
-- Verify Coelophysis Egg is bound to its ThrowableEgg projectile, baby Coelophysis target and ThrownItemRenderer.
-- Verify both developer-supplied 16x16 PNGs remain valid, exact-dimension item textures.
-- Run Forge DataGen and generated-resource checks.
+- Run Coelophysis combat, user-reported regression and current acquisition-scope tests. Coelophysis remains paused; its Spawn Egg stays registered, while the rejected Long Fossil -> throwable Egg acquisition chain stays removed.
+- Verify Hesperornis land wandering/body-rotation source regression, throwable egg item/projectile/renderer wiring and the Ammonite/Hesperornis data-driven variant resources.
+- Verify the Footprint Fossil registry/display/tooltip behavior.
+- Run donor asset restoration tests and verify generated resources.
 - Validate JSON, model/sound/resource references.
 - Run exact ModelPart UV audits and Forge compilation.
-- Inspect distributable JARs, compute SHA-256 checksums and publish a private test Release only after all required gates pass.
+- Inspect distributable JARs, compute SHA-256 checksums and publish a test Release only after all required gates pass.
 
-Coelophysis revival acquisition:
-- unusual_prehistory:long_fossil is the Coelophysis fossil item.
-- Transmogrifier consumes Long Fossil and outputs unusual_prehistory:coelophysis_egg using 1.0 XP / 1200 ticks.
-- Coelophysis Egg uses the developer-supplied item texture and the existing ThrowableEggItem -> ThrowableEgg projectile path.
-- Projectile impact creates a baby UP2Entities.COELOPHYSIS.
-- Register ThrownItemRenderer for the Coelophysis projectile.
-- Keep the existing Coelophysis Spawn Egg unchanged.
-- Keep unrelated species, AI, model geometry, animation clips/keyframes, textures and Hesperornis behavior unchanged.
+Do not resume or alter Coelophysis, Austroraptor, Bananogmius, Eryon or Dimorphodon. Do not change gameplay/source as part of this build request.
 
-The egg is a throwable item like Hesperornis Egg, not a placeable/incubating EggBlock. No block-stage textures were supplied or invented.
-
-Previously accepted Coelophysis chase -> stop -> tail-whip pose behavior from Build #253 must remain unchanged.
-CI success is not in-game acceptance. Test the Transmogrifier recipe, egg projectile impact, baby Coelophysis spawn and item rendering in the Forge client after packaging.
+CI success verifies source/resource/build/package gates only; it is not in-game acceptance. After completion, verify the exact tested source commit and all Release assets before sharing the main JAR link.
