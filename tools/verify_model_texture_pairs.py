@@ -423,15 +423,19 @@ def normalize_coelophysis_model_source(source: str) -> str:
         raise AssertionError("Coelophysis Idle-base locomotion adapter changed; review historical parity.")
     source = source.replace(target_locomotion, historical_locomotion, 1)
 
-    target_idle_call = "        this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, idleLimbSwingAmount, 2.5F);\\n"
-    historical_idle_call = "        this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);\\n"
+    target_idle_call = """        this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, idleLimbSwingAmount, 2.5F);
+"""
+    historical_idle_call = """        this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);
+"""
     if source.count(target_idle_call) != 1:
         raise AssertionError("Coelophysis Idle-base animation blend changed; review historical parity.")
     source = source.replace(target_idle_call, historical_idle_call, 1)
 
     for call in (
-        "        this.animateSmooth(entity.attack1AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND1, ageInTicks);\\n",
-        "        this.animateSmooth(entity.attack2AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND2, ageInTicks);\\n",
+        """        this.animateSmooth(entity.attack1AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND1, ageInTicks);
+""",
+        """        this.animateSmooth(entity.attack2AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND2, ageInTicks);
+""",
     ):
         if source.count(call) != 1:
             raise AssertionError("Coelophysis tail-whip model extension changed; review the historical adapter.")
