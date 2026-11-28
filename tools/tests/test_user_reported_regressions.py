@@ -6,6 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/CoelophysisModel.java"
+COELOPHYSIS_GOAL = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/goals/CoelophysisAttackGoal.java"
+HESPERORNIS_MOVE = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandMoveControl.java"
+HESPERORNIS_LOOK = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandLookControl.java"
 HESPERORNIS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Hesperornis.java"
 ANIMATIONS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/CoelophysisAnimations.java"
 ENTITIES = ROOT / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2Entities.java"
@@ -17,20 +20,38 @@ TEXTURES = ROOT / "src/main/resources/assets/unusual_prehistory/textures/entity/
 
 
 class UserReportedRegressionsTest(unittest.TestCase):
-    def test_coelophysis_keeps_running_locomotion_under_tail_whip(self):
+    def test_coelophysis_stops_and_uses_idle_as_the_tail_whip_base(self):
         model = MODEL.read_text(encoding="utf-8")
         entity = (ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java").read_text(encoding="utf-8")
-        locomotion = model.split("if (entity.isRunning())", 1)[1].split(
-            "this.animateIdleSmooth", 1
+        goal = COELOPHYSIS_GOAL.read_text(encoding="utf-8")
+
+        begin = goal.split("private void beginTailWhip", 1)[1].split(
+            "private void tickTailWhip", 1
         )[0]
-        self.assertIn("CoelophysisAnimations.RUN", locomotion)
-        self.assertIn("CoelophysisAnimations.WALK", locomotion)
-        self.assertNotIn("getAttackState()", locomotion)
+        active = goal.split("private void tickTailWhip", 1)[1].split(
+            "private void applyStrike", 1
+        )[0]
+        hold = goal.split("private void holdPosition", 1)[1].split(
+            "private void updatePathToTarget", 1
+        )[0]
+        self.assertIn("this.holdPosition();", begin)
+        self.assertLess(begin.index("this.holdPosition();"), begin.index("setAttackState("))
+        self.assertNotIn("setRunning(true)", begin)
+        self.assertNotIn("updatePathToTarget", begin)
+        self.assertIn("this.holdPosition();", active)
+        self.assertNotIn("setRunning(true)", active)
+        self.assertNotIn("updatePathToTarget", active)
+        self.assertIn("this.coelophysis.setRunning(false)", hold)
+        self.assertIn("this.coelophysis.getNavigation().stop()", hold)
+
         self.assertIn(
-            "this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F)",
+            "idleAnimationState.animateWhen(!this.isEepy() && !this.isRunning()",
+            entity,
+        )
+        self.assertIn(
+            "this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE",
             model,
         )
-        self.assertIn("idleAnimationState.animateWhen(!this.isEepy() && !this.isRunning()", entity)
         idle_layer = model.index("this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE")
         first_tail_layer = model.index("this.animateSmooth(entity.attack1AnimationState")
         second_tail_layer = model.index("this.animateSmooth(entity.attack2AnimationState")
@@ -48,15 +69,30 @@ class UserReportedRegressionsTest(unittest.TestCase):
             bones = set(re.findall(r'addAnimation\("([^"]+)"', clip_source))
             self.assertEqual(bones, {"tail1", "tail2", "tail3"})
 
-    def test_hesperornis_land_wander_uses_the_standard_turn_controller(self):
+    def test_hesperornis_land_turns_in_place_before_walking(self):
         source = HESPERORNIS.read_text(encoding="utf-8")
+        move = HESPERORNIS_MOVE.read_text(encoding="utf-8")
+        look = HESPERORNIS_LOOK.read_text(encoding="utf-8")
         self.assertIn("new AmphibiousWanderGoal(this, 1.0D)", source)
-        self.assertIn("new PrehistoricMoveControl(this, 35.0F)", source)
-        self.assertNotIn("LAND_TURN_MAX_YAW_CHANGE", source)
-        self.assertNotIn("new PrehistoricMoveControl(this)", source)
-        self.assertNotIn("new PrehistoricMoveControl(this, 10.0F)", source)
-        self.assertIn("new PrehistoricLookControl(this)", source)
+        self.assertIn("new HesperornisLandMoveControl(this)", source)
+        self.assertIn("new HesperornisLandLookControl(this)", source)
         self.assertIn("new PrehistoricSwimmingMoveControl(this, 85, 10, 0.4F)", source)
+
+        self.assertIn("TURN_IN_PLACE_THRESHOLD = 8.0F", move)
+        self.assertIn("TURN_SPEED = 18.0F", move)
+        turn_branch = move.split("if (Math.abs(yawDifference) > TURN_IN_PLACE_THRESHOLD)", 1)[1].split(
+            "return;", 1
+        )[0]
+        self.assertIn("this.mob.setSpeed(0.0F)", turn_branch)
+        self.assertIn("this.mob.setDeltaMovement(0.0D, movement.y, 0.0D)", turn_branch)
+        self.assertIn("this.mob.setYRot(nextYaw)", turn_branch)
+        self.assertIn("this.mob.setYBodyRot(nextYaw)", turn_branch)
+        aligned_branch = move.split("return;", 1)[1]
+        self.assertNotIn("setYRot(", aligned_branch)
+
+        self.assertIn("!this.mob.getNavigation().isDone()", look)
+        self.assertIn("this.mob.setYHeadRot(this.mob.yBodyRot)", look)
+        self.assertIn("super.tick()", look)
 
     def test_hesperornis_egg_uses_talpanas_throwable_item_entity_and_renderer_path(self):
         items = ITEMS.read_text(encoding="utf-8")
