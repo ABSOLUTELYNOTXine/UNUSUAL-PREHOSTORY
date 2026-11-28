@@ -50,6 +50,7 @@ import org.jetbrains.annotations.Nullable;
 public class Hesperornis extends PrehistoricAmphibiousMob {
 
     private static final EntityDataAccessor<Integer> SWIM_TYPE = SynchedEntityData.defineId(Hesperornis.class, EntityDataSerializers.INT);
+    private static final float LAND_TURN_MAX_YAW_CHANGE = 10.0F;
 
     private int attackCooldown = 0;
 
@@ -105,7 +106,7 @@ public class Hesperornis extends PrehistoricAmphibiousMob {
     protected void switchNavigator(boolean onLand) {
         if (onLand) {
             this.refreshDimensions();
-            this.moveControl = new PrehistoricMoveControl(this);
+            this.moveControl = new PrehistoricMoveControl(this, LAND_TURN_MAX_YAW_CHANGE);
             this.lookControl = new PrehistoricLookControl(this);
             this.isLandNavigator = true;
         } else {
