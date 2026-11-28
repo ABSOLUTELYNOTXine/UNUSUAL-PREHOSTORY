@@ -41,14 +41,13 @@ The two tail-whip definitions are mirrored alternatives and retain their origina
 
 ## Attack locomotion / idle layering — 2026-11-28
 
-During an active tail-whip, the model preserves ordinary locomotion selection and the original complementary idle blend:
+During an active tail-whip, RUN/WALK and IDLE form a deterministic complementary full-body base:
 
-- RUN is selected while the entity's RUNNING flag is true; WALK is selected otherwise. The chosen movement clip is applied through the existing `animateWalk` path, which ignores a zero `limbSwing` or zero `limbSwingAmount`.
-- The full-body IDLE animation is always applied after that locomotion attempt and before the tail-whip clip. Its weight is complementary to the locomotion amount, matching the ordinary non-attack model branch.
-- When the walk-animation phase input is exactly zero, the idle blend receives zero locomotion amount for that frame. This prevents `animateWalk`'s zero-phase guard from leaving the reset pose visible.
-- During deceleration, the RUN/WALK blend decreases with `limbSwingAmount` while IDLE fills the remaining weight. When movement reaches zero, IDLE is the complete base pose.
-- `setupAnimationStates()` keeps IDLE active for the duration of an attack even while the AI RUNNING flag remains true, so the base animation is available while chasing, braking or holding position.
-- The tail-whip clips are layered after both base animations. Their historical keyframes remain unchanged and their channels remain restricted to `tail1`, `tail2` and `tail3`.
+- RUN is selected while the entity's RUNNING flag is true; WALK is selected otherwise. The chosen movement clip uses the existing `animateWalk` path and its original blend amount, `min(limbSwingAmount * 2.5, 1)`.
+- The attack branch computes the same locomotion weight, but forces it to zero whenever `limbSwing` is zero (the same condition that prevents `animateWalk` from applying a movement pose). IDLE is then applied directly with weight `1 - locomotionWeight`.
+- This direct weighted call deliberately bypasses the smoothed IDLE state's gradual factor ramp for the attack base. Thus, on the first attack frame, during braking, or at a full stop, the base pose is complete: moving frames blend RUN/WALK with the exact complementary IDLE weight; zero-movement frames receive 100% IDLE. The reset/T-pose is never exposed by a partially ramped IDLE state.
+- Outside attacks, the historical `animateIdleSmooth` RUN/WALK/IDLE flow remains unchanged.
+- The two tail-whip clips are still applied after the locomotion/IDLE base. Their historical keyframes remain unchanged and their channels remain restricted to `tail1`, `tail2` and `tail3`.
 
 The Build #236 chase-during-strike behavior remains unchanged: a valid stored target keeps navigation active during the locked clip; an invalid target enters `holdPosition()`. The attack does not restart or select a different tail clip during the swing.
 

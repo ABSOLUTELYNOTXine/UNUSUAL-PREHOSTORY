@@ -410,8 +410,8 @@ def normalize_coelophysis_model_source(source: str) -> str:
                 this.animateWalk(CoelophysisAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 2.5F);
             }
 
-            float idleLimbSwingAmount = limbSwing != 0.0F ? limbSwingAmount : 0.0F;
-            this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, idleLimbSwingAmount, 2.5F);
+            float locomotionWeight = limbSwing != 0.0F ? Mth.clamp(limbSwingAmount * 2.5F, 0.0F, 1.0F) : 0.0F;
+            entity.idleAnimationState.animate(this, CoelophysisAnimations.IDLE, ageInTicks, 1.0F - locomotionWeight, 1.0F);
         } else {
             if (entity.isRunning()) {
                 this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);

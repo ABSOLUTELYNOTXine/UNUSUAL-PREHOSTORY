@@ -32,9 +32,12 @@ class UserReportedRegressionsTest(unittest.TestCase):
         self.assertIn("if (entity.isRunning())", attack_branch)
         self.assertIn("CoelophysisAnimations.RUN", attack_branch)
         self.assertIn("CoelophysisAnimations.WALK", attack_branch)
-        self.assertIn("float idleLimbSwingAmount = limbSwing != 0.0F ? limbSwingAmount : 0.0F;", attack_branch)
-        idle_layer = "this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, idleLimbSwingAmount, 2.5F)"
+
+        locomotion_weight = "float locomotionWeight = limbSwing != 0.0F ? Mth.clamp(limbSwingAmount * 2.5F, 0.0F, 1.0F) : 0.0F;"
+        idle_layer = "entity.idleAnimationState.animate(this, CoelophysisAnimations.IDLE, ageInTicks, 1.0F - locomotionWeight, 1.0F);"
+        self.assertIn(locomotion_weight, attack_branch)
         self.assertIn(idle_layer, attack_branch)
+        self.assertNotIn("animateIdleSmooth", attack_branch)
         self.assertLess(attack_branch.index("this.animateWalk("), attack_branch.index(idle_layer))
 
         normal_branch = model.split("\n        } else {", 1)[1].split(
