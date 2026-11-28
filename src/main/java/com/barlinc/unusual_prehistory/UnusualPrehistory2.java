@@ -11,6 +11,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.Pose;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.data.ExistingFileHelper;
@@ -22,6 +23,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.MissingMappingsEvent;
 import org.slf4j.Logger;
 
 import java.util.Locale;
@@ -37,6 +40,7 @@ public class UnusualPrehistory2 {
     public UnusualPrehistory2() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         IEventBus eventBus = MinecraftForge.EVENT_BUS;
+        eventBus.addListener(this::onMissingMappings);
         bus.addListener(this::commonSetup);
         bus.addListener(this::clientSetup);
         bus.addListener(this::loadComplete);
@@ -66,6 +70,15 @@ public class UnusualPrehistory2 {
         UP2BannerPatterns.BANNER_PATTERNS.register(bus);
         PROXY.commonInit();
         eventBus.register(this);
+    }
+
+    private void onMissingMappings(MissingMappingsEvent event) {
+        for (MissingMappingsEvent.Mapping<Item> mapping :
+                event.getMappings(ForgeRegistries.Keys.ITEMS, MOD_ID)) {
+            if (mapping.getKey().equals(new ResourceLocation(MOD_ID, "fossilized_footprint"))) {
+                mapping.remap(UP2Items.FOOTPRINT_FOSSIL.get());
+            }
+        }
     }
 
     public void commonSetup(final FMLCommonSetupEvent event) {

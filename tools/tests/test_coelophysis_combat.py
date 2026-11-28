@@ -48,7 +48,7 @@ class CoelophysisCombatTest(unittest.TestCase):
         self.assertIn("ATTACK_LENGTH = 17", source)
         self.assertIn("MAX_PLAYER_CHASE_DISTANCE_SQR", source)
 
-    def test_tail_whip_starts_immediately_after_stop_without_a_pending_pause(self):
+    def test_tail_whip_starts_without_interrupting_the_chase(self):
         source = GOAL.read_text(encoding="utf-8")
         self.assertNotIn("PRE_ATTACK_PAUSE_TICKS", source)
         self.assertNotIn("pendingAttackState", source)
@@ -56,9 +56,11 @@ class CoelophysisCombatTest(unittest.TestCase):
         start = source.split("private void beginTailWhip", 1)[1].split(
             "private void tickTailWhip", 1
         )[0]
-        self.assertIn("this.holdPosition();", start)
+        self.assertIn("this.coelophysis.setRunning(true);", start)
+        self.assertIn("this.updatePathToTarget(target);", start)
         self.assertIn("this.coelophysis.setAttackState(this.activeAttackState)", start)
-        self.assertLess(start.index("this.holdPosition();"), start.index("setAttackState("))
+        self.assertLess(start.index("this.updatePathToTarget(target);"), start.index("setAttackState("))
+        self.assertNotIn("holdPosition", start)
         active = source.split("private void tickTailWhip", 1)[1].split(
             "private void applyStrike", 1
         )[0]
@@ -67,12 +69,19 @@ class CoelophysisCombatTest(unittest.TestCase):
         self.assertNotIn("isInTailRange(", active)
         self.assertNotIn("setAttackState(0)", active.split("if (this.attackTimer >= ATTACK_LENGTH)", 1)[0])
 
-    def test_tail_whip_holds_navigation_velocity_and_move_control_until_clip_finishes(self):
+    def test_tail_whip_keeps_running_and_holds_only_when_target_is_invalid(self):
         source = GOAL.read_text(encoding="utf-8")
+        active = source.split("private void tickTailWhip", 1)[1].split(
+            "private void applyStrike", 1
+        )[0]
+        self.assertIn("this.coelophysis.setRunning(true);", active)
+        self.assertIn("this.updatePathToTarget(target);", active)
+        self.assertIn("} else {\n            this.holdPosition();", active)
         hold = source.split("private void holdPosition", 1)[1].split(
             "private void updatePathToTarget", 1
         )[0]
         self.assertIn("this.coelophysis.getNavigation().stop()", hold)
+        self.assertIn("this.coelophysis.setRunning(false)", hold)
         self.assertIn("this.coelophysis.setSpeed(0.0F)", hold)
         self.assertIn("this.coelophysis.getMoveControl().setWantedPosition(", hold)
         self.assertIn(

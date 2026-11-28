@@ -63,13 +63,17 @@ public class CoelophysisAttackGoal extends AttackGoal {
             return false;
         }
 
-        return !(target instanceof Player)
-                || this.coelophysis.distanceToSqr(target) <= MAX_PLAYER_CHASE_DISTANCE_SQR;
+        return this.isWithinPlayerChaseDistance(target);
     }
 
     private boolean isValidTarget(LivingEntity target) {
         return target instanceof Rabbit
                 || target instanceof Player player && this.coelophysis.canRetaliateAgainst(player);
+    }
+
+    private boolean isWithinPlayerChaseDistance(LivingEntity target) {
+        return !(target instanceof Player)
+                || this.coelophysis.distanceToSqr(target) <= MAX_PLAYER_CHASE_DISTANCE_SQR;
     }
 
     @Override
@@ -114,12 +118,8 @@ public class CoelophysisAttackGoal extends AttackGoal {
 
         if (this.attackCooldown > 0) {
             this.attackCooldown--;
-            if (this.isInTailRange(target)) {
-                this.holdPosition();
-            } else {
-                this.coelophysis.setRunning(true);
-                this.updatePathToTarget(target);
-            }
+            this.coelophysis.setRunning(true);
+            this.updatePathToTarget(target);
             return;
         }
 
@@ -138,17 +138,22 @@ public class CoelophysisAttackGoal extends AttackGoal {
         this.attackTimer = 0;
         this.hitApplied = false;
 
-        // Stop first. The synchronized attack state is set only after navigation and horizontal motion are cleared.
-        this.holdPosition();
+        this.coelophysis.setRunning(true);
+        this.updatePathToTarget(target);
         this.coelophysis.setAttackState(this.activeAttackState);
     }
 
     private void tickTailWhip() {
-        this.holdPosition();
-
-        if (this.attackTarget != null && this.attackTarget.isAlive()
-                && this.attackTarget.level() == this.coelophysis.level()) {
-            this.coelophysis.getLookControl().setLookAt(this.attackTarget, 30.0F, 30.0F);
+        LivingEntity target = this.attackTarget;
+        if (target != null
+                && this.isValidTarget(target)
+                && target.level() == this.coelophysis.level()
+                && this.isWithinPlayerChaseDistance(target)) {
+            this.coelophysis.setRunning(true);
+            this.updatePathToTarget(target);
+            this.coelophysis.getLookControl().setLookAt(target, 30.0F, 30.0F);
+        } else {
+            this.holdPosition();
         }
 
         this.attackTimer++;
@@ -175,6 +180,7 @@ public class CoelophysisAttackGoal extends AttackGoal {
         if (target == null
                 || !target.isAlive()
                 || target.level() != this.coelophysis.level()
+                || !this.isValidTarget(target)
                 || !this.isInTailRange(target)) {
             return;
         }

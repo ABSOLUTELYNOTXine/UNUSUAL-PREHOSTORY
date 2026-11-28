@@ -106,16 +106,13 @@ public class CoelophysisModel extends UP2Model<Coelophysis> {
 		this.root().getAllParts().forEach(ModelPart::resetPose);
         float partialTicks = ageInTicks - entity.tickCount;
 
-        if (entity.getAttackState() == 0) {
-            if (entity.isRunning()) {
-                this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
-            } else {
-                this.animateWalk(CoelophysisAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 2.5F);
-            }
+        if (entity.isRunning()) {
+            this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
+        } else {
+            this.animateWalk(CoelophysisAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 2.5F);
         }
 
-        float idleLimbSwingAmount = entity.getAttackState() == 0 ? limbSwingAmount : 0.0F;
-        this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, idleLimbSwingAmount, 2.5F);
+        this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);
         this.animateSmooth(entity.attack1AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND1, ageInTicks);
         this.animateSmooth(entity.attack2AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND2, ageInTicks);
 		this.animateSmooth(entity.eepyAnimationState, CoelophysisAnimations.SLEEP, ageInTicks, partialTicks);

@@ -71,7 +71,7 @@ public class UP2Items {
     public static final RegistryObject<Item> ROCKET_FOSSIL = registerFossilItem("rocket");
     public static final RegistryObject<Item> PILLAR_FOSSIL = registerFossilItem("pillar");
     public static final RegistryObject<Item> SHORT_WING_FOSSIL = registerFossilItem("short_wing");
-    public static final RegistryObject<Item> FOSSILIZED_FOOTPRINT = registerItem("fossilized_footprint", () -> new RelicItem(3, 66, 237, new Item.Properties()));
+    public static final RegistryObject<Item> FOOTPRINT_FOSSIL = registerItem("footprint_fossil", () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> UNICORN_SPAWN_EGG = registerSpawnEggItem("unicorn", UP2Entities.UNICORN, 0x6f5848, 0xe5d6b7);
 

@@ -351,7 +351,7 @@ def normalize_coelophysis_entity_source(source: str) -> str:
 
     target_animation_states = """    @Override
     public void setupAnimationStates() {
-        this.idleAnimationState.animateWhen(!this.isEepy() && (!this.isRunning() || this.getAttackState() != 0), tickCount);
+        this.idleAnimationState.animateWhen(!this.isEepy() && !this.isRunning(), tickCount);
         this.eepyAnimationState.animateWhen(this.isEepy(), tickCount);
         this.attack1AnimationState.animateWhen(this.getAttackState() == 1, tickCount);
         this.attack2AnimationState.animateWhen(this.getAttackState() == 2, tickCount);
@@ -401,37 +401,8 @@ def normalize_coelophysis_entity_source(source: str) -> str:
 
 
 def normalize_coelophysis_model_source(source: str) -> str:
-    """Remove only the UP3 Idle-base attack layering and two tail-whip calls before historical comparison."""
+    """Remove only the two approved tail-whip animation overlays before historical comparison."""
     source = source.replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
-    target_locomotion = """        if (entity.getAttackState() == 0) {
-            if (entity.isRunning()) {
-                this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
-            } else {
-                this.animateWalk(CoelophysisAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 2.5F);
-            }
-        }
-
-        float idleLimbSwingAmount = entity.getAttackState() == 0 ? limbSwingAmount : 0.0F;
-"""
-    historical_locomotion = """        if (entity.isRunning()) {
-            this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
-        } else {
-            this.animateWalk(CoelophysisAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 2.5F);
-        }
-
-"""
-    if source.count(target_locomotion) != 1:
-        raise AssertionError("Coelophysis Idle-base locomotion adapter changed; review historical parity.")
-    source = source.replace(target_locomotion, historical_locomotion, 1)
-
-    target_idle_call = """        this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, idleLimbSwingAmount, 2.5F);
-"""
-    historical_idle_call = """		this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);
-"""
-    if source.count(target_idle_call) != 1:
-        raise AssertionError("Coelophysis Idle-base animation blend changed; review historical parity.")
-    source = source.replace(target_idle_call, historical_idle_call, 1)
-
     for call in (
         """        this.animateSmooth(entity.attack1AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND1, ageInTicks);
 """,

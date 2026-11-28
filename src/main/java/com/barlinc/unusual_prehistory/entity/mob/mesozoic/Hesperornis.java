@@ -105,7 +105,7 @@ public class Hesperornis extends PrehistoricAmphibiousMob {
     protected void switchNavigator(boolean onLand) {
         if (onLand) {
             this.refreshDimensions();
-            this.moveControl = new PrehistoricMoveControl(this);
+            this.moveControl = new PrehistoricMoveControl(this, 35.0F);
             this.lookControl = new PrehistoricLookControl(this);
             this.isLandNavigator = true;
         } else {

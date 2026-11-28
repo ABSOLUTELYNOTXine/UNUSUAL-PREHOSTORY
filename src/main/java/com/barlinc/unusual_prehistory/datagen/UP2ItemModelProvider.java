@@ -86,7 +86,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(ROCKET_FOSSIL);
         this.item(PILLAR_FOSSIL);
         this.item(SHORT_WING_FOSSIL);
-        this.item(FOSSILIZED_FOOTPRINT);
+        this.generated("footprint_fossil", modLoc("item/fossilized_footprint"));
         this.item(FORCIPULE_FOSSIL);
         this.item(FURY_FOSSIL);
         this.item(BOOMERANG_FOSSIL);
