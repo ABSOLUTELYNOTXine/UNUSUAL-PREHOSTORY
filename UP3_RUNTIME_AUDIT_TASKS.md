@@ -3,6 +3,7 @@
 - [ ] Ammonite: verify all five new data records select the corresponding existing model and texture; check school separation and persisted variant ID after save/reload.
 - [ ] Hesperornis: verify orange-default/red selection, renderer texture and persisted variant after save/reload.
 - [ ] Hesperornis Egg: verify the Talpanas-style item throw, projectile renderer, hit particles and baby Hesperornis spawn on impact. It is not a placeable egg.
+- [ ] Hesperornis ground wandering: verify the new species-local vanilla `BodyRotationControl` prevents abrupt whole-body yaw snaps while keeping sleep/sit look suppression; source correction and regression assertion are present, but exact-HEAD CI and in-world acceptance are pending.
 - [x] Footprint Fossil source: common rarity removes blue title formatting; generated display name is "Footprint Fossil"; age NBT and gray MYA tooltip are retained. Exact-HEAD Build #224 passed; item display/tooltip runtime verification remains pending.
 - [ ] Tranquility: compare the active client effect path with the user's working JAR and verify the restored post-processing shader loads while the effect is active and is removed when the effect ends. `ClientProxy.clientInit()` registers the `ClientForgeEvents` instance; do not assume the event listener is unregistered.
 
