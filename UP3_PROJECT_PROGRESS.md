@@ -8,10 +8,10 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 ## Current count
 
 - **16 species source-integrated** into the UP3 work. This counts species with their mob/entity implementation connected to the project, not every pre-existing registration in the base mod.
-- **1 species temporarily paused due to implementation complexity / current development limits:** Coelophysis.
+- **1 species temporarily paused due to current development-skill/capability limits and implementation complexity:** Coelophysis.
 - **3 other species are not active for separate reasons:** Bananogmius is excluded because no usable complete implementation is available; Eryon was retired by the developer; Dimorphodon is deferred until the developer's existing working Minecraft 1.20.1 implementation is supplied.
 
-The pause count deliberately does not combine unrelated reasons. Only Coelophysis is counted as a complexity-driven pause. Bananogmius, Eryon and Dimorphodon are tracked separately, not counted as skill-related pauses.
+The pause count deliberately does not combine unrelated reasons. Only Coelophysis is counted as a skill/capability-and-complexity pause. Bananogmius, Eryon and Dimorphodon are tracked separately, not counted as skill-related pauses.
 
 ## Integrated roster (16)
 
