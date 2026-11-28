@@ -401,8 +401,36 @@ def normalize_coelophysis_entity_source(source: str) -> str:
 
 
 def normalize_coelophysis_model_source(source: str) -> str:
-    """Remove only the two approved tail-whip animation overlays before historical comparison."""
+    """Normalize only the approved run/idle attack-base split and two tail-whip overlays."""
     source = source.replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
+    target_base = """        if (entity.getAttackState() != 0) {
+            if (entity.isRunning()) {
+                this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
+            } else {
+                this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, 0.0F, 2.5F);
+            }
+        } else {
+            if (entity.isRunning()) {
+                this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
+            } else {
+                this.animateWalk(CoelophysisAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 2.5F);
+            }
+
+			this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);
+        }
+"""
+    historical_base = """        if (entity.isRunning()) {
+            this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
+        } else {
+            this.animateWalk(CoelophysisAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 2.5F);
+        }
+
+		this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);
+"""
+    if source.count(target_base) != 1:
+        raise AssertionError("Coelophysis run/idle attack-base adapter changed; review historical parity.")
+    source = source.replace(target_base, historical_base, 1)
+
     for call in (
         """        this.animateSmooth(entity.attack1AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND1, ageInTicks);
 """,

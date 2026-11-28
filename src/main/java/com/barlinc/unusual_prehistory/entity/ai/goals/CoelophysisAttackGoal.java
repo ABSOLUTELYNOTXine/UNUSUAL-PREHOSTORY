@@ -138,19 +138,23 @@ public class CoelophysisAttackGoal extends AttackGoal {
         this.attackTimer = 0;
         this.hitApplied = false;
 
-        this.holdPosition();
+        this.coelophysis.setRunning(true);
+        this.updatePathToTarget(target);
         this.coelophysis.setAttackState(this.activeAttackState);
     }
 
     private void tickTailWhip() {
         LivingEntity target = this.attackTarget;
-        this.holdPosition();
         if (target != null
                 && target.isAlive()
                 && this.isValidTarget(target)
                 && target.level() == this.coelophysis.level()
                 && this.isWithinPlayerChaseDistance(target)) {
+            this.coelophysis.setRunning(true);
+            this.updatePathToTarget(target);
             this.coelophysis.getLookControl().setLookAt(target, 30.0F, 30.0F);
+        } else {
+            this.holdPosition();
         }
 
         this.attackTimer++;

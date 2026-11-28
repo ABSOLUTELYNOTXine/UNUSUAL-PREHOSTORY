@@ -48,26 +48,30 @@ class CoelophysisCombatTest(unittest.TestCase):
         self.assertIn("ATTACK_LENGTH = 17", source)
         self.assertIn("MAX_PLAYER_CHASE_DISTANCE_SQR", source)
 
-    def test_tail_whip_starts_after_stopping_before_animation(self):
+    def test_tail_whip_keeps_the_original_chase_while_target_remains_valid(self):
         source = GOAL.read_text(encoding="utf-8")
         self.assertNotIn("PRE_ATTACK_PAUSE_TICKS", source)
         self.assertNotIn("pendingAttackState", source)
         self.assertIn("private int activeAttackState;", source)
+
         start = source.split("private void beginTailWhip", 1)[1].split(
             "private void tickTailWhip", 1
         )[0]
-        self.assertIn("this.holdPosition();", start)
+        self.assertIn("this.coelophysis.setRunning(true);", start)
+        self.assertIn("this.updatePathToTarget(target);", start)
         self.assertIn("this.coelophysis.setAttackState(this.activeAttackState)", start)
-        self.assertLess(start.index("this.holdPosition();"), start.index("setAttackState("))
-        self.assertNotIn("setRunning(true)", start)
-        self.assertNotIn("updatePathToTarget", start)
+        self.assertLess(start.index("setRunning(true)"), start.index("setAttackState("))
+        self.assertLess(start.index("updatePathToTarget(target)"), start.index("setAttackState("))
+        self.assertNotIn("holdPosition", start)
 
         active = source.split("private void tickTailWhip", 1)[1].split(
             "private void applyStrike", 1
         )[0]
-        self.assertIn("this.holdPosition();", active)
-        self.assertNotIn("setRunning(true)", active)
-        self.assertNotIn("updatePathToTarget", active)
+        valid_target_branch = active.split("} else {", 1)[0]
+        invalid_target_branch = active.split("} else {", 1)[1]
+        self.assertIn("this.coelophysis.setRunning(true);", valid_target_branch)
+        self.assertIn("this.updatePathToTarget(target);", valid_target_branch)
+        self.assertIn("this.holdPosition();", invalid_target_branch)
         self.assertIn("this.attackTimer >= ATTACK_LENGTH", active)
         self.assertIn("this.attackTimer >= HIT_TICK && !this.hitApplied", active)
         self.assertNotIn("isInTailRange(", active)

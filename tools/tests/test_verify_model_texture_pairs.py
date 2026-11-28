@@ -80,29 +80,29 @@ class ModelTexturePairTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             pairs.normalize_coelophysis_entity_source(changed_extension)
 
-    def test_coelophysis_attack_state_model_adapter_removes_only_the_two_approved_calls(self):
+    def test_coelophysis_attack_state_model_adapter_normalizes_only_the_run_idle_split_and_tail_calls(self):
         project_root = Path(__file__).resolve().parents[2]
         model = (project_root / "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/CoelophysisModel.java").read_text(encoding="utf-8")
         normalized = pairs.normalize_coelophysis_model_source(model)
         self.assertNotIn("TAIL_WHIP_BLEND1", normalized)
         self.assertNotIn("TAIL_WHIP_BLEND2", normalized)
         self.assertNotIn("getAttackState()", normalized)
-        self.assertNotIn("idleLimbSwingAmount", normalized)
+        self.assertIn("CoelophysisAnimations.WALK", normalized)
+        self.assertIn("partialTicks, limbSwingAmount, 2.5F", normalized)
         self.assertNotIn("net.minecraftforge.api.distmarker", normalized)
         self.assertIn("net.neoforged.api.distmarker", normalized)
-        self.assertIn("this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);", normalized)
 
-        changed_base_pose = model.replace("if (entity.isRunning())", "if (entity.isSitting())", 1)
-        self.assertNotEqual(pairs.normalize_coelophysis_model_source(changed_base_pose), normalized)
-        self.assertIn("if (entity.isSitting())", pairs.normalize_coelophysis_model_source(changed_base_pose))
+        changed_run_base = model.replace("CoelophysisAnimations.RUN", "CoelophysisAnimations.WALK", 1)
+        with self.assertRaises(AssertionError):
+            pairs.normalize_coelophysis_model_source(changed_run_base)
 
-        changed_idle_blend = model.replace(
-            "this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);",
-            "this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, 0.0F, 2.5F);",
+        changed_stopped_base = model.replace(
+            "partialTicks, 0.0F, 2.5F",
+            "partialTicks, limbSwingAmount, 2.5F",
             1,
         )
-        self.assertNotEqual(pairs.normalize_coelophysis_model_source(changed_idle_blend), normalized)
-        self.assertIn("partialTicks, 0.0F, 2.5F", pairs.normalize_coelophysis_model_source(changed_idle_blend))
+        with self.assertRaises(AssertionError):
+            pairs.normalize_coelophysis_model_source(changed_stopped_base)
 
         changed_extension = model.replace("TAIL_WHIP_BLEND2", "UNKNOWN_ATTACK", 1)
         with self.assertRaises(AssertionError):

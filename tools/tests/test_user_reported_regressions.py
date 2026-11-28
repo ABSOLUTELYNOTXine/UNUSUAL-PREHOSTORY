@@ -20,43 +20,33 @@ TEXTURES = ROOT / "src/main/resources/assets/unusual_prehistory/textures/entity/
 
 
 class UserReportedRegressionsTest(unittest.TestCase):
-    def test_coelophysis_stops_and_uses_idle_as_the_tail_whip_base(self):
+    def test_coelophysis_uses_run_or_idle_as_the_active_tail_whip_base(self):
         model = MODEL.read_text(encoding="utf-8")
         entity = (ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java").read_text(encoding="utf-8")
-        goal = COELOPHYSIS_GOAL.read_text(encoding="utf-8")
 
-        begin = goal.split("private void beginTailWhip", 1)[1].split(
-            "private void tickTailWhip", 1
+        attack_branch = model.split("if (entity.getAttackState() != 0)", 1)[1].split(
+            "} else {", 1
         )[0]
-        active = goal.split("private void tickTailWhip", 1)[1].split(
-            "private void applyStrike", 1
-        )[0]
-        hold = goal.split("private void holdPosition", 1)[1].split(
-            "private void updatePathToTarget", 1
-        )[0]
-        self.assertIn("this.holdPosition();", begin)
-        self.assertLess(begin.index("this.holdPosition();"), begin.index("setAttackState("))
-        self.assertNotIn("setRunning(true)", begin)
-        self.assertNotIn("updatePathToTarget", begin)
-        self.assertIn("this.holdPosition();", active)
-        self.assertNotIn("setRunning(true)", active)
-        self.assertNotIn("updatePathToTarget", active)
-        self.assertIn("this.coelophysis.setRunning(false)", hold)
-        self.assertIn("this.coelophysis.getNavigation().stop()", hold)
+        self.assertIn("if (entity.isRunning())", attack_branch)
+        self.assertIn("CoelophysisAnimations.RUN", attack_branch)
+        self.assertIn(
+            "this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, 0.0F, 2.5F)",
+            attack_branch,
+        )
+        self.assertNotIn("CoelophysisAnimations.WALK", attack_branch)
 
-        self.assertIn(
-            "idleAnimationState.animateWhen(!this.isEepy() && !this.isRunning()",
-            entity,
-        )
-        self.assertIn(
-            "this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE",
-            model,
-        )
-        idle_layer = model.index("this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE")
-        first_tail_layer = model.index("this.animateSmooth(entity.attack1AnimationState")
-        second_tail_layer = model.index("this.animateSmooth(entity.attack2AnimationState")
-        self.assertLess(idle_layer, first_tail_layer)
-        self.assertLess(first_tail_layer, second_tail_layer)
+        normal_branch = model.split("} else {", 1)[1].split(
+            "this.animateSmooth(entity.attack1AnimationState", 1
+        )[0]
+        self.assertIn("CoelophysisAnimations.RUN", normal_branch)
+        self.assertIn("CoelophysisAnimations.WALK", normal_branch)
+        self.assertIn("partialTicks, limbSwingAmount, 2.5F", normal_branch)
+
+        first_tail = model.index("this.animateSmooth(entity.attack1AnimationState")
+        second_tail = model.index("this.animateSmooth(entity.attack2AnimationState")
+        self.assertLess(model.index("if (entity.getAttackState() != 0)"), first_tail)
+        self.assertLess(first_tail, second_tail)
+        self.assertIn("idleAnimationState.animateWhen(!this.isEepy() && !this.isRunning()", entity)
 
         animations = ANIMATIONS.read_text(encoding="utf-8")
         clips = (
