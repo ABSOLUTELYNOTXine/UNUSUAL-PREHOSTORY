@@ -27,7 +27,7 @@ public class HesperornisLandMoveControl extends PrehistoricMoveControl {
             return;
         }
 
-        float movementAngle = Mth.wrapDegrees(
+        float movementAngle = (float) Mth.wrapDegrees(
                 Mth.atan2(z, x) * Mth.RAD_TO_DEG - 90.0F
         );
         float yawDifference = Mth.wrapDegrees(movementAngle - this.mob.getYRot());
