@@ -171,6 +171,8 @@ public class CoelophysisAttackGoal extends AttackGoal {
         this.coelophysis.getNavigation().stop();
         this.coelophysis.setRunning(false);
         this.coelophysis.setSpeed(0.0F);
+        this.coelophysis.getMoveControl().setWantedPosition(
+                this.coelophysis.getX(), this.coelophysis.getY(), this.coelophysis.getZ(), 0.0D);
         this.coelophysis.setDeltaMovement(
                 this.coelophysis.getDeltaMovement().multiply(0.0D, 1.0D, 0.0D));
     }
