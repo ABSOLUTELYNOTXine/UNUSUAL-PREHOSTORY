@@ -48,6 +48,21 @@ class CoelophysisCombatTest(unittest.TestCase):
         self.assertIn("ATTACK_LENGTH = 17", source)
         self.assertIn("MAX_PLAYER_CHASE_DISTANCE_SQR", source)
 
+    def test_coelophysis_stops_before_the_original_tail_whip_starts(self):
+        source = GOAL.read_text(encoding="utf-8")
+        self.assertIn("PRE_ATTACK_PAUSE_TICKS = 5", source)
+        self.assertIn("private int pendingAttackState;", source)
+        self.assertIn("this.timer >= PRE_ATTACK_PAUSE_TICKS", source)
+        self.assertIn("this.coelophysis.setAttackState(this.pendingAttackState)", source)
+        self.assertIn(
+            "this.coelophysis.getDeltaMovement().multiply(0.0D, 1.0D, 0.0D)",
+            source,
+        )
+        preparation = source.split("private void beginRandomAttack", 1)[1].split(
+            "private void stopHorizontalMovement", 1
+        )[0]
+        self.assertNotIn("setAttackState(", preparation)
+
     def test_attack_states_drive_both_client_animation_clips(self):
         entity = ENTITY.read_text(encoding="utf-8")
         model = MODEL.read_text(encoding="utf-8")
