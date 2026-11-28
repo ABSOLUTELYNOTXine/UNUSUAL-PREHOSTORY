@@ -86,12 +86,17 @@ class ModelTexturePairTests(unittest.TestCase):
         normalized = pairs.normalize_coelophysis_model_source(model)
         self.assertNotIn("TAIL_WHIP_BLEND1", normalized)
         self.assertNotIn("TAIL_WHIP_BLEND2", normalized)
-        self.assertNotIn("getAttackState() != 0", normalized)
-        self.assertNotIn("ageInTicks, 1.0F, 1.0F, 2.5F", normalized)
+        self.assertNotIn("getAttackState()", normalized)
+        self.assertNotIn("idleLimbSwingAmount", normalized)
+        self.assertIn("this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);", normalized)
 
-        changed_base_pose = model.replace("ageInTicks, 1.0F, 1.0F, 2.5F", "ageInTicks, 0.5F, 1.0F, 2.5F", 1)
+        changed_base_pose = model.replace("entity.getAttackState() == 0", "entity.getAttackState() == 2", 1)
         with self.assertRaises(AssertionError):
             pairs.normalize_coelophysis_model_source(changed_base_pose)
+
+        changed_idle_blend = model.replace("idleLimbSwingAmount, 2.5F", "limbSwingAmount, 2.5F", 1)
+        with self.assertRaises(AssertionError):
+            pairs.normalize_coelophysis_model_source(changed_idle_blend)
 
         changed_extension = model.replace("TAIL_WHIP_BLEND2", "UNKNOWN_ATTACK", 1)
         with self.assertRaises(AssertionError):
