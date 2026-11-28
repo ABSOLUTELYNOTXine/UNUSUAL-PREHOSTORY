@@ -112,7 +112,7 @@ public class CoelophysisModel extends UP2Model<Coelophysis> {
             this.animateWalk(CoelophysisAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 2.5F);
         }
 
-        this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);
+		this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);
         this.animateSmooth(entity.attack1AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND1, ageInTicks);
         this.animateSmooth(entity.attack2AnimationState, CoelophysisAnimations.TAIL_WHIP_BLEND2, ageInTicks);
 		this.animateSmooth(entity.eepyAnimationState, CoelophysisAnimations.SLEEP, ageInTicks, partialTicks);
