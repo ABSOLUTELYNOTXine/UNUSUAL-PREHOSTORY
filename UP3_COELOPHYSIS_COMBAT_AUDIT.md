@@ -33,7 +33,8 @@ No shared entity tags, shared `AttackGoal`, other species, spawn rules, sounds, 
 
 ## Verification status
 
-- Source wiring and regression tests: added in this change.
-- Exact-HEAD Windows 2022 / Java 17 build and JAR inspection: pending this commit's GitHub Actions run.
+- Source wiring and regression tests: integrated; all five focused Coelophysis combat tests passed in Build #209.
+- Exact-HEAD Build #209 (run `46081186883`, commit `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed on GitHub-hosted Windows 2022 / Java 17, including DataGen, strict source-pair validation, JSON/resource validation, UV audit, Gradle build, distributable JAR checksums, Actions artifact and private Release.
+- In-world AI, combat hit-area feel, client animation playback and dedicated-server behavior remain untested and must not be inferred from CI.
 - Static Coelophysis combat regression tests are executed by the strict source-pair CI gate.
 - Dedicated-server startup, Forge client model bake, client animation playback and actual in-world AI/damage behavior: separate runtime checks; not inferred from source or CI alone.

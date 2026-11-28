@@ -6,7 +6,7 @@
 - [x] Fossilized Footprint tooltip source: remove the explanatory sentence and keep the MYA age as ordinary non-italic text. Exact-HEAD build/runtime verification remains pending.
 - [ ] Tranquility: compare the active client effect path with the user's working JAR and verify the restored post-processing shader loads while the effect is active and is removed when the effect ends. `ClientProxy.clientInit()` registers the `ClientForgeEvents` instance; do not assume the event listener is unregistered.
 
-**CURRENT CORRECTION — 2026-11-28:** Build #204 (run 46075576431) passed on exact HEAD `3bf021cc89a57b33068f0bc660373117a3d6ea94`, verifying the Coelophysis body/sleep atlases and renderer switch. A newer Coelophysis combat change now adds rabbit hunting, eligible-player-only retaliation, panic-priority handling, two randomized tail-whip attacks and animation wiring; exact-HEAD CI/package checks and in-game acceptance for this newer source are pending. Bananogmius remains excluded, Dimorphodon deferred and Eryon retired.
+**CURRENT CORRECTION — 2026-11-28:** Build #209 (run 46081186883, exact source `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed on GitHub-hosted `windows-2022` / Java 17. The Coelophysis combat tests passed 5/5; strict historical source-pair, DataGen, resource validation, UV audit, Forge build, JAR/checksum verification, artifact upload and private test Release all passed. Dedicated-server startup, client model/animation playback and in-world rabbit hunting/player retaliation remain to be checked. Bananogmius remains excluded, Dimorphodon deferred and Eryon retired.
 
 Last reconciled: 2026-11-28  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
@@ -34,7 +34,7 @@ Passing one gate never implies another has passed. Never mark a test complete wi
 - [x] Added player retaliation only through `HurtByTargetGoal` after the player is the last attacker; creative/spectator players and baby, tamed or pacified Coelophysis are excluded. The existing panic goal remains active for non-player damage.
 - [x] Connected both synchronized attack states to `TAIL_WHIP_BLEND1` and `TAIL_WHIP_BLEND2`; attacks are randomly selected, with one server-side hit at tick 3, 17-tick animation duration, distinct damage/knockback/recovery and a 32-block player chase limit.
 - [x] Developer-supplied 128x128 `coelophysis.png` and `coelophysis_eepy.png` atlases; Build #204 verified their renderer wiring and package inclusion.
-- [ ] Exact-HEAD build/package verification for the new combat source.
+- [x] Exact-HEAD Build #209 and distributable package verification passed; all five focused Coelophysis combat regressions passed.
 - [ ] Dedicated-server startup, Forge client model bake/animation playback and in-world rabbit hunting, player retaliation, hit range/damage and attack randomization.
 
 ## P0 — unblock Cryptoclidus
