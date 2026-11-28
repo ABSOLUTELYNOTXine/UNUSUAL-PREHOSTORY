@@ -71,7 +71,6 @@ public class UP2Items {
     public static final RegistryObject<Item> ROCKET_FOSSIL = registerFossilItem("rocket");
     public static final RegistryObject<Item> PILLAR_FOSSIL = registerFossilItem("pillar");
     public static final RegistryObject<Item> SHORT_WING_FOSSIL = registerFossilItem("short_wing");
-    public static final RegistryObject<Item> LONG_FOSSIL = registerFossilItem("long"); // coelophysis
     public static final RegistryObject<Item> FOOTPRINT_FOSSIL = registerItem("footprint_fossil", () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> UNICORN_SPAWN_EGG = registerSpawnEggItem("unicorn", UP2Entities.UNICORN, 0x6f5848, 0xe5d6b7);
@@ -93,7 +92,6 @@ public class UP2Items {
     public static final RegistryObject<Item> DOLPHIN_FOSSIL = registerFossilItem("dolphin"); // nihohae
 
     public static final RegistryObject<Item> HESPERORNIS_EGG = registerEggItem("hesperornis", UP2Entities.HESPERORNIS_EGG);
-    public static final RegistryObject<Item> COELOPHYSIS_EGG = registerEggItem("coelophysis", UP2Entities.COELOPHYSIS_EGG);
     public static final RegistryObject<Item> ANUROGNATHUS_EGG = registerEggItem("anurognathus", UP2Entities.ANUROGNATHUS_EGG);
     public static final RegistryObject<Item> DROMAEOSAURUS_EGG = registerEggItem("dromaeosaurus", UP2Entities.DROMAEOSAURUS_EGG);
     public static final RegistryObject<Item> TALPANAS_EGG = registerEggItem("talpanas", UP2Entities.TALPANAS_EGG);
