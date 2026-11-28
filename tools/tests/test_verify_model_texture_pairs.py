@@ -97,8 +97,8 @@ class ModelTexturePairTests(unittest.TestCase):
             pairs.normalize_coelophysis_model_source(changed_run_base)
 
         changed_stopped_base = model.replace(
-            "partialTicks, 0.0F, 2.5F",
-            "partialTicks, limbSwingAmount, 2.5F",
+            "limbSwing != 0.0F ? limbSwingAmount : 0.0F",
+            "limbSwingAmount",
             1,
         )
         with self.assertRaises(AssertionError):
