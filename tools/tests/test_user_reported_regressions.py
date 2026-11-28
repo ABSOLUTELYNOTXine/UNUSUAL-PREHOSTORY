@@ -25,7 +25,7 @@ class UserReportedRegressionsTest(unittest.TestCase):
         entity = (ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java").read_text(encoding="utf-8")
 
         attack_branch = model.split("if (entity.getAttackState() != 0)", 1)[1].split(
-            "} else {", 1
+            "\n        } else {", 1
         )[0]
         self.assertIn("if (entity.isRunning())", attack_branch)
         self.assertIn("CoelophysisAnimations.RUN", attack_branch)
@@ -35,7 +35,7 @@ class UserReportedRegressionsTest(unittest.TestCase):
         )
         self.assertNotIn("CoelophysisAnimations.WALK", attack_branch)
 
-        normal_branch = model.split("} else {", 1)[1].split(
+        normal_branch = model.split("\n        } else {", 1)[1].split(
             "this.animateSmooth(entity.attack1AnimationState", 1
         )[0]
         self.assertIn("CoelophysisAnimations.RUN", normal_branch)
