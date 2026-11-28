@@ -351,7 +351,7 @@ def normalize_coelophysis_entity_source(source: str) -> str:
 
     target_animation_states = """    @Override
     public void setupAnimationStates() {
-        this.idleAnimationState.animateWhen(!this.isEepy() && (!this.isRunning() || this.getAttackState() != 0), tickCount);
+        this.idleAnimationState.animateWhen(!this.isEepy(), tickCount);
         this.eepyAnimationState.animateWhen(this.isEepy(), tickCount);
         this.attack1AnimationState.animateWhen(this.getAttackState() == 1, tickCount);
         this.attack2AnimationState.animateWhen(this.getAttackState() == 2, tickCount);
@@ -401,9 +401,9 @@ def normalize_coelophysis_entity_source(source: str) -> str:
 
 
 def normalize_coelophysis_model_source(source: str) -> str:
-    """Normalize only the approved run/idle attack-base split and two tail-whip overlays."""
+    """Normalize only the approved aggro/attack run-idle base split and two tail-whip overlays."""
     source = source.replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
-    target_base = """        if (entity.getAttackState() != 0) {
+    target_base = """        if (entity.isRunning() || entity.getAttackState() != 0) {
             if (entity.isRunning()) {
                 this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
             } else {

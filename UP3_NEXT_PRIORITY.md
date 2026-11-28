@@ -7,7 +7,7 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 ## P0 — current user-reported fixes
 
-1. **Coelophysis attack animation layering.** The Build #236 chase-during-strike and locked 17-tick tail-whip behavior remain. During an active attack, RUN is selected while RUNNING and WALK otherwise. IDLE is applied with an explicit weight of `1 - locomotionWeight`, where locomotionWeight uses the same `limbSwingAmount * 2.5` clamp as `animateWalk()` and is forced to zero when `limbSwing` is zero. This bypasses the smoothed IDLE factor ramp during attacks: RUN/WALK and IDLE always sum to a complete base pose, and IDLE is 100% at a full stop or whenever the walk phase cannot apply. Original tail-only clips remain last in the animation order and their keyframes are unchanged. Exact-HEAD CI and in-game animation acceptance for this correction are pending.
+1. **Coelophysis aggro/attack T-pose.** Build #252 showed the previous attack-only IDLE overlay did not cover the aggressive approach and recovery. `idleAnimationState` now remains active on every non-sleeping tick, and the model applies RUN/WALK plus complementary IDLE whenever `isRunning()` is true or an attack state is active. The locomotion weight matches `animateWalk()` and becomes zero when the walk phase cannot apply, so IDLE supplies the full base pose during acceleration/braking/stop frames. Original tail-only clips remain last and their keyframes are unchanged. New source correction committed after #252; build and in-game acceptance are pending.
 2. **Hesperornis Egg throw.** The existing `hesperornis_egg` item ID is preserved and now uses Talpanas' `ThrowableEggItem` → `ThrowableEgg` → `ThrownItemRenderer` path. A hit creates a baby Hesperornis using the common projectile egg lifecycle. This does not add a placeable incubation block.
 3. **Footprint Fossil.** The relic now uses common rarity (no blue rarity name) and its English display name is "Footprint Fossil". Registry ID, age NBT and gray MYA tooltip remain unchanged.
 4. **Ammonite and Hesperornis variants.** Added five Ammonite records mapped to the existing models/textures (Hoplites default, Crioceratites, Nostoceras, Pinacoceras and Tropites), plus Hesperornis orange-default and red records. All use the variant codec's default equal weight and no extra biome/time/weather restrictions. The user's latest working 1.20.1 JAR was not available in the current conversation/Library, so these entries restore functional random selection but do not claim exact legacy spawn weighting.
@@ -27,12 +27,12 @@ Dimorphodon remains deferred for a later transfer from the user's existing worki
 
 ## Build/source reference
 
-Build #248 (run `46150796107`, exact source `0cd6c4826e3e5888ca0a5bad1913c1d6732fce02`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published a JAR. The user's in-game check rejected the Hesperornis body-yaw lock and exposed the Coelophysis stop-transition T-pose. The current source reverts the custom land/body rotation controls and restores the standard controller pair, while Coelophysis receives the complementary IDLE layer under attack locomotion; exact-HEAD validation for these corrections is pending. In-world acceptance remains separate.
+Build #252 (run `46155506246`, tested source `24e28c988faec6a6c99469fa70de9202d5e19044`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published the last package before the newest Coelophysis correction. In-game testing found its IDLE overlay only covered active tail-whip ticks, not the entire aggressive chase/recovery. The current source now keeps IDLE active whenever Coelophysis is not sleeping and applies the complementary IDLE base whenever RUNNING or attacking. Hesperornis' rejected yaw-lock was removed in the same prior source line; its restored land controls remain unchanged here. The current Coelophysis source change still needs exact-HEAD build and in-game acceptance.
 
-Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46143565672
-Private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46143565672-attempt-1
-Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46143565672-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
-All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46143565672-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46155506246
+Private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46155506246-attempt-1
+Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46155506246-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46155506246-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
 
 ## General port gate
 ## General port gate

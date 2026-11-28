@@ -106,7 +106,7 @@ public class CoelophysisModel extends UP2Model<Coelophysis> {
 		this.root().getAllParts().forEach(ModelPart::resetPose);
         float partialTicks = ageInTicks - entity.tickCount;
 
-        if (entity.getAttackState() != 0) {
+        if (entity.isRunning() || entity.getAttackState() != 0) {
             if (entity.isRunning()) {
                 this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
             } else {

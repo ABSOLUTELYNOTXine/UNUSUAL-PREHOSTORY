@@ -92,6 +92,14 @@ class ModelTexturePairTests(unittest.TestCase):
         self.assertNotIn("net.minecraftforge.api.distmarker", normalized)
         self.assertIn("net.neoforged.api.distmarker", normalized)
 
+        changed_chase_gate = model.replace(
+            "entity.isRunning() || entity.getAttackState() != 0",
+            "entity.getAttackState() != 0",
+            1,
+        )
+        with self.assertRaises(AssertionError):
+            pairs.normalize_coelophysis_model_source(changed_chase_gate)
+
         changed_run_base = model.replace("CoelophysisAnimations.RUN", "CoelophysisAnimations.WALK", 1)
         with self.assertRaises(AssertionError):
             pairs.normalize_coelophysis_model_source(changed_run_base)

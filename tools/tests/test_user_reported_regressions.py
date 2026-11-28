@@ -22,23 +22,23 @@ TEXTURES = ROOT / "src/main/resources/assets/unusual_prehistory/textures/entity/
 
 
 class UserReportedRegressionsTest(unittest.TestCase):
-    def test_coelophysis_layers_idle_under_locomotion_during_tail_whip(self):
+    def test_coelophysis_keeps_complete_pose_through_chase_attack_and_recovery(self):
         model = MODEL.read_text(encoding="utf-8")
         entity = (ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java").read_text(encoding="utf-8")
 
-        attack_branch = model.split("if (entity.getAttackState() != 0)", 1)[1].split(
-            "\n        } else {", 1
-        )[0]
-        self.assertIn("if (entity.isRunning())", attack_branch)
-        self.assertIn("CoelophysisAnimations.RUN", attack_branch)
-        self.assertIn("CoelophysisAnimations.WALK", attack_branch)
+        active_locomotion_branch = model.split(
+            "if (entity.isRunning() || entity.getAttackState() != 0)", 1
+        )[1].split("\n        } else {", 1)[0]
+        self.assertIn("if (entity.isRunning())", active_locomotion_branch)
+        self.assertIn("CoelophysisAnimations.RUN", active_locomotion_branch)
+        self.assertIn("CoelophysisAnimations.WALK", active_locomotion_branch)
 
         locomotion_weight = "float locomotionWeight = limbSwing != 0.0F ? Mth.clamp(limbSwingAmount * 2.5F, 0.0F, 1.0F) : 0.0F;"
         idle_layer = "entity.idleAnimationState.animate(this, CoelophysisAnimations.IDLE, ageInTicks, 1.0F - locomotionWeight, 1.0F);"
-        self.assertIn(locomotion_weight, attack_branch)
-        self.assertIn(idle_layer, attack_branch)
-        self.assertNotIn("animateIdleSmooth", attack_branch)
-        self.assertLess(attack_branch.index("this.animateWalk("), attack_branch.index(idle_layer))
+        self.assertIn(locomotion_weight, active_locomotion_branch)
+        self.assertIn(idle_layer, active_locomotion_branch)
+        self.assertNotIn("animateIdleSmooth", active_locomotion_branch)
+        self.assertLess(active_locomotion_branch.index("this.animateWalk("), active_locomotion_branch.index(idle_layer))
 
         normal_branch = model.split("\n        } else {", 1)[1].split(
             "this.animateSmooth(entity.attack1AnimationState", 1
@@ -51,7 +51,9 @@ class UserReportedRegressionsTest(unittest.TestCase):
         second_tail = model.index("this.animateSmooth(entity.attack2AnimationState")
         self.assertLess(model.index(idle_layer), first_tail)
         self.assertLess(first_tail, second_tail)
-        self.assertIn("idleAnimationState.animateWhen(!this.isEepy() && (!this.isRunning() || this.getAttackState() != 0)", entity)
+
+        self.assertIn("idleAnimationState.animateWhen(!this.isEepy(), tickCount)", entity)
+        self.assertNotIn("(!this.isRunning() || this.getAttackState() != 0)", entity)
 
         animations = ANIMATIONS.read_text(encoding="utf-8")
         idle_clip = animations.split("public static final AnimationDefinition IDLE", 1)[1].split(

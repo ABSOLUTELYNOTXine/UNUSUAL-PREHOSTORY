@@ -126,7 +126,7 @@ public class Coelophysis extends PrehistoricMob {
 
     @Override
     public void setupAnimationStates() {
-        this.idleAnimationState.animateWhen(!this.isEepy() && (!this.isRunning() || this.getAttackState() != 0), tickCount);
+        this.idleAnimationState.animateWhen(!this.isEepy(), tickCount);
         this.eepyAnimationState.animateWhen(this.isEepy(), tickCount);
         this.attack1AnimationState.animateWhen(this.getAttackState() == 1, tickCount);
         this.attack2AnimationState.animateWhen(this.getAttackState() == 2, tickCount);

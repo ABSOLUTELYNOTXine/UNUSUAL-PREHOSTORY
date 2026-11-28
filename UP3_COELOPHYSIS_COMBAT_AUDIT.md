@@ -39,17 +39,23 @@ The two tail-whip definitions are mirrored alternatives and retain their origina
 
 `TAIL_WHIP_BLEND1` and `TAIL_WHIP_BLEND2` are both 0.8333-second definitions. Their keyframe timings match; their tail rotations are mirrored. They are implemented as left/right alternatives of one tail-whip attack type, not invented as a bite plus tail attack. Both definitions contain only `tail1`, `tail2` and `tail3` channels; neither contains an arm/body attack pose.
 
-## Attack locomotion / idle layering — 2026-11-28
+## Aggro chase / attack locomotion and IDLE coverage — 2026-11-28
 
-During an active tail-whip, RUN/WALK and IDLE form a deterministic complementary full-body base:
+The user reproduced a T-pose not only during the tail-whip, but while Coelophysis approaches a target and immediately before/after the strike. The cause is in the client animation-state lifecycle:
 
-- RUN is selected while the entity's RUNNING flag is true; WALK is selected otherwise. The chosen movement clip uses the existing `animateWalk` path and its original blend amount, `min(limbSwingAmount * 2.5, 1)`.
-- The attack branch computes the same locomotion weight, but forces it to zero whenever `limbSwing` is zero (the same condition that prevents `animateWalk` from applying a movement pose). IDLE is then applied directly with weight `1 - locomotionWeight`.
-- This direct weighted call deliberately bypasses the smoothed IDLE state's gradual factor ramp for the attack base. Thus, on the first attack frame, during braking, or at a full stop, the base pose is complete: moving frames blend RUN/WALK with the exact complementary IDLE weight; zero-movement frames receive 100% IDLE. The reset/T-pose is never exposed by a partially ramped IDLE state.
-- Outside attacks, the historical `animateIdleSmooth` RUN/WALK/IDLE flow remains unchanged.
-- The two tail-whip clips are still applied after the locomotion/IDLE base. Their historical keyframes remain unchanged and their channels remain restricted to `tail1`, `tail2` and `tail3`.
+- `setupAnimationStates()` previously disabled IDLE whenever `isRunning()` was true, except during an active tail-whip. The attack-only exception meant IDLE was unavailable through most of the aggressive chase and recovery.
+- The shared `UP2Model.animateWalk()` applies RUN/WALK only when both `limbSwing` and `limbSwingAmount` are nonzero. During acceleration, braking or a temporary zero-stride frame, it applies no locomotion pose.
+- Since the model resets every ModelPart at the start of `setupAnim()`, a zero-stride frame with RUNNING true and IDLE disabled has no base pose and exposes the reset/T-pose.
 
-The Build #236 chase-during-strike behavior remains unchanged: a valid stored target keeps navigation active during the locked clip; an invalid target enters `holdPosition()`. The attack does not restart or select a different tail clip during the swing.
+The correction covers the whole aggressive movement lifecycle:
+
+- Coelophysis now keeps `idleAnimationState` active on every non-sleeping client tick, including target pursuit, attack and recovery. This also lets the IDLE animation clock continue to advance while RUNNING.
+- Whenever `isRunning()` is true **or** an attack state is active, the model applies RUN while RUNNING or WALK otherwise, followed by IDLE at the complementary weight `1 - locomotionWeight`.
+- `locomotionWeight` uses the same `limbSwingAmount * 2.5` clamp as `animateWalk()` and is forced to zero when `limbSwing` is zero. Thus the IDLE layer becomes 100% on a zero-stride frame, including while the chase flag is still active.
+- When neither RUNNING nor attacking, the original calm RUN/WALK/IDLE branch remains unchanged.
+- The two original tail-whip clips remain applied after the base pose. Their keyframes and tail-only channels (`tail1`, `tail2`, `tail3`) are unchanged.
+
+This fixes the code path that can produce the reported pre-strike and post-strike T-pose; it still requires the user's in-game acceptance on a new build.
 
 ## Historical parity gate
 
@@ -61,9 +67,9 @@ No shared entity tags, shared `AttackGoal`, other species, spawn rules, sounds, 
 
 ## Verification status
 
-- Build #248 (run `46150796107`, exact source `0cd6c4826e3e5888ca0a5bad1913c1d6732fce02`) passed the GitHub-hosted `windows-2022` / Java 17 source, DataGen, resource, UV, Forge build, JAR integrity, checksum and Release gates.
-- The user's in-game test of Build #248 exposed a T-pose during the attack stop transition. The current source patch restores the complementary full-body IDLE layer under RUN/WALK and keeps the tail clips last; exact-HEAD CI is pending.
-- The same in-game test rejected the newly added Hesperornis body-yaw lock. The current source restores `PrehistoricMoveControl` / `PrehistoricLookControl` on land, removes the species-local land controllers, and inherits the default `PrehistoricBodyRotationControl`; water controls are unchanged. Exact-HEAD CI is pending.
+- Build #252 (run `46155506246`, tested source `24e28c988faec6a6c99469fa70de9202d5e19044`) passed the GitHub-hosted `windows-2022` / Java 17 source, DataGen, resource, UV, Forge build, JAR integrity, checksum and Release gates.
+- The user's in-game test of Build #252 showed that the attack-only IDLE complement was insufficient: T-pose could still appear during aggressive approach and around attack recovery. The current source correction keeps IDLE active throughout non-sleeping ticks and applies the complementary locomotion/IDLE base whenever RUNNING or attacking. This new correction is committed separately and still needs exact-HEAD CI plus in-game acceptance.
+- Hesperornis land behavior remains restored to `PrehistoricMoveControl` / `PrehistoricLookControl` and inherited `PrehistoricBodyRotationControl`; water controls are unchanged. The newly reported wandering jerk is not modified in this Coelophysis-only pass.
 - Static Coelophysis combat and user-reported regression tests are executed by the strict source-pair CI gate.
-- The source/build pipeline does not prove launched-client animation playback, turn response, dedicated-server behavior or in-world combat. Re-test Hesperornis land movement and Coelophysis tail-whip movement/stop transitions in the Forge client after the new build.
-- Historical Build #245 (run `46148199673`, source `c33003919a2aaf4714c60c71591dc822ad711d07`) and Build #236 (run `46143565672`, source `819eeadf75f5871946e5676e67d9d7b6b4be50fc`) remain earlier successful baselines only; neither contains the latest corrections.
+- The source/build pipeline does not prove launched-client animation playback, dedicated-server behavior or in-world combat. Re-test the full Coelophysis chase → stop → tail-whip → recovery sequence in the Forge client after a build of the new source.
+- Build #248 and earlier remain historical baselines; Build #252 is the last successful package before this latest source correction.
