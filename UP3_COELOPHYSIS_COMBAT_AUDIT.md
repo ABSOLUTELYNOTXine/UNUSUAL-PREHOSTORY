@@ -39,18 +39,18 @@ The two tail-whip definitions are mirrored alternatives and retain their origina
 
 `TAIL_WHIP_BLEND1` and `TAIL_WHIP_BLEND2` are both 0.8333-second definitions. Their keyframe timings match; their tail rotations are mirrored. They are implemented as left/right alternatives of one tail-whip attack type, not invented as a bite plus tail attack. Both definitions contain only `tail1`, `tail2` and `tail3` channels; neither contains an arm/body attack pose.
 
-## Attack-pose layering correction — 2026-11-28
+## Run/stop attack animation split — 2026-11-28
 
-The goal stops navigation during the strike, so the movement animation normally receives no useful limb-swing input. The renderer therefore reset the model to its default pose, exposing the model's horizontal arm pivots as a T-pose while the tail alone kept animating. The model now drives the existing RUN animation from `ageInTicks` with a full base factor while `getAttackState() != 0`, then applies the existing tail-only animation on top. Outside a strike, the original entity-driven walk/run animation path is unchanged. The two historical tail clips themselves are not modified.
+The active attack has two base-pose states, selected from the synchronized entity state:
 
-The strict historical model adapter removes only this exact attack-state RUN base branch and the two approved tail-whip calls before comparing the remaining model. The regression test fails closed if the new branch or either clip hook drifts.
+- While `getAttackState() != 0` and `isRunning()` is true, the model uses the existing RUN locomotion base. The original tail-whip clip is layered over it, preserving the moving-strike behavior from Build #236.
+- While an attack is active and `isRunning()` is false, the model uses the existing IDLE animation as its body/limb base with zero limb-swing blending. The same original tail-only clip is layered over IDLE.
+- Outside an attack, the donor RUN/WALK locomotion selection and ordinary IDLE blend remain unchanged.
+- Both tail-whip definitions remain unchanged and contain only the three original tail channels.
 
-## Stop-and-tail-whip state machine — 2026-11-28
+The attack goal restores the Build #236 chase-during-strike behavior. A valid stored target keeps Coelophysis running and updates its path during the locked clip. If the stored target becomes invalid, the existing `holdPosition()` fallback stops movement and clears RUNNING while the clip finishes. The model then switches from RUN to IDLE without changing or restarting the selected tail clip.
 
-The old pending five-tick pause was removed. When the target enters tail reach, `beginTailWhip` chooses one of the two mirrored clips, locks its state and target, stops navigation, clears horizontal velocity and holds the move-control destination at the current position. Only after the stop is applied does it set the synchronized attack state, in the same goal tick. The goal then remains in that attack state for the full 17 ticks; a target switch or temporary range loss does not abort the clip or trigger a new selection. The stored target receives one server-side hit on attack tick 3 only if it is still alive and within reach/line of sight; otherwise the swing completes and can miss. After the clip, the existing attack-specific recovery is used.
-
-During the swing, the entity keeps its existing `IDLE` animation state active and the model plays `IDLE` as the stationary body/limb base, then applies the original tail-only `TAIL_WHIP_BLEND1/2` overlay. The forced RUN base pose from the prior iteration is removed. Neither original tail-whip keyframe definition was changed.
-
+The strict historical model adapter removes only this exact target-side run/idle attack-base branch and the two approved tail-whip overlay calls before comparing the donor model. Geometry, UVs, textures, renderer code and unrelated model behavior remain under strict comparison.
 
 ## Historical parity gate
 
@@ -62,7 +62,8 @@ No shared entity tags, shared `AttackGoal`, other species, spawn rules, sounds, 
 
 ## Verification status
 
-- Initial combat wiring and its five original regression tests passed in Build #209. The later five-tick pending pause was superseded after the user's in-game report. The current single-clip stop-and-whip state machine and IDLE-base layering passed 7/7 focused combat tests in exact-HEAD Build #231.
+- Build #236 (run `46143565672`, source `819eeadf75f5871946e5676e67d9d7b6b4be50fc`) passed the restored chase-during-strike behavior and the seven focused Coelophysis combat tests. It did not yet have the explicit stopped-attack IDLE base branch.
+- Commit `c8eb0d24072f88f04a164cdcda6c89bc031027f7` restores the Build #236 goal behavior and adds the RUN-while-moving / IDLE-while-stopped model split. Exact-HEAD source-pair, regression, Forge compilation and packaging checks are pending; in-world animation playback remains pending too.
 - Previous baseline Build #209 (run `46081186883`, commit `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed on GitHub-hosted Windows 2022 / Java 17, including DataGen, strict source-pair validation, JSON/resource validation, UV audit, Gradle build, distributable JAR checksums, Actions artifact and private Release.
 - Exact-HEAD Build #231 (run `46140324323`, source commit `55cc44f823cb3d2fbdc45770181ef778810cfc47`) passed on GitHub-hosted `windows-2022` / Java 17. The Coelophysis suite passed 7/7; strict source-pair, resource, DataGen, JSON, UV, Forge build, packaged-texture, JAR integrity/checksum, artifact upload and private Release gates all passed.
 - In-world AI, actual stop/animation timing, tail hit-area feel, client animation playback and dedicated-server behavior remain untested and must not be inferred from CI. Build #231 verifies source and packaging, not actual gameplay.
