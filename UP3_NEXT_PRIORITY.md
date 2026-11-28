@@ -16,11 +16,12 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 ## Explicit species decisions
 
 - **Coelophysis — temporarily paused.** Keep the integrated mob, model, renderer, seven original animation definitions, behavior and Spawn Egg. The user accepted the chase → stop → tail-whip sequence in Build #253. Do not continue Coelophysis work until explicitly resumed. The rejected `long_fossil` and ordinary throwable `coelophysis_egg` acquisition chain, recipe, item registrations, projectile registration and renderer have been removed. The Spawn Egg is not removed.
+- **Austroraptor — temporarily paused.** It was removed from the active integration queue because its wandering behavior produced persistent 360-degree turns. Do not count it among the 16 currently integrated species or reactivate it implicitly. Anurognathus was selected as the replacement port at the time.
 - **Bananogmius — excluded.** No usable complete implementation with the required code, animations and behavior is available to port. Partial residual files are not an approved complete port; only preserve the narrow compile API correction while those WIP files remain.
 - **Dimorphodon — deferred.** The developer reports a working Minecraft 1.20.1 implementation. When resumed, transfer from that concrete source rather than activating the incomplete UP3 WIP.
 - **Eryon — retired.** Explicit developer decision on 2026-11-26. Keep the unfinished WIP dormant.
 
-Progress counters and the 16-species integrated roster are maintained in `UP3_PROJECT_PROGRESS.md`. Do not infer a skill-related pause from the separate Bananogmius, Eryon or Dimorphodon decisions.
+Progress counters and the 16-species integrated roster are maintained in `UP3_PROJECT_PROGRESS.md`: two species are paused (Coelophysis and Austroraptor). Bananogmius, Eryon and Dimorphodon remain separately excluded, retired or deferred for their own reasons.
 
 ## Build/source reference
 
