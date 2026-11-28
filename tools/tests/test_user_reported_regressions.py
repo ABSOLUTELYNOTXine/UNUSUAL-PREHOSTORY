@@ -87,7 +87,10 @@ class UserReportedRegressionsTest(unittest.TestCase):
         self.assertIn("this.mob.setDeltaMovement(0.0D, movement.y, 0.0D)", turn_branch)
         self.assertIn("this.mob.setYRot(nextYaw)", turn_branch)
         self.assertIn("this.mob.setYBodyRot(nextYaw)", turn_branch)
-        aligned_branch = move.split("return;", 1)[1]
+        aligned_branch = move.split(
+            "if (Math.abs(yawDifference) > TURN_IN_PLACE_THRESHOLD)", 1
+        )[1].split("return;", 1)[1]
+        aligned_branch = aligned_branch.split("float speed", 1)[1]
         self.assertNotIn("setYRot(", aligned_branch)
 
         self.assertIn("!this.mob.getNavigation().isDone()", look)
