@@ -9,7 +9,7 @@ MODEL = ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/models/entit
 COELOPHYSIS_GOAL = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/goals/CoelophysisAttackGoal.java"
 HESPERORNIS_MOVE = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandMoveControl.java"
 HESPERORNIS_LOOK = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandLookControl.java"
-HESPERORNIS_BODY = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandBodyRotationControl.java"
+HESPERORNIS_BODY = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisBodyRotationControl.java"
 PREHISTORIC_MOB = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/base/PrehistoricMob.java"
 HESPERORNIS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Hesperornis.java"
 ANIMATIONS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/CoelophysisAnimations.java"
@@ -87,13 +87,25 @@ class UserReportedRegressionsTest(unittest.TestCase):
         self.assertIn("new PrehistoricSwimmingMoveControl(this, 85, 10, 0.4F)", source)
         self.assertIn("new PrehistoricSwimmingLookControl(this, 10)", source)
 
-    def test_hesperornis_uses_inherited_body_rotation_control_on_land(self):
+    def test_hesperornis_uses_donor_body_rotation_without_displacement_smoothing(self):
         source = HESPERORNIS.read_text(encoding="utf-8")
         base = PREHISTORIC_MOB.read_text(encoding="utf-8")
+        body_control = HESPERORNIS_BODY.read_text(encoding="utf-8")
 
-        self.assertNotIn("HesperornisLandBodyRotationControl", source)
-        self.assertNotIn("createBodyControl()", source)
-        self.assertFalse(HESPERORNIS_BODY.exists())
+        self.assertIn("protected @NotNull BodyRotationControl createBodyControl()", source)
+        self.assertIn("return new HesperornisBodyRotationControl(this)", source)
+        self.assertIn(
+            "class HesperornisBodyRotationControl extends BodyRotationControl",
+            body_control,
+        )
+        self.assertIn("super(hesperornis)", body_control)
+        self.assertIn("if (!hesperornis.refuseToLook())", body_control)
+        self.assertIn("super.clientTick()", body_control)
+        self.assertNotIn("SmoothBodyRotationControl", body_control)
+        self.assertNotIn("Math.atan2", body_control)
+        self.assertNotIn("entity.getX() - entity.xo", body_control)
+
+        # Keep the shared controller unchanged for every other prehistoric mob.
         self.assertIn(
             "protected @NotNull BodyRotationControl createBodyControl()",
             base,
