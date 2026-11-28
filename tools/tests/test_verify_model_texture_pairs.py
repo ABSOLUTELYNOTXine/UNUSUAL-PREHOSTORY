@@ -88,6 +88,8 @@ class ModelTexturePairTests(unittest.TestCase):
         self.assertNotIn("TAIL_WHIP_BLEND2", normalized)
         self.assertNotIn("getAttackState()", normalized)
         self.assertNotIn("idleLimbSwingAmount", normalized)
+        self.assertNotIn("net.minecraftforge.api.distmarker", normalized)
+        self.assertIn("net.neoforged.api.distmarker", normalized)
         self.assertIn("this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);", normalized)
 
         changed_base_pose = model.replace("entity.getAttackState() == 0", "entity.getAttackState() == 2", 1)

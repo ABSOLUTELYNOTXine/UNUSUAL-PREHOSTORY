@@ -402,6 +402,7 @@ def normalize_coelophysis_entity_source(source: str) -> str:
 
 def normalize_coelophysis_model_source(source: str) -> str:
     """Remove only the UP3 Idle-base attack layering and two tail-whip calls before historical comparison."""
+    source = source.replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
     target_locomotion = """        if (entity.getAttackState() == 0) {
             if (entity.isRunning()) {
                 this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
