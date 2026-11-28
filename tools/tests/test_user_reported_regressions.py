@@ -27,7 +27,7 @@ class UserReportedRegressionsTest(unittest.TestCase):
         attack_branch = model.split("if (entity.getAttackState() != 0)", 1)[1].split(
             "\n        } else {", 1
         )[0]
-        self.assertIn("if (entity.isRunning())", attack_branch)
+        self.assertIn("if (entity.isRunning() && limbSwing != 0.0F && limbSwingAmount != 0.0F)", attack_branch)
         self.assertIn("CoelophysisAnimations.RUN", attack_branch)
         self.assertIn(
             "this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, 0.0F, 2.5F)",
@@ -46,7 +46,7 @@ class UserReportedRegressionsTest(unittest.TestCase):
         second_tail = model.index("this.animateSmooth(entity.attack2AnimationState")
         self.assertLess(model.index("if (entity.getAttackState() != 0)"), first_tail)
         self.assertLess(first_tail, second_tail)
-        self.assertIn("idleAnimationState.animateWhen(!this.isEepy() && !this.isRunning()", entity)
+        self.assertIn("idleAnimationState.animateWhen(!this.isEepy() && (!this.isRunning() || this.getAttackState() != 0)", entity)
 
         animations = ANIMATIONS.read_text(encoding="utf-8")
         clips = (

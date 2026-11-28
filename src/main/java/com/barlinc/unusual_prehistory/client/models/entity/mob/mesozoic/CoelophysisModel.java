@@ -107,7 +107,7 @@ public class CoelophysisModel extends UP2Model<Coelophysis> {
         float partialTicks = ageInTicks - entity.tickCount;
 
         if (entity.getAttackState() != 0) {
-            if (entity.isRunning()) {
+            if (entity.isRunning() && limbSwing != 0.0F && limbSwingAmount != 0.0F) {
                 this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
             } else {
                 this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, 0.0F, 2.5F);
