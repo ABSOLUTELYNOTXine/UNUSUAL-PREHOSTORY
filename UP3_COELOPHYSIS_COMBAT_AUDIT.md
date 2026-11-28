@@ -39,19 +39,18 @@ The two tail-whip definitions are mirrored alternatives and retain their origina
 
 `TAIL_WHIP_BLEND1` and `TAIL_WHIP_BLEND2` are both 0.8333-second definitions. Their keyframe timings match; their tail rotations are mirrored. They are implemented as left/right alternatives of one tail-whip attack type, not invented as a bite plus tail attack. Both definitions contain only `tail1`, `tail2` and `tail3` channels; neither contains an arm/body attack pose.
 
-## Run/stop attack animation split — 2026-11-28
+## Attack locomotion / idle layering — 2026-11-28
 
-The attack base is selected from actual locomotion animation input, not the AI RUNNING flag alone:
+During an active tail-whip, the model preserves ordinary locomotion selection and the original complementary idle blend:
 
-- While `getAttackState() != 0`, RUN is used only when `isRunning()` is true and both `limbSwing` and `limbSwingAmount` are non-zero. In that case the existing RUN locomotion base remains underneath the original tail-whip overlay.
-- If the attack is active but the model has no actual limb-swing input, IDLE is applied as the full body/limb base with zero limb-swing blending. The same original tail-only clip is then layered over it.
-- `Coelophysis.setupAnimationStates()` keeps the IDLE state active for the duration of an attack, even while the AI RUNNING flag remains true. This matters because a valid target keeps the attack goal's chase state active even when the dinosaur is momentarily stationary; `animateWalk()` does not apply a RUN pose when its limb-swing inputs are zero.
-- Outside an attack, the donor RUN/WALK locomotion selection and ordinary IDLE blend remain unchanged.
-- Both tail-whip definitions and their keyframes remain unchanged.
+- RUN is selected while the entity's RUNNING flag is true; WALK is selected otherwise. The chosen movement clip is applied through the existing `animateWalk` path, which ignores a zero `limbSwing` or zero `limbSwingAmount`.
+- The full-body IDLE animation is always applied after that locomotion attempt and before the tail-whip clip. Its weight is complementary to the locomotion amount, matching the ordinary non-attack model branch.
+- When the walk-animation phase input is exactly zero, the idle blend receives zero locomotion amount for that frame. This prevents `animateWalk`'s zero-phase guard from leaving the reset pose visible.
+- During deceleration, the RUN/WALK blend decreases with `limbSwingAmount` while IDLE fills the remaining weight. When movement reaches zero, IDLE is the complete base pose.
+- `setupAnimationStates()` keeps IDLE active for the duration of an attack even while the AI RUNNING flag remains true, so the base animation is available while chasing, braking or holding position.
+- The tail-whip clips are layered after both base animations. Their historical keyframes remain unchanged and their channels remain restricted to `tail1`, `tail2` and `tail3`.
 
-The attack goal preserves Build #236 chase-during-strike behavior. A valid stored target continues to be chased and its path updated during the locked clip. If the stored target becomes invalid, the existing `holdPosition()` fallback stops movement. The model independently chooses RUN or IDLE from the actual limb-swing inputs, without restarting or changing the selected tail clip.
-
-The strict historical adapters normalize only the attack-time IDLE activation and the two-state model branch, plus the two approved tail-whip overlay calls. Geometry, UVs, textures, renderer code and unrelated model behavior remain under strict comparison.
+The Build #236 chase-during-strike behavior remains unchanged: a valid stored target keeps navigation active during the locked clip; an invalid target enters `holdPosition()`. The attack does not restart or select a different tail clip during the swing.
 
 ## Historical parity gate
 
@@ -63,13 +62,9 @@ No shared entity tags, shared `AttackGoal`, other species, spawn rules, sounds, 
 
 ## Verification status
 
-- Build #236 (run `46143565672`, source `819eeadf75f5871946e5676e67d9d7b6b4be50fc`) passed the restored chase-during-strike behavior and the seven focused Coelophysis combat tests. It did not yet have the explicit stopped-attack IDLE base branch.
-- Build #245 (run `46148199673`, source `c33003919a2aaf4714c60c71591dc822ad711d07`) passed source-pair, regression, DataGen, Forge compilation and packaging gates. The user's in-game check exposed a stationary-attack bug: the AI RUNNING flag could remain true with zero limb-swing inputs, suppressing both RUN and IDLE. The current source correction now selects RUN only with non-zero limb-swing inputs and keeps the IDLE state active during an attack. Exact-HEAD validation of this correction is pending; do not treat Build #245 as containing it.
-- Previous baseline Build #209 (run `46081186883`, commit `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed on GitHub-hosted Windows 2022 / Java 17, including DataGen, strict source-pair validation, JSON/resource validation, UV audit, Gradle build, distributable JAR checksums, Actions artifact and private Release.
-- Exact-HEAD Build #231 (run `46140324323`, source commit `55cc44f823cb3d2fbdc45770181ef778810cfc47`) passed on GitHub-hosted `windows-2022` / Java 17. The Coelophysis suite passed 7/7; strict source-pair, resource, DataGen, JSON, UV, Forge build, packaged-texture, JAR integrity/checksum, artifact upload and private Release gates all passed.
-- In-world AI, actual stop/animation timing, tail hit-area feel, client animation playback and dedicated-server behavior remain untested and must not be inferred from CI. Build #231 verifies source and packaging, not actual gameplay.
-- Static Coelophysis combat regression tests are executed by the strict source-pair CI gate.
-- Dedicated-server startup, Forge client model bake, client animation playback and actual in-world AI/damage behavior remain separate runtime checks; not inferred from source or CI alone.
-- Build #231 private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46140324323-attempt-1
-- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
-- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+- Build #248 (run `46150796107`, exact source `0cd6c4826e3e5888ca0a5bad1913c1d6732fce02`) passed the GitHub-hosted `windows-2022` / Java 17 source, DataGen, resource, UV, Forge build, JAR integrity, checksum and Release gates.
+- The user's in-game test of Build #248 exposed a T-pose during the attack stop transition. The current source patch restores the complementary full-body IDLE layer under RUN/WALK and keeps the tail clips last; exact-HEAD CI is pending.
+- The same in-game test rejected the newly added Hesperornis body-yaw lock. The current source removes that species-specific controller and restores the inherited `PrehistoricBodyRotationControl`; exact-HEAD CI is pending.
+- Static Coelophysis combat and user-reported regression tests are executed by the strict source-pair CI gate.
+- The source/build pipeline does not prove launched-client animation playback, turn response, dedicated-server behavior or in-world combat. Re-test Hesperornis land movement and Coelophysis tail-whip movement/stop transitions in the Forge client after the new build.
+- Historical Build #245 (run `46148199673`, source `c33003919a2aaf4714c60c71591dc822ad711d07`) and Build #236 (run `46143565672`, source `819eeadf75f5871946e5676e67d9d7b6b4be50fc`) remain earlier successful baselines only; neither contains the latest corrections.

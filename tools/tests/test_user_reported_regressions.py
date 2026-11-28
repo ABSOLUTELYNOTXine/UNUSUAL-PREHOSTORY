@@ -10,6 +10,8 @@ COELOPHYSIS_GOAL = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/a
 HESPERORNIS_MOVE = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandMoveControl.java"
 HESPERORNIS_LOOK = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandLookControl.java"
 HESPERORNIS_BODY = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandBodyRotationControl.java"
+PREHISTORIC_MOB = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/base/PrehistoricMob.java"
+HESPERORNIS_BODY = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/HesperornisLandBodyRotationControl.java"
 HESPERORNIS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Hesperornis.java"
 ANIMATIONS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/CoelophysisAnimations.java"
 ENTITIES = ROOT / "src/main/java/com/barlinc/unusual_prehistory/registry/UP2Entities.java"
@@ -21,20 +23,20 @@ TEXTURES = ROOT / "src/main/resources/assets/unusual_prehistory/textures/entity/
 
 
 class UserReportedRegressionsTest(unittest.TestCase):
-    def test_coelophysis_uses_run_or_idle_as_the_active_tail_whip_base(self):
+    def test_coelophysis_layers_idle_under_locomotion_during_tail_whip(self):
         model = MODEL.read_text(encoding="utf-8")
         entity = (ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java").read_text(encoding="utf-8")
 
         attack_branch = model.split("if (entity.getAttackState() != 0)", 1)[1].split(
             "\n        } else {", 1
         )[0]
-        self.assertIn("if (entity.isRunning() && limbSwing != 0.0F && limbSwingAmount != 0.0F)", attack_branch)
+        self.assertIn("if (entity.isRunning())", attack_branch)
         self.assertIn("CoelophysisAnimations.RUN", attack_branch)
-        self.assertIn(
-            "this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, 0.0F, 2.5F)",
-            attack_branch,
-        )
-        self.assertNotIn("CoelophysisAnimations.WALK", attack_branch)
+        self.assertIn("CoelophysisAnimations.WALK", attack_branch)
+        self.assertIn("float idleLimbSwingAmount = limbSwing != 0.0F ? limbSwingAmount : 0.0F;", attack_branch)
+        idle_layer = "this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, idleLimbSwingAmount, 2.5F)"
+        self.assertIn(idle_layer, attack_branch)
+        self.assertLess(attack_branch.index("this.animateWalk("), attack_branch.index(idle_layer))
 
         normal_branch = model.split("\n        } else {", 1)[1].split(
             "this.animateSmooth(entity.attack1AnimationState", 1
@@ -45,11 +47,19 @@ class UserReportedRegressionsTest(unittest.TestCase):
 
         first_tail = model.index("this.animateSmooth(entity.attack1AnimationState")
         second_tail = model.index("this.animateSmooth(entity.attack2AnimationState")
-        self.assertLess(model.index("if (entity.getAttackState() != 0)"), first_tail)
+        self.assertLess(model.index(idle_layer), first_tail)
         self.assertLess(first_tail, second_tail)
         self.assertIn("idleAnimationState.animateWhen(!this.isEepy() && (!this.isRunning() || this.getAttackState() != 0)", entity)
 
         animations = ANIMATIONS.read_text(encoding="utf-8")
+        idle_clip = animations.split("public static final AnimationDefinition IDLE", 1)[1].split(
+            "public static final AnimationDefinition WALK", 1
+        )[0]
+        idle_bones = set(re.findall(r'addAnimation\("([^"]+)"', idle_clip))
+        self.assertTrue(
+            {"head", "neck", "arm_left", "arm_right", "body_upper", "leg_left1", "leg_right1"}.issubset(idle_bones)
+        )
+
         clips = (
             animations.split("public static final AnimationDefinition TAIL_WHIP_BLEND1", 1)[1].split(
                 "public static final AnimationDefinition TAIL_WHIP_BLEND2", 1
@@ -94,27 +104,18 @@ class UserReportedRegressionsTest(unittest.TestCase):
         self.assertIn("this.mob.setYHeadRot(this.mob.yBodyRot)", look)
         self.assertIn("super.tick()", look)
 
-    def test_hesperornis_locks_all_yaw_axes_while_walking_on_land(self):
+    def test_hesperornis_uses_inherited_body_rotation_control_on_land(self):
         source = HESPERORNIS.read_text(encoding="utf-8")
-        body = HESPERORNIS_BODY.read_text(encoding="utf-8")
+        base = PREHISTORIC_MOB.read_text(encoding="utf-8")
 
-        self.assertIn("new HesperornisLandBodyRotationControl(this)", source)
-        self.assertIn("protected @NotNull BodyRotationControl createBodyControl()", source)
-
-        walking_branch = body.split("if (!this.hesperornis.isInWaterOrBubble() && this.isWalking())", 1)[1].split(
-            "return;", 1
-        )[0]
-        self.assertIn("this.hesperornis.setYRot(this.walkingYaw)", walking_branch)
-        self.assertIn("this.hesperornis.setYBodyRot(this.walkingYaw)", walking_branch)
-        self.assertIn("this.hesperornis.setYHeadRot(this.walkingYaw)", walking_branch)
-        self.assertNotIn("super.clientTick()", walking_branch)
-
-        self.assertIn("this.walkingYaw = this.hesperornis.getYRot()", body)
-        self.assertIn("this.walkingYawLocked = false;", body)
-        self.assertIn("super.clientTick();", body)
-        self.assertIn("private boolean isWalking()", body)
-        self.assertIn("this.hesperornis.getX() - this.hesperornis.xo", body)
-        self.assertIn("this.hesperornis.getZ() - this.hesperornis.zo", body)
+        self.assertNotIn("HesperornisLandBodyRotationControl", source)
+        self.assertNotIn("createBodyControl()", source)
+        self.assertFalse(HESPERORNIS_BODY.exists())
+        self.assertIn(
+            "protected @NotNull BodyRotationControl createBodyControl()",
+            base,
+        )
+        self.assertIn("return new PrehistoricBodyRotationControl(this)", base)
 
     def test_hesperornis_egg_uses_talpanas_throwable_item_entity_and_renderer_path(self):
         items = ITEMS.read_text(encoding="utf-8")

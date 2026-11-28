@@ -404,11 +404,14 @@ def normalize_coelophysis_model_source(source: str) -> str:
     """Normalize only the approved run/idle attack-base split and two tail-whip overlays."""
     source = source.replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
     target_base = """        if (entity.getAttackState() != 0) {
-            if (entity.isRunning() && limbSwing != 0.0F && limbSwingAmount != 0.0F) {
+            if (entity.isRunning()) {
                 this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);
             } else {
-                this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, 0.0F, 2.5F);
+                this.animateWalk(CoelophysisAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 2.5F);
             }
+
+            float idleLimbSwingAmount = limbSwing != 0.0F ? limbSwingAmount : 0.0F;
+            this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE, ageInTicks, partialTicks, idleLimbSwingAmount, 2.5F);
         } else {
             if (entity.isRunning()) {
                 this.animateWalk(CoelophysisAnimations.RUN, limbSwing, limbSwingAmount, 1.0F, 2.5F);

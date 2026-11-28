@@ -7,14 +7,14 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 ## P0 — current user-reported fixes
 
-1. **Coelophysis attack rewrite.** The Build #236 chase-during-strike behavior is restored. During an active tail-whip, a valid stored target keeps Coelophysis running and navigation continues; if the target becomes invalid, `holdPosition()` clears RUNNING. The model now selects RUN as the attack base while running, or IDLE as the attack base while stopped, then overlays the original tail-only clip in either case. Normal non-attack RUN/WALK/IDLE behavior remains unchanged. The new strict parity and regression checks are pending exact-HEAD CI.
+1. **Coelophysis attack animation layering.** The Build #236 chase-during-strike and locked 17-tick tail-whip behavior remain. During an active attack, RUN is selected while RUNNING and WALK otherwise; the full-body IDLE animation is always blended underneath using the complementary locomotion weight. If `animateWalk()` cannot apply a frame because its phase input is zero, IDLE supplies the full base pose for that frame. While Coelophysis decelerates, RUN/WALK fades down and IDLE fills the remaining weight; at a full stop IDLE is the base. Original tail-only clips remain last in the animation order and their keyframes are unchanged. Exact-HEAD CI and in-game animation acceptance for this correction are pending.
 2. **Hesperornis Egg throw.** The existing `hesperornis_egg` item ID is preserved and now uses Talpanas' `ThrowableEggItem` → `ThrowableEgg` → `ThrownItemRenderer` path. A hit creates a baby Hesperornis using the common projectile egg lifecycle. This does not add a placeable incubation block.
 3. **Footprint Fossil.** The relic now uses common rarity (no blue rarity name) and its English display name is "Footprint Fossil". Registry ID, age NBT and gray MYA tooltip remain unchanged.
 4. **Ammonite and Hesperornis variants.** Added five Ammonite records mapped to the existing models/textures (Hoplites default, Crioceratites, Nostoceras, Pinacoceras and Tropites), plus Hesperornis orange-default and red records. All use the variant codec's default equal weight and no extra biome/time/weather restrictions. The user's latest working 1.20.1 JAR was not available in the current conversation/Library, so these entries restore functional random selection but do not claim exact legacy spawn weighting.
 5. **Tranquility shader.** The post-chain JSON matches the pinned donor and `ClientProxy.clientInit()` manually registers `ClientForgeEvents`; the no-shader report still needs client runtime diagnosis.
 6. **Exact-HEAD CI.** Build #231 (run `46143565672`, source `819eeadf75f5871946e5676e67d9d7b6b4be50fc`) passed the Windows 2022 / Java 17 source, regression, DataGen, resource, UV, Forge compilation, JAR and Release gates. In-world Coelophysis animation and Hesperornis path behavior remains unaccepted until tested in Minecraft.
 
-7. **Hesperornis ground turning.** The 10-degree cap was the wrong fix: it prevented the land movement controller from turning toward path waypoints quickly enough and caused circle-walking. The special cap is removed and Hesperornis again uses `new PrehistoricMoveControl(this)`; swimming controls are unchanged. This reversion passed Build #231; test ground wandering in Minecraft.
+7. **Hesperornis land rotation.** Revert the Build #248 species-local body-yaw lock. Hesperornis must inherit `PrehistoricMob.createBodyControl()` and its normal `PrehistoricBodyRotationControl`; do not freeze entity, body or head yaw during ground walking. Keep the pre-existing `HesperornisLandMoveControl`, `HesperornisLandLookControl` and all water-specific controls unchanged.
 
 ## Explicit species decisions
 
@@ -27,7 +27,7 @@ Dimorphodon remains deferred for a later transfer from the user's existing worki
 
 ## Build/source reference
 
-Build #236 (run `46143565672`, exact source commit `819eeadf75f5871946e5676e67d9d7b6b4be50fc`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline. Coelophysis tests passed 7/7; user-reported regressions passed 5/5; strict model/renderer/atlas source-pair validation passed 27/27; packaged-texture and UV tests passed 5/5 each. The later two-state RUN/IDLE model patch is pending a new exact-HEAD build. Forge DataGen, strict resources/JSON, full Forge build, JAR integrity/checksums, Actions artifact upload and private Release publication all succeeded. In-world acceptance remains separate.
+Build #248 (run `46150796107`, exact source `0cd6c4826e3e5888ca0a5bad1913c1d6732fce02`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published a JAR. The user's in-game check rejected the Hesperornis body-yaw lock and exposed the Coelophysis stop-transition T-pose. The current source reverts the lock and restores the complementary IDLE layer under attack locomotion; exact-HEAD validation for these corrections is pending. In-world acceptance remains separate.
 
 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46143565672
 Private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46143565672-attempt-1
