@@ -1,8 +1,8 @@
 package com.barlinc.unusual_prehistory.entity.mob.mesozoic;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
-import com.barlinc.unusual_prehistory.entity.ai.control.HesperornisLandLookControl;
-import com.barlinc.unusual_prehistory.entity.ai.control.HesperornisLandMoveControl;
+import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricLookControl;
+import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricSwimmingLookControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricSwimmingMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.NihohaeSwimmingMoveControl;
@@ -105,8 +105,8 @@ public class Hesperornis extends PrehistoricAmphibiousMob {
     protected void switchNavigator(boolean onLand) {
         if (onLand) {
             this.refreshDimensions();
-            this.moveControl = new HesperornisLandMoveControl(this);
-            this.lookControl = new HesperornisLandLookControl(this);
+            this.moveControl = new PrehistoricMoveControl(this);
+            this.lookControl = new PrehistoricLookControl(this);
             this.isLandNavigator = true;
         } else {
             this.refreshDimensions();

@@ -64,7 +64,7 @@ No shared entity tags, shared `AttackGoal`, other species, spawn rules, sounds, 
 
 - Build #248 (run `46150796107`, exact source `0cd6c4826e3e5888ca0a5bad1913c1d6732fce02`) passed the GitHub-hosted `windows-2022` / Java 17 source, DataGen, resource, UV, Forge build, JAR integrity, checksum and Release gates.
 - The user's in-game test of Build #248 exposed a T-pose during the attack stop transition. The current source patch restores the complementary full-body IDLE layer under RUN/WALK and keeps the tail clips last; exact-HEAD CI is pending.
-- The same in-game test rejected the newly added Hesperornis body-yaw lock. The current source removes that species-specific controller and restores the inherited `PrehistoricBodyRotationControl`; exact-HEAD CI is pending.
+- The same in-game test rejected the newly added Hesperornis body-yaw lock. The current source restores `PrehistoricMoveControl` / `PrehistoricLookControl` on land, removes the species-local land controllers, and inherits the default `PrehistoricBodyRotationControl`; water controls are unchanged. Exact-HEAD CI is pending.
 - Static Coelophysis combat and user-reported regression tests are executed by the strict source-pair CI gate.
 - The source/build pipeline does not prove launched-client animation playback, turn response, dedicated-server behavior or in-world combat. Re-test Hesperornis land movement and Coelophysis tail-whip movement/stop transitions in the Forge client after the new build.
 - Historical Build #245 (run `46148199673`, source `c33003919a2aaf4714c60c71591dc822ad711d07`) and Build #236 (run `46143565672`, source `819eeadf75f5871946e5676e67d9d7b6b4be50fc`) remain earlier successful baselines only; neither contains the latest corrections.

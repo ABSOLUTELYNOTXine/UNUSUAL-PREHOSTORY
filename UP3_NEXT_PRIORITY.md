@@ -14,7 +14,7 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 5. **Tranquility shader.** The post-chain JSON matches the pinned donor and `ClientProxy.clientInit()` manually registers `ClientForgeEvents`; the no-shader report still needs client runtime diagnosis.
 6. **Exact-HEAD CI.** Build #231 (run `46143565672`, source `819eeadf75f5871946e5676e67d9d7b6b4be50fc`) passed the Windows 2022 / Java 17 source, regression, DataGen, resource, UV, Forge compilation, JAR and Release gates. In-world Coelophysis animation and Hesperornis path behavior remains unaccepted until tested in Minecraft.
 
-7. **Hesperornis land rotation.** Revert the Build #248 species-local body-yaw lock. Hesperornis must inherit `PrehistoricMob.createBodyControl()` and its normal `PrehistoricBodyRotationControl`; do not freeze entity, body or head yaw during ground walking. Keep the pre-existing `HesperornisLandMoveControl`, `HesperornisLandLookControl` and all water-specific controls unchanged.
+7. **Hesperornis original land behavior.** Restore `new PrehistoricMoveControl(this)` and `new PrehistoricLookControl(this)` on land. Remove `HesperornisLandMoveControl`, `HesperornisLandLookControl` and the custom body-yaw lock so Hesperornis inherits the standard `PrehistoricBodyRotationControl`. Leave water-specific controls unchanged.
 
 ## Explicit species decisions
 
@@ -27,7 +27,7 @@ Dimorphodon remains deferred for a later transfer from the user's existing worki
 
 ## Build/source reference
 
-Build #248 (run `46150796107`, exact source `0cd6c4826e3e5888ca0a5bad1913c1d6732fce02`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published a JAR. The user's in-game check rejected the Hesperornis body-yaw lock and exposed the Coelophysis stop-transition T-pose. The current source reverts the lock and restores the complementary IDLE layer under attack locomotion; exact-HEAD validation for these corrections is pending. In-world acceptance remains separate.
+Build #248 (run `46150796107`, exact source `0cd6c4826e3e5888ca0a5bad1913c1d6732fce02`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published a JAR. The user's in-game check rejected the Hesperornis body-yaw lock and exposed the Coelophysis stop-transition T-pose. The current source reverts the custom land/body rotation controls and restores the standard controller pair, while Coelophysis receives the complementary IDLE layer under attack locomotion; exact-HEAD validation for these corrections is pending. In-world acceptance remains separate.
 
 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46143565672
 Private Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46143565672-attempt-1
