@@ -56,9 +56,9 @@ class CoelophysisCombatTest(unittest.TestCase):
         self.assertIn("this.coelophysis.setAttackState(this.pendingAttackState)", source)
         self.assertIn(
             "this.coelophysis.getDeltaMovement().multiply(0.0D, 1.0D, 0.0D)",
-            "this.coelophysis.getMoveControl().setWantedPosition(",
             source,
         )
+        self.assertIn("this.coelophysis.getMoveControl().setWantedPosition(", source)
         preparation = source.split("private void beginRandomAttack", 1)[1].split(
             "private void stopHorizontalMovement", 1
         )[0]
