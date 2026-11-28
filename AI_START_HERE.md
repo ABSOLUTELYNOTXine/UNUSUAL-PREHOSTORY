@@ -1,14 +1,14 @@
 **LATEST SOURCE UPDATE — 2026-11-28:** Build #253 (run `46163153606`, source `4d3c69eff103e655edcea7f9194ecbd7d412a152`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published its test JAR. The user tested it in-game and confirmed the Coelophysis chase → stop → tail-whip sequence now works correctly. The subsequent Coelophysis revival-content task adds the developer-supplied 16×16 Long Fossil and Coelophysis Egg icons, a Transmogrifier recipe from fossil to egg, and the throwable egg → baby Coelophysis entity/renderer chain. These latest acquisition edits are source-only until a new exact-HEAD build and in-game test. See `UP3_COELOPHYSIS_REVIVAL_AUDIT.md`.
 
-**LAST SUCCESSFUL BUILD — 2026-11-28:** Build #252 (run `46155506246`, tested source commit `24e28c988faec6a6c99469fa70de9202d5e19044`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published test artifacts.
+**LAST SUCCESSFUL BUILD — 2026-11-28:** Build #253 (run `46163153606`, tested source commit `4d3c69eff103e655edcea7f9194ecbd7d412a152`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published test artifacts.
 
-- Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46155506246-attempt-1
-- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46155506246-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
-- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46155506246-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
-- Main JAR SHA-256: `025b974a8277b3577cf488edd96d31f08e2198086598264074e92ae6edce2f67`
-- All-in-one JAR SHA-256: `463a9f5e49f790b004f23b606d74b3460373a1024692d98f3647291f268aa34e`
+- Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46163153606-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46163153606-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46163153606-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+- Main JAR SHA-256: `67ca5a16aeac9b678e66b491411ada4bcccb16c1168225f88a84758da3bf484b`
+- All-in-one JAR SHA-256: `89fab5bc4dbfe96bdd2b507c8bb67aee84e77f38c5a1dd1e173a311cc62a2b1e`
 
-Build #252 passed the strict model/renderer/atlas source-pair gate, DataGen, strict resource/JSON validation, UV audit, Java 17 Forge compilation, distributable JAR integrity/checksum validation, artifact upload and private Release publication. Its in-game Coelophysis test then exposed the remaining aggressive-chase/recovery T-pose. Build #252 does not contain the newest correction described above and must not be treated as its test artifact.
+Build #253 contains the Coelophysis chase/attack/recovery pose correction and was accepted by the user in-game. It predates the newer Long Fossil → Coelophysis Egg acquisition chain; only a build from the later acquisition source can validate that work.
 Last reconciled: 2026-11-28  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main
