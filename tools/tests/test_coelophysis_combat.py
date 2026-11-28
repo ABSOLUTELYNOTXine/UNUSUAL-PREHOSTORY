@@ -77,14 +77,16 @@ class CoelophysisCombatTest(unittest.TestCase):
         self.assertNotIn("isInTailRange(", active)
         self.assertNotIn("setAttackState(0)", active.split("if (this.attackTimer >= ATTACK_LENGTH)", 1)[0])
 
-    def test_tail_whip_holds_position_for_the_entire_clip(self):
+    def test_invalid_target_falls_back_to_stationary_hold(self):
         source = GOAL.read_text(encoding="utf-8")
         active = source.split("private void tickTailWhip", 1)[1].split(
             "private void applyStrike", 1
         )[0]
-        self.assertIn("this.holdPosition();", active)
-        self.assertNotIn("setRunning(true)", active)
-        self.assertNotIn("updatePathToTarget", active)
+        valid_target_branch, invalid_target_branch = active.split("} else {", 1)
+        self.assertIn("this.coelophysis.setRunning(true);", valid_target_branch)
+        self.assertIn("this.updatePathToTarget(target);", valid_target_branch)
+        self.assertIn("this.holdPosition();", invalid_target_branch)
+
         hold = source.split("private void holdPosition", 1)[1].split(
             "private void updatePathToTarget", 1
         )[0]
