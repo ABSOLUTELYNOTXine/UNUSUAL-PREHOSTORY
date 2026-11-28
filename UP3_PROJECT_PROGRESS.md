@@ -1,0 +1,52 @@
+# UP3 project progress
+
+Last reconciled: 2026-11-28  
+Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`  
+Branch: `main`  
+Target: Minecraft 1.20.1 / Forge 47.x / Java 17
+
+## Current count
+
+- **16 species source-integrated** into the UP3 work. This counts species with their mob/entity implementation connected to the project, not every pre-existing registration in the base mod.
+- **1 species temporarily paused due to implementation complexity / current development limits:** Coelophysis.
+- **3 other species are not active for separate reasons:** Bananogmius is excluded because no usable complete implementation is available; Eryon was retired by the developer; Dimorphodon is deferred until the developer's existing working Minecraft 1.20.1 implementation is supplied.
+
+The pause count deliberately does not combine unrelated reasons. Only Coelophysis is counted as a complexity-driven pause. Bananogmius, Eryon and Dimorphodon are tracked separately, not counted as skill-related pauses.
+
+## Integrated roster (16)
+
+1. Ampyx
+2. Aquilolamna
+3. Cryptoclidus
+4. Hesperornis
+5. Hynerpeton
+6. Lorrainosaurus
+7. Nihohae
+8. Saltopus
+9. Coelophysis
+10. Setapedites
+11. Ammonite
+12. Cameroceras
+13. Giant Campanile
+14. Anurognathus
+15. Arthropleura
+16. Pachyrhinosaurus
+
+**Source-integrated does not mean runtime-accepted.** Each species still has its own client rendering, dedicated-server and in-world acceptance gates; see `UP3_PORT_STATUS.md` and `UP3_RUNTIME_AUDIT_TASKS.md`.
+
+## Paused / deferred / excluded
+
+| Species | State | Reason / boundary |
+|---|---|---|
+| Coelophysis | Temporarily paused; remains integrated | The user accepted its chase → stop → tail-whip sequence in Build #253, but further work has consumed disproportionate development effort. Leave the mob, model, renderer, animations, behavior and Spawn Egg intact. Do not continue work until explicitly resumed. Its rejected Long Fossil and ordinary throwable egg acquisition chain has been removed. |
+| Bananogmius | Excluded | No usable complete code, animation and behavior implementation is available to port. Partial residual files do not count as an integrated species. |
+| Eryon | Retired | Explicit developer decision on 2026-11-26. Keep the unfinished WIP dormant. |
+| Dimorphodon | Deferred | The developer reports an existing working Minecraft 1.20.1 implementation; resume only by transferring that concrete source. |
+
+## Counting rules
+
+- Count one species once when its entity/mob implementation is source-integrated, even if it has multiple variants, models or helper entities.
+- Do not count Spawn Eggs, multipart helpers, projectile entities, fossils or egg items as species.
+- Do not count a successful compile or a registry entry as runtime acceptance.
+- Keep the 16 integrated species separate from the base mod's overall active entity-registration total.
+- Reconcile this document whenever a species is integrated, paused, resumed, excluded, retired or deferred. Update `AI_START_HERE.md` when the authoritative project state changes.
