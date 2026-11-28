@@ -35,7 +35,7 @@ class UserReportedRegressionsTest(unittest.TestCase):
             animations.split("public static final AnimationDefinition TAIL_WHIP_BLEND2", 1)[1],
         )
         for clip_source in clips:
-            bones = set(re.findall(r'addAnimation\\("([^"]+)"', clip_source))
+            bones = set(re.findall(r'addAnimation\("([^"]+)"', clip_source))
             self.assertEqual(bones, {"tail1", "tail2", "tail3"})
 
     def test_hesperornis_egg_uses_talpanas_throwable_item_entity_and_renderer_path(self):

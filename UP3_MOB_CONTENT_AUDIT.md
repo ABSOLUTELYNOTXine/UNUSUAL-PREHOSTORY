@@ -216,8 +216,8 @@ The user explicitly retired Eryon on 2026-11-26. Keep the WIP dormant; do not ac
 
 Historical source: read-only `old-future-stuff` archive commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`.
 
-- The archive contains `textures/item/hesperornis_egg.png` (360 bytes), but no Hesperornis egg item/entity/block, item model, recipe or hatch logic. UP3 registers this artwork as a plain stackable item; it is not throwable, placeable or hatchable.
-- The archive's generic `Fossilized Footprint` relic is restored as `fossilized_footprint`. Its original PNG blob is `0da8384f5b67c5db5beeb35f9cc7b1549241588d` (461 bytes), and its donor age range is 66–237 MYA. The Forge 1.20.1 `RelicItem` implementation stores the generated age per stack in NBT and displays it in the tooltip.
+- The archive contains `textures/item/hesperornis_egg.png` (360 bytes), but no matching projectile/block/hatch lifecycle. UP3 now supplies a target-side Talpanas-style throwable extension: `hesperornis_egg` creates the registered `ThrowableEgg`, uses `ThrownItemRenderer`, and spawns a baby Hesperornis on impact. It is not a placeable incubation egg.
+- The archive's generic relic is kept at the registry ID `fossilized_footprint`, but now displays as "Footprint Fossil" with common rarity. Its original PNG blob is `0da8384f5b67c5db5beeb35f9cc7b1549241588d` (461 bytes), and its donor age range is 66–237 MYA. The Forge 1.20.1 `RelicItem` stores the generated age per stack in NBT and displays it as a gray tooltip line.
 - Fossilized Footprint is included in the Mesozoic fossil item tag and Mesozoic rare archaeology loot pool.
 - The Transmogrifier converts one Fossilized Footprint into one Hesperornis Egg for 1 XP over 1,200 processing ticks.
 - Both items have item models and English localization, appear in the Creative Tab, and are included in the relevant Mesozoic fossil/egg and Hesperornis recipe-mapping tags.

@@ -21,7 +21,13 @@ Working branch: main
 
 ## Existing animation evidence
 
-`TAIL_WHIP_BLEND1` and `TAIL_WHIP_BLEND2` are both 0.8333-second definitions. Their keyframe timings match; their tail rotations are mirrored. They are implemented as left/right alternatives of one tail-whip attack type, not invented as a bite plus tail attack.
+`TAIL_WHIP_BLEND1` and `TAIL_WHIP_BLEND2` are both 0.8333-second definitions. Their keyframe timings match; their tail rotations are mirrored. They are implemented as left/right alternatives of one tail-whip attack type, not invented as a bite plus tail attack. Both definitions contain only `tail1`, `tail2` and `tail3` channels; neither contains an arm/body attack pose.
+
+## Attack-pose layering correction — 2026-11-28
+
+The goal stops navigation during the strike, so the movement animation normally receives no useful limb-swing input. The renderer therefore reset the model to its default pose, exposing the model's horizontal arm pivots as a T-pose while the tail alone kept animating. The model now drives the existing RUN animation from `ageInTicks` with a full base factor while `getAttackState() != 0`, then applies the existing tail-only animation on top. Outside a strike, the original entity-driven walk/run animation path is unchanged. The two historical tail clips themselves are not modified.
+
+The strict historical model adapter removes only this exact attack-state RUN base branch and the two approved tail-whip calls before comparing the remaining model. The regression test fails closed if the new branch or either clip hook drifts.
 
 ## Historical parity gate
 
@@ -33,7 +39,7 @@ No shared entity tags, shared `AttackGoal`, other species, spawn rules, sounds, 
 
 ## Verification status
 
-- Source wiring and regression tests: integrated; all five focused Coelophysis combat tests passed in Build #209.
+- Combat source wiring and the five original regression tests: passed in Build #209. The stationary attack-pose base layer is a new source correction and awaits its exact-HEAD build plus client playback check.
 - Exact-HEAD Build #209 (run `46081186883`, commit `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed on GitHub-hosted Windows 2022 / Java 17, including DataGen, strict source-pair validation, JSON/resource validation, UV audit, Gradle build, distributable JAR checksums, Actions artifact and private Release.
 - In-world AI, combat hit-area feel, client animation playback and dedicated-server behavior remain untested and must not be inferred from CI.
 - Static Coelophysis combat regression tests are executed by the strict source-pair CI gate.
