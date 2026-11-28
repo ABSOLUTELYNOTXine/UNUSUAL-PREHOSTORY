@@ -14,11 +14,13 @@ The Hesperornis target override of readAdditionalSaveData omitted the shared par
 
 The archive also contains the generic `Fossilized Footprint` relic and original 461-byte texture (blob `0da8384f5b67c5db5beeb35f9cc7b1549241588d`). Its original age range is 66–237 MYA. UP3 restores it as a relic item using the Forge 1.20.1 item/NBT API; the display name is now "Footprint Fossil" and common rarity removes the blue name formatting.
 
-## Ground-wander turning correction — 2026-11-28
+## Ground-wander turning diagnosis and local correction — 2026-11-28
 
-The land wander goal itself does not directly rotate the head. `AmphibiousWanderGoal` delegates to `PrehistoricWanderGoal` / vanilla `RandomStrollGoal`, which chooses a land destination through `LandRandomPos`. The abrupt turn originates in the land movement controller: `PrehistoricMoveControl(PrehistoricMob)` defaults to a maximum body-yaw change of 90 degrees per tick, and `rotateBody()` applies that limit while following each `MOVE_TO` destination. Because the model expresses head yaw relative to body yaw, a one-tick body snap can look like the head jerking sideways.
+The land wander chain was traced end-to-end: `AmphibiousWanderGoal` delegates to `PrehistoricWanderGoal` / vanilla `RandomStrollGoal`, which selects a destination through `LandRandomPos`; `SmoothAmphibiousNavigation` follows the path; `PrehistoricMoveControl` turns the mob toward its current waypoint. The two wander goals are identical to the historical `old-future-stuff` donor. The land MoveControl algorithm is also donor-equivalent: its 90-degree maximum rotation step is not a UP3-only change. Reducing that step to 10 degrees was previously tried and rejected because it made Hesperornis walk in circles.
 
-The earlier UP3 experiment set Hesperornis' land `PrehistoricMoveControl` turn limit to 10 degrees per tick. The user then reported that birds began walking in circles. The cap was removed: `switchNavigator(true)` again constructs the standard `new PrehistoricMoveControl(this)`, whose default 90-degree turn step lets the controller follow the current land path waypoint. The land wander goal, destination search radius/height/interval, look control, amphibious navigation and swimming controllers remain unchanged. The 10-degree experiment is rejected, not retained as current behavior. The standard-controller reversion passed the exact-HEAD Build #231 regression and Forge build; actual in-world pathing still needs user verification.
+The more important UP3 difference was the shared body controller. In the donor, `PrehistoricBodyRotationControl` extends vanilla `BodyRotationControl`; in UP3 it extends `SmoothBodyRotationControl`. The latter recomputes `yBodyRot` and `yHeadRot` from the entity's raw per-tick displacement vector on every client tick. Small changes in actual movement direction can therefore be amplified into visible whole-body yaw corrections even while the path destination remains unchanged. The controller's default moving-body step is 15 degrees per tick.
+
+The source correction is now species-local: Hesperornis overrides `createBodyControl()` to use the new `HesperornisBodyRotationControl`, which extends vanilla `BodyRotationControl` and preserves the donor's `refuseToLook()` guard. The shared `PrehistoricBodyRotationControl`, other species, `PrehistoricMoveControl`, both wander goals, amphibious navigation, swimming controls, and original WALK animation are unchanged. This is a source-level fix hypothesis supported by the donor comparison; exact-HEAD CI and in-world verification are still pending.
 
 ## UP3 acquisition chain
 
@@ -33,9 +35,9 @@ This is an explicit UP3 acquisition-content extension based on historical art/it
 
 ## Build #231 verification — 2026-11-28
 
-Exact-HEAD Build #231 (run `46140324323`, source commit `55cc44f823cb3d2fbdc45770181ef778810cfc47`) passed on GitHub-hosted `windows-2022` / Java 17. The user-reported regression suite passed 5/5, including a test asserting Hesperornis uses its standard land movement controller and unchanged swimming controller. DataGen, strict resource/JSON validation, UV audit, Forge compilation, packaged-texture checks, distributable JAR checksums, Actions artifact upload and private Release publication also passed.
+Exact-HEAD Build #231 (run `46140324323`, source commit `55cc44f823cb3d2fbdc45770181ef778810cfc47`) passed on GitHub-hosted `windows-2022` / Java 17. At that time the regression suite asserted the then-current inherited body-controller wiring; Build #231 predates the local vanilla-controller correction described above and does not verify it. DataGen, strict resource/JSON validation, UV audit, Forge compilation, packaged-texture checks, distributable JAR checksums, Actions artifact upload and private Release publication passed for that earlier source.
 
-This verifies the standard controller is wired and compiles; the actual circle-walking regression still needs in-world verification. Swimming, variant persistence and egg projectile/impact behavior also remain separate client/server checks.
+The local controller correction needs a fresh exact-HEAD build and in-world verification of Hesperornis wandering. Swimming, variant persistence and egg projectile/impact behavior also remain separate client/server checks.
 
 - Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46140324323-attempt-1
 - Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46140324323-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
