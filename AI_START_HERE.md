@@ -1,4 +1,4 @@
-**LATEST SOURCE UPDATE — 2026-11-28:** Build #253 (run `46163153606`, source `4d3c69eff103e655edcea7f9194ecbd7d412a152`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published its test JAR. The user tested it in-game and confirmed the Coelophysis chase → stop → tail-whip sequence now works correctly. The subsequent Coelophysis revival-content task adds the developer-supplied 16×16 Long Fossil and Coelophysis Egg icons, a Transmogrifier recipe from fossil to egg, and the throwable egg → baby Coelophysis entity/renderer chain. These latest acquisition edits are source-only until a new exact-HEAD build and in-game test. See `UP3_COELOPHYSIS_REVIVAL_AUDIT.md`.
+**LATEST SOURCE UPDATE — 2026-11-28:** Build #253 (run `46163153606`, source `4d3c69eff103e655edcea7f9194ecbd7d412a152`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline. The user tested it in-game and accepted the Coelophysis chase → stop → tail-whip sequence. On 2026-11-28 the developer then paused Coelophysis and rejected its custom revival content: Long Fossil, ordinary Coelophysis Egg, recipe, projectile registration/renderer and both item textures have been removed. The Coelophysis mob and its Spawn Egg remain. The cleanup has not yet passed a new exact-HEAD build. See `UP3_COELOPHYSIS_REVIVAL_AUDIT.md` and `UP3_PROJECT_PROGRESS.md`.
 
 **LAST SUCCESSFUL BUILD — 2026-11-28:** Build #253 (run `46163153606`, tested source commit `4d3c69eff103e655edcea7f9194ecbd7d412a152`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published test artifacts.
 
@@ -8,7 +8,7 @@
 - Main JAR SHA-256: `67ca5a16aeac9b678e66b491411ada4bcccb16c1168225f88a84758da3bf484b`
 - All-in-one JAR SHA-256: `89fab5bc4dbfe96bdd2b507c8bb67aee84e77f38c5a1dd1e173a311cc62a2b1e`
 
-Build #253 contains the Coelophysis chase/attack/recovery pose correction and was accepted by the user in-game. It predates the newer Long Fossil → Coelophysis Egg acquisition chain; only a build from the later acquisition source can validate that work.
+Build #253 contains the Coelophysis chase/attack/recovery pose correction and was accepted by the user in-game. The later source-only Long Fossil → Coelophysis Egg experiment has since been removed. The current cleanup HEAD has no fresh CI build; Build #253 verifies only its own tested commit.
 Last reconciled: 2026-11-28  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main
@@ -44,10 +44,10 @@ AP source is also read-only in original-mods/Average-Prehistory-main/. AP integr
 
 ## 3. Current work order
 
-1. Current Coelophysis attack state machine: restore Build #236 chase-during-strike behavior. While the stored target remains valid, keep RUNNING and update the chase path during the locked 17-tick tail-whip; if the target becomes invalid, `holdPosition()` clears RUNNING. IDLE remains active on every non-sleeping tick. Whenever RUNNING is true or an attack state is active, the model selects RUN/WALK and applies full-body IDLE at complementary weight, covering chase, braking, stop, strike and recovery; original tail-only clips remain last. Apply one tick-3 hit; do not cancel/reselect the clip mid-swing; then use the original recovery. Original tail keyframes are untouched. Hesperornis uses the original `new PrehistoricMoveControl(this)` / `new PrehistoricLookControl(this)` pair on land, with no species-local land movement or look controller, and inherits `PrehistoricBodyRotationControl`; water controls remain unchanged. The Hesperornis original-land-controller restoration and Coelophysis chase/attack/recovery IDLE blend are included in Build #253 (run `46163153606`, source `4d3c69eff103e655edcea7f9194ecbd7d412a152`), which passed exact-HEAD CI and was accepted by the user in-game for Coelophysis. The separate Coelophysis fossil/egg acquisition extension is newer source work and still needs its own build and runtime test. Hesperornis Egg now uses the same ThrowableEggItem, projectile entity and ThrownItemRenderer chain as Talpanas. Fossilized Footprint now uses common rarity and displays as "Footprint Fossil" while retaining its registry ID. Ammonite has five data-driven variant records (Hoplites, Crioceratites, Nostoceras, Pinacoceras and Tropites); Hesperornis has orange-default and red records. The variant records use the codec's equal default weight and unrestricted time/weather/biome behavior because the user's latest working 1.20.1 JAR is not available in the current conversation or Library; this is a functional baseline, not a claim of exact legacy distribution parity. Tranquility's post-chain JSON matches the pinned donor and ClientProxy manually registers the ClientForgeEvents instance, but its reported no-shader behavior still needs runtime diagnosis.
+1. **Coelophysis is paused.** Build #253's chase/stop/tail-whip sequence was accepted in-game. Keep the entity and Spawn Egg intact, but do not continue development until explicitly resumed; its Long Fossil and ordinary throwable Egg acquisition experiment has been removed. Hesperornis uses the original `new PrehistoricMoveControl(this)` / `new PrehistoricLookControl(this)` pair on land, with no species-local land movement or look controller, and inherits `PrehistoricBodyRotationControl`; water controls remain unchanged. The Hesperornis original-land-controller restoration and Coelophysis chase/attack/recovery IDLE blend are included in Build #253 (run `46163153606`, source `4d3c69eff103e655edcea7f9194ecbd7d412a152`), which passed exact-HEAD CI and was accepted by the user in-game for Coelophysis. Hesperornis Egg uses the `ThrowableEggItem` → `ThrowableEgg` → `ThrownItemRenderer` path. Fossilized Footprint uses common rarity and displays as "Footprint Fossil" while retaining its registry ID. Ammonite has five data-driven variant records (Hoplites, Crioceratites, Nostoceras, Pinacoceras and Tropites); Hesperornis has orange-default and red records. These records use equal default weight and unrestricted time/weather/biome behavior because the user's latest working 1.20.1 JAR is not available; this is a functional baseline, not an exact legacy distribution claim. Tranquility's post-chain JSON matches the pinned donor and ClientProxy registers ClientForgeEvents, but the no-shader report still needs runtime diagnosis.
 2. Keep source changes, exact-HEAD CI, client rendering and in-world acceptance as separate evidence states.
 3. Dimorphodon is deferred. The user reports an existing working Minecraft 1.20.1 implementation; when resumed, transfer from that concrete source rather than activating the current incomplete WIP.
-4. **Coelophysis is active.** Historical source and all seven original animation definitions are preserved. Build #236 verified the chase-during-strike goal behavior. The post-#252 correction keeps IDLE active throughout non-sleeping ticks and applies the complementary RUN/WALK + IDLE base through chase and attack recovery; exact-HEAD CI and in-game acceptance are pending. The clip remains locked for 17 ticks and hits once on tick 3. Dedicated-server startup, launched-client animation playback and in-world combat remain separate acceptance gates.
+4. **Coelophysis — paused.** The historical source, entity, model, renderer and all seven original animation definitions remain integrated. Build #253's chase/stop/tail-whip sequence passed the user's in-game check. The Spawn Egg remains. Do not change the species further until the developer explicitly resumes it. Its Long Fossil and ordinary throwable Egg content are not present.
 5. Bananogmius is excluded from the active project scope. The user has clarified that there is no usable complete code/animation/behavior implementation available to port. Partial residual files in the archive/current target are not an approved or complete port; do not schedule or extend them. The only change allowed while those files remain is the narrow BlockPathTypes API correction needed for the existing project to compile.
 6. Eryon remains retired and dormant.
 
@@ -63,7 +63,7 @@ Eleven of the 34 pinned UP2 2.0.0 donor species remain in the previously integra
 - Lorrainosaurus
 - Nihohae
 - Saltopus
-- Coelophysis (historical old-future source port; active; all seven original animation definitions and body/sleep atlases are wired; rabbit prey/player retaliation and Build #236 chase-during-strike behavior are present; latest aggro/attack RUN/IDLE base correction awaits exact-HEAD CI and in-world acceptance)
+- Coelophysis (historical old-future source port; temporarily paused; entity, model, renderer, all seven original animation definitions and body/sleep atlases remain; rabbit prey/player retaliation and chase/stop/tail-whip behavior remain; Build #253 sequence was accepted in-game; Spawn Egg retained; custom Long Fossil and ordinary Egg acquisition removed)
 - Setapedites
 - Ammonite (entity/model/animation/renderer, schooling and bucket-owner corrections integrated; Build #190 passed source/build gates; runtime school and bucket round-trip checks remain)
 - Cameroceras (entity/model/animation/renderer and donor startup cooldown corrections integrated; Build #190 passed source/build gates; movement/rocket runtime checks remain)
@@ -72,7 +72,7 @@ Eleven of the 34 pinned UP2 2.0.0 donor species remain in the previously integra
 - Arthropleura (source-integrated; exact-HEAD Build #158 passed with the egg-hatch correction; dedicated-server, client and in-world multipart/hatching/riding checks remain open)
 - Pachyrhinosaurus (mob source integrated from pinned old-main; the UP3-only Nose Bump Fossil → placed egg extension and three developer-supplied hatch textures passed exact-HEAD Build #164; in-game acceptance remains open)
 
-**Source-integrated does not mean runtime-accepted.** Build #236 (run `46143565672`, exact source `819eeadf75f5871946e5676e67d9d7b6b4be50fc`) passed the complete Windows 2022 / Java 17 pipeline. The Coelophysis suite passed 7/7; user-reported regression tests passed 5/5; strict model/renderer/atlas validation passed 27/27; packaged-texture and UV regression tests passed 5/5 each. Build #252 is the latest successful build; the user's in-game test exposed the aggressive chase/recovery T-pose in that artifact, and the broader IDLE-lifecycle correction is now in source but awaits its own exact-HEAD CI. DataGen, resource validation, Forge build, JAR integrity, checksum, artifact upload and private Release gates succeeded. Client launch/model bake, dedicated-server startup and actual in-world Coelophysis/Hesperornis behavior remain pending.
+**Source-integrated does not mean runtime-accepted.** Build #236 (run `46143565672`, exact source `819eeadf75f5871946e5676e67d9d7b6b4be50fc`) passed the complete Windows 2022 / Java 17 pipeline. The Coelophysis suite passed 7/7; user-reported regression tests passed 5/5; strict model/renderer/atlas validation passed 27/27; packaged-texture and UV regression tests passed 5/5 each. Build #253 is the latest successful build; the user accepted its Coelophysis chase/stop/tail-whip behavior in-game. The later removal of the rejected Coelophysis revival content and its new regression test have not yet passed exact-HEAD CI. DataGen, resource validation, Forge build, JAR integrity, checksum, artifact upload and private Release gates succeeded. Client launch/model bake, dedicated-server startup and actual in-world Coelophysis/Hesperornis behavior remain pending.
 
 Arthropleura's egg extension now has an exact-HEAD build and regression coverage, but dedicated-server startup, client model bake/rendering and in-world multipart, five-variant hatching, AI and riding behavior remain open. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
 
@@ -155,15 +155,16 @@ Read in this order:
 
 1. AI_START_HERE.md — authoritative current state and policies (this file).
 2. UP3_NEXT_PRIORITY.md — exact current species/system order.
-3. UP3_PORT_STATUS.md — source-integration and build status.
-4. UP3_MOB_CONTENT_AUDIT.md — full 49-mob source, model/renderer/animation, texture, sound, clutch/fossil, recipe/tag, Creative Tab and Paleopedia audit.
-5. UP3_RUNTIME_AUDIT_TASKS.md — current outstanding QA gates.
-5. UP3_ANUROGNATHUS_PORT_AUDIT.md — historical donor source, UP3 implementation and explicit behavior boundary.
-6. UP3_CRYPTOCLIDUS_PORT_AUDIT.md — current Cryptoclidus implementation and donor comparison.
-7. UP3_ARTHROPLEURA_PORT_AUDIT.md — Arthropleura donor comparison, content boundary and open acceptance gates.
-8. UP3_KIMMERIDGE_PORT_AUDIT.md — current target versus pinned UP2 2.0.0 wall-attachment and life-cycle behavior.
-9. UP3_REFERENCE_LOCK.json
-10. UP3_UV_MAPPING_RULES.md
+3. UP3_PROJECT_PROGRESS.md — current integration and pause/defer counters.
+4. UP3_PORT_STATUS.md — source-integration and build status.
+5. UP3_MOB_CONTENT_AUDIT.md — full 49-mob source, model/renderer/animation, texture, sound, clutch/fossil, recipe/tag, Creative Tab and Paleopedia audit.
+6. UP3_RUNTIME_AUDIT_TASKS.md — current outstanding QA gates.
+7. UP3_ANUROGNATHUS_PORT_AUDIT.md — historical donor source, UP3 implementation and explicit behavior boundary.
+8. UP3_CRYPTOCLIDUS_PORT_AUDIT.md — current Cryptoclidus implementation and donor comparison.
+9. UP3_ARTHROPLEURA_PORT_AUDIT.md — Arthropleura donor comparison, content boundary and open acceptance gates.
+10. UP3_KIMMERIDGE_PORT_AUDIT.md — current target versus pinned UP2 2.0.0 wall-attachment and life-cycle behavior.
+11. UP3_REFERENCE_LOCK.json
+12. UP3_UV_MAPPING_RULES.md
 
 UP3_HANDOFF.md is only a pointer to this file. UP3_MIGRATION_LOG.md, UP3_MIGRATION_AUDIT.md, UP3_RESOURCE_AUDIT.md and UP3_RUNTIME_TEST_FINDINGS.md are historical technical records; their old branch names, counts, priority orders, runner notes and pending/successful build statements are not current status unless independently confirmed against live main and Actions.
 
