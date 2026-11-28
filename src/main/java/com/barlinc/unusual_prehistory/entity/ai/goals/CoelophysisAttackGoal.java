@@ -12,7 +12,6 @@ public class CoelophysisAttackGoal extends AttackGoal {
     private static final int ATTACK_LEFT = 1;
     private static final int ATTACK_RIGHT = 2;
     private static final int HIT_TICK = 3;
-    private static final int PRE_ATTACK_PAUSE_TICKS = 5;
     private static final int ATTACK_LENGTH = 17;
     private static final int FIRST_RECOVERY = 9;
     private static final int SECOND_RECOVERY = 14;
@@ -22,10 +21,12 @@ public class CoelophysisAttackGoal extends AttackGoal {
 
     private final Coelophysis coelophysis;
     private LivingEntity attackTarget;
+    private LivingEntity pathTarget;
     private BlockPos lastPathTarget;
     private int pathRecalculationDelay;
     private int attackCooldown;
-    private int pendingAttackState;
+    private int activeAttackState;
+    private int attackTimer;
     private boolean hitApplied;
 
     public CoelophysisAttackGoal(Coelophysis coelophysis) {
@@ -43,15 +44,25 @@ public class CoelophysisAttackGoal extends AttackGoal {
 
     @Override
     public boolean canContinueToUse() {
-        LivingEntity target = this.coelophysis.getTarget();
         if (this.coelophysis.isBaby()
                 || this.coelophysis.isTame()
                 || this.coelophysis.isPacified()
                 || this.coelophysis.isEepy()
-                || !this.isValidTarget(target)
-                || !super.canContinueToUse()) {
+                || this.coelophysis.isVehicle()
+                || this.coelophysis.isSitting()) {
             return false;
         }
+
+        // Once a tail-whip starts, finish that exact clip even if target selection changes mid-swing.
+        if (this.activeAttackState != 0) {
+            return true;
+        }
+
+        LivingEntity target = this.coelophysis.getTarget();
+        if (!this.isValidTarget(target) || !super.canContinueToUse()) {
+            return false;
+        }
+
         return !(target instanceof Player)
                 || this.coelophysis.distanceToSqr(target) <= MAX_PLAYER_CHASE_DISTANCE_SQR;
     }
@@ -65,10 +76,12 @@ public class CoelophysisAttackGoal extends AttackGoal {
     public void start() {
         super.start();
         this.attackTarget = null;
+        this.pathTarget = null;
         this.lastPathTarget = null;
         this.pathRecalculationDelay = 0;
         this.attackCooldown = 0;
-        this.pendingAttackState = 0;
+        this.activeAttackState = 0;
+        this.attackTimer = 0;
         this.hitApplied = false;
     }
 
@@ -76,80 +89,42 @@ public class CoelophysisAttackGoal extends AttackGoal {
     public void stop() {
         super.stop();
         this.attackTarget = null;
+        this.pathTarget = null;
         this.lastPathTarget = null;
         this.pathRecalculationDelay = 0;
         this.attackCooldown = 0;
-        this.pendingAttackState = 0;
+        this.activeAttackState = 0;
+        this.attackTimer = 0;
         this.hitApplied = false;
-        this.timer = 0;
     }
 
     @Override
     public void tick() {
+        if (this.activeAttackState != 0) {
+            this.tickTailWhip();
+            return;
+        }
+
         LivingEntity target = this.coelophysis.getTarget();
-        if (target == null) {
+        if (!this.isValidTarget(target)) {
             return;
         }
 
         this.coelophysis.getLookControl().setLookAt(target, 30.0F, 30.0F);
 
-        int attackState = this.coelophysis.getAttackState();
-        if (attackState == ATTACK_LEFT || attackState == ATTACK_RIGHT) {
-            this.stopHorizontalMovement();
-            this.timer++;
-
-            if (this.timer == HIT_TICK && !this.hitApplied) {
-                this.applyStrike(attackState);
-            }
-
-            if (this.timer >= ATTACK_LENGTH) {
-                this.attackCooldown = attackState == ATTACK_LEFT
-                        ? FIRST_RECOVERY + this.coelophysis.getRandom().nextInt(5)
-                        : SECOND_RECOVERY + this.coelophysis.getRandom().nextInt(7);
-                this.coelophysis.setAttackState(0);
-                this.timer = 0;
-                this.attackTarget = null;
-                this.pendingAttackState = 0;
-                this.hitApplied = false;
-            }
-            return;
-        }
-
-        if (this.attackTarget != null) {
-            if (this.attackTarget != target
-                    || !this.isValidTarget(target)
-                    || !target.isAlive()
-                    || target.level() != this.coelophysis.level()
-                    || !this.isInTailRange(target)) {
-                this.attackTarget = null;
-                this.pendingAttackState = 0;
-                this.timer = 0;
-                this.hitApplied = false;
-                this.coelophysis.setRunning(true);
-                this.updatePathToTarget(target);
-                return;
-            }
-
-            this.stopHorizontalMovement();
-            this.timer++;
-            if (this.timer >= PRE_ATTACK_PAUSE_TICKS) {
-                this.timer = 0;
-                this.coelophysis.setAttackState(this.pendingAttackState);
-                this.pendingAttackState = 0;
-            }
-            return;
-        }
-
         if (this.attackCooldown > 0) {
             this.attackCooldown--;
+            if (this.isInTailRange(target)) {
+                this.holdPosition();
+            } else {
+                this.coelophysis.setRunning(true);
+                this.updatePathToTarget(target);
+            }
+            return;
         }
 
         if (this.isInTailRange(target)) {
-            if (this.attackCooldown == 0) {
-                this.beginRandomAttack(target);
-            } else {
-                this.stopHorizontalMovement();
-            }
+            this.beginTailWhip(target);
             return;
         }
 
@@ -157,39 +132,57 @@ public class CoelophysisAttackGoal extends AttackGoal {
         this.updatePathToTarget(target);
     }
 
-    private void beginRandomAttack(LivingEntity target) {
-        this.pendingAttackState = this.coelophysis.getRandom().nextBoolean() ? ATTACK_LEFT : ATTACK_RIGHT;
+    private void beginTailWhip(LivingEntity target) {
+        this.activeAttackState = this.coelophysis.getRandom().nextBoolean() ? ATTACK_LEFT : ATTACK_RIGHT;
         this.attackTarget = target;
-        this.timer = 0;
+        this.attackTimer = 0;
         this.hitApplied = false;
-        this.lastPathTarget = null;
-        this.pathRecalculationDelay = 0;
-        this.stopHorizontalMovement();
+
+        // Stop first. The synchronized attack state is set only after navigation and horizontal motion are cleared.
+        this.holdPosition();
+        this.coelophysis.setAttackState(this.activeAttackState);
     }
 
-    private void stopHorizontalMovement() {
-        this.coelophysis.getNavigation().stop();
-        this.coelophysis.setRunning(false);
-        this.coelophysis.setSpeed(0.0F);
-        this.coelophysis.getMoveControl().setWantedPosition(
-                this.coelophysis.getX(), this.coelophysis.getY(), this.coelophysis.getZ(), 0.0D);
-        this.coelophysis.setDeltaMovement(
-                this.coelophysis.getDeltaMovement().multiply(0.0D, 1.0D, 0.0D));
+    private void tickTailWhip() {
+        this.holdPosition();
+
+        if (this.attackTarget != null && this.attackTarget.isAlive()
+                && this.attackTarget.level() == this.coelophysis.level()) {
+            this.coelophysis.getLookControl().setLookAt(this.attackTarget, 30.0F, 30.0F);
+        }
+
+        this.attackTimer++;
+        if (this.attackTimer >= HIT_TICK && !this.hitApplied) {
+            this.applyStrike();
+        }
+
+        if (this.attackTimer >= ATTACK_LENGTH) {
+            int completedAttack = this.activeAttackState;
+            this.coelophysis.setAttackState(0);
+            this.activeAttackState = 0;
+            this.attackTarget = null;
+            this.attackTimer = 0;
+            this.hitApplied = false;
+            this.attackCooldown = completedAttack == ATTACK_LEFT
+                    ? FIRST_RECOVERY + this.coelophysis.getRandom().nextInt(5)
+                    : SECOND_RECOVERY + this.coelophysis.getRandom().nextInt(7);
+        }
     }
 
-    private void applyStrike(int attackState) {
+    private void applyStrike() {
         this.hitApplied = true;
         LivingEntity target = this.attackTarget;
-        if (target == null || target != this.coelophysis.getTarget()
-                || !target.isAlive() || target.level() != this.coelophysis.level()
+        if (target == null
+                || !target.isAlive()
+                || target.level() != this.coelophysis.level()
                 || !this.isInTailRange(target)) {
             return;
         }
 
-        double damageMultiplier = attackState == ATTACK_LEFT ? 0.5D : 0.625D;
+        double damageMultiplier = this.activeAttackState == ATTACK_LEFT ? 0.5D : 0.625D;
         float damage = (float) (this.coelophysis.getAttributeValue(Attributes.ATTACK_DAMAGE) * damageMultiplier);
         if (target.hurt(this.coelophysis.damageSources().mobAttack(this.coelophysis), damage)) {
-            double knockback = attackState == ATTACK_LEFT ? 0.35D : 0.45D;
+            double knockback = this.activeAttackState == ATTACK_LEFT ? 0.35D : 0.45D;
             target.knockback(knockback,
                     this.coelophysis.getX() - target.getX(),
                     this.coelophysis.getZ() - target.getZ());
@@ -202,7 +195,26 @@ public class CoelophysisAttackGoal extends AttackGoal {
                 && this.coelophysis.distanceToSqr(target) <= reach * reach;
     }
 
+    private void holdPosition() {
+        this.coelophysis.getNavigation().stop();
+        this.coelophysis.setRunning(false);
+        this.coelophysis.setSpeed(0.0F);
+        this.coelophysis.getMoveControl().setWantedPosition(
+                this.coelophysis.getX(),
+                this.coelophysis.getY(),
+                this.coelophysis.getZ(),
+                0.0D);
+        this.coelophysis.setDeltaMovement(
+                this.coelophysis.getDeltaMovement().multiply(0.0D, 1.0D, 0.0D));
+    }
+
     private void updatePathToTarget(LivingEntity target) {
+        if (this.pathTarget != target) {
+            this.pathTarget = target;
+            this.lastPathTarget = null;
+            this.pathRecalculationDelay = 0;
+        }
+
         BlockPos targetPos = target.blockPosition();
         if (this.pathRecalculationDelay > 0) {
             this.pathRecalculationDelay--;

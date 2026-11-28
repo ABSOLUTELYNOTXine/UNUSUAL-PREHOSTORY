@@ -18,14 +18,24 @@ TEXTURES = ROOT / "src/main/resources/assets/unusual_prehistory/textures/entity/
 
 
 class UserReportedRegressionsTest(unittest.TestCase):
-    def test_coelophysis_attack_uses_run_pose_as_base_before_tail_only_whip(self):
+    def test_coelophysis_uses_idle_pose_as_the_base_during_tail_whip(self):
         model = MODEL.read_text(encoding="utf-8")
-        attack_branch = model.index("if (entity.getAttackState() != 0)")
-        run_base = model.index("this.animateWalk(CoelophysisAnimations.RUN, ageInTicks, 1.0F, 1.0F, 2.5F);")
+        entity = (ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java").read_text(encoding="utf-8")
+        locomotion = model.split("if (entity.getAttackState() == 0)", 1)[1].split(
+            "this.animateIdleSmooth", 1
+        )[0]
+        self.assertIn("CoelophysisAnimations.RUN", locomotion)
+        self.assertIn("CoelophysisAnimations.WALK", locomotion)
+        self.assertNotIn("ageInTicks, 1.0F", locomotion)
+        self.assertIn(
+            "entity.getAttackState() == 0 ? limbSwingAmount : 0.0F",
+            model,
+        )
+        self.assertIn("idleAnimationState.animateWhen(!this.isEepy() && (!this.isRunning() || this.getAttackState() != 0)", entity)
+        idle_layer = model.index("this.animateIdleSmooth(entity.idleAnimationState, CoelophysisAnimations.IDLE")
         first_tail_layer = model.index("this.animateSmooth(entity.attack1AnimationState")
         second_tail_layer = model.index("this.animateSmooth(entity.attack2AnimationState")
-        self.assertLess(attack_branch, run_base)
-        self.assertLess(run_base, first_tail_layer)
+        self.assertLess(idle_layer, first_tail_layer)
         self.assertLess(first_tail_layer, second_tail_layer)
 
         animations = ANIMATIONS.read_text(encoding="utf-8")
@@ -39,13 +49,13 @@ class UserReportedRegressionsTest(unittest.TestCase):
             bones = set(re.findall(r'addAnimation\("([^"]+)"', clip_source))
             self.assertEqual(bones, {"tail1", "tail2", "tail3"})
 
-    def test_hesperornis_ground_wander_turning_is_smoothed_without_changing_swimming(self):
+    def test_hesperornis_land_wander_uses_the_standard_turn_controller(self):
         source = HESPERORNIS.read_text(encoding="utf-8")
-        self.assertIn("LAND_TURN_MAX_YAW_CHANGE = 10.0F", source)
         self.assertIn("new AmphibiousWanderGoal(this, 1.0D)", source)
-        self.assertIn("new PrehistoricMoveControl(this, LAND_TURN_MAX_YAW_CHANGE)", source)
+        self.assertIn("new PrehistoricMoveControl(this)", source)
+        self.assertNotIn("LAND_TURN_MAX_YAW_CHANGE", source)
+        self.assertNotIn("new PrehistoricMoveControl(this,", source)
         self.assertIn("new PrehistoricLookControl(this)", source)
-        self.assertNotIn("new PrehistoricMoveControl(this);", source)
         self.assertIn("new PrehistoricSwimmingMoveControl(this, 85, 10, 0.4F)", source)
 
     def test_hesperornis_egg_uses_talpanas_throwable_item_entity_and_renderer_path(self):

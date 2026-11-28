@@ -43,26 +43,42 @@ class CoelophysisCombatTest(unittest.TestCase):
         source = GOAL.read_text(encoding="utf-8")
         self.assertIn("nextBoolean() ? ATTACK_LEFT : ATTACK_RIGHT", source)
         self.assertIn("private boolean hitApplied;", source)
-        self.assertIn("this.timer == HIT_TICK && !this.hitApplied", source)
+        self.assertIn("this.attackTimer >= HIT_TICK && !this.hitApplied", source)
         self.assertIn("target.hurt(this.coelophysis.damageSources().mobAttack(this.coelophysis), damage)", source)
         self.assertIn("ATTACK_LENGTH = 17", source)
         self.assertIn("MAX_PLAYER_CHASE_DISTANCE_SQR", source)
 
-    def test_coelophysis_stops_before_the_original_tail_whip_starts(self):
+    def test_tail_whip_starts_immediately_after_stop_without_a_pending_pause(self):
         source = GOAL.read_text(encoding="utf-8")
-        self.assertIn("PRE_ATTACK_PAUSE_TICKS = 5", source)
-        self.assertIn("private int pendingAttackState;", source)
-        self.assertIn("this.timer >= PRE_ATTACK_PAUSE_TICKS", source)
-        self.assertIn("this.coelophysis.setAttackState(this.pendingAttackState)", source)
+        self.assertNotIn("PRE_ATTACK_PAUSE_TICKS", source)
+        self.assertNotIn("pendingAttackState", source)
+        self.assertIn("private int activeAttackState;", source)
+        start = source.split("private void beginTailWhip", 1)[1].split(
+            "private void tickTailWhip", 1
+        )[0]
+        self.assertIn("this.holdPosition();", start)
+        self.assertIn("this.coelophysis.setAttackState(this.activeAttackState)", start)
+        self.assertLess(start.index("this.holdPosition();"), start.index("setAttackState("))
+        active = source.split("private void tickTailWhip", 1)[1].split(
+            "private void applyStrike", 1
+        )[0]
+        self.assertIn("this.attackTimer >= ATTACK_LENGTH", active)
+        self.assertIn("this.attackTimer >= HIT_TICK && !this.hitApplied", active)
+        self.assertNotIn("isInTailRange(", active)
+        self.assertNotIn("setAttackState(0)", active.split("if (this.attackTimer >= ATTACK_LENGTH)", 1)[0])
+
+    def test_tail_whip_holds_navigation_velocity_and_move_control_until_clip_finishes(self):
+        source = GOAL.read_text(encoding="utf-8")
+        hold = source.split("private void holdPosition", 1)[1].split(
+            "private void updatePathToTarget", 1
+        )[0]
+        self.assertIn("this.coelophysis.getNavigation().stop()", hold)
+        self.assertIn("this.coelophysis.setSpeed(0.0F)", hold)
+        self.assertIn("this.coelophysis.getMoveControl().setWantedPosition(", hold)
         self.assertIn(
             "this.coelophysis.getDeltaMovement().multiply(0.0D, 1.0D, 0.0D)",
-            source,
+            hold,
         )
-        self.assertIn("this.coelophysis.getMoveControl().setWantedPosition(", source)
-        preparation = source.split("private void beginRandomAttack", 1)[1].split(
-            "private void stopHorizontalMovement", 1
-        )[0]
-        self.assertNotIn("setAttackState(", preparation)
 
     def test_attack_states_drive_both_client_animation_clips(self):
         entity = ENTITY.read_text(encoding="utf-8")
