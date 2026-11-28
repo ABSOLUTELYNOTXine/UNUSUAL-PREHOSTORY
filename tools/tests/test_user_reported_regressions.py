@@ -83,10 +83,16 @@ class UserReportedRegressionsTest(unittest.TestCase):
         turn_branch = move.split("if (Math.abs(yawDifference) > TURN_IN_PLACE_THRESHOLD)", 1)[1].split(
             "return;", 1
         )[0]
-        self.assertIn("this.mob.setSpeed(0.0F)", turn_branch)
-        self.assertIn("this.mob.setDeltaMovement(0.0D, movement.y, 0.0D)", turn_branch)
+        self.assertIn("this.stopHorizontalMovement();", turn_branch)
+        self.assertLess(
+            turn_branch.index("this.stopHorizontalMovement();"),
+            turn_branch.index("this.mob.setYRot(nextYaw)"),
+        )
         self.assertIn("this.mob.setYRot(nextYaw)", turn_branch)
         self.assertIn("this.mob.setYBodyRot(nextYaw)", turn_branch)
+        stop = move.split("private void stopHorizontalMovement", 1)[1]
+        self.assertIn("this.mob.setSpeed(0.0F)", stop)
+        self.assertIn("this.mob.setDeltaMovement(0.0D, movement.y, 0.0D)", stop)
         aligned_branch = move.split(
             "if (Math.abs(yawDifference) > TURN_IN_PLACE_THRESHOLD)", 1
         )[1].split("return;", 1)[1]
