@@ -1,6 +1,6 @@
 # Hesperornis acquisition content audit
 
-Date: 2026-11-26  
+Date: 2026-11-28  
 Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
@@ -13,6 +13,12 @@ The archive contains `textures/item/hesperornis_egg.png` (360 bytes), but no mat
 The Hesperornis target override of readAdditionalSaveData omitted the shared parent reader; this was restored in commit 629ce78. Its legacy finalizeSpawn also selected a variant a second time after the shared PrehistoricMob method had already selected one and processed explicit tags; that redundant override was removed in commit 76a6e92. Exact-HEAD build and save/reload/spawn verification remain pending. These fixes do not provide the missing red/orange mob_variant entries, so the user's working Minecraft 1.20.1 JAR is still required.
 
 The archive also contains the generic `Fossilized Footprint` relic and original 461-byte texture (blob `0da8384f5b67c5db5beeb35f9cc7b1549241588d`). Its original age range is 66–237 MYA. UP3 restores it as a relic item using the Forge 1.20.1 item/NBT API; the display name is now "Footprint Fossil" and common rarity removes the blue name formatting.
+
+## Ground-wander turning correction — 2026-11-28
+
+The land wander goal itself does not directly rotate the head. `AmphibiousWanderGoal` delegates to `PrehistoricWanderGoal` / vanilla `RandomStrollGoal`, which chooses a land destination through `LandRandomPos`. The abrupt turn originates in the land movement controller: `PrehistoricMoveControl(PrehistoricMob)` defaults to a maximum body-yaw change of 90 degrees per tick, and `rotateBody()` applies that limit while following each `MOVE_TO` destination. Because the model expresses head yaw relative to body yaw, a one-tick body snap can look like the head jerking sideways.
+
+UP3 now gives Hesperornis' land-only `PrehistoricMoveControl` a 10-degree-per-tick turn limit. The change is local to Hesperornis: the wander goal, destination search radius/height/interval, look control, amphibious navigation and swimming movement/look controllers are unchanged. This is an UP3 smoothing adjustment from the historical default, not a claim that the donor used the 10-degree limit. In-world turning still needs verification.
 
 ## UP3 acquisition chain
 
