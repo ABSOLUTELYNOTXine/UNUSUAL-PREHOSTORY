@@ -101,7 +101,7 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
                 Ichthyosaurus.this.getNavigation().stop();
                 Ichthyosaurus.this.rollAlt = Ichthyosaurus.this.getRandom().nextBoolean();
                 Ichthyosaurus.this.addDeltaMovement(Ichthyosaurus.this.calculateViewVector(0.0F, Ichthyosaurus.this.getYRot()).scale(2.0D).multiply(0.5D, Ichthyosaurus.this.getDeltaMovement().y * 0.5D, 0.5D));
-                Ichthyosaurus.this.makeSound(UP2SoundEvents.ICHTHYOSAURUS_DASH.get());
+                Ichthyosaurus.this.playSound(UP2SoundEvents.ICHTHYOSAURUS_DASH.get(), Ichthyosaurus.this.getSoundVolume(), Ichthyosaurus.this.getVoicePitch());
             }
         });
     }
@@ -246,8 +246,8 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
 
     @Override
     public void handleStartJump(int jumpPower) {
-        this.makeSound(UP2SoundEvents.ICHTHYOSAURUS_DASH.get());
-        this.gameEvent(GameEvent.ENTITY_ACTION);
+        this.playSound(UP2SoundEvents.ICHTHYOSAURUS_DASH.get(), this.getSoundVolume(), this.getVoicePitch());
+        this.gameEvent(GameEvent.ENTITY_INTERACT);
         this.setDashing(true);
     }
 
@@ -277,7 +277,7 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
     @Override
     protected void tickRidden(@NotNull Player controller, @NotNull Vec3 travelVector) {
         super.tickRidden(controller, travelVector);
-        Vec2 rotation = this.getRiddenRotation(controller);
+        Vec2 rotation = new Vec2(controller.getXRot() * 0.5F, controller.getYRot());
         float yRot = this.getYRot();
         float diff = Mth.wrapDegrees(rotation.y - yRot);
         yRot += diff * 0.5F;
