@@ -30,6 +30,8 @@ import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.Arthrop
 import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.BrontoscorpioModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.RhizodusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.recently_extinct.ThylacineModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.cenozoic.WoollyMammothModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.IchthyosaurusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.ambient.AmpyxModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.ambient.SetapeditesModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.update_1.diplocaulus.DiplocaulusDwarfModel;
@@ -69,6 +71,8 @@ import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.Arthr
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.BrontoscorpioRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.RhizodusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.recently_extinct.ThylacineRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.cenozoic.WoollyMammothRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.IchthyosaurusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.ArthropleuraPartRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.ambient.AmpyxRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.ambient.SetapeditesRenderer;
@@ -210,6 +214,8 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.BRONTOSCORPIO.get(), BrontoscorpioRenderer::new);
         event.registerEntityRenderer(UP2Entities.RHIZODUS.get(), RhizodusRenderer::new);
         event.registerEntityRenderer(UP2Entities.THYLACINE.get(), ThylacineRenderer::new);
+        event.registerEntityRenderer(UP2Entities.WOOLLY_MAMMOTH.get(), WoollyMammothRenderer::new);
+        event.registerEntityRenderer(UP2Entities.ICHTHYOSAURUS.get(), IchthyosaurusRenderer::new);
         event.registerEntityRenderer(APEntities.MOSASAURUS.get(), MosasaurusRenderer::new);
 
         // Future
@@ -319,6 +325,8 @@ public class ClientModEvents {
         event.registerLayerDefinition(UP2ModelLayers.BRONTOSCORPIO, BrontoscorpioModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.RHIZODUS, RhizodusModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.THYLACINE, ThylacineModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.WOOLLY_MAMMOTH, WoollyMammothModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.ICHTHYOSAURUS, IchthyosaurusModel::createBodyLayer);
 
         // Future
 //        event.registerLayerDefinition(UP2ModelLayers.BARINASUCHUS, BarinasuchusModel::createBodyLayer);

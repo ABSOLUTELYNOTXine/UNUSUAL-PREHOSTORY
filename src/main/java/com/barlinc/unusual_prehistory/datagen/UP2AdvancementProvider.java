@@ -188,6 +188,10 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
         Advancement reviveCryptoclidus = reviveMobAdvancement("revive_cryptoclidus", reviveBrachiosaurus, UP2Items.CRYPTOCLIDUS_EMBRYO.get(), UP2Entities.CRYPTOCLIDUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_cryptoclidus"), helper);
         Advancement reviveKentrosaurus = reviveMobAdvancement("revive_kentrosaurus", reviveBrachiosaurus, UP2Blocks.KENTROSAURUS_EGG.get(), UP2Entities.KENTROSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_kentrosaurus"), helper);
         Advancement reviveKimmeridgebrachypteraeschnidium = reviveMobAdvancement("revive_kimmeridgebrachypteraeschnidium", reviveKentrosaurus, UP2Blocks.KIMMERIDGEBRACHYPTERAESCHNIDIUM_EGGS.get(), UP2Entities.KIMMERIDGEBRACHYPTERAESCHNIDIUM_NYMPH.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_kimmeridgebrachypteraeschnidium"), helper);
+        Advancement obtainIchthyosaurus = createAdvancement("obtain_ichthyosaurus_embryo", reviveKimmeridgebrachypteraeschnidium, UP2Items.ICHTHYOSAURUS_EMBRYO.get(), FrameType.TASK, true, true, true)
+                .addCriterion("item", InventoryChangeTrigger.TriggerInstance.hasItems(UP2Items.ICHTHYOSAURUS_EMBRYO.get()))
+                .save(consumer, UnusualPrehistory2.modPrefix("obtain_ichthyosaurus_embryo"), helper);
+        Advancement reviveIchthyosaurus = reviveMobAdvancement("revive_ichthyosaurus", reviveKimmeridgebrachypteraeschnidium, UP2Items.ICHTHYOSAURUS_EMBRYO.get(), UP2Entities.ICHTHYOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_ichthyosaurus"), helper);
         Advancement reviveLorrainosaurus = reviveMobAdvancement("revive_lorrainosaurus", reviveKimmeridgebrachypteraeschnidium, UP2Items.LORRAINOSAURUS_EMBRYO.get(), UP2Entities.LORRAINOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_lorrainosaurus"), helper);
         Advancement reviveMetriorhynchus = reviveMobAdvancement("revive_metriorhynchus", reviveLorrainosaurus, UP2Items.METRIORHYNCHUS_EMBRYO.get(), UP2Entities.METRIORHYNCHUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_metriorhynchus"), helper);
         Advancement revivePterodactylus = reviveMobAdvancement("revive_pterodactylus", reviveMetriorhynchus, UP2Items.PTERODACTYLUS_EGG.get(), UP2Entities.PTERODACTYLUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_pterodactylus"), helper);
@@ -212,6 +216,10 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
 
         // Quaternary
         Advancement reviveMegalania = reviveMobAdvancement("revive_megalania", quaternaryRoot, UP2Blocks.MEGALANIA_EGG.get(), UP2Entities.MEGALANIA.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_megalania"), helper);
+        Advancement obtainWoollyMammoth = createAdvancement("obtain_woolly_mammoth_embryo", reviveMegalania, UP2Items.WOOLLY_MAMMOTH_EMBRYO.get(), FrameType.TASK, true, true, true)
+                .addCriterion("item", InventoryChangeTrigger.TriggerInstance.hasItems(UP2Items.WOOLLY_MAMMOTH_EMBRYO.get()))
+                .save(consumer, UnusualPrehistory2.modPrefix("obtain_woolly_mammoth_embryo"), helper);
+        Advancement reviveWoollyMammoth = reviveMobAdvancement("revive_woolly_mammoth", reviveMegalania, UP2Items.WOOLLY_MAMMOTH_EMBRYO.get(), UP2Entities.WOOLLY_MAMMOTH.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_woolly_mammoth"), helper);
 
         // Holocene
         Advancement reviveTalpanas = reviveMobAdvancement("revive_talpanas", holoceneRoot, UP2Items.TALPANAS_EGG.get(), UP2Entities.TALPANAS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_talpanas"), helper);

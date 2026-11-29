@@ -1,5 +1,7 @@
 package com.barlinc.unusual_prehistory.entity.utils;
 
+import net.minecraft.world.entity.Pose;
+
 public enum UP3Poses {
     ATTACKING,
     ATTACKING_FAST,
@@ -39,5 +41,9 @@ public enum UP3Poses {
     MAUL_CHARGE,
     MAULING,
     MAUL_FAIL,
-    GRAB_END
+    GRAB_END;
+
+    public Pose get() {
+        return Pose.valueOf(this.name());
+    }
 }

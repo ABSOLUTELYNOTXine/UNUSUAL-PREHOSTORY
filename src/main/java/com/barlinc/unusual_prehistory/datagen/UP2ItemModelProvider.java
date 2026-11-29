@@ -179,6 +179,10 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(PSILOPTERUS_EGG);
         this.item(BRONTOSCORPIO_EMBRYO);
         this.item(THYLACINE_EMBRYO);
+        this.item(WOOLLY_MAMMOTH_EMBRYO);
+        this.item(ICHTHYOSAURUS_EMBRYO);
+        this.item(MOLAR_FOSSIL);
+        this.item(FISH_REPTILE_FOSSIL);
         this.item(THUNDEROUS_FOSSIL);
         this.item(SUCTION_FOSSIL);
         this.item(STRIPED_PELT);

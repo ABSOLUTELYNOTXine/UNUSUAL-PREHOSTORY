@@ -32,6 +32,8 @@ public class UnusualPrehistory2Tab {
                         output.accept(BRONTOSCORPIO_SPAWN_EGG.get());
                         output.accept(RHIZODUS_SPAWN_EGG.get());
                         output.accept(THYLACINE_SPAWN_EGG.get());
+                        output.accept(WOOLLY_MAMMOTH_SPAWN_EGG.get());
+                        output.accept(ICHTHYOSAURUS_SPAWN_EGG.get());
                         output.accept(AQUILOLAMNA_SPAWN_EGG.get());
                         output.accept(BRACHIOSAURUS_SPAWN_EGG.get());
                         output.accept(CARNOTAURUS_SPAWN_EGG.get());
@@ -207,6 +209,8 @@ public class UnusualPrehistory2Tab {
                         output.accept(ROCKET_FOSSIL.get());
                         output.accept(PILLAR_FOSSIL.get());
                         output.accept(THUNDEROUS_FOSSIL.get());
+                        output.accept(MOLAR_FOSSIL.get());
+                        output.accept(FISH_REPTILE_FOSSIL.get());
                         output.accept(SUCTION_FOSSIL.get());
                         output.accept(STRIPED_PELT.get());
                         output.accept(SHORT_WING_FOSSIL.get());
@@ -276,6 +280,8 @@ public class UnusualPrehistory2Tab {
                         output.accept(PRAEPUSA_EMBRYO.get());
                         output.accept(BRONTOSCORPIO_EMBRYO.get());
                         output.accept(THYLACINE_EMBRYO.get());
+                        output.accept(WOOLLY_MAMMOTH_EMBRYO.get());
+                        output.accept(ICHTHYOSAURUS_EMBRYO.get());
 
                         output.accept(UP2Blocks.COELACANTHUS_ROE.get());
                         output.accept(UP2Blocks.DUNKLEOSTEUS_SAC.get());

@@ -182,6 +182,8 @@ public class UP2ItemTags {
     public static final TagKey<Item> BRONTOSCORPIO_RECIPE_MAPPINGS = modItemTag("recipe_mappings/brontoscorpio");
     public static final TagKey<Item> RHIZODUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/rhizodus");
     public static final TagKey<Item> THYLACINE_RECIPE_MAPPINGS = modItemTag("recipe_mappings/thylacine");
+    public static final TagKey<Item> ICHTHYOSAURUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/ichthyosaurus");
+    public static final TagKey<Item> WOOLLY_MAMMOTH_RECIPE_MAPPINGS = modItemTag("recipe_mappings/woolly_mammoth");
 
     private static TagKey<Item> modItemTag(String name) {
         return itemTag(UnusualPrehistory2.MOD_ID, name);

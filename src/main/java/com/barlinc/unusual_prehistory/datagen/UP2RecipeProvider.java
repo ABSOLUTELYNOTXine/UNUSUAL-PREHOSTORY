@@ -162,6 +162,8 @@ public class UP2RecipeProvider extends RecipeProvider implements IConditionBuild
         transmogrification(consumer, UP2Items.RUGOSE_FOSSIL.get(), MAJUNGASAURUS_EGG.get().asItem(), 1.5F, 2400);
         transmogrification(consumer, UP2Items.THERMAL_FOSSIL.get(), MEGALANIA_EGG.get().asItem(), 1.5F, 2400);
         transmogrification(consumer, UP2Items.MELTDOWN_FOSSIL.get(), UP2Items.METRIORHYNCHUS_EMBRYO.get(), 1.5F, 2400);
+        transmogrification(consumer, UP2Items.FISH_REPTILE_FOSSIL.get(), UP2Items.ICHTHYOSAURUS_EMBRYO.get(), 1.0F, 1200);
+        transmogrification(consumer, UP2Items.MOLAR_FOSSIL.get(), UP2Items.WOOLLY_MAMMOTH_EMBRYO.get(), 1.5F, 2400);
         transmogrification(consumer, UP2Items.CLAMP_JAW_FOSSIL.get(), UP2Items.LORRAINOSAURUS_EMBRYO.get(), 1.5F, 2400);
         transmogrification(consumer, UP2Items.CRYPTIC_FOSSIL.get(), UP2Items.CRYPTOCLIDUS_EMBRYO.get(), 1.0F, 1200);
         transmogrification(consumer, UP2Items.SAW_FOSSIL.get(), ONCHOPRISTIS_SAC.get().asItem(), 1.5F, 2400);

@@ -1,0 +1,30 @@
+{
+  "name": "Woolly Mammoth",
+  "icon": "unusual_prehistory:textures/gui/paleopedia/icons/woolly_mammoth.png",
+  "category": "unusual_prehistory:mobs",
+  "advancement": "obtain_woolly_mammoth_embryo",
+  "turnin": "revive_woolly_mammoth",
+  "extra_recipe_mappings": {
+    "tag:unusual_prehistory:recipe_mappings/woolly_mammoth": 0
+  },
+  "pages": [
+    {
+      "type": "unusual_prehistory:mob_display",
+      "id": "woolly_mammoth",
+      "rarity": "unusual",
+      "fossil_item": "unusual_prehistory:molar_fossil",
+      "egg_item": "unusual_prehistory:woolly_mammoth_embryo",
+      "flavor_text": "",
+      "image_tooltip": ""
+    },
+    {
+      "id": "woolly_mammoth",
+      "type": "unusual_prehistory:mob_features",
+      "era": "woolly_mammoth",
+      "temperament": "neutral",
+      "clone_type": "embryo",
+      "activity": "diurnal",
+      "diet": "herbivore"
+    }
+  ]
+}

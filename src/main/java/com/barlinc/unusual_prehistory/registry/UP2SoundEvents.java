@@ -282,6 +282,16 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> RHIZODUS_HURT = registerSoundEvent("rhizodus_hurt");
     public static final RegistryObject<SoundEvent> RHIZODUS_DEATH = registerSoundEvent("rhizodus_death");
     public static final RegistryObject<SoundEvent> RHIZODUS_STEP = registerSoundEvent("rhizodus_step");
+    public static final RegistryObject<SoundEvent> WOOLLY_MAMMOTH_HURT = registerSoundEvent("woolly_mammoth_hurt");
+    public static final RegistryObject<SoundEvent> WOOLLY_MAMMOTH_DEATH = registerSoundEvent("woolly_mammoth_death");
+    public static final RegistryObject<SoundEvent> WOOLLY_MAMMOTH_IDLE = registerSoundEvent("woolly_mammoth_idle");
+    public static final RegistryObject<SoundEvent> WOOLLY_MAMMOTH_STEP = registerSoundEvent("woolly_mammoth_step");
+    public static final RegistryObject<SoundEvent> ICHTHYOSAURUS_HURT = registerSoundEvent("ichthyosaurus_hurt");
+    public static final RegistryObject<SoundEvent> ICHTHYOSAURUS_DEATH = registerSoundEvent("ichthyosaurus_death");
+    public static final RegistryObject<SoundEvent> ICHTHYOSAURUS_IDLE = registerSoundEvent("ichthyosaurus_idle");
+    public static final RegistryObject<SoundEvent> ICHTHYOSAURUS_FLOP = registerSoundEvent("ichthyosaurus_flop");
+    public static final RegistryObject<SoundEvent> ICHTHYOSAURUS_DASH = registerSoundEvent("ichthyosaurus_dash");
+    public static final RegistryObject<SoundEvent> ICHTHYOSAURUS_DASH_READY = registerSoundEvent("ichthyosaurus_dash_ready");
 
     private static RegistryObject<SoundEvent> registerSoundEvent(final String soundName) {
         return SOUND_EVENTS.register(soundName, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(UnusualPrehistory2.MOD_ID, soundName)));

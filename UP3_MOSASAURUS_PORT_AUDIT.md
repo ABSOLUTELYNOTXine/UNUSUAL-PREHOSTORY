@@ -59,7 +59,8 @@ AP does not define a natural-spawn placement for Mosasaurus. This port does not 
 
 - Source integration: done.
 - Resource and registration wiring: done in source.
-- Forge build / GitHub Actions exact-HEAD CI: not yet run for this port.
+- Build #286 reached `compileJava` and failed on three identical API errors because `UP3Poses.GRAB_END` did not expose `get()`. This is corrected in the combined source update by using the same `Pose.valueOf(name())` adapter as the existing UP2 pose enum.
+- The combined source update also includes Woolly Mammoth and Ichthyosaurus and has not yet passed exact-HEAD CI.
 - Dedicated-server startup, client model bake/renderer, spawn egg, Transmogrifier recipe and in-world AI/animation checks: pending.
 
 Do not report runtime acceptance until the user tests the resulting build. This audit covers Mosasaurus only.

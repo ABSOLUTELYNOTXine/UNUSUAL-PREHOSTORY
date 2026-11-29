@@ -322,7 +322,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 DUBIOUS_FOSSIL.get(),
                 CLAMP_JAW_FOSSIL.get(),
                 CRYPTIC_FOSSIL.get(),
-                FOOTPRINT_FOSSIL.get()
+                FOOTPRINT_FOSSIL.get(),
+                FISH_REPTILE_FOSSIL.get()
         );
         this.tag(UP2ItemTags.CENOZOIC_FOSSILS).add(
                 TRUNK_MOUSE_FOSSIL.get(),
@@ -333,7 +334,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 DOLPHIN_FOSSIL.get(),
                 AGED_FEATHER.get(),
                 UP2Items.PILLAR_FOSSIL.get(),
-                STRIPED_PELT.get()
+                STRIPED_PELT.get(),
+                MOLAR_FOSSIL.get()
         );
         this.tag(UP2ItemTags.PLANT_FOSSILS).add(
                 BENNETTITALES_FOSSIL.get(),
@@ -397,6 +399,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 UP2Blocks.LYSTROSAURUS_EGG.get().asItem(),
                 UP2Blocks.MAJUNGASAURUS_EGG.get().asItem(),
                 METRIORHYNCHUS_EMBRYO.get(),
+                ICHTHYOSAURUS_EMBRYO.get(),
                 UP2Blocks.ONCHOPRISTIS_SAC.get().asItem(),
                 UP2Blocks.PACHYCEPHALOSAURUS_EGG.get().asItem(),
                 UP2Blocks.PACHYRHINOSAURUS_EGG.get().asItem(),
@@ -414,7 +417,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 TALPANAS_EGG.get(),
                 TELECREX_EGG.get(),
                 UP2Blocks.GIANT_CAMPANILE_EGGS.get().asItem(),
-                THYLACINE_EMBRYO.get()
+                THYLACINE_EMBRYO.get(),
+                WOOLLY_MAMMOTH_EMBRYO.get()
         );
         this.tag(UP2ItemTags.EGGS)
                 .addTag(UP2ItemTags.PALEOZOIC_EGGS)
@@ -443,6 +447,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         this.tag(UP2ItemTags.BRONTOSCORPIO_RECIPE_MAPPINGS).add(BRONTOSCORPIO_SPAWN_EGG.get(), THUNDEROUS_FOSSIL.get(), BRONTOSCORPIO_EMBRYO.get());
         this.tag(UP2ItemTags.RHIZODUS_RECIPE_MAPPINGS).add(RHIZODUS_SPAWN_EGG.get(), SUCTION_FOSSIL.get(), UP2Blocks.RHIZODUS_ROE.get().asItem());
         this.tag(UP2ItemTags.THYLACINE_RECIPE_MAPPINGS).add(THYLACINE_SPAWN_EGG.get(), STRIPED_PELT.get(), THYLACINE_EMBRYO.get());
+        this.tag(UP2ItemTags.ICHTHYOSAURUS_RECIPE_MAPPINGS).add(ICHTHYOSAURUS_SPAWN_EGG.get(), FISH_REPTILE_FOSSIL.get(), ICHTHYOSAURUS_EMBRYO.get());
+        this.tag(UP2ItemTags.WOOLLY_MAMMOTH_RECIPE_MAPPINGS).add(WOOLLY_MAMMOTH_SPAWN_EGG.get(), MOLAR_FOSSIL.get(), WOOLLY_MAMMOTH_EMBRYO.get());
 
         this.tag(UP2ItemTags.TAMES_THYLACINE).add(Items.COOKED_CHICKEN, Items.CHICKEN);
         this.tag(UP2ItemTags.TEMPTS_THYLACINE).addTags(UP2ItemTags.DIET_CARNIVORE, UP2ItemTags.TAMES_THYLACINE);

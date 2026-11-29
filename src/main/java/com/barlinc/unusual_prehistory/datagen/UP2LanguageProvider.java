@@ -301,6 +301,25 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.sound(UP2SoundEvents.METRIORHYNCHUS_IDLE, "Metriorhynchus hisses");
         this.sound(UP2SoundEvents.METRIORHYNCHUS_BITE, "Metriorhynchus bites");
         this.sound(UP2SoundEvents.METRIORHYNCHUS_BELLOW, "Metriorhynchus bellows");
+        this.sound(UP2SoundEvents.WOOLLY_MAMMOTH_HURT, "Woolly Mammoth hurts");
+        this.sound(UP2SoundEvents.WOOLLY_MAMMOTH_DEATH, "Woolly Mammoth dies");
+        this.sound(UP2SoundEvents.WOOLLY_MAMMOTH_IDLE, "Woolly Mammoth calls");
+        this.sound(UP2SoundEvents.WOOLLY_MAMMOTH_STEP, "Woolly Mammoth steps");
+        this.sound(UP2SoundEvents.ICHTHYOSAURUS_HURT, "Ichthyosaurus hurts");
+        this.sound(UP2SoundEvents.ICHTHYOSAURUS_DEATH, "Ichthyosaurus dies");
+        this.sound(UP2SoundEvents.ICHTHYOSAURUS_IDLE, "Ichthyosaurus calls");
+        this.sound(UP2SoundEvents.ICHTHYOSAURUS_FLOP, "Ichthyosaurus flops");
+        this.sound(UP2SoundEvents.ICHTHYOSAURUS_DASH, "Ichthyosaurus dashes");
+        this.sound(UP2SoundEvents.ICHTHYOSAURUS_DASH_READY, "Ichthyosaurus is ready to dash");
+
+        this.add("advancement.unusual_prehistory.obtain_ichthyosaurus_embryo", "Fish-Lizard Fossil");
+        this.add("advancement.unusual_prehistory.obtain_ichthyosaurus_embryo.desc", "Obtain an Ichthyosaurus Embryo");
+        this.add("advancement.unusual_prehistory.revive_ichthyosaurus", "Return to the Sea");
+        this.add("advancement.unusual_prehistory.revive_ichthyosaurus.desc", "Revive an Ichthyosaurus");
+        this.add("advancement.unusual_prehistory.obtain_woolly_mammoth_embryo", "An Old Giant");
+        this.add("advancement.unusual_prehistory.obtain_woolly_mammoth_embryo.desc", "Obtain a Woolly Mammoth Embryo");
+        this.add("advancement.unusual_prehistory.revive_woolly_mammoth", "The Ice Age Returns");
+        this.add("advancement.unusual_prehistory.revive_woolly_mammoth.desc", "Revive a Woolly Mammoth");
 
         this.translateBannerPattern("ooze");
         this.translateBannerPattern("metriorhynchus");

@@ -18,6 +18,8 @@ import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Arthropleura;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Brontoscorpio;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Rhizodus;
 import com.barlinc.unusual_prehistory.entity.mob.recently_extinct.Thylacine;
+import com.barlinc.unusual_prehistory.entity.mob.cenozoic.WoollyMammoth;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Ichthyosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.average_prehistory.Mosasaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Lorrainosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Cryptoclidus;
@@ -165,6 +167,8 @@ public class ModEvents {
         event.put(UP2Entities.BRONTOSCORPIO.get(), Brontoscorpio.createAttributes().build());
         event.put(UP2Entities.RHIZODUS.get(), Rhizodus.createAttributes().build());
         event.put(UP2Entities.THYLACINE.get(), Thylacine.createAttributes().build());
+        event.put(UP2Entities.WOOLLY_MAMMOTH.get(), WoollyMammoth.createAttributes().build());
+        event.put(UP2Entities.ICHTHYOSAURUS.get(), Ichthyosaurus.createAttributes().build());
         event.put(APEntities.MOSASAURUS.get(), Mosasaurus.createAttributes().build());
 
         // Future

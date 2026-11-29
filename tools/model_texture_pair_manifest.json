@@ -473,6 +473,56 @@
           "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/recently_extinct/ThylacineRenderer.java"
         }
       ]
+    },
+    {
+      "id": "woolly_mammoth",
+      "class": "WoollyMammoth",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/cenozoic/WoollyMammothModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/cenozoic/WoollyMammothRenderer.java",
+      "layer_constant": "WOOLLY_MAMMOTH",
+      "layer_name": "woolly_mammoth",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/woolly_mammoth/woolly_mammoth.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/woolly_mammoth.png",
+      "renderer_path_override": {
+        "donor_resource": "textures/entity/mob/woolly_mammoth.png",
+        "reason": "The pinned donor renderer refers to a flat texture path that is absent from the pinned resource tree. The original donor PNG is nested under the species directory; the UP3 renderer resolves that exact nested source atlas."
+      },
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/woolly_mammoth/woolly_mammoth.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/woolly_mammoth/woolly_mammoth.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/cenozoic/WoollyMammothRenderer.java"
+        }
+      ]
+    },
+    {
+      "id": "ichthyosaurus",
+      "class": "Ichthyosaurus",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/IchthyosaurusModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/IchthyosaurusRenderer.java",
+      "layer_constant": "ICHTHYOSAURUS",
+      "layer_name": "ichthyosaurus",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/ichthyosaurus/ichthyosaurus.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/ichthyosaurus.png",
+      "renderer_path_override": {
+        "donor_resource": "textures/entity/mob/ichthyosaurus.png",
+        "reason": "The pinned donor renderer refers to a flat texture path that is absent from the pinned resource tree. The original donor PNG is nested under the species directory; the UP3 renderer resolves that exact nested source atlas."
+      },
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/ichthyosaurus/ichthyosaurus.png",
+          "source": "donor",
+          "source_path": "textures/entity/mob/ichthyosaurus/ichthyosaurus.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/IchthyosaurusRenderer.java"
+        }
+      ]
     }
   ],
   "multipart_species": [

@@ -20,6 +20,8 @@ import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Arthropleura;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Brontoscorpio;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Rhizodus;
 import com.barlinc.unusual_prehistory.entity.mob.recently_extinct.Thylacine;
+import com.barlinc.unusual_prehistory.entity.mob.cenozoic.WoollyMammoth;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Ichthyosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.ArthropleuraPart;
 import com.barlinc.unusual_prehistory.entity.mob.cenozoic.Nihohae;
 import com.barlinc.unusual_prehistory.entity.mob.ambient.Ampyx;
@@ -137,6 +139,8 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<Brontoscorpio>> BRONTOSCORPIO = registerLivingEntity("brontoscorpio", Brontoscorpio::new, MobCategory.CREATURE, builder -> builder.sized(1.15F, 0.9F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Rhizodus>> RHIZODUS = registerLivingEntity("rhizodus", Rhizodus::new, MobCategory.WATER_CREATURE, builder -> builder.sized(1.7F, 1.8F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Thylacine>> THYLACINE = registerLivingEntity("thylacine", Thylacine::new, MobCategory.CREATURE, builder -> builder.sized(0.7F, 0.8F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<WoollyMammoth>> WOOLLY_MAMMOTH = registerLivingEntity("woolly_mammoth", WoollyMammoth::new, MobCategory.CREATURE, builder -> builder.sized(3.6F, 4.9F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Ichthyosaurus>> ICHTHYOSAURUS = registerLivingEntity("ichthyosaurus", Ichthyosaurus::new, MobCategory.WATER_CREATURE, builder -> builder.sized(1.5F, 1.5F).setTrackingRange(10));
 
     // Future
 //    public static final RegistryObject<EntityType<Barinasuchus>> BARINASUCHUS = registerLivingEntity("barinasuchus", Barinasuchus::new, MobCategory.CREATURE, 1.5F, 2.1F);

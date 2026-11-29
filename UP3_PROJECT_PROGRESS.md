@@ -7,13 +7,13 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 ## Current count
 
-- **20 species source-integrated** into the UP3 work. This counts species with their mob/entity implementation connected to the project, not every pre-existing registration in the base mod.
+- **22 species source-integrated** into the UP3 work. This counts species with their mob/entity implementation connected to the project, not every pre-existing registration in the base mod.
 - **2 species temporarily paused:** Coelophysis and Austroraptor.
 - **3 other species are not active for separate reasons:** Bananogmius is excluded because no usable complete implementation is available; Eryon was retired by the developer; Dimorphodon is deferred until the developer's existing working Minecraft 1.20.1 implementation is supplied.
 
 Coelophysis is source-integrated but paused because its recent development work became disproportionately complex. Austroraptor was removed from the active integration queue because of persistent 360-degree wandering/turning behavior; it remains paused, not an approved active port. Neither pause should be confused with Bananogmius' lack of a complete donor implementation, Eryon's retirement or Dimorphodon's later source-transfer plan.
 
-## Integrated roster (19)
+## Integrated roster (22)
 
 1. Ampyx
 2. Aquilolamna
@@ -35,10 +35,14 @@ Coelophysis is source-integrated but paused because its recent development work 
 18. Rhizodus
 19. Thylacine
 20. Mosasaurus (scoped AP exception; current source port; CI/runtime verification pending)
+21. Woolly Mammoth (pinned UP2 old-main source integration; CI/runtime verification pending)
+22. Ichthyosaurus (pinned UP2 old-main source integration; CI/runtime verification pending)
 
-**Latest exact-HEAD validation:** Build #284 (run `46257189455`, tested source `050b4eed72093a9176924bf288c7c66abfeda2ae`) passed the full GitHub-hosted `windows-2022` / Java 17 pipeline. This includes the corrected Brontoscorpio/Rhizodus/Thylacine texture provenance and animation playback calls. The user has not yet re-tested that build in-game, so these three species remain source-integrated, not runtime-accepted. Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46257189455-attempt-1.
+**Latest exact-HEAD validation:** Build #284 (run `46257189455`, tested source `050b4eed72093a9176924bf288c7c66abfeda2ae`) passed the full GitHub-hosted `windows-2022` / Java 17 pipeline. This includes the corrected Brontoscorpio/Rhizodus/Thylacine texture provenance and animation playback calls. The user subsequently confirmed all three work in-game; they are runtime-accepted based on the user's report. Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46257189455-attempt-1.
 
 **Mosasaurus has now been source-integrated from pinned AP commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda.** Its Forge 1.20.1 entity, AI, model, animations, renderer, AP-namespaced spawn egg/embryo/Surge Fossil and Transmogrifier recipe are connected, but this new source has not yet passed CI or in-world testing. See UP3_MOSASAURUS_PORT_AUDIT.md.
+
+**New 2026-11-29 source ports:** Mosasaurus (scoped AP exception), Woolly Mammoth and Ichthyosaurus are included in the current combined UP3 source update. Build #286 on the Mosasaurus-only commit failed during compilation because `UP3Poses.GRAB_END.get()` was unavailable; the new Pose adapter and the two UP2 donor species are included in the current combined source update. This combined update has not yet passed CI and is not runtime-accepted. See `UP3_MOSASAURUS_PORT_AUDIT.md`, `UP3_WOOLLY_MAMMOTH_PORT_AUDIT.md` and `UP3_ICHTHYOSAURUS_PORT_AUDIT.md`.
 
 **Source-integrated does not mean runtime-accepted.** Each species still has its own client rendering, dedicated-server and in-world acceptance gates; see `UP3_PORT_STATUS.md` and `UP3_RUNTIME_AUDIT_TASKS.md`.
 
@@ -57,5 +61,5 @@ Coelophysis is source-integrated but paused because its recent development work 
 - Count one species once when its entity/mob implementation is source-integrated, even if it has multiple variants, models or helper entities.
 - Do not count Spawn Eggs, multipart helpers, projectile entities, fossils or egg items as species.
 - Do not count a successful compile or a registry entry as runtime acceptance.
-- Keep the 19 integrated species separate from the base mod's overall active entity-registration total.
+- Keep the 22 integrated species separate from the base mod's overall active entity-registration total.
 - Reconcile this document whenever a species is integrated, paused, resumed, excluded, retired or deferred. Update `AI_START_HERE.md` when the authoritative project state changes.
