@@ -13,7 +13,7 @@ Donor branch snapshot: `original-mods@aaa81c13796a0754745de3c67489fac787cb0e47`
 - Underwater player riding retains donor `PlayerRideableJumping` behavior: directional swimming, charged dash, cooldown and underwater passenger Water Breathing. Passengers are ejected in the donor's on-land/baby conditions.
 - Model and animations retain the UP2 2.0.0 mesh and UV layout. The active body atlas is now the historical old-future-stuff Ichthyosaurus atlas at textures/entity/mob/ichthyosaurus.png; it is byte-checked against the pinned archive and the target model's createBodyLayer() is checked against that archive's model.
 - The original UP2 rider layer's player-render offset is lowered from -1.2 to -0.65 for the rendered passenger only. No passenger entity position, riding hitbox or server-side seat position is changed.
-- Wild Ichthyosaurus is tamed **only with `Items.BONE`**. Each successful interaction attempt consumes one bone in survival (creative inventory is not consumed), plays the ordinary eating feedback and emits bone eating particles. The existing persisted TAME_ATTEMPTS field and four-failed-attempts-then-50%-chance pattern remain unchanged, with a 25-tick cooldown. Fish buckets, filled buckets and raw fish do not tame it. The piscivore diet tag remains for ordinary diet/feeding behavior only. A tamed adult can be mounted only by its owner through the inherited owner-interaction path.
+- Wild Ichthyosaurus is tamed **only with `Items.BONE`**, using the straightforward vanilla wolf pattern: every survival interaction consumes exactly one bone and independently rolls a 1-in-3 tame chance. There is no taming cooldown or custom attempt counter. A failed roll broadcasts vanilla taming event `6` (smoke); success calls `tame(player)`, stops navigation, clears the target and broadcasts event `7` (hearts). These events reach the inherited `TamableAnimal` particle handler through `PrehistoricMob.handleEntityEvent`. Creative players do not consume bones. Fish buckets, filled buckets and raw fish do not tame it. The piscivore diet tag remains for ordinary diet/feeding behavior only. A tamed adult can be mounted only by its owner through the inherited owner-interaction path.
 - Spawn Egg, Ichthyosaurus Embryo, Fish-Reptile Fossil, sound files and Paleopedia icon/render/unknown render remain integrated.
 
 ## Acquisition and resources
@@ -35,7 +35,7 @@ Donor branch snapshot: `original-mods@aaa81c13796a0754745de3c67489fac787cb0e47`
 
 ## Verification requirements
 
-- GitHub Actions verifies the old-future-stuff atlas byte-for-byte, compares the Ichthyosaurus model mesh/UV geometry to the pinned historical model and runs focused regression tests for taming, owner-only riding and the visual passenger offset.
+- GitHub Actions verifies the old-future-stuff atlas byte-for-byte, compares the Ichthyosaurus model mesh/UV geometry to the pinned historical model and runs focused regression tests for one-bone-per-attempt consumption, the vanilla 1-in-3 success roll, inherited wolf-style smoke/hearts events, bone-only taming, owner-only riding and the visual passenger offset.
 - The rider correction is render-layer-only. In-game acceptance must confirm that the player's visible model now sits on the Ichthyosaurus while the player's hitbox stays unchanged.
 - In-game acceptance must also confirm bone-only taming and one-bone consumption per attempt, that cod/tropical-fish buckets do nothing, successful owner-only mounting after taming, water controls/dash, schooling, passenger breathing, sounds and spawn-egg behavior.
 
