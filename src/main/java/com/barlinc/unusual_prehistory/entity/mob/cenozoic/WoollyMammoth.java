@@ -128,5 +128,4 @@ public class WoollyMammoth extends PrehistoricMob {
         return UnusualPrehistory2.modPrefix("textures/entity/mob/woolly_mammoth/woolly_mammoth.png");
     }
 
-    @Nullable
 }
