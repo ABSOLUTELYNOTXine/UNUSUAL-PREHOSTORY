@@ -85,11 +85,6 @@ public class WoollyMammoth extends PrehistoricMob {
         return this.isBaby() ? 6.0F : 10.0F;
     }
 
-    @Override
-    public float getAgeScale() {
-        return this.isBaby() ? 0.25F : 1.0F;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
