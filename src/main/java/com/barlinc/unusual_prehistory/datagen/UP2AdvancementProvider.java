@@ -192,10 +192,10 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
                 .addCriterion("item", InventoryChangeTrigger.TriggerInstance.hasItems(UP2Items.ICHTHYOSAURUS_EMBRYO.get()))
                 .save(consumer, UnusualPrehistory2.modPrefix("obtain_ichthyosaurus_embryo"), helper);
         Advancement reviveIchthyosaurus = reviveMobAdvancement("revive_ichthyosaurus", reviveKimmeridgebrachypteraeschnidium, UP2Items.ICHTHYOSAURUS_EMBRYO.get(), UP2Entities.ICHTHYOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_ichthyosaurus"), helper);
-        Advancement obtainLeedsichthys = createAdvancement("obtain_leedsichthys_roe", reviveIchthyosaurus, UP2Blocks.LEEDSICHTHYS_ROE.get(), FrameType.TASK, true, true, true)
+        Advancement obtainLeedsichthys = createAdvancement("obtain_leedsichthys_roe", jurassicRoot, UP2Blocks.LEEDSICHTHYS_ROE.get(), FrameType.TASK, true, true, true)
                 .addCriterion("item", InventoryChangeTrigger.TriggerInstance.hasItems(UP2Blocks.LEEDSICHTHYS_ROE.get().asItem()))
                 .save(consumer, UnusualPrehistory2.modPrefix("obtain_leedsichthys_roe"), helper);
-        Advancement reviveLeedsichthys = reviveMobAdvancement("revive_leedsichthys", reviveIchthyosaurus, UP2Blocks.LEEDSICHTHYS_ROE.get(), UP2Entities.LEEDSICHTHYS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_leedsichthys"), helper);
+        Advancement reviveLeedsichthys = reviveMobAdvancement("revive_leedsichthys", obtainLeedsichthys, UP2Blocks.LEEDSICHTHYS_ROE.get(), UP2Entities.LEEDSICHTHYS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_leedsichthys"), helper);
         Advancement reviveLorrainosaurus = reviveMobAdvancement("revive_lorrainosaurus", reviveKimmeridgebrachypteraeschnidium, UP2Items.LORRAINOSAURUS_EMBRYO.get(), UP2Entities.LORRAINOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_lorrainosaurus"), helper);
         Advancement reviveMetriorhynchus = reviveMobAdvancement("revive_metriorhynchus", reviveLorrainosaurus, UP2Items.METRIORHYNCHUS_EMBRYO.get(), UP2Entities.METRIORHYNCHUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_metriorhynchus"), helper);
         Advancement revivePterodactylus = reviveMobAdvancement("revive_pterodactylus", reviveMetriorhynchus, UP2Items.PTERODACTYLUS_EGG.get(), UP2Entities.PTERODACTYLUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_pterodactylus"), helper);
@@ -209,14 +209,14 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
         Advancement revivePachycephalosaurus = reviveMobAdvancement("revive_pachycephalosaurus", reviveOnchopristis, UP2Blocks.PACHYCEPHALOSAURUS_EGG.get(), UP2Entities.PACHYCEPHALOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_pachycephalosaurus"), helper);
         Advancement reviveUlughbegsaurus = reviveMobAdvancement("revive_ulughbegsaurus", revivePachycephalosaurus, UP2Blocks.ULUGHBEGSAURUS_EGG.get(), UP2Entities.ULUGHBEGSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_ulughbegsaurus"), helper);
         Advancement revivePachyrhinosaurus = reviveMobAdvancement("revive_pachyrhinosaurus", reviveUlughbegsaurus, UP2Blocks.PACHYRHINOSAURUS_EGG.get(), UP2Entities.PACHYRHINOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_pachyrhinosaurus"), helper);
-        Advancement obtainTherizinosaurus = createAdvancement("obtain_therizinosaurus_egg", revivePachyrhinosaurus, UP2Blocks.THERIZINOSAURUS_EGG.get(), FrameType.TASK, true, true, true)
+        Advancement obtainTherizinosaurus = createAdvancement("obtain_therizinosaurus_egg", cretaceousRoot, UP2Blocks.THERIZINOSAURUS_EGG.get(), FrameType.TASK, true, true, true)
                 .addCriterion("item", InventoryChangeTrigger.TriggerInstance.hasItems(UP2Blocks.THERIZINOSAURUS_EGG.get().asItem()))
                 .save(consumer, UnusualPrehistory2.modPrefix("obtain_therizinosaurus_egg"), helper);
-        Advancement reviveTherizinosaurus = reviveMobAdvancement("revive_therizinosaurus", revivePachyrhinosaurus, UP2Blocks.THERIZINOSAURUS_EGG.get(), UP2Entities.THERIZINOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_therizinosaurus"), helper);
-        Advancement obtainConcavenator = createAdvancement("obtain_concavenator_egg", revivePachyrhinosaurus, UP2Blocks.CONCAVENATOR_EGG.get(), FrameType.TASK, true, true, true)
+        Advancement reviveTherizinosaurus = reviveMobAdvancement("revive_therizinosaurus", obtainTherizinosaurus, UP2Blocks.THERIZINOSAURUS_EGG.get(), UP2Entities.THERIZINOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_therizinosaurus"), helper);
+        Advancement obtainConcavenator = createAdvancement("obtain_concavenator_egg", cretaceousRoot, UP2Blocks.CONCAVENATOR_EGG.get(), FrameType.TASK, true, true, true)
                 .addCriterion("item", InventoryChangeTrigger.TriggerInstance.hasItems(UP2Blocks.CONCAVENATOR_EGG.get().asItem()))
                 .save(consumer, UnusualPrehistory2.modPrefix("obtain_concavenator_egg"), helper);
-        Advancement reviveConcavenator = reviveMobAdvancement("revive_concavenator", revivePachyrhinosaurus, UP2Blocks.CONCAVENATOR_EGG.get(), UP2Entities.CONCAVENATOR.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_concavenator"), helper);
+        Advancement reviveConcavenator = reviveMobAdvancement("revive_concavenator", obtainConcavenator, UP2Blocks.CONCAVENATOR_EGG.get(), UP2Entities.CONCAVENATOR.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_concavenator"), helper);
 
         // Paleogene
         Advancement reviveLeptictidium = reviveMobAdvancement("revive_leptictidium", paleogeneRoot, UP2Items.LEPTICTIDIUM_EMBRYO.get(), UP2Entities.LEPTICTIDIUM.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_leptictidium"), helper);

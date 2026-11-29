@@ -469,7 +469,6 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
 
         this.tag(UP2ItemTags.TAMES_THYLACINE).add(Items.COOKED_CHICKEN, Items.CHICKEN);
         this.tag(UP2ItemTags.TEMPTS_THYLACINE).addTags(UP2ItemTags.DIET_CARNIVORE, UP2ItemTags.TAMES_THYLACINE);
-        this.tag(UP2ItemTags.DIET_PISCIVORE).add(UP2Items.LEEDSICHTHYS_SLICE.get());
         this.tag(UP2ItemTags.TAMES_CONCAVENATOR).addTags(ItemTags.SAND).add(Items.SOUL_SAND, Items.SOUL_SOIL);
         this.tag(UP2ItemTags.TEMPTS_CONCAVENATOR).addTags(UP2ItemTags.DIET_CARNIVORE, UP2ItemTags.TAMES_CONCAVENATOR);
         this.tag(UP2ItemTags.CONCAVENATOR_SAND_ARMOR_ITEMS).add(Blocks.SANDSTONE.asItem());
