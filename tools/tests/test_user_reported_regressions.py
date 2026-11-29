@@ -190,5 +190,89 @@ class UserReportedRegressionsTest(unittest.TestCase):
         self.assertEqual(model["textures"]["layer0"], "unusual_prehistory:item/fossilized_footprint")
 
 
+
+    def test_new_mob_smooth_animations_use_partial_ticks_not_playback_speed(self):
+        model_paths = (
+            ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/paleozoic/BrontoscorpioModel.java",
+            ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/paleozoic/RhizodusModel.java",
+            ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/recently_extinct/ThylacineModel.java",
+        )
+        for path in model_paths:
+            with self.subTest(model=path.name):
+                source = path.read_text(encoding="utf-8")
+                self.assertIn("animateSmoothWithPartialTicks(", source)
+                self.assertNotIn("this.animateSmooth(", source)
+
+        base_model = (ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/UP2Model.java").read_text(encoding="utf-8")
+        self.assertIn(
+            "animationState.animateWithPartialTicks(this, definition, ageInTicks, partialTicks, speed);",
+            base_model,
+        )
+
+    def test_three_mob_body_textures_match_the_historical_future_archive(self):
+        expected = (
+            (
+                "brontoscorpio",
+                ROOT / "src/main/resources/assets/unusual_prehistory/textures/entity/mob/brontoscorpio.png",
+                "18e3cd720890f41801595a4f8cc9ed46ba348ee6",
+                (64, 64),
+                ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/BrontoscorpioRenderer.java",
+            ),
+            (
+                "rhizodus",
+                ROOT / "src/main/resources/assets/unusual_prehistory/textures/entity/mob/rhizodus.png",
+                "4e002b3904bcc8291e7d26d09117c64eda326dfa",
+                (256, 256),
+                ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/RhizodusRenderer.java",
+            ),
+            (
+                "thylacine",
+                ROOT / "src/main/resources/assets/unusual_prehistory/textures/entity/mob/thylacine.png",
+                "10aea5cf3a2201f97c3611f69842d0f48e09b6fc",
+                (64, 64),
+                ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/recently_extinct/ThylacineRenderer.java",
+            ),
+        )
+        from PIL import Image
+        import hashlib
+
+        for name, texture, expected_git_blob_sha, expected_size, renderer_path in expected:
+            with self.subTest(mob=name):
+                self.assertTrue(texture.is_file(), str(texture))
+                payload = texture.read_bytes()
+                git_blob = hashlib.sha1(b"blob " + str(len(payload)).encode("ascii") + bytes((0,)) + payload).hexdigest()
+                self.assertEqual(git_blob, expected_git_blob_sha)
+                with Image.open(texture) as image:
+                    self.assertEqual(image.size, expected_size)
+                renderer = renderer_path.read_text(encoding="utf-8")
+                self.assertIn(f"textures/entity/mob/{name}.png", renderer)
+
+        self.assertFalse(
+            (ROOT / "src/main/resources/assets/unusual_prehistory/textures/entity/mob/rhizodus/rhizodus.png").exists()
+        )
+        self.assertFalse(
+            (ROOT / "src/main/resources/assets/unusual_prehistory/textures/entity/mob/brontoscorpio/brontoscorpio.png").exists()
+        )
+        self.assertFalse(
+            (ROOT / "src/main/resources/assets/unusual_prehistory/textures/entity/mob/thylacine/thylacine.png").exists()
+        )
+
+        manifest = json.loads(
+            (ROOT / "tools/model_texture_pair_manifest.json").read_text(encoding="utf-8")
+        )
+        for name, expected_path in (
+            ("brontoscorpio", "textures/entity/mob/brontoscorpio.png"),
+            ("rhizodus", "textures/entity/mob/rhizodus.png"),
+            ("thylacine", "textures/entity/mob/thylacine.png"),
+        ):
+            with self.subTest(manifest_species=name):
+                entry = next(item for item in manifest["species"] if item["id"] == name)
+                self.assertEqual(entry["target_resource"], expected_path)
+                self.assertEqual(entry["assets"][0]["target_path"], expected_path)
+                self.assertEqual(entry["assets"][0]["source"], "historical")
+                self.assertEqual(entry["assets"][0]["source_path"], expected_path)
+
+
+
 if __name__ == "__main__":
     unittest.main()

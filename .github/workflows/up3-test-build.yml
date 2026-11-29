@@ -173,6 +173,9 @@ jobs:
             Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/coelophysis.png
             Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/bananogmius.png
             Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/bananogmius.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/brontoscorpio.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/rhizodus.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/thylacine.png
           sparse-checkout-cone-mode: false
           persist-credentials: false
 

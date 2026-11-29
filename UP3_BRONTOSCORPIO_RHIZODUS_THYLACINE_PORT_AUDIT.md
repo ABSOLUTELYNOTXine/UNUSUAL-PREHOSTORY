@@ -61,3 +61,36 @@ The pinned donor does not define natural-spawn biome modifiers/frequencies for t
 3. In-world checks: Brontoscorpio movement/sting/Paralysis timing and immunity; Rhizodus movement/suction, all three multipart hitboxes, packet forwarding, size stages and roe hatching; Thylacine tame/owner commands/defense, prey targeting, breeding/joey, save/reload and animations.
 
 Do not mark runtime acceptance based solely on a successful compile.
+
+
+## 2026-11-29 runtime regression review and corrective source patch
+
+Build #283 passed the Windows 2022 / Java 17 source, resource and Forge build gates, but the user tested the three species in-game and reported a wrong-looking Rhizodus texture atlas and incomplete/slow Brontoscorpio claw and sting attacks. The build result was therefore not accepted as runtime verification.
+
+### Confirmed animation cause
+
+The three model classes called `animateSmooth(state, definition, ageInTicks, partialTicks)`. In this UP3 target, that four-argument overload means **playback speed**, not partial-tick interpolation. The donor API had used that argument as `partialTicks`. UP3 already provides the correct `animateSmoothWithPartialTicks(..., partialTicks)` adapter, but these three model call sites had not been migrated. The value in the partial-tick range was consequently used as playback speed, making every affected smooth clip run too slowly or appear incomplete.
+
+The fix changes the smooth calls in BrontoscorpioModel (8), RhizodusModel (5) and ThylacineModel (9) to `animateSmoothWithPartialTicks`. It does not change the donor animation keyframes, clip durations, attack timers or attack logic. The Brontoscorpio claw/sting AI timers and animation-state transitions were separately compared with the pinned donor and retained unchanged.
+
+### Confirmed texture provenance and UV checks
+
+All three body textures are now placed at the exact flat resource paths used by the historical `old-future-stuff` renderers:
+
+| Species | Historical PNG Git blob | Dimensions | Result |
+|---|---|---:|---|
+| Brontoscorpio | `18e3cd720890f41801595a4f8cc9ed46ba348ee6` | 64×64 | Same bytes as the previous UP3 file; path normalized to donor |
+| Rhizodus | `4e002b3904bcc8291e7d26d09117c64eda326dfa` | 256×256 | Replaced the mismatched `old-main` atlas with the historical file |
+| Thylacine | `10aea5cf3a2201f97c3611f69842d0f48e09b6fc` | 64×64 | Same bytes as the previous UP3 file; path normalized to donor |
+
+The three model layer dimensions and geometry/UV declarations were compared against the historical archive: Brontoscorpio 64×64, Rhizodus 256×256, Thylacine 64×64; the target model geometry and UV rectangles match the historical source after namespace/API-only normalization. Renderer registrations and model-layer registrations were checked and point to the matching species models.
+
+Thylacine's body image itself was **already byte-for-byte identical** to the historical archive. Its visual/animation impression may have been affected by the same partial-tick/speed call-site bug; no replacement art has been invented or repainted. Brontoscorpio's body image was also byte-identical. Rhizodus was the only body atlas with different image bytes: the old UP3 nested asset came from the wrong source variant. The corrective patch uses the historical archive's PNG and original flat renderer path.
+
+The old-future archive also contains Brontoscorpio/Rhizodus bucket PNGs, but no matching bucket item registration exists in either old-main, old-future-stuff or UP3; these are not missing active items and were not introduced.
+
+The UP3 Rhizodus Paleopedia entry's `suction_fossil` reference is intentional and retained; the historical-future page's `minecraft:barrier` was a placeholder, not the desired game item.
+
+### Corrective regression gates and status
+
+A regression test now verifies the three models use the partial-tick adapter, checks the exact historical Git blob identity and dimensions of all three body PNGs, and checks renderer paths plus absence of the incorrect nested texture files. Exact-HEAD GitHub Actions `windows-2022` / Java 17 build and runtime re-test are still required. Do not mark the species runtime-accepted until the user verifies them in-game.

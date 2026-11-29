@@ -177,14 +177,14 @@ public class BrontoscorpioModel extends UP2Model<Brontoscorpio> {
             this.animateWalk(BrontoscorpioAnimations.WALK, limbSwing, limbSwingAmount, 2, 4);
         }
 		this.animateIdleSmooth(entity.idleAnimationState, BrontoscorpioAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 4);
-        this.animateSmooth(entity.warnAnimationState, BrontoscorpioAnimations.SCREECH, ageInTicks, partialTicks);
-        this.animateSmooth(entity.attack1AnimationState, BrontoscorpioAnimations.PINCH_BLEND1, ageInTicks, partialTicks);
-        this.animateSmooth(entity.attack2AnimationState, BrontoscorpioAnimations.PINCH_BLEND2, ageInTicks, partialTicks);
-        this.animateSmooth(entity.stingAnimationState, BrontoscorpioAnimations.STING, ageInTicks, partialTicks);
-        this.animateSmooth(entity.snip1AnimationState, BrontoscorpioAnimations.IDLE_SNIP_BLEND1, ageInTicks, partialTicks);
-        this.animateSmooth(entity.snip2AnimationState, BrontoscorpioAnimations.IDLE_SNIP_BLEND2, ageInTicks, partialTicks);
-        this.animateSmooth(entity.quirkAnimationState, BrontoscorpioAnimations.IDLE_QUIRK_BLEND, ageInTicks, partialTicks);
-        this.animateSmooth(entity.feedAnimationState, BrontoscorpioAnimations.FEED_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.warnAnimationState, BrontoscorpioAnimations.SCREECH, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.attack1AnimationState, BrontoscorpioAnimations.PINCH_BLEND1, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.attack2AnimationState, BrontoscorpioAnimations.PINCH_BLEND2, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.stingAnimationState, BrontoscorpioAnimations.STING, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.snip1AnimationState, BrontoscorpioAnimations.IDLE_SNIP_BLEND1, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.snip2AnimationState, BrontoscorpioAnimations.IDLE_SNIP_BLEND2, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.quirkAnimationState, BrontoscorpioAnimations.IDLE_QUIRK_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.feedAnimationState, BrontoscorpioAnimations.FEED_BLEND, ageInTicks, partialTicks);
     }
 
 	@Override

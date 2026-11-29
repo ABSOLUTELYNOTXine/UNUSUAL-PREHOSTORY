@@ -419,18 +419,14 @@
       "layer_constant": "BRONTOSCORPIO",
       "layer_name": "brontoscorpio",
       "target_renderer_mode": "static",
-      "target_resource": "textures/entity/mob/brontoscorpio/brontoscorpio.png",
+      "target_resource": "textures/entity/mob/brontoscorpio.png",
       "donor_renderer_mode": "static",
       "donor_renderer_resource": "textures/entity/mob/brontoscorpio.png",
-      "renderer_path_override": {
-        "donor_resource": "textures/entity/mob/brontoscorpio.png",
-        "reason": "The pinned UP2 renderer references the flat brontoscorpio texture path, but the original donor PNG is stored in the nested brontoscorpio directory. UP3 keeps the exact donor atlas bytes and updates the Forge renderer to the existing nested asset path."
-      },
       "assets": [
         {
-          "target_path": "textures/entity/mob/brontoscorpio/brontoscorpio.png",
-          "source": "donor",
-          "source_path": "textures/entity/mob/brontoscorpio/brontoscorpio.png",
+          "target_path": "textures/entity/mob/brontoscorpio.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/brontoscorpio.png",
           "role": "body",
           "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/BrontoscorpioRenderer.java"
         }
@@ -444,18 +440,14 @@
       "layer_constant": "RHIZODUS",
       "layer_name": "rhizodus",
       "target_renderer_mode": "static",
-      "target_resource": "textures/entity/mob/rhizodus/rhizodus.png",
+      "target_resource": "textures/entity/mob/rhizodus.png",
       "donor_renderer_mode": "static",
       "donor_renderer_resource": "textures/entity/mob/rhizodus.png",
-      "renderer_path_override": {
-        "donor_resource": "textures/entity/mob/rhizodus.png",
-        "reason": "The pinned UP2 renderer references the flat rhizodus texture path, but the original donor PNG is stored in the nested rhizodus directory. UP3 keeps the exact donor atlas bytes and updates the Forge renderer to the existing nested asset path."
-      },
       "assets": [
         {
-          "target_path": "textures/entity/mob/rhizodus/rhizodus.png",
-          "source": "donor",
-          "source_path": "textures/entity/mob/rhizodus/rhizodus.png",
+          "target_path": "textures/entity/mob/rhizodus.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/rhizodus.png",
           "role": "body",
           "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/RhizodusRenderer.java"
         }
@@ -469,18 +461,14 @@
       "layer_constant": "THYLACINE",
       "layer_name": "thylacine",
       "target_renderer_mode": "static",
-      "target_resource": "textures/entity/mob/thylacine/thylacine.png",
+      "target_resource": "textures/entity/mob/thylacine.png",
       "donor_renderer_mode": "static",
       "donor_renderer_resource": "textures/entity/mob/thylacine.png",
-      "renderer_path_override": {
-        "donor_resource": "textures/entity/mob/thylacine.png",
-        "reason": "The pinned UP2 renderer references the flat thylacine texture path, but the original donor PNG is stored in the nested thylacine directory. UP3 keeps the exact donor atlas bytes and updates the Forge renderer to the existing nested asset path."
-      },
       "assets": [
         {
-          "target_path": "textures/entity/mob/thylacine/thylacine.png",
-          "source": "donor",
-          "source_path": "textures/entity/mob/thylacine/thylacine.png",
+          "target_path": "textures/entity/mob/thylacine.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/thylacine.png",
           "role": "body",
           "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/recently_extinct/ThylacineRenderer.java"
         }

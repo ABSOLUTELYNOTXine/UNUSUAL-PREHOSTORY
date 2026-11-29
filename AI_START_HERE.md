@@ -1,17 +1,17 @@
-**LATEST SOURCE UPDATE — 2026-11-29:** Three pinned UP2 2.0.0 donor ports (Brontoscorpio, Rhizodus and Thylacine) and their acquisition content have been source-integrated on `main`; see `UP3_BRONTOSCORPIO_RHIZODUS_THYLACINE_PORT_AUDIT.md`. The exact-HEAD Windows `windows-2022` / Java 17 CI run is pending, so these are source-integrated but not yet build-verified or runtime-accepted.
+**LATEST SOURCE UPDATE — 2026-11-29:** The Brontoscorpio, Rhizodus and Thylacine ports are source-integrated on `main`. Build #283 (run `46253675966`, source `08e284c096d28b8dd196be8cc07b24d8d3aae813`) passed the GitHub-hosted `windows-2022` / Java 17 pipeline and published test JARs. The user's in-world test then identified two runtime defects: Rhizodus had the wrong body atlas (UP3 used the `old-main` image instead of the historical `old-future-stuff` image), and the three models passed `partialTicks` to the playback-speed overload, slowing smooth animations. A corrective source patch is being prepared; runtime acceptance remains pending. See `UP3_BRONTOSCORPIO_RHIZODUS_THYLACINE_PORT_AUDIT.md`.
 
-**PREVIOUS SOURCE UPDATE — 2026-11-28:** Build #253 (run `46163153606`, source `4d3c69eff103e655edcea7f9194ecbd7d412a152`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline. The user tested it in-game and accepted the Coelophysis chase → stop → tail-whip sequence. On 2026-11-28 the developer then paused Coelophysis and rejected its custom revival content: Long Fossil, ordinary Coelophysis Egg, recipe, projectile registration/renderer and both item textures have been removed. The Coelophysis mob and its Spawn Egg remain. The cleanup has not yet passed a new exact-HEAD build. See `UP3_COELOPHYSIS_REVIVAL_AUDIT.md` and `UP3_PROJECT_PROGRESS.md`.
+**PREVIOUS SOURCE UPDATE — 2026-11-28:** Build #253 (run `46163153606`, source `4d3c69eff103e655edcea7f9194ecbd7d412a152`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline. The user tested it in-game and accepted the Coelophysis chase → stop → tail-whip sequence. On 2026-11-28 the developer then paused Coelophysis and rejected its custom revival content: Long Fossil, ordinary Coelophysis Egg, recipe, projectile registration/renderer and both item textures have been removed. The Coelophysis mob and its Spawn Egg remain. Build #283 later passed the exact-HEAD pipeline for the then-current `main`; this verifies compilation and resources, not in-world behavior. See `UP3_COELOPHYSIS_REVIVAL_AUDIT.md` and `UP3_PROJECT_PROGRESS.md`.
 
-**LAST SUCCESSFUL BUILD — 2026-11-28:** Build #253 (run `46163153606`, tested source commit `4d3c69eff103e655edcea7f9194ecbd7d412a152`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline and published test artifacts.
+**LAST SUCCESSFUL BUILD — 2026-11-29:** Build #283 (run `46253675966`, source `08e284c096d28b8dd196be8cc07b24d8d3aae813`) passed the full GitHub-hosted `windows-2022` / Java 17 pipeline and published test artifacts. Run: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46253675966
 
-- Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46163153606-attempt-1
-- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46163153606-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
-- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46163153606-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
-- Main JAR SHA-256: `67ca5a16aeac9b678e66b491411ada4bcccb16c1168225f88a84758da3bf484b`
-- All-in-one JAR SHA-256: `89fab5bc4dbfe96bdd2b507c8bb67aee84e77f38c5a1dd1e173a311cc62a2b1e`
+- Private test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46253675966-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46253675966-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46253675966-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+- Main JAR SHA-256: `073757f401bc67639692300cacbc3b5f8076155582b2c3e72dd508ffb24b4c5b`
+- All-in-one JAR SHA-256: `608057841ecec839c699761991ba959302290852997979053e9233cca00c51d3`
 
-Build #253 contains the Coelophysis chase/attack/recovery pose correction and was accepted by the user in-game. The later source-only Long Fossil → Coelophysis Egg experiment has since been removed. The current cleanup HEAD has no fresh CI build; Build #253 verifies only its own tested commit.
-Last reconciled: 2026-11-28  
+Build #283 source/resource gates passed, but the user's in-world test rejected the Brontoscorpio/Rhizodus/Thylacine rendering and animation result. Do not treat this build as runtime-accepted. The new source correction must pass exact-HEAD CI and then be tested in-game.
+Last reconciled: 2026-11-29  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main
 

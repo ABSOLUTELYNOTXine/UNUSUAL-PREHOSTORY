@@ -149,11 +149,11 @@ public class RhizodusModel extends UP2Model<Rhizodus> {
 		this.animateIdleSmooth(entity.idleAnimationState, RhizodusAnimations.LAND_IDLE, ageInTicks, partialTicks, limbSwingAmount, 4);
         this.animateIdleSmooth(entity.swimIdleAnimationState, RhizodusAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 4);
 
-        this.animateSmooth(entity.attack1AnimationState, RhizodusAttackAnimations.ATTACK1, ageInTicks,partialTicks);
-        this.animateSmooth(entity.attack2AnimationState, RhizodusAttackAnimations.ATTACK2, ageInTicks,partialTicks);
-        this.animateSmooth(entity.landAttack1AnimationState, RhizodusAttackAnimations.LAND_BITE_BLEND1, ageInTicks,partialTicks);
-        this.animateSmooth(entity.landAttack2AnimationState, RhizodusAttackAnimations.LAND_BITE_BLEND2, ageInTicks,partialTicks);
-        this.animateSmooth(entity.suctionAttackAnimationState, RhizodusAttackAnimations.SUCTION_ATTACK, ageInTicks,partialTicks);
+        this.animateSmoothWithPartialTicks(entity.attack1AnimationState, RhizodusAttackAnimations.ATTACK1, ageInTicks,partialTicks);
+        this.animateSmoothWithPartialTicks(entity.attack2AnimationState, RhizodusAttackAnimations.ATTACK2, ageInTicks,partialTicks);
+        this.animateSmoothWithPartialTicks(entity.landAttack1AnimationState, RhizodusAttackAnimations.LAND_BITE_BLEND1, ageInTicks,partialTicks);
+        this.animateSmoothWithPartialTicks(entity.landAttack2AnimationState, RhizodusAttackAnimations.LAND_BITE_BLEND2, ageInTicks,partialTicks);
+        this.animateSmoothWithPartialTicks(entity.suctionAttackAnimationState, RhizodusAttackAnimations.SUCTION_ATTACK, ageInTicks,partialTicks);
 
         if (entity.isInWaterOrBubble()) {
             this.root.xRot = headPitch * ((float) Math.PI / 180F);

@@ -132,15 +132,15 @@ public class ThylacineModel extends UP2Model<Thylacine> {
 
         this.animateIdleSmooth(entity.idleAnimationState, ThylacineAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, entity.isRunning() ? 3 : 4);
         this.animateIdleSmooth(entity.idleBipedalAnimationState, ThylacineAnimations.IDLE_BIPEDAL, ageInTicks, partialTicks, limbSwingAmount, entity.isRunning() ? 3 : 4);
-        this.animateSmooth(entity.swimAnimationState, ThylacineAnimations.SWIM, ageInTicks, partialTicks);
-        this.animateSmooth(entity.eepyAnimationState, ThylacineAnimations.SLEEP, ageInTicks, partialTicks);
-        this.animateSmooth(entity.sitAnimationState, ThylacineAnimations.SIT, ageInTicks, partialTicks);
-        this.animateSmooth(entity.sniffAnimationState, ThylacineAnimations.IDLE_SNIFF_BLEND, ageInTicks, partialTicks);
-        this.animateSmooth(entity.yawnAnimationState, ThylacineAnimations.YAWN, ageInTicks, partialTicks);
-        this.animateSmooth(entity.fallAnimationState, ThylacineAnimations.JUMP_DOWN, ageInTicks, partialTicks);
-        this.animateSmooth(entity.jumpAnimationState, ThylacineAnimations.JUMP_UP, ageInTicks, partialTicks);
-        this.animateSmooth(entity.chewAnimationState, ThylacineAnimations.CHEW_BLEND, ageInTicks, partialTicks);
-        this.animateSmooth(entity.attackAnimationState, ThylacineAnimations.BITE_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.swimAnimationState, ThylacineAnimations.SWIM, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.eepyAnimationState, ThylacineAnimations.SLEEP, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.sitAnimationState, ThylacineAnimations.SIT, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.sniffAnimationState, ThylacineAnimations.IDLE_SNIFF_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.yawnAnimationState, ThylacineAnimations.YAWN, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.fallAnimationState, ThylacineAnimations.JUMP_DOWN, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.jumpAnimationState, ThylacineAnimations.JUMP_UP, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.chewAnimationState, ThylacineAnimations.CHEW_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.attackAnimationState, ThylacineAnimations.BITE_BLEND, ageInTicks, partialTicks);
         this.animate(entity.eatAnimationState, ThylacineAnimations.EAT_BLEND, ageInTicks);
 
         if (this.young) {
