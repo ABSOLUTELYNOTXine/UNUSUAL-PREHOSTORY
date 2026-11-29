@@ -72,7 +72,7 @@ On 2026-11-29 the developer supplied the UP2 1.4.3 Forge JAR and explicitly auth
 
 - Three multipart hit regions: head (2.5 × 2.1), tail segment 1 (2.3 × 2.4), and tail segment 2 (2.1 × 1.7).
 - Two trailing yaw samples from a 128-tick circular buffer, using offsets 2 and 4, with the original 10-degree body-yaw catch-up and 0.33 pitch factor.
-- Original adult/baby offsets, 0.25 baby part scale, per-part dimension refresh after age transitions, unique part entity IDs, parent damage forwarding, non-persistent parts, and the parent bounding-box expansion.
+- Original adult/baby offsets, 0.25 baby part scale, per-part dimension refresh after age transitions, unique part entity IDs, parent damage forwarding, non-persistent parts, and the parent culling-bounds expansion.
 - Original Mosasaurus-specific attack/idle/hurt/death sound events, subtitles, and all nine OGG samples from the supplied JAR.
 
 The current AP bite/grab state machine, held-target positioning/rendering, aquatic movement controller, and animation goals remain in place. The new multipart system supplements that behavior; it does not replace the AP mob or merge the UP2 1.4.3 AI implementation into it.

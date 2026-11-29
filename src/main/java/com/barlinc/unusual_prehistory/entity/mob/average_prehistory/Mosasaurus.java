@@ -186,8 +186,8 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
     }
 
     @Override
-    public AABB getBoundingBox() {
-        return super.getBoundingBox().inflate(3.0D, 3.0D, 3.0D);
+    public AABB getBoundingBoxForCulling() {
+        return this.getBoundingBox().inflate(3.0D, 3.0D, 3.0D);
     }
 
     private void tickMultipart() {
@@ -208,7 +208,7 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
         float headOffset = this.isBaby() ? 1.0F : 3.7F;
 
         this.headPart.setPosCenteredY(
-                this.rotateOffsetVec(new Vec3(0.0D, 0.0D, headOffset), this.getXRot() * 0.33F, this.getYRot())
+                this.rotateOffsetVec(new Vec3(0.0D, 0.0D, headOffset), this.getXRot() * 0.33F, this.getYHeadRot())
                         .add(rootCenter)
         );
 
@@ -237,7 +237,7 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
     }
 
     public float getTrailTransformation(int offset, float partialTick) {
-        if (this.isDeadOrDying()) {
+        if (this.isRemoved()) {
             partialTick = 1.0F;
         }
 
@@ -456,7 +456,12 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
 
     @Override
     public int getAmbientSoundInterval() {
-        return 280;
+        return 350;
+    }
+
+    @Override
+    public float getSoundVolume() {
+        return this.isBaby() ? 1.0F : 3.0F;
     }
 
     private static class MosasaurusYawnGoal extends AnimationGoal {

@@ -49,7 +49,7 @@ public class MosasaurusAttackGoal extends AttackGoal {
         if (timer == 1) {
             mosasaurus.setPose(UP2Poses.ATTACKING.get());
             mosasaurus.playSound(UP2SoundEvents.MOSASAURUS_ATTACK.get(), 2.0F,
-                    1.0F + mosasaurus.getRandom().nextFloat() * 0.2F);
+                    1.0F * mosasaurus.getRandom().nextFloat() * 0.2F);
         }
         if (timer == 9) {
             if (mosasaurus.distanceTo(Objects.requireNonNull(target)) < getAttackReachSqr(target)) {
@@ -71,7 +71,7 @@ public class MosasaurusAttackGoal extends AttackGoal {
         if (timer == 1) {
             mosasaurus.setPose(UP2Poses.GRAB_START.get());
             mosasaurus.playSound(UP2SoundEvents.MOSASAURUS_ATTACK.get(), 2.0F,
-                    1.0F + mosasaurus.getRandom().nextFloat() * 0.2F);
+                    1.0F * mosasaurus.getRandom().nextFloat() * 0.2F);
         }
         if (timer == 9) {
             if (mosasaurus.distanceTo(target) < 5.5F) {

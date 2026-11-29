@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.entity.PartEntity;
+import org.jetbrains.annotations.NotNull;
 
 public class MosasaurusPart extends PartEntity<Mosasaurus> {
 
@@ -29,20 +30,24 @@ public class MosasaurusPart extends PartEntity<Mosasaurus> {
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose pose) {
-        return this.parent == null
-                ? this.dimensions
-                : this.dimensions.scale(this.parent.getScale());
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose pose) {
+        return this.parent == null ? this.dimensions : this.dimensions.scale(this.parent.getScale());
     }
 
     @Override
-    public InteractionResult interact(Player player, InteractionHand hand) {
-        return this.parent == null ? InteractionResult.PASS : this.parent.interact(player, hand);
+    public @NotNull InteractionResult interact(@NotNull Player player, @NotNull InteractionHand interactionHand) {
+        if (this.parent == null) return InteractionResult.PASS;
+        else return this.parent.interact(player, interactionHand);
     }
 
     @Override
-    public boolean save(CompoundTag tag) {
+    public boolean save(@NotNull CompoundTag compoundTag) {
         return false;
+    }
+
+    @Override
+    public boolean canBeCollidedWith() {
+        return this.parent != null && this.parent.canBeCollidedWith();
     }
 
     @Override
@@ -51,30 +56,23 @@ public class MosasaurusPart extends PartEntity<Mosasaurus> {
     }
 
     @Override
-    public boolean isPushable() {
-        return this.parent != null && this.parent.isPushable();
-    }
-
-    @Override
-    public boolean is(Entity entity) {
+    public boolean is(@NotNull Entity entity) {
         return this == entity || this.parent == entity;
     }
 
     @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
+    public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public boolean hurt(DamageSource damageSource, float amount) {
-        return !this.isInvulnerableTo(damageSource)
-                && this.parent != null
-                && this.parent.hurt(damageSource, amount);
+    public boolean hurt(@NotNull DamageSource source, float amount) {
+        return !this.isInvulnerableTo(source) && this.parent != null && this.parent.hurt(source, amount);
     }
 
     @Override
-    public AABB getBoundingBox() {
-        return super.getBoundingBox().inflate(2.0D, 1.0D, 2.0D);
+    public @NotNull AABB getBoundingBoxForCulling() {
+        return this.getBoundingBox().inflate(2.0D, 1.0D, 2.0D);
     }
 
     @Override
@@ -95,10 +93,10 @@ public class MosasaurusPart extends PartEntity<Mosasaurus> {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
+    protected void readAdditionalSaveData(@NotNull CompoundTag compoundTag) {
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
+    protected void addAdditionalSaveData(@NotNull CompoundTag compoundTag) {
     }
 }
