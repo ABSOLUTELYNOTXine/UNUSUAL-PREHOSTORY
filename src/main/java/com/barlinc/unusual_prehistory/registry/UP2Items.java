@@ -311,6 +311,13 @@ public class UP2Items {
     public static final RegistryObject<Item> ICHTHYOSAURUS_EMBRYO = registerEmbryoItem("ichthyosaurus", UP2Entities.ICHTHYOSAURUS);
     public static final RegistryObject<Item> MOSASAURUS_SPAWN_EGG = registerSpawnEggItem("mosasaurus", UP2Entities.MOSASAURUS, 0x0a100d, 0x808584);
     public static final RegistryObject<Item> MOSASAURUS_EMBRYO = registerEmbryoItem("mosasaurus", UP2Entities.MOSASAURUS);
+    public static final RegistryObject<Item> CONCAVENATOR_SPAWN_EGG = registerSpawnEggItem("concavenator", UP2Entities.CONCAVENATOR, 0x6e3f34, 0xcdbc91);
+    public static final RegistryObject<Item> LEEDSICHTHYS_SPAWN_EGG = registerSpawnEggItem("leedsichthys", UP2Entities.LEEDSICHTHYS, 0x415778, 0x0f0f16);
+    public static final RegistryObject<Item> THERIZINOSAURUS_SPAWN_EGG = registerSpawnEggItem("therizinosaurus", UP2Entities.THERIZINOSAURUS, 0x0f0e0e, 0x514699);
+    public static final RegistryObject<Item> CONCAVE_FOSSIL = registerFossilItem("concave");
+    public static final RegistryObject<Item> GARGANTUAN_FOSSIL = registerFossilItem("gargantuan");
+    public static final RegistryObject<Item> SCYTHE_FOSSIL = registerFossilItem("scythe");
+    public static final RegistryObject<Item> LEEDSICHTHYS_SLICE = registerItem("leedsichthys_slice", () -> new Item(registerFoodValue(UP2FoodValues.LEEDSICHTHYS_SLICE)));
 
     private static RegistryObject<Item> registerEmbryoItem(String name, Supplier<? extends EntityType<?>> entityType) {
         return registerItem(name + "_embryo", () -> new EmbryoItem(new Item.Properties(), entityType));

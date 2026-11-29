@@ -116,6 +116,9 @@ public class UP2ModelLayers {
     public static final ModelLayerLocation WOOLLY_MAMMOTH = mainLayer("woolly_mammoth");
     public static final ModelLayerLocation ICHTHYOSAURUS = mainLayer("ichthyosaurus");
     public static final ModelLayerLocation MOSASAURUS = mainLayer("mosasaurus");
+    public static final ModelLayerLocation LEEDSICHTHYS = mainLayer("leedsichthys");
+    public static final ModelLayerLocation LEEDSICHTHYS_BABY = mainLayer("leedsichthys_baby");
+    public static final ModelLayerLocation CONCAVENATOR = mainLayer("concavenator");
 
     private static ModelLayerLocation mainLayer(String id) {
         return registerLayer(id, "main");

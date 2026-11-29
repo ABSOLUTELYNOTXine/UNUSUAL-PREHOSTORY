@@ -4,6 +4,9 @@ import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.misc.UP2Boat;
 import com.barlinc.unusual_prehistory.entity.misc.UP2ChestBoat;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Anurognathus;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Therizinosaurus;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Leedsichthys;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Concavenator;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Cryptoclidus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Aquilolamna;
 import com.barlinc.unusual_prehistory.entity.mob.multi_era.Ammonite;
@@ -143,6 +146,9 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<WoollyMammoth>> WOOLLY_MAMMOTH = registerLivingEntity("woolly_mammoth", WoollyMammoth::new, MobCategory.CREATURE, builder -> builder.sized(3.6F, 4.9F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Ichthyosaurus>> ICHTHYOSAURUS = registerLivingEntity("ichthyosaurus", Ichthyosaurus::new, MobCategory.WATER_CREATURE, builder -> builder.sized(1.5F, 1.5F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Mosasaurus>> MOSASAURUS = registerLivingEntity("mosasaurus", Mosasaurus::new, MobCategory.CREATURE, builder -> builder.sized(3.1F, 2.7F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Therizinosaurus>> THERIZINOSAURUS = registerLivingEntity("therizinosaurus", Therizinosaurus::new, MobCategory.CREATURE, builder -> builder.sized(3.3F, 5.25F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Leedsichthys>> LEEDSICHTHYS = registerLivingEntity("leedsichthys", Leedsichthys::new, MobCategory.WATER_CREATURE, builder -> builder.sized(6.0F, 4.5F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Concavenator>> CONCAVENATOR = registerLivingEntity("concavenator", Concavenator::new, MobCategory.CREATURE, builder -> builder.sized(1.5F, 2.3F).setTrackingRange(10));
 
     // Future
 //    public static final RegistryObject<EntityType<Barinasuchus>> BARINASUCHUS = registerLivingEntity("barinasuchus", Barinasuchus::new, MobCategory.CREATURE, 1.5F, 2.1F);

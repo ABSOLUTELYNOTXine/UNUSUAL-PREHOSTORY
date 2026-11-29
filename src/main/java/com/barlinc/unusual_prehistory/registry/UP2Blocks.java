@@ -300,6 +300,15 @@ public class UP2Blocks {
         return entry;
     }
 
+
+    public static final RegistryObject<Block> CONCAVENATOR_EGG = registerEggBlock("concavenator_egg", () -> new EggBlock(UP2BlockProperties.EGG, UP2Entities.CONCAVENATOR::get, 11, 15, false));
+    public static final RegistryObject<Block> LEEDSICHTHYS_ROE = registerEggBlock("leedsichthys_roe", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.LEEDSICHTHYS::get, 1));
+    public static final RegistryObject<Block> THERIZINOSAURUS_EGG = registerEggBlock("therizinosaurus_egg", () -> new EggBlock(UP2BlockProperties.EGG, UP2Entities.THERIZINOSAURUS::get, 16, 16, false));
+
+    public static final RegistryObject<Block> LEEDSICHTHYS_SLICE_BLOCK = registerBlock("leedsichthys_slice_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.6F).sound(SoundType.CORAL_BLOCK)));
+    public static final RegistryObject<Block> LEEDSICHTHYS_SLICE_STAIRS = registerBlock("leedsichthys_slice_stairs", () -> new StairBlock(() -> LEEDSICHTHYS_SLICE_BLOCK.get().defaultBlockState(), BlockBehaviour.Properties.copy(LEEDSICHTHYS_SLICE_BLOCK.get())));
+    public static final RegistryObject<Block> LEEDSICHTHYS_SLICE_SLAB = registerBlock("leedsichthys_slice_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(LEEDSICHTHYS_SLICE_BLOCK.get())));
+
     public static final RegistryObject<Block> RHIZODUS_ROE = registerEggBlock("rhizodus_roe", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.RHIZODUS::get, 1));
 
     private static <T extends Block> RegistryObject<T> registerEggBlock(String name, Supplier<T> supplier) {
