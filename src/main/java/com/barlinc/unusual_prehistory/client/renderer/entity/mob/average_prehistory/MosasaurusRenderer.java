@@ -1,5 +1,6 @@
 package com.barlinc.unusual_prehistory.client.renderer.entity.mob.average_prehistory;
 
+import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 
 import com.barlinc.unusual_prehistory.client.models.entity.mob.average_prehistory.MosasaurusModel;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.average_prehistory.layers.MosasaurusHeldMobLayer;
