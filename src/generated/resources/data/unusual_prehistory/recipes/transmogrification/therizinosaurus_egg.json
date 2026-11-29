@@ -1,0 +1,11 @@
+{
+  "type": "unusual_prehistory:transmogrification",
+  "experience": 1.5,
+  "input": {
+    "item": "unusual_prehistory:scythe_fossil"
+  },
+  "output": {
+    "item": "unusual_prehistory:therizinosaurus_egg"
+  },
+  "processing_time": 2400
+}

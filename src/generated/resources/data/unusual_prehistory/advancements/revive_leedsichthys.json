@@ -1,0 +1,43 @@
+{
+  "parent": "unusual_prehistory:obtain_leedsichthys_roe",
+  "criteria": {
+    "revive_leedsichthys": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "unusual_prehistory:leedsichthys"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:summoned_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.unusual_prehistory.revive_leedsichthys.desc"
+    },
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+      "item": "unusual_prehistory:leedsichthys_roe"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.unusual_prehistory.revive_leedsichthys"
+    }
+  },
+  "requirements": [
+    [
+      "revive_leedsichthys"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  },
+  "sends_telemetry_event": true
+}
