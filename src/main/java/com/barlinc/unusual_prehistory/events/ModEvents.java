@@ -18,6 +18,7 @@ import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Arthropleura;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Brontoscorpio;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Rhizodus;
 import com.barlinc.unusual_prehistory.entity.mob.recently_extinct.Thylacine;
+import com.barlinc.unusual_prehistory.entity.mob.average_prehistory.Mosasaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Lorrainosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Cryptoclidus;
 import com.barlinc.unusual_prehistory.entity.mob.ambient.Ampyx;
@@ -31,6 +32,7 @@ import com.barlinc.unusual_prehistory.entity.mob.update_5.*;
 import com.barlinc.unusual_prehistory.entity.mob.update_5.ambient.Delitzschala;
 import com.barlinc.unusual_prehistory.entity.mob.update_5.ambient.Zhangsolva;
 import com.barlinc.unusual_prehistory.registry.UP2Entities;
+import com.barlinc.unusual_prehistory.registry.APEntities;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -163,6 +165,7 @@ public class ModEvents {
         event.put(UP2Entities.BRONTOSCORPIO.get(), Brontoscorpio.createAttributes().build());
         event.put(UP2Entities.RHIZODUS.get(), Rhizodus.createAttributes().build());
         event.put(UP2Entities.THYLACINE.get(), Thylacine.createAttributes().build());
+        event.put(APEntities.MOSASAURUS.get(), Mosasaurus.createAttributes().build());
 
         // Future
 //        event.put(UP2Entities.BARINASUCHUS.get(), Barinasuchus.createAttributes().build());

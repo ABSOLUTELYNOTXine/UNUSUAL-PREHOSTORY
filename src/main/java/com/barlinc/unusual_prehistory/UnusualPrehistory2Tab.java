@@ -1,5 +1,7 @@
 package com.barlinc.unusual_prehistory;
 
+import com.barlinc.unusual_prehistory.registry.APItems;
+
 import com.barlinc.unusual_prehistory.registry.UP2Blocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -57,6 +59,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(MAJUNGASAURUS_SPAWN_EGG.get());
                         output.accept(MEGALANIA_SPAWN_EGG.get());
                         output.accept(METRIORHYNCHUS_SPAWN_EGG.get());
+                        output.accept(APItems.MOSASAURUS_SPAWN_EGG.get());
                         output.accept(ONCHOPRISTIS_SPAWN_EGG.get());
                         output.accept(PACHYCEPHALOSAURUS_SPAWN_EGG.get());
                         output.accept(PACHYRHINOSAURUS_SPAWN_EGG.get());
@@ -266,6 +269,8 @@ public class UnusualPrehistory2Tab {
                         output.accept(LORRAINOSAURUS_EMBRYO.get());
                         output.accept(CRYPTOCLIDUS_EMBRYO.get());
                         output.accept(METRIORHYNCHUS_EMBRYO.get());
+                        output.accept(APItems.MOSASAURUS_EMBRYO.get());
+                        output.accept(APItems.SURGE_FOSSIL.get());
                         output.accept(LEPTICTIDIUM_EMBRYO.get());
                         output.accept(NIHOHAE_EMBRYO.get());
                         output.accept(PRAEPUSA_EMBRYO.get());

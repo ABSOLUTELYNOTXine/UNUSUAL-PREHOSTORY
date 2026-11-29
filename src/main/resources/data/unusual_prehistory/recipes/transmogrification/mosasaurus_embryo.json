@@ -1,0 +1,10 @@
+{
+  "type": "unusual_prehistory:transmogrification",
+  "input": {
+    "item": "average_prehistory:surge_fossil"
+  },
+  "output": {
+    "item": "average_prehistory:mosasaurus_embryo"
+  },
+  "processing_time": 2400
+}

@@ -1,8 +1,8 @@
-> **Deferred reference only — AP integration is NOT active.** This document records potential future compatibility work. Do not start importing, adapting or merging AP classes, resources or registries until UP2 2.0.0 parity/stability is accepted and the developer explicitly authorizes AP work. Do not modify original-mods/Average-Prehistory-main/. Current UP3 priorities are in UP3_NEXT_PRIORITY.md. Runner policy is GitHub-hosted windows-2022 only; ignore any historical runner notes in linked documents.
+> **Scoped exception — Mosasaurus only.** On 2026-11-29 the developer explicitly authorized porting AP Mosasaurus into UP3. This is not authorization for a general AP merge or for Triceratops, Tyrannosaurus, AP effects, AP systems or any other AP content. All other AP integration remains deferred. Do not modify original-mods/Average-Prehistory-main/. Current UP3 priorities are in UP3_NEXT_PRIORITY.md. Runner policy is GitHub-hosted windows-2022 only.
 
 # UP3: Average Prehistory integration preparation
 
-This document is a forward-looking integration contract. It does not mean AP has already been merged. AP integration starts only after the UP2 2.0.0 feature port to Forge 1.20.1 is stable and reviewed.
+This document is a forward-looking integration contract for AP content generally. It does not mean AP has been merged as a second mod. The sole authorized scoped exception is Mosasaurus, implemented as internal UP3 content under AP's existing average_prehistory registry/resource namespace. General AP integration remains deferred until the remaining UP2 2.0.0 parity/stability gates are accepted.
 
 **UP2 donor source reminder:** all UP2 2.0.0 mob and feature source comparisons for this port use the read-only snapshot [`original-mods/Unusual-Prehistory-2-old-main/`](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main). The official `platypushasnohat/Unusual-Prehistory-2-old` branch `1.20.1` is the Forge target/template, not the source of the new 2.0.0 mobs.
 

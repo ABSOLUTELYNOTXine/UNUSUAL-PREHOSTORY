@@ -47,6 +47,7 @@ import com.barlinc.unusual_prehistory.client.models.entity.mob.update_3.Tartuost
 import com.barlinc.unusual_prehistory.client.models.entity.mob.update_4.*;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.update_4.lobe_finned_fish.*;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.update_5.*;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.average_prehistory.MosasaurusModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.update_5.ambient.DelitzschalaModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.update_5.ambient.ZhangsolvaModel;
 import com.barlinc.unusual_prehistory.client.particles.*;
@@ -77,6 +78,7 @@ import com.barlinc.unusual_prehistory.client.renderer.entity.mob.update_3.Metrio
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.update_3.TartuosteusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.update_4.*;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.update_5.*;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.average_prehistory.MosasaurusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.update_5.ambient.DelitzschalaRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.update_5.ambient.ZhangsolvaRenderer;
 import com.barlinc.unusual_prehistory.registry.*;
@@ -208,6 +210,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.BRONTOSCORPIO.get(), BrontoscorpioRenderer::new);
         event.registerEntityRenderer(UP2Entities.RHIZODUS.get(), RhizodusRenderer::new);
         event.registerEntityRenderer(UP2Entities.THYLACINE.get(), ThylacineRenderer::new);
+        event.registerEntityRenderer(APEntities.MOSASAURUS.get(), MosasaurusRenderer::new);
 
         // Future
 //        event.registerEntityRenderer(UP2Entities.BARINASUCHUS.get(), BarinasuchusRenderer::new);
@@ -328,6 +331,7 @@ public class ClientModEvents {
 //        event.registerLayerDefinition(UP2ModelLayers.THERIZINOSAURUS, TherizinosaurusModel::createBodyLayer);
 //        event.registerLayerDefinition(UP2ModelLayers.THERIZINOSAURUS_BABY, TherizinosaurusBabyModel::createBodyLayer);
 //        event.registerLayerDefinition(UP2ModelLayers.WONAMBI, WonambiModel::createBodyLayer);
+        event.registerLayerDefinition(APModelLayers.MOSASAURUS, MosasaurusModel::createBodyLayer);
     }
 
     @SubscribeEvent
