@@ -239,6 +239,8 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
             } else {
                 entity.setDeltaMovement(entity.getDeltaMovement().scale(0.6F));
             }
+        } else {
+            this.setHeldMobId(-1);
         }
     }
 
