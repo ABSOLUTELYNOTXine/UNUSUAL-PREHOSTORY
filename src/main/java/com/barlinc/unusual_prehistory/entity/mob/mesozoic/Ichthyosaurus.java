@@ -13,9 +13,7 @@ import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
 import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
 import com.barlinc.unusual_prehistory.utils.UP2MobUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -54,7 +52,6 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
 
     private static final EntityDataAccessor<Boolean> LEAPING = SynchedEntityData.defineId(Ichthyosaurus.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DASHING = SynchedEntityData.defineId(Ichthyosaurus.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Integer> TAME_ATTEMPTS = SynchedEntityData.defineId(Ichthyosaurus.class, EntityDataSerializers.INT);
 
     private int dashCooldown = 0;
     protected float playerJumpPendingScale;
@@ -223,29 +220,20 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
     public @NotNull InteractionResult mobInteract(Player player, @NotNull InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
 
-        if (!this.isTame() && this.getEatCooldown() <= 0 && itemStack.is(Items.BONE)) {
-            this.setEatCooldown(25);
+        if (!this.isTame() && itemStack.is(Items.BONE)) {
             if (!this.level().isClientSide) {
-                this.feedItemToMob(player, hand, itemStack);
-                if (this.getNavigation().getPath() != null) {
-                    this.getNavigation().stop();
+                if (!player.getAbilities().instabuild) {
+                    itemStack.shrink(1);
                 }
-                if (this.getTameAttempts() > 3 && this.getRandom().nextBoolean()) {
-                    this.level().broadcastEntityEvent(this, (byte) 7);
+                if (this.getRandom().nextInt(3) == 0) {
                     this.tame(player);
-                    this.setTameAttempts(0);
-                    this.heal(this.getMaxHealth());
+                    this.getNavigation().stop();
+                    this.setTarget(null);
+                    this.level().broadcastEntityEvent(this, (byte) 7);
                 } else {
                     this.level().broadcastEntityEvent(this, (byte) 6);
-                    this.setTameAttempts(this.getTameAttempts() + 1);
                 }
-            } else {
-                this.spawnEatingParticles(new ItemStack(Items.BONE));
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
-        }
-
-        if (!this.isTame() && this.getEatCooldown() > 0 && itemStack.is(Items.BONE)) {
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
         return super.mobInteract(player, hand);
@@ -254,22 +242,6 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
     @Override
     public boolean canOwnerMount(Player player) {
         return !this.isBaby();
-    }
-
-    private void spawnEatingParticles(ItemStack itemStack) {
-        for (int i = 0; i < 8; i++) {
-            Vec3 eatPos = this.getEyePosition().add(this.getViewVector(0.0F).add(0, -0.5F, -this.getBbWidth() * 0.1F));
-            Vec3 particleVelocity = new Vec3(
-                    (this.getRandom().nextFloat() - 0.5F) * 0.1F,
-                    this.getRandom().nextFloat() * 0.1F + 0.1F,
-                    0.0F
-            ).yRot(-this.getYRot() * ((float) Math.PI / 180F));
-            this.level().addParticle(
-                    new ItemParticleOption(ParticleTypes.ITEM, itemStack),
-                    eatPos.x, eatPos.y, eatPos.z,
-                    particleVelocity.x, particleVelocity.y + 0.05D, particleVelocity.z
-            );
-        }
     }
 
     @Override
@@ -360,19 +332,6 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
         super.defineSynchedData();
         this.entityData.define(LEAPING, false);
         this.entityData.define(DASHING, false);
-        this.entityData.define(TAME_ATTEMPTS, 0);
-    }
-
-    @Override
-    public void addAdditionalSaveData(@NotNull CompoundTag compoundTag) {
-        super.addAdditionalSaveData(compoundTag);
-        compoundTag.putInt("TameAttempts", this.getTameAttempts());
-    }
-
-    @Override
-    public void readAdditionalSaveData(@NotNull CompoundTag compoundTag) {
-        super.readAdditionalSaveData(compoundTag);
-        this.setTameAttempts(compoundTag.getInt("TameAttempts"));
     }
 
     @Override
@@ -391,14 +350,6 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
 
     public boolean isDashing() {
         return this.entityData.get(DASHING);
-    }
-
-    public void setTameAttempts(int tameAttempts) {
-        this.entityData.set(TAME_ATTEMPTS, tameAttempts);
-    }
-
-    public int getTameAttempts() {
-        return this.entityData.get(TAME_ATTEMPTS);
     }
 
     @Override
