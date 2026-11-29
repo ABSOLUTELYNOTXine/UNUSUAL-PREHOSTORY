@@ -69,8 +69,12 @@ def resource_refs(source: str) -> list[str]:
 
 def validate_renderer(source: str, entry: dict, label: str, mode_key: str) -> list[str]:
     cls = re.escape(entry["class"])
-    if not re.search(rf"\bMobRenderer\s*<\s*{cls}\s*,\s*{cls}Model\s*>", source):
-        raise AssertionError(f"{label}: MobRenderer model type does not match {entry['class']}Model.")
+    if entry.get("target_renderer_mode") == "adult_baby":
+        model_type = rf"(?:{cls}Model|UP2Model\s*<\s*{cls}\s*>)"
+    else:
+        model_type = rf"{cls}Model"
+    if not re.search(rf"\bMobRenderer\s*<\s*{cls}\s*,\s*{model_type}\s*>", source):
+        raise AssertionError(f"{label}: MobRenderer model type does not match the declared creature renderer pattern.")
     constant = re.escape(entry["layer_constant"])
     if not re.search(rf"context\.bakeLayer\s*\(\s*UP2ModelLayers\.{constant}\s*\)", source):
         raise AssertionError(f"{label}: renderer does not bake UP2ModelLayers.{entry['layer_constant']}.")
