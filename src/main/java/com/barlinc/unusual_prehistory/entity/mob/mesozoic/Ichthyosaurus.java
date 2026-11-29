@@ -255,7 +255,7 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
         }
 
         if (!this.isTame() && this.getEatCooldown() > 0 && this.isTamingBucket(itemStack)) {
-            return InteractionResult.PASS;
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
         return super.mobInteract(player, hand);
     }
