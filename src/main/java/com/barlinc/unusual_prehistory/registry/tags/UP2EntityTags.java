@@ -85,6 +85,12 @@ public class UP2EntityTags {
     public static final TagKey<EntityType<?>> RHIZODUS_CAN_ATTACK = modEntityTag("metriorhynchus_can_attack");
     public static final TagKey<EntityType<?>> UNAFFECTED_BY_PARALYSIS = modEntityTag("unaffected_by_paralysis");
 
+
+    public static final TagKey<EntityType<?>> CONCAVENATOR_TARGETS = modEntityTag("concavenator_targets");
+    public static final TagKey<EntityType<?>> MEDIUM_CONCAVENATOR_PACK_TARGETS = modEntityTag("medium_concavenator_pack_targets");
+    public static final TagKey<EntityType<?>> LARGE_CONCAVENATOR_PACK_TARGETS = modEntityTag("large_concavenator_pack_targets");
+    public static final TagKey<EntityType<?>> CONCAVENATOR_AVOIDS = modEntityTag("concavenator_avoids");
+
     private static TagKey<EntityType<?>> modEntityTag(String name) {
         return entityTag(UnusualPrehistory2.MOD_ID, name);
     }

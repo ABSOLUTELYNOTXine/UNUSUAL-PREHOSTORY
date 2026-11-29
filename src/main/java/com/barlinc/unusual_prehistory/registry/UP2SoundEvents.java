@@ -298,6 +298,16 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> ICHTHYOSAURUS_DASH = registerSoundEvent("ichthyosaurus_dash");
     public static final RegistryObject<SoundEvent> ICHTHYOSAURUS_DASH_READY = registerSoundEvent("ichthyosaurus_dash_ready");
 
+
+    public static final RegistryObject<SoundEvent> CONCAVENATOR_HURT = registerSoundEvent("concavenator_hurt");
+    public static final RegistryObject<SoundEvent> CONCAVENATOR_DEATH = registerSoundEvent("concavenator_death");
+    public static final RegistryObject<SoundEvent> CONCAVENATOR_IDLE = registerSoundEvent("concavenator_idle");
+    public static final RegistryObject<SoundEvent> CONCAVENATOR_STEP = registerSoundEvent("concavenator_step");
+    public static final RegistryObject<SoundEvent> LEEDSICHTHYS_HURT = registerSoundEvent("leedsichthys_hurt");
+    public static final RegistryObject<SoundEvent> LEEDSICHTHYS_DEATH = registerSoundEvent("leedsichthys_death");
+    public static final RegistryObject<SoundEvent> LEEDSICHTHYS_IDLE = registerSoundEvent("leedsichthys_idle");
+    public static final RegistryObject<SoundEvent> LEEDSICHTHYS_SWIM = registerSoundEvent("leedsichthys_swim");
+
     private static RegistryObject<SoundEvent> registerSoundEvent(final String soundName) {
         return SOUND_EVENTS.register(soundName, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(UnusualPrehistory2.MOD_ID, soundName)));
     }

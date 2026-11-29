@@ -186,6 +186,17 @@ public class UP2ItemTags {
     public static final TagKey<Item> ICHTHYOSAURUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/ichthyosaurus");
     public static final TagKey<Item> WOOLLY_MAMMOTH_RECIPE_MAPPINGS = modItemTag("recipe_mappings/woolly_mammoth");
 
+
+    public static final TagKey<Item> TAMES_CONCAVENATOR = modItemTag("tames_concavenator");
+    public static final TagKey<Item> TEMPTS_CONCAVENATOR = modItemTag("tempts_concavenator");
+    public static final TagKey<Item> ARMORS_CONCAVENATOR = modItemTag("armors_concavenator");
+    public static final TagKey<Item> CONCAVENATOR_SAND_ARMOR_ITEMS = modItemTag("concavenator_sand_armor_items");
+    public static final TagKey<Item> CONCAVENATOR_RED_SAND_ARMOR_ITEMS = modItemTag("concavenator_red_sand_armor_items");
+    public static final TagKey<Item> CONCAVENATOR_SOUL_SAND_ARMOR_ITEMS = modItemTag("concavenator_soul_sand_armor_items");
+    public static final TagKey<Item> CONCAVENATOR_RECIPE_MAPPINGS = modItemTag("recipe_mappings/concavenator");
+    public static final TagKey<Item> LEEDSICHTHYS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/leedsichthys");
+    public static final TagKey<Item> THERIZINOSAURUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/therizinosaurus");
+
     private static TagKey<Item> modItemTag(String name) {
         return itemTag(UnusualPrehistory2.MOD_ID, name);
     }
