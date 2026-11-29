@@ -283,6 +283,11 @@ public class Therizinosaurus extends PrehistoricMob implements VibrationSystem {
     }
 
     @Override
+    public EntityDimensions getDefaultDimensions(Pose pose) {
+        return super.getDefaultDimensions(pose).withEyeHeight(5.2F * this.getAgeScale());
+    }
+
+    @Override
     public float getAgeScale() {
         return this.isBaby() ? 0.25F : 1.0F;
     }

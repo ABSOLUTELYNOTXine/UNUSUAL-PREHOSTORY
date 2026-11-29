@@ -24,6 +24,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -86,6 +88,11 @@ public class Leedsichthys extends PrehistoricAquaticMob {
         this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.0D));
         this.goalSelector.addGoal(5, new IdleAnimationGoal(this, 160, 1, false, 0.001F, this::canPlayIdles));
         this.goalSelector.addGoal(5, new IdleAnimationGoal(this, 160, 2, false, 0.001F, this::canPlayIdles));
+    }
+
+    @Override
+    public EntityDimensions getDefaultDimensions(Pose pose) {
+        return super.getDefaultDimensions(pose).withEyeHeight(2.25F * this.getAgeScale());
     }
 
     @Override

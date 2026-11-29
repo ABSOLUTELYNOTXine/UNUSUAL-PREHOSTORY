@@ -201,7 +201,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
     public EntityDimensions getDefaultDimensions(Pose pose) {
         if (this.isEepy()) return EEPY_DIMENSIONS.scale(this.getAgeScale());
         else if (this.isSandSwimming()) return SAND_SWIMMING_DIMENSIONS.scale(this.getAgeScale());
-        return super.getDefaultDimensions(pose);
+        return super.getDefaultDimensions(pose).withEyeHeight(2.2F * this.getAgeScale());
     }
 
     @Override
