@@ -1,4 +1,4 @@
-**CURRENT STARTING BASELINE — BUILD #311 — 2026-11-29:** This is the fixed starting point for subsequent UP3 work. GitHub Actions run #311 (46297298975) completed with success on hosted windows-2022 / Java 17 from main at tested HEAD 9f04b294532c0dac0cfa188c2eea5c565f48ea6a; it includes the Ichthyosaurus taming source fix from d88bcfbd4dfe2299489f4a46c669eb50c50d15f6. The full pipeline passed pinned donor/source checks, model/renderer/atlas/UV gate, DataGen and generated-resource verification, strict JSON/resource checks, UV audit, Forge build, JAR/checksum verification, Actions artifact upload and test Release publication. This confirms source/build/resource/package acceptance, **not** in-game acceptance. Mosasaurus, Woolly Mammoth and Ichthyosaurus still need user runtime testing, including the Ichthyosaurus bone-consumption/particles and client-startup checks.
+**CURRENT STARTING BASELINE — BUILD #311 — 2026-11-29:** This remains the fixed source/build starting point for subsequent UP3 work. GitHub Actions run #311 (46297298975) completed successfully on hosted windows-2022 / Java 17 from `main` at tested HEAD `9f04b294532c0dac0cfa188c2eea5c565f48ea6a`. Its full pipeline passed pinned-source checks, model/renderer/atlas/UV validation, DataGen, generated-resource verification, strict JSON/resource checks, Forge build, JAR/checksum verification, Actions artifact upload and test Release publication. The developer has since confirmed in-game that **Ichthyosaurus, Mosasaurus and Woolly Mammoth all work correctly**. The developer also confirms the rest of the existing UP3 content works; the only currently acknowledged exception is Hesperornis's brief whole-body snap during sideways walking, which must not be reopened unless explicitly requested.
 - Run: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46297298975
 - Test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46297298975-attempt-1
 - Recommended all-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46297298975-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
@@ -35,33 +35,37 @@ UP3 is the single-mod Forge 1.20.1 implementation based on UP2 1.4.3, with the g
 - Java 17
 - Mod ID: unusual_prehistory
 - Active branch: main
-- Repository is private.
+- Repository is public.
 
 Do not work on an old branch name such as up3/forge-1.20.1. Do not use the former Xinees/up2-recap location as the active repository.
 
 ## 2. Source-of-truth boundaries
 
-There are two different sources with different jobs.
+There are separate sources for the target platform and for future creature content.
 
-**Forge target/template:** the official UP2 1.4.3 Forge 1.20.1 source, upstream branch 1.20.1, commit 650280961b9d1c294bb5a2c1d210d977e0be5d09. It supplies the target platform, Forge lifecycle, mappings and legacy compatibility structure.
+**Forge target/template:** the official UP2 1.4.3 Forge 1.20.1 source, upstream branch `1.20.1`, commit `650280961b9d1c294bb5a2c1d210d977e0be5d09`. It supplies the target platform, Forge lifecycle, mappings and legacy compatibility structure only.
 
-**UP2 2.0.0 behavior/content donor:** read-only snapshot at original-mods/Unusual-Prehistory-2-old-main/. It is UP2 2.0.0, Minecraft 1.21.1, NeoForge 21.1.235, Java 21. The pinned source subtree SHA is 534107f09cf3b3ade3b0a29057ef3a5b63389e69.
+**SOLE SOURCE FOR ALL FUTURE CREATURE PORTS — old-future-stuff:** use the read-only archive `original-mods/Unusual-Prehistory-2-old-future-stuff/`, pinned at `original-mods@dee4e3a02a5ef460f213090be8ae4e10f58b3f1e` (UP2 2.0.0, Minecraft 1.21.1, NeoForge 21.1.234, Java 21). This is the only authorized donor for newly selected creature ports. Do not source new mobs from `old-main`, AP, another branch, an external fork or an unpinned checkout. Adapt its implementation to Forge 1.20.1; do not copy NeoForge APIs or build configuration directly.
 
-The original-mods branch has advanced since the lock was first written. Its current branch head was checked as aaa81c13796a0754745de3c67489fac787cb0e47; the UP2 donor subtree still has the exact pinned SHA above. UP3_REFERENCE_LOCK.json records the historical mirror commit and source-tree lock. Use the source-tree SHA to confirm the donor directory has not changed.
+Before selecting a creature, inspect the complete old-future-stuff implementation and its available resources: entity behavior/AI, model geometry and UVs, renderer/layers, all animation definitions, textures, sounds, registrations and acquisition content. A partial class or leftover model is not a complete port. Do not invent missing behavior or assets to make an incomplete candidate appear ready.
 
-**Never edit original-mods.** By default, take donor behavior and source from the pinned `old-main` snapshot, then adapt it to Forge 1.20.1. Do not copy NeoForge APIs or build configuration directly. The official 1.20.1 upstream branch is not the donor for new UP2 2.0.0 species. A historical `old-future-stuff` source may be used only when the developer explicitly directs it and a complete source bundle is present; document its separate commit and never call it pinned `old-main` parity.
+**Historical old-main provenance:** the pinned UP2 2.0.0 `old-main` subtree (`534107f09cf3b3ade3b0a29057ef3a5b63389e69`) remains recorded in `UP3_REFERENCE_LOCK.json` because several creatures already integrated into UP3 came from it and CI may still use it to validate those existing ports. It is historical provenance and a read-only comparison source only. It is **not** an authorized source for any new creature port. Do not rewrite, remove or disturb already accepted content merely because its historical source was old-main.
 
-AP source is read-only in original-mods/Average-Prehistory-main/. A scoped Mosasaurus-only content exception was authorized on 2026-11-29 using pinned AP commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda. Its runtime registry IDs and resources must use the single UP3 namespace `unusual_prehistory`; do not introduce a separate `average_prehistory` namespace. This is not authorization to port Triceratops, Tyrannosaurus, AP systems or other AP content.
+**Never edit `original-mods`:** both source archives are read-only. The old-future-stuff archive is the sole future creature donor.
+
+**Explicit exclusions and pauses still apply:** Bananogmius remains excluded even though residual/incomplete files exist; do not revive it automatically. Coelophysis and Austroraptor remain paused. Eryon remains retired. Dimorphodon remains deferred. These decisions are not overridden by the new donor-source rule.
+
+**AP:** the already-integrated Mosasaurus is a closed, explicitly authorized historical exception using pinned AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`. This does not authorize new AP species or systems.
 
 ## 3. Current work order
 
-1. **Mosasaurus / Woolly Mammoth / Ichthyosaurus corrective integration — Build #311 CI passed; runtime verification pending:**
+1. **Mosasaurus / Woolly Mammoth / Ichthyosaurus — accepted:** Build #311 passed CI and the developer subsequently confirmed all three in-game.
    - **Mosasaurus** from AP only, pinned source 34c67daacb9e93ccbd1aaceec12a53b13e608fda. Preserves bite/grab, held-target rendering, leap, aquatic movement, idle animations, embryo, Spawn Egg and Surge Fossil recipe. The uploaded UP2 1.4.3 JAR is authoritative for water movement: 4-degree look control, the JAR's body-turn parameters and vanilla WaterBound navigation. AP bite/grab and current UP3 attack behavior remain unchanged.
    - **Woolly Mammoth** from pinned UP2 2.0.0 old-main, subtree SHA 534107f09cf3b3ade3b0a29057ef3a5b63389e69. Preserves herbivore food, baby panic/wander/follow-parent, breeding/variant inheritance, baby scale, original model/animations, sounds, Spawn Egg, Molar Fossil and Embryo.
    - **Ichthyosaurus** from the same pinned UP2 2.0.0 old-main snapshot. Preserves schooling, swimming/deep-water behavior, leap, underwater player riding and dash, passenger water breathing, roll animations, sounds, Spawn Egg, Fish-Reptile Fossil and Embryo. Taming uses the basic vanilla wolf pattern: one bone consumed per survival attempt, a 1-in-3 success roll, smoke on failure and hearts on success, with no taming cooldown. Fish buckets are not accepted.
-   Build #286 (run 46261314027) failed at compileJava only because AP's GRAB_END pose calls lacked a Pose adapter in UP3Poses. The source correction is included in the current combined source update. The combined update passed exact-HEAD Windows CI in Build #311. Client/dedicated-server loading and user in-world testing remain open; do not label the mobs runtime-accepted from source integration.
+   Build #286 (run 46261314027) failed at compileJava only because AP's GRAB_END pose calls lacked a Pose adapter in UP3Poses. The source correction is included in the current combined source update. The combined update passed exact-HEAD Windows CI in Build #311. The developer has since confirmed client loading and in-world behavior for all three; treat them as runtime-accepted unless a regression is reported.
 
-2. **After corrective CI:** test all three new mobs in-game: Mosasaurus bite/grab, held rendering and the existing Surge Fossil → embryo Transmogrifier recipe; Mammoth scale, gait, sounds and breeding; Ichthyosaurus atlas rendering, custom rider pose, schooling, dash and passenger water breathing.
+2. **Three-mob runtime acceptance:** completed by the developer. Do not schedule more testing or changes for these mobs unless a regression is reported.
 
 3. **Hesperornis — accepted with a known minor limitation.** The user says its egg and other functionality work, but sideways walking can produce a brief whole-body snap. Do not spend further time trying to fix it; keep this as a known limitation unless explicitly reopened.
 
