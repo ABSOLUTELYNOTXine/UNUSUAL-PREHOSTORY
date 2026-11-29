@@ -5,9 +5,19 @@ Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`
 Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
-> **Ichthyosaurus taming correction (2026-11-29):** the body atlas uses the requested historical old-future-stuff source and the visible rider offset is lowered without changing the passenger hitbox. Bone taming now follows the basic vanilla wolf pattern: each survival attempt directly shrinks one bone, rolls a 1-in-3 chance, and uses inherited TamableAnimal event `6` for failure smoke or `7` for success hearts. The 25-tick no-op cooldown and custom persisted attempt counter are removed. Fish buckets remain excluded; the piscivore tag remains for ordinary feeding; adult owner-only mounting is unchanged. Exact-HEAD CI and in-game checks remain required.
+> **FIXED STARTING BASELINE — BUILD #311 (2026-11-29):** Set this build as the starting point for all subsequent UP3 work. GitHub Actions run `46297298975` completed successfully on hosted `windows-2022` / Java 17 from tested HEAD `9f04b294532c0dac0cfa188c2eea5c565f48ea6a`. It includes Ichthyosaurus taming source commit `d88bcfbd4dfe2299489f4a46c669eb50c50d15f6`. The full CI pipeline passed source/donor checks, model/renderer/atlas/UV checks, DataGen, generated resources, strict JSON/resource validation, UV audit, Forge compilation, JAR/checksum checks, artifact upload and test Release publication. CI/build acceptance is confirmed; runtime acceptance is not implied.
+> - Actions run: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46297298975
+> - Test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46297298975-attempt-1
+> - Recommended all-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46297298975-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+> - Standard JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46297298975-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+> - SHA-256 manifest: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46297298975-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt
+> - Actions artifact: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46297298975/artifacts/15324578645
 >
-> **Mosasaurus full water-movement correction (2026-11-29):** the uploaded UP2 1.4.3 JAR now governs both aquatic AI and swim presentation. Movement speed, baby panic, leap, BreathAirGoal, food attraction and free-swim range/interval are restored to donor parameters. The model now matches the donor's water/bubble animation gate, swim/fast-swim speeds and amplitudes, smooth idle animation, body pitch divisor and lack of manual head rotation; tail yaw was already matching. AP bite/grab, target selection and attack behavior remain unchanged. Exact-HEAD CI and in-game swimming/corner/surface checks remain pending.
+> **Runtime checks still open:** client startup and in-game behavior for Mosasaurus, Woolly Mammoth and Ichthyosaurus; specifically verify Ichthyosaurus bone consumption and smoke/hearts, rider seat, and the new aquatic movement/animation behavior. Keep these separate from the successful CI result.
+
+> **Ichthyosaurus taming correction (2026-11-29):** the body atlas uses the requested historical old-future-stuff source and the visible rider offset is lowered without changing the passenger hitbox. Bone taming follows the basic vanilla wolf pattern: each survival attempt directly consumes one bone, rolls a 1-in-3 chance, and uses inherited TamableAnimal event `6` for failure smoke or `7` for success hearts. The 25-tick no-op cooldown and custom persisted attempt counter are removed. Fish buckets remain excluded; the piscivore tag remains for ordinary feeding; adult owner-only mounting is unchanged. The source fix passed Build #311 CI; bone consumption, particles, client startup and seat behavior still require in-game confirmation.
+>
+> **Mosasaurus full water-movement correction (2026-11-29):** the uploaded UP2 1.4.3 JAR governs aquatic AI and swim presentation. Movement speed, baby panic, leap, BreathAirGoal, food attraction and free-swim range/interval match donor parameters. The model matches the donor's water/bubble animation gate, swim/fast-swim speeds and amplitudes, smooth idle animation, body pitch divisor and lack of manual head rotation; tail yaw was already matching. AP bite/grab, target selection and attack behavior remain unchanged. This correction passed Build #311 CI; in-game swimming, cornering and surface behavior remain unverified.
 >
 ## Current count
 
@@ -38,15 +48,15 @@ Coelophysis is source-integrated but paused because its recent development work 
 17. Brontoscorpio
 18. Rhizodus
 19. Thylacine
-20. Mosasaurus (scoped AP exception; current source port; CI/runtime verification pending)
-21. Woolly Mammoth (pinned UP2 old-main source integration; CI/runtime verification pending)
-22. Ichthyosaurus (pinned UP2 old-main source integration; CI/runtime verification pending)
+20. Mosasaurus (scoped AP exception; included in Build #311, runtime verification pending)
+21. Woolly Mammoth (pinned UP2 old-main source integration; Build #311 CI passed, runtime verification pending)
+22. Ichthyosaurus (pinned UP2 old-main source integration; Build #311 CI passed, runtime verification pending)
 
-**Latest exact-HEAD validation:** Build #284 (run `46257189455`, tested source `050b4eed72093a9176924bf288c7c66abfeda2ae`) passed the full GitHub-hosted `windows-2022` / Java 17 pipeline. This includes the corrected Brontoscorpio/Rhizodus/Thylacine texture provenance and animation playback calls. The user subsequently confirmed all three work in-game; they are runtime-accepted based on the user's report. Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46257189455-attempt-1.
+**Latest exact-HEAD validation:** Build #311 (run `46297298975`, tested source HEAD `9f04b294532c0dac0cfa188c2eea5c565f48ea6a`) passed the full GitHub-hosted `windows-2022` / Java 17 pipeline, including DataGen, strict resource/model/atlas/UV checks, Forge build, JAR/checksum verification, artifact upload and test Release publication. This is the current build baseline; it verifies source/build/package integrity, not in-world runtime behavior. Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46297298975-attempt-1. Build #284 remains the earlier runtime-accepted baseline for Brontoscorpio, Rhizodus and Thylacine.
 
-**Mosasaurus has now been source-integrated from pinned AP commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda.** Its Forge 1.20.1 entity, AI, model, animations, renderer, AP-namespaced spawn egg/embryo/Surge Fossil and Transmogrifier recipe are connected, but this new source has not yet passed CI or in-world testing. See UP3_MOSASAURUS_PORT_AUDIT.md.
+**Mosasaurus has now been source-integrated from pinned AP commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda.** Its Forge 1.20.1 entity, AI, model, animations, renderer, Spawn Egg, embryo, Surge Fossil and Transmogrifier recipe are connected. The combined source state passed Build #311 CI; client loading and in-world behavior still need testing. See `UP3_MOSASAURUS_PORT_AUDIT.md`.
 
-**New 2026-11-29 source ports:** Mosasaurus (scoped AP exception), Woolly Mammoth and Ichthyosaurus are included in the current combined UP3 source update. Build #286 on the Mosasaurus-only commit failed during compilation because `UP3Poses.GRAB_END.get()` was unavailable; the new Pose adapter and the two UP2 donor species are included in the current combined source update. This combined update has not yet passed CI and is not runtime-accepted. See `UP3_MOSASAURUS_PORT_AUDIT.md`, `UP3_WOOLLY_MAMMOTH_PORT_AUDIT.md` and `UP3_ICHTHYOSAURUS_PORT_AUDIT.md`.
+**New 2026-11-29 source ports:** Mosasaurus (scoped AP exception), Woolly Mammoth and Ichthyosaurus are included in the combined UP3 source update. Build #286's earlier compile failure on the Mosasaurus-only commit (`UP3Poses.GRAB_END.get()` adapter) was corrected. The combined source state passed exact-HEAD CI in Build #311. Client/dedicated-server loading and in-world acceptance remain open; do not mark these mobs runtime-accepted until tested. See `UP3_MOSASAURUS_PORT_AUDIT.md`, `UP3_WOOLLY_MAMMOTH_PORT_AUDIT.md` and `UP3_ICHTHYOSAURUS_PORT_AUDIT.md`.
 
 **Source-integrated does not mean runtime-accepted.** Each species still has its own client rendering, dedicated-server and in-world acceptance gates; see `UP3_PORT_STATUS.md` and `UP3_RUNTIME_AUDIT_TASKS.md`.
 
