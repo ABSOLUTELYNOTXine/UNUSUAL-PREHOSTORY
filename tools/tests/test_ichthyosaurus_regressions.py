@@ -41,20 +41,21 @@ class IchthyosaurusRegressionsTest(unittest.TestCase):
         self.assertNotIn('setPos(', rider_layer)
         self.assertNotIn('getRiderOffset(', rider_layer)
 
-    def test_wild_ichthyosaurus_requires_feeding_to_tame_before_owner_mount(self) -> None:
+    def test_wild_ichthyosaurus_is_tamed_only_with_bones_before_owner_mount(self) -> None:
         source = ENTITY.read_text(encoding="utf-8")
-        self.assertIn('!this.isTame() && this.getEatCooldown() <= 0 && this.isTamingBucket(itemStack)', source)
-        self.assertIn('itemStack.is(Items.COD_BUCKET) || itemStack.is(Items.TROPICAL_FISH_BUCKET)', source)
-        self.assertIn('player.setItemInHand(hand, new ItemStack(Items.BUCKET));', source)
-        self.assertIn('if (!this.isTame() && this.getEatCooldown() > 0 && this.isTamingBucket(itemStack))', source)
-        self.assertNotIn('this.getEatCooldown() > 0 && this.isFood(itemStack)', source)
-        self.assertIn('new ItemStack(itemStack.is(Items.COD_BUCKET) ? Items.COD : Items.TROPICAL_FISH)', source)
-        self.assertIn('return stack.is(UP2ItemTags.DIET_PISCIVORE);', source)
+        self.assertIn('!this.isTame() && this.getEatCooldown() <= 0 && itemStack.is(Items.BONE)', source)
+        self.assertIn('this.feedItemToMob(player, hand, itemStack);', source)
+        self.assertIn('this.spawnEatingParticles(new ItemStack(Items.BONE));', source)
+        self.assertIn('if (!this.isTame() && this.getEatCooldown() > 0 && itemStack.is(Items.BONE))', source)
         self.assertIn('this.getTameAttempts() > 3 && this.getRandom().nextBoolean()', source)
-        self.assertNotIn('!this.isTame() && this.getEatCooldown() <= 0 && this.isFood(itemStack)', source)
         self.assertIn('this.tame(player);', source)
+        self.assertIn('return stack.is(UP2ItemTags.DIET_PISCIVORE);', source)
         self.assertIn('public boolean canOwnerMount(Player player)', source)
         self.assertIn('return !this.isBaby();', source)
+        self.assertNotIn('isTamingBucket', source)
+        self.assertNotIn('Items.COD_BUCKET', source)
+        self.assertNotIn('Items.TROPICAL_FISH_BUCKET', source)
+        self.assertNotIn('Items.BUCKET', source)
         self.assertNotIn('player.startRiding(this)', source)
 
 

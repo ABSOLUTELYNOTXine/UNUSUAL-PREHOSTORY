@@ -219,22 +219,14 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
         return (entity.isInWaterOrBubble() || ((Ichthyosaurus) entity).isLeaping()) && !entity.hasControllingPassenger();
     }
 
-    private boolean isTamingBucket(ItemStack itemStack) {
-        return itemStack.is(Items.COD_BUCKET) || itemStack.is(Items.TROPICAL_FISH_BUCKET);
-    }
-
     @Override
     public @NotNull InteractionResult mobInteract(Player player, @NotNull InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
 
-        if (!this.isTame() && this.getEatCooldown() <= 0 && this.isTamingBucket(itemStack)) {
+        if (!this.isTame() && this.getEatCooldown() <= 0 && itemStack.is(Items.BONE)) {
             this.setEatCooldown(25);
             if (!this.level().isClientSide) {
-                if (!player.getAbilities().instabuild) {
-                    player.setItemInHand(hand, new ItemStack(Items.BUCKET));
-                }
-                this.gameEvent(GameEvent.ENTITY_INTERACT);
-                this.playSound(this.getEatingSound(), 1.0F, this.getVoicePitch());
+                this.feedItemToMob(player, hand, itemStack);
                 if (this.getNavigation().getPath() != null) {
                     this.getNavigation().stop();
                 }
@@ -248,13 +240,12 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
                     this.setTameAttempts(this.getTameAttempts() + 1);
                 }
             } else {
-                ItemStack fish = new ItemStack(itemStack.is(Items.COD_BUCKET) ? Items.COD : Items.TROPICAL_FISH);
-                this.spawnEatingParticles(fish);
+                this.spawnEatingParticles(new ItemStack(Items.BONE));
             }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
-        if (!this.isTame() && this.getEatCooldown() > 0 && this.isTamingBucket(itemStack)) {
+        if (!this.isTame() && this.getEatCooldown() > 0 && itemStack.is(Items.BONE)) {
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
         return super.mobInteract(player, hand);

@@ -8,6 +8,9 @@ ENTITY = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/average
 MODEL = ROOT / "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/average_prehistory/MosasaurusModel.java"
 MOVE_CONTROL = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/ai/control/average_prehistory/MosasaurusMoveControl.java"
 BASE_MOB = ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/base/PrehistoricMob.java"
+ITEM_TAGS = ROOT / "src/main/java/com/barlinc/unusual_prehistory/registry/tags/UP2ItemTags.java"
+ITEM_TAG_PROVIDER = ROOT / "src/main/java/com/barlinc/unusual_prehistory/datagen/UP2ItemTagProvider.java"
+MOSASAURUS_FOOD_JSON = ROOT / "src/generated/resources/data/unusual_prehistory/tags/items/mosasaurus_food.json"
 
 
 class MosasaurusTailPhysicsTests(unittest.TestCase):
@@ -57,10 +60,28 @@ class MosasaurusTailPhysicsTests(unittest.TestCase):
 
     def test_mosasaurus_attack_goals_are_not_replaced_by_the_water_port(self) -> None:
         source = ENTITY.read_text(encoding="utf-8")
-        self.assertIn("new AquaticLeapGoal(this, 10, 1.0D, 1.3D)", source)
+        self.assertIn(".add(Attributes.MOVEMENT_SPEED, 0.95F)", source)
+        self.assertIn("new LargeBabyPanicGoal(this, 2.7D, 16, 8)", source)
+        self.assertIn("new AquaticLeapGoal(this, 10, 1.0D, 1.25D)", source)
+        self.assertIn("this.goalSelector.addGoal(3, new BreathAirGoal(this));", source)
+        self.assertIn("this.goalSelector.addGoal(4, new TemptGoal(this, 1.2D, Ingredient.of(UP2ItemTags.MOSASAURUS_FOOD), false));", source)
+        self.assertIn("new CustomizableRandomSwimGoal(this, 1.0D, 20, 30, 15, 3, true)", source)
+        self.assertIn("this.goalSelector.addGoal(6, new MosasaurusYawnGoal(this));", source)
+        self.assertIn("this.goalSelector.addGoal(6, new MosasaurusTongueGoal(this));", source)
+        self.assertIn("this.goalSelector.addGoal(6, new MosasaurusNipGoal(this));", source)
         self.assertIn("new MosasaurusAttackGoal(this)", source)
-        self.assertIn("new CustomizableRandomSwimGoal(this, 1.0D, 50)", source)
         self.assertIn("this.targetSelector.addGoal(0, new HurtByTargetGoal(this));", source)
+
+    def test_mosasaurus_temptation_uses_the_exact_1_4_3_food_tag(self) -> None:
+        tags = ITEM_TAGS.read_text(encoding="utf-8")
+        provider = ITEM_TAG_PROVIDER.read_text(encoding="utf-8")
+        generated = MOSASAURUS_FOOD_JSON.read_text(encoding="utf-8")
+        self.assertIn('MOSASAURUS_FOOD = modItemTag("mosasaurus_food")', tags)
+        self.assertIn("this.tag(UP2ItemTags.MOSASAURUS_FOOD).add(", provider)
+        for item in ("Items.COD", "Items.COOKED_COD", "Items.SALMON", "Items.COOKED_SALMON", "Items.TROPICAL_FISH", "Items.PUFFERFISH"):
+            self.assertIn(item, provider)
+        for item in ("minecraft:cod", "minecraft:cooked_cod", "minecraft:salmon", "minecraft:cooked_salmon", "minecraft:tropical_fish", "minecraft:pufferfish"):
+            self.assertIn(item, generated)
 
     def test_move_control_uses_the_original_smooth_swimming_navigation(self) -> None:
         source = MOVE_CONTROL.read_text(encoding="utf-8")

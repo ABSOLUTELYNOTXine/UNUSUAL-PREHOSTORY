@@ -148,6 +148,14 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 Items.COOKED_COD, Items.COD,
                 Items.SALMON, Items.COOKED_SALMON
         );
+        this.tag(UP2ItemTags.MOSASAURUS_FOOD).add(
+                Items.COD,
+                Items.COOKED_COD,
+                Items.SALMON,
+                Items.COOKED_SALMON,
+                Items.TROPICAL_FISH,
+                Items.PUFFERFISH
+        );
         this.tag(UP2ItemTags.TARTUOSTEUS_FOOD).add(
                 Blocks.MOSS_BLOCK.asItem()
         );

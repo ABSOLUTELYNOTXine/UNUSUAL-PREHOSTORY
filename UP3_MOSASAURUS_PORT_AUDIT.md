@@ -91,19 +91,42 @@ The user reported that the tail physics was not visible and asked for the contro
 - Dedicated client runtime and in-world swimming/turning/tail acceptance are still pending; CI proves compile/source regressions only.
 
 
-## Follow-up: water movement and navigation from the supplied UP2 1.4.3 JAR
+## Full follow-up: water movement and swim AI from the supplied UP2 1.4.3 JAR
 
-The developer clarified that the uploaded Forge 1.4.3 JAR is the reference for Mosasaurus water movement only. Its SHA-256 is `9da01cd8c77b17735a2b5f59d2581f044afa9adaf74b129bdc1e88e42de4d84a`. The AP-main comparison previously used for head look is not authoritative for this task; the supplied 1.4.3 class bytecode was inspected directly.
+The developer asked for a complete check of Mosasaurus water movement against the exact UP2 1.4.3 Forge JAR, without importing its attack implementation. Reference JAR SHA-256: `9da01cd8c77b17735a2b5f59d2581f044afa9adaf74b129bdc1e88e42de4d84a`.
 
-Verified water-behavior differences:
+### Verified behavior and source deltas
 
-- The 1.4.3 Mosasaurus constructor installs `PrehistoricSwimmingMoveControl(this, 1000, 5, 0.02F)`. In UP3, the species-scoped `MosasaurusMoveControl` already wraps Minecraft's `SmoothSwimmingMoveControl` with the same constructor parameters, outside-water factor `1.0F`, `buoyant=false`, and `refuseToMove()` guard. This control was therefore retained rather than rewritten.
-- The 1.4.3 Mosasaurus uses `PrehistoricSwimmingLookControl(this, 4)`, not 10. UP3 now matches the JAR's 4-degree look controller.
-- The 1.4.3 aquatic base creates vanilla `WaterBoundPathNavigation`. UP3's shared aquatic base instead creates `SmoothWaterNavigation`, which patches waypoint positioning through `ExtendedNavigator` and a mob-width-derived lateral offset. That custom waypoint path is not present in the 1.4.3 Mosasaurus. UP3 now overrides navigation only for Mosasaurus to use vanilla `WaterBoundPathNavigation`; other aquatic species keep their existing navigation.
-- The 1.4.3 Mosasaurus applies water drag `0.9D`, a small upward correction when horizontally colliding while its eyes remain underwater and it is pathfinding, and a small downward correction when its eyes are above the water surface. UP3 lacked the last correction; it is now restored.
-- The 1.4.3 Mosasaurus has its own body-rotation parameters `0.4F, 25.0F, 0.2F, 20.0F, 0.8F, getMaxHeadYRot()`. The species override is restored instead of relying on the shared base defaults.
-- `CustomizableRandomSwimGoal`'s constructor defaults and random swimmable-position lookup match the supplied JAR. It remains unchanged.
+The core low-level water movement controls and physics already match the JAR in the latest source:
 
-Scope guard: the attack goal, target goals, leap goal, bite/grab state machine, attack cooldowns, held-target code, and animation definitions are intentionally untouched. In particular, the current `MosasaurusAttackGoal` remains registered as before.
+- `MosasaurusMoveControl` wraps Minecraft `SmoothSwimmingMoveControl` with `1000, 5, 0.02F, 1.0F, false` and the `refuseToMove()` guard, equivalent to the donor's `PrehistoricSwimmingMoveControl`.
+- Swimming look control is `PrehistoricSwimmingLookControl(this, 4)`.
+- Body rotation uses the donor's `0.4F, 25.0F, 0.2F, 20.0F, 0.8F, getMaxHeadYRot()` parameters.
+- Mosa alone uses vanilla `WaterBoundPathNavigation`, not UP3's shared `SmoothWaterNavigation` waypoint patch. Other aquatic entities are untouched.
+- Effective-AI water travel matches the JAR: relative movement, self movement, `0.9D` drag, conditional `+0.005` vertical correction at a horizontal collision while the eyes are underwater and pathfinding, and `-0.005` when the eyes are out of water.
+- UP3's shared aquatic base still matches the JAR's water path malus (0) and depth/surface pathfinding-favor formulas. Mosa does not opt into UP3's shallow-water navigation switch.
 
-Regression tests now check the 1.4.3 navigation/control/travel settings and assert the attack registration remains intact. The user must still test corner traversal, turns, surface transitions and free swimming in-game; a passing source/build test is not runtime acceptance.
+The complete goal/attribute comparison exposed the remaining differences which could prevent normal swimming:
+
+| Behavior | Uploaded 1.4.3 JAR | Previous UP3 source | Corrected UP3 |
+|---|---:|---:|---:|
+| Movement speed | 0.95 | 0.8 | 0.95 |
+| Baby panic speed/radius/height | 2.7 / 16 / 8 | 2.0 / 10 / 4 | 2.7 / 16 / 8 |
+| Aquatic leap distance/height | 1.0 / 1.25 | 1.0 / 1.3 | 1.0 / 1.25 |
+| Breath-air goal | priority 3 | missing | priority 3 |
+| Free-swim interval | 20 | 50 | 20 |
+| Free-swim radius/height | 30 / 15 | 10 / 7 (default) | 30 / 15 |
+| Free-swim stop proximity | 3 × mob width | none | 3 × mob width |
+| Free-swim goal priority | 5 | 4 | 5 |
+| Idle animation goals | priority 6 | 5 | 6 |
+| Temptation item set | MOSASAURUS_FOOD | METRIORHYNCHUS_FOOD | exact MOSASAURUS_FOOD tag |
+
+The new `MOSASAURUS_FOOD` data tag matches the JAR's six entries: cod, cooked cod, salmon, cooked salmon, tropical fish and pufferfish. The `CustomizableRandomSwimGoal` implementation itself was already equivalent; its constructor arguments in the Mosa registration were not.
+
+### Deliberate combat boundary
+
+The existing UP3 `MosasaurusAttackGoal`, priority 2, target selector, AP bite/grab state machine, held-target handling, animation states and AP-specific target-follow code in `tick()` are unchanged. The JAR's target-selection and attack goals were not ported. The JAR's movement-related panic/leap/breath/free-swim behavior was corrected separately from combat.
+
+### Verification
+
+Focused regression checks now lock the 1.4.3 movement speed, panic/leap settings, BreathAirGoal, free-swim search radius/height/proximity/interval, donor temptation tag, water controllers/navigation/travel physics and unchanged UP3 attack registration. These checks and exact-HEAD GitHub-hosted Windows CI establish source/build parity, not in-game acceptance. Runtime checks still need to confirm that Mosa freely explores deep water, selects distant swim destinations, surfaces when required, exits corners and resumes wandering after stopping.

@@ -67,6 +67,7 @@ public class UP2ItemTags {
 
     // Update 3
     public static final TagKey<Item> METRIORHYNCHUS_FOOD = modItemTag("metriorhynchus_food");
+    public static final TagKey<Item> MOSASAURUS_FOOD = modItemTag("mosasaurus_food");
     public static final TagKey<Item> TARTUOSTEUS_FOOD = modItemTag("tartuosteus_food");
 
     public static final TagKey<Item> PACIFIES_METRIORHYNCHUS = modItemTag("pacifies_metriorhynchus");

@@ -30,6 +30,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.ai.goal.BreathAirGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.item.ItemStack;
@@ -114,21 +115,22 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 240.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.8F)
+                .add(Attributes.MOVEMENT_SPEED, 0.95F)
                 .add(Attributes.ATTACK_DAMAGE, 18.0F)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D);
     }
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(0, new LargeBabyPanicGoal(this, 2.0D, 10, 4));
-        this.goalSelector.addGoal(1, new AquaticLeapGoal(this, 10, 1.0D, 1.3D));
+        this.goalSelector.addGoal(0, new LargeBabyPanicGoal(this, 2.7D, 16, 8));
+        this.goalSelector.addGoal(1, new AquaticLeapGoal(this, 10, 1.0D, 1.25D));
         this.goalSelector.addGoal(2, new MosasaurusAttackGoal(this));
-        this.goalSelector.addGoal(3, new TemptGoal(this, 1.2D, Ingredient.of(UP2ItemTags.METRIORHYNCHUS_FOOD), false));
-        this.goalSelector.addGoal(4, new CustomizableRandomSwimGoal(this, 1.0D, 50));
-        this.goalSelector.addGoal(5, new MosasaurusYawnGoal(this));
-        this.goalSelector.addGoal(5, new MosasaurusTongueGoal(this));
-        this.goalSelector.addGoal(5, new MosasaurusNipGoal(this));
+        this.goalSelector.addGoal(3, new BreathAirGoal(this));
+        this.goalSelector.addGoal(4, new TemptGoal(this, 1.2D, Ingredient.of(UP2ItemTags.MOSASAURUS_FOOD), false));
+        this.goalSelector.addGoal(5, new CustomizableRandomSwimGoal(this, 1.0D, 20, 30, 15, 3, true));
+        this.goalSelector.addGoal(6, new MosasaurusYawnGoal(this));
+        this.goalSelector.addGoal(6, new MosasaurusTongueGoal(this));
+        this.goalSelector.addGoal(6, new MosasaurusNipGoal(this));
         this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
     }
 
