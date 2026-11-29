@@ -123,6 +123,19 @@ The complete goal/attribute comparison exposed the remaining differences which c
 
 The new `MOSASAURUS_FOOD` data tag matches the JAR's six entries: cod, cooked cod, salmon, cooked salmon, tropical fish and pufferfish. The `CustomizableRandomSwimGoal` implementation itself was already equivalent; its constructor arguments in the Mosa registration were not.
 
+### Swim animation and model behavior
+
+A second pass against `MosasaurusModel.setupAnim` in the same supplied JAR found visual movement differences which also affected the swim result. UP3 now matches the donor's swim presentation:
+
+- The locomotion animation gate uses `isInWaterOrBubble() || isLeaping()`, so water and bubble columns behave consistently.
+- Fast swimming uses `isRunning()` directly and the donor's `SWIMFAST` values `0.8F, 1.0F`. Normal swimming uses `SWIM` values `1.5F, 2.0F`. The previous UP3 code incorrectly required a held target for the fast animation and used `1, 2` / `1.5F, 3`.
+- The idle swimming loop now uses the donor's `animateIdleSmooth` path with the original limb-swing amount, rather than a non-smooth animation-state call with doubled limb swing.
+- Body pitch follows the donor's `headPitch * degrees / 3` while in water/bubbles, instead of `/2`.
+- Removed UP3's extra manual head X/Y rotation. The supplied model does not apply that extra head-look code; body direction is controlled by the donor-matching swimming look/body controls.
+- The physical tail-yaw interpolation and its `0.35 / 0.30 / 0.25` segment weights already match the donor and remain unchanged.
+
+The generic `SmoothAnimationState` and `UP2Model.animateIdleSmooth` implementations were separately inspected and match the helper behavior used by the JAR. Bite/grab/yawn/tongue/nip animation-state handling was not re-ported as part of the swimming correction.
+
 ### Deliberate combat boundary
 
 The existing UP3 `MosasaurusAttackGoal`, priority 2, target selector, AP bite/grab state machine, held-target handling, animation states and AP-specific target-follow code in `tick()` are unchanged. The JAR's target-selection and attack goals were not ported. The JAR's movement-related panic/leap/breath/free-swim behavior was corrected separately from combat.

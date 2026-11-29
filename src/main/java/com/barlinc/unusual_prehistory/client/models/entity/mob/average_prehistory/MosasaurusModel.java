@@ -118,14 +118,14 @@ public class MosasaurusModel extends UP2Model<Mosasaurus> {
         float deg = ((float) Math.PI / 180F);
         float partialTicks = ageInTicks - entity.tickCount;
 
-        if (entity.isInWater() || entity.isLeaping()) {
-            if (entity.getHeldMobId() != -1 && entity.isRunning()) this.animateWalk(MosasaurusAnimations.SWIMFAST, limbSwing, limbSwingAmount, 1, 2);
-            else this.animateWalk(MosasaurusAnimations.SWIM, limbSwing, limbSwingAmount, 1.5F, 3);
+        if (entity.isInWaterOrBubble() || entity.isLeaping()) {
+            if (entity.isRunning()) this.animateWalk(MosasaurusAnimations.SWIMFAST, limbSwing, limbSwingAmount, 0.8F, 1.0F);
+            else this.animateWalk(MosasaurusAnimations.SWIM, limbSwing, limbSwingAmount, 1.5F, 2.0F);
         }
 
         if (this.young) this.applyStatic(MosasaurusAnimations.BABY_TRANSFORM);
 
-        this.animateIdle(entity.swimIdleAnimationState, MosasaurusAnimations.SWIM_IDLE, ageInTicks, 1, limbSwingAmount * 2);
+        this.animateIdleSmooth(entity.swimIdleAnimationState, MosasaurusAnimations.SWIM_IDLE, ageInTicks, limbSwingAmount);
         this.animate(entity.flopAnimationState, MosasaurusAnimations.BEACHED, ageInTicks);
         this.animate(entity.leapAnimationState, MosasaurusAnimations.JUMP, ageInTicks);
         this.animate(entity.attack1AnimationState, MosasaurusAnimations.BITE_BLEND1, ageInTicks);
@@ -138,16 +138,8 @@ public class MosasaurusModel extends UP2Model<Mosasaurus> {
         this.animate(entity.nip1AnimationState, MosasaurusAnimations.NIP_BLEND1, ageInTicks);
         this.animate(entity.nip2AnimationState, MosasaurusAnimations.NIP_BLEND2, ageInTicks);
 
-        if (entity.isLeaping()) {
-            this.head.xRot = 0.0F;
-            this.head.zRot = 0.0F;
-        } else {
-            this.head.xRot += headPitch * deg / 4;
-            this.head.yRot += netHeadYaw * deg - netHeadYaw * deg / 2;
-        }
-
-        if (entity.isInWater() && !entity.isLeaping()) {
-            this.swim_control.xRot = headPitch * deg / 2;
+        if (entity.isInWaterOrBubble() && !entity.isLeaping()) {
+            this.swim_control.xRot = headPitch * deg / 3;
         } else if (entity.isLeaping()) {
             this.swim_control.xRot = headPitch * deg;
         }

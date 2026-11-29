@@ -41,8 +41,20 @@ class MosasaurusTailPhysicsTests(unittest.TestCase):
         self.assertIn("20.0F,", source)
         self.assertIn("0.8F,", source)
         self.assertIn("this.getMaxHeadYRot()", source)
-        self.assertIn("this.head.xRot += headPitch * deg / 4;", model)
-        self.assertIn("this.head.yRot += netHeadYaw * deg - netHeadYaw * deg / 2;", model)
+        self.assertNotIn("this.head.xRot +=", model)
+        self.assertNotIn("this.head.yRot +=", model)
+        self.assertIn("this.swim_control.xRot = headPitch * deg / 3;", model)
+
+    def test_mosasaurus_swim_animation_matches_the_1_4_3_model_behavior(self) -> None:
+        model = MODEL.read_text(encoding="utf-8")
+        self.assertIn("entity.isInWaterOrBubble() || entity.isLeaping()", model)
+        self.assertIn("if (entity.isRunning()) this.animateWalk(MosasaurusAnimations.SWIMFAST, limbSwing, limbSwingAmount, 0.8F, 1.0F);", model)
+        self.assertIn("this.animateWalk(MosasaurusAnimations.SWIM, limbSwing, limbSwingAmount, 1.5F, 2.0F);", model)
+        self.assertIn("this.animateIdleSmooth(entity.swimIdleAnimationState, MosasaurusAnimations.SWIM_IDLE, ageInTicks, limbSwingAmount);", model)
+        self.assertIn("this.swim_control.xRot = headPitch * deg / 3;", model)
+        self.assertNotIn("entity.getHeldMobId() != -1 && entity.isRunning()", model)
+        self.assertNotIn("this.head.xRot +=", model)
+        self.assertNotIn("this.head.yRot +=", model)
 
     def test_mosasaurus_uses_the_1_4_3_vanilla_water_navigation(self) -> None:
         source = ENTITY.read_text(encoding="utf-8")
