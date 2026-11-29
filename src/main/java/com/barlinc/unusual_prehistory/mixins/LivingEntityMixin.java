@@ -1,6 +1,7 @@
 package com.barlinc.unusual_prehistory.mixins;
 
 import com.barlinc.unusual_prehistory.utils.LivingEntityAccessor;
+import com.barlinc.unusual_prehistory.registry.UP2MobEffects;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -40,4 +41,13 @@ public abstract class LivingEntityMixin extends Entity implements LivingEntityAc
     public void unusualPrehistory2$setBeingGrabbed(boolean grabbed) {
         this.entityData.set(DATA_GRABBED, grabbed);
     }
+
+    @Inject(method = "setSprinting", at = @At("HEAD"), cancellable = true)
+    private void unusualPrehistory2$blockParalysisSprinting(boolean sprinting, CallbackInfo ci) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        if (entity.hasEffect(UP2MobEffects.PARALYSIS.get())) {
+            ci.cancel();
+        }
+    }
+
 }
