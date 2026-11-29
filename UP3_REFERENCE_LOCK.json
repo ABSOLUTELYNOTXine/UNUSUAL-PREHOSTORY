@@ -44,7 +44,6 @@
     "status": "read_only_content_source_for_the_scoped_mosasaurus_port; runtime registry ids and assets use unusual_prehistory"
   },
   "compatibility_policy": {
-    "newer_up2_behavior_is_authoritative": true,
     "target_loader_api": "Forge 1.20.1",
     "preserve_existing_registry_ids": true,
     "no_silent_feature_drops": true,
@@ -54,12 +53,13 @@
     "donor_snapshot_is_read_only": true,
     "new_up2_mobs_must_be_sourced_from": "original-mods/Unusual-Prehistory-2-old-future-stuff/",
     "external_1_20_1_branch_is_target_template_not_2_0_0_mob_source": true,
-    "historical_future_mob_exception": "Coelophysis (and any later explicitly approved historical-future species) may use original-mods/Unusual-Prehistory-2-old-future-stuff pinned at dee4e3a02a5ef460f213090be8ae4e10f58b3f1e; the archive remains read-only.",
     "coelophysis_source_parity_gate": "CI compares the Forge-adapted Coelophysis entity, full model, renderer, animation definitions and textures byte-for-byte against the read-only historical-future archive pinned in historical_future_reference; only documented Forge API adaptations are normalized, including the additive Forge step-height mapping.",
     "unify_ap_resource_namespace": "unusual_prehistory",
     "old_main_future_port_authorized": false,
     "future_creature_ports_source": "historical_future_reference",
-    "ap_future_ports_authorized": false
+    "ap_future_ports_authorized": false,
+    "existing_old_main_ports_keep_historical_source_parity": true,
+    "sole_authorized_future_creature_donor": "historical_future_reference"
   },
   "supplemental_visual_asset_reference": {
     "repository": "YoussefMEGA/Unusual-Prehistory-2",
