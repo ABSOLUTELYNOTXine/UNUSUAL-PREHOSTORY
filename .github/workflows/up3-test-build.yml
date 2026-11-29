@@ -168,6 +168,28 @@ jobs:
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/BananogmiusRenderer.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/BananogmiusAnimations.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Bananogmius.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/TherizinosaurusModel.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/TherizinosaurusBabyModel.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/LeedsichthysModel.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/LeedsichthysBabyModel.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/ConcavenatorModel.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/TherizinosaurusRenderer.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/LeedsichthysRenderer.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/ConcavenatorRenderer.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/layers/ConcavenatorArmorLayer.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/layers/ConcavenatorGlowLayer.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/TherizinosaurusAnimations.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/LeedsichthysAnimations.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/ConcavenatorAnimations.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/therizinosaurus/therizinosaurus.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/therizinosaurus/therizinosaurus_baby.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/leedsichthys/leedsichthys.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/leedsichthys/leedsichthys_baby.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/concavenator/concavenator.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/concavenator/armor_sand.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/concavenator/armor_red_sand.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/concavenator/armor_soul_sand.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/concavenator/armor_soul_sand_glow.png
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/registry/UP2ModelLayers.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java
             Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/coelophysis.png
