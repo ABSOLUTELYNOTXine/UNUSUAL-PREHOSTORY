@@ -41,22 +41,31 @@ class IchthyosaurusRegressionsTest(unittest.TestCase):
         self.assertNotIn('setPos(', rider_layer)
         self.assertNotIn('getRiderOffset(', rider_layer)
 
-    def test_wild_ichthyosaurus_is_tamed_only_with_bones_before_owner_mount(self) -> None:
+    def test_wild_ichthyosaurus_uses_vanilla_bone_taming_feedback(self) -> None:
         source = ENTITY.read_text(encoding="utf-8")
-        self.assertIn('!this.isTame() && this.getEatCooldown() <= 0 && itemStack.is(Items.BONE)', source)
-        self.assertIn('this.feedItemToMob(player, hand, itemStack);', source)
-        self.assertIn('this.spawnEatingParticles(new ItemStack(Items.BONE));', source)
-        self.assertIn('if (!this.isTame() && this.getEatCooldown() > 0 && itemStack.is(Items.BONE))', source)
-        self.assertIn('this.getTameAttempts() > 3 && this.getRandom().nextBoolean()', source)
+        self.assertIn('if (!this.isTame() && itemStack.is(Items.BONE))', source)
+        self.assertIn('if (!player.getAbilities().instabuild) {\n                    itemStack.shrink(1);\n                }', source)
+        self.assertIn('this.getRandom().nextInt(3) == 0', source)
+        self.assertIn('this.level().broadcastEntityEvent(this, (byte) 7);', source)
+        self.assertIn('this.level().broadcastEntityEvent(this, (byte) 6);', source)
         self.assertIn('this.tame(player);', source)
         self.assertIn('return stack.is(UP2ItemTags.DIET_PISCIVORE);', source)
         self.assertIn('public boolean canOwnerMount(Player player)', source)
         self.assertIn('return !this.isBaby();', source)
+        self.assertNotIn('TAME_ATTEMPTS', source)
+        self.assertNotIn('getEatCooldown()', source)
+        self.assertNotIn('setEatCooldown(', source)
+        self.assertNotIn('feedItemToMob', source)
         self.assertNotIn('isTamingBucket', source)
         self.assertNotIn('Items.COD_BUCKET', source)
         self.assertNotIn('Items.TROPICAL_FISH_BUCKET', source)
         self.assertNotIn('Items.BUCKET', source)
         self.assertNotIn('player.startRiding(this)', source)
+
+    def test_wolf_taming_particles_reach_ichthyosaurus_through_vanilla_base(self) -> None:
+        base_source = (ROOT / "src/main/java/com/barlinc/unusual_prehistory/entity/mob/base/PrehistoricMob.java").read_text(encoding="utf-8")
+        self.assertIn('extends TamableAnimal', base_source)
+        self.assertIn('default -> super.handleEntityEvent(id);', base_source)
 
 
 if __name__ == "__main__":
