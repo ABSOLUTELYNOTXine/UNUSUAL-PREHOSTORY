@@ -84,7 +84,7 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
         this.tailPart1 = new MosasaurusPart(this, this, 2.3F, 2.4F);
         this.tailPart2 = new MosasaurusPart(this, this.tailPart1, 2.1F, 1.7F);
         this.allParts = new MosasaurusPart[]{this.headPart, this.tailPart1, this.tailPart2};
-        this.setId(Entity.ENTITY_COUNTER.getAndAdd(this.allParts.length + 1) + 1);
+        this.setId(ENTITY_COUNTER.getAndAdd(this.allParts.length + 1) + 1);
         this.moveControl = new MosasaurusMoveControl(this, 20, 0.02F, 0.1F);
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
     }
