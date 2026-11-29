@@ -302,7 +302,7 @@ public class UP2Blocks {
 
 
     public static final RegistryObject<Block> CONCAVENATOR_EGG = registerEggBlock("concavenator_egg", () -> new EggBlock(UP2BlockProperties.EGG, UP2Entities.CONCAVENATOR::get, 11, 15, false));
-    public static final RegistryObject<Block> LEEDSICHTHYS_ROE = registerEggBlock("leedsichthys_roe", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.LEEDSICHTHYS::get, 1));
+    public static final RegistryObject<Block> LEEDSICHTHYS_ROE = registerWaterEggBlock("leedsichthys_roe", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.LEEDSICHTHYS::get, 1));
     public static final RegistryObject<Block> THERIZINOSAURUS_EGG = registerEggBlock("therizinosaurus_egg", () -> new EggBlock(UP2BlockProperties.EGG, UP2Entities.THERIZINOSAURUS::get, 16, 16, false));
 
     public static final RegistryObject<Block> LEEDSICHTHYS_SLICE_BLOCK = registerBlock("leedsichthys_slice_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.6F).sound(SoundType.CORAL_BLOCK)));
