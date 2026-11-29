@@ -136,7 +136,7 @@ public class ConcavenatorAttackGoal extends AttackGoal {
             if (this.isInAttackRange(target, 2.25D)) {
                 target.hurt(target.damageSources().mobAttack(concavenator), (float) concavenator.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.5F);
                 if (target.isDamageSourceBlocked(concavenator.damageSources().mobAttack(concavenator)) && target instanceof Player player){
-                    player.disableShield();
+                    player.disableShield(true);
                 }
                 this.strongKnockback(target, 0.5D, 0.15D);
                 this.concavenator.swing(InteractionHand.MAIN_HAND);
@@ -152,7 +152,7 @@ public class ConcavenatorAttackGoal extends AttackGoal {
             if (this.isInAttackRange(target, 2.25D)) {
                 target.hurt(target.damageSources().mobAttack(concavenator), (float) concavenator.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.5F);
                 if (target.isDamageSourceBlocked(concavenator.damageSources().mobAttack(concavenator)) && target instanceof Player player){
-                    player.disableShield();
+                    player.disableShield(true);
                 }
                 this.strongKnockback(target, 0.5D, 0.15D);
                 this.concavenator.swing(InteractionHand.MAIN_HAND);
@@ -181,7 +181,7 @@ public class ConcavenatorAttackGoal extends AttackGoal {
             if (this.isInAttackRange(target, 2.25D)) {
                 target.hurt(target.damageSources().mobAttack(concavenator), (float) concavenator.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.5F);
                 if (target.isDamageSourceBlocked(concavenator.damageSources().mobAttack(concavenator)) && target instanceof Player player){
-                    player.disableShield();
+                    player.disableShield(true);
                 }
                 this.strongKnockback(target, 0.5D, 0.15D);
                 this.concavenator.swing(InteractionHand.MAIN_HAND);
