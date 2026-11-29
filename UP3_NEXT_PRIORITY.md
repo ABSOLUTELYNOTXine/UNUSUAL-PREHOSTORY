@@ -5,44 +5,51 @@ Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
 Branch: main
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
-## Current work order
+## Current project state
 
-1. **Combined source update: Mosasaurus + Woolly Mammoth + Ichthyosaurus.** Source is integrated in the current update but CI is still pending. Mosasaurus is the one-species AP exception (pinned AP commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda). Woolly Mammoth and Ichthyosaurus come from pinned UP2 2.0.0 old-main subtree SHA 534107f09cf3b3ade3b0a29057ef3a5b63389e69. Build #286 failed on three compile errors from missing UP3Poses.GRAB_END.get(); the Pose adapter is fixed in the combined update. Do not use Build #286 as a distributable.
+The existing UP3 content is considered working based on the developer's in-game confirmation. The only acknowledged exception is Hesperornis's brief whole-body snap during sideways walking. The developer previously asked not to spend more time on that cosmetic issue; do not reopen it unless explicitly requested.
 
-2. **Exact-HEAD CI on windows-2022 / Java 17.** Verify DataGen, generated resources, strict JSON/sound/item model references, UV and model-texture pairing, Forge compile, JAR integrity, checksums and release. This combined update is not CI-verified yet.
+The three latest integrations are accepted:
+- Ichthyosaurus — in-game accepted.
+- Mosasaurus — in-game accepted.
+- Woolly Mammoth — in-game accepted.
 
-3. **In-world acceptance after CI:** Mosasaurus bite/grab/held rendering and leap; Mammoth model scale, baby scale, sounds and breeding; Ichthyosaurus schooling, swimming, player riding/dash, passenger water breathing and roll/dash animations. Also test spawn eggs and the two Transmogrifier recipes.
+Build #311 (run 46297298975, source HEAD 9f04b294532c0dac0cfa188c2eea5c565f48ea6a) passed the full GitHub-hosted windows-2022 / Java 17 pipeline. It remains the current source/build baseline. The developer subsequently confirmed all three mobs work in-game. Do not make further changes to them unless a regression is reported.
 
-## Closed / accepted user checks
+## Next development direction
 
-- **Brontoscorpio, Rhizodus and Thylacine:** user confirmed all three work in-game in the current starting-point build.
-- **Ammonite:** user confirmed it works fully without bugs.
-- **Tranquility:** previously fixed and confirmed working.
-- **Hesperornis:** accepted with one known minor issue: a brief whole-body snap during sideways walking. The user explicitly does not want further repair attempts. Do not reopen.
-- **Kimmeridgebrachypteraeschnidium:** far-future reserve only; do not schedule in the near-term queue.
+Continue expanding UP3 with new creature ports, using **only** the read-only `original-mods/Unusual-Prehistory-2-old-future-stuff/` archive pinned at commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`.
+
+This is the sole authorized source for all future creature ports:
+- Do not use UP2 2.0.0 `old-main` for new mobs. It remains only as historical provenance and a read-only comparison source for creatures already integrated from it.
+- Do not use Average Prehistory or other external sources for new creature ports.
+- Do not mix source from different branches/revisions to fill gaps.
+- Before choosing a candidate, inspect its complete entity, AI/behavior, model, renderer, animation definitions, texture atlas, sounds, registrations and original acquisition content in the pinned archive.
+- Only schedule a species when its old-future-stuff implementation is sufficiently complete to port faithfully. Do not invent missing mechanics, models, animations, textures, sounds, fossils, eggs, recipes or spawn rules.
+
+The next step is to inventory the pinned old-future-stuff archive and identify the strongest complete, non-excluded candidate. Candidate selection is not permission to revive excluded or paused species.
 
 ## Explicit scope decisions
 
-- **Prognathodon:** not approved; the marine slot was replaced by AP Mosasaurus.
-- **AP:** only Mosasaurus is authorized. Do not port Triceratops, Tyrannosaurus or other AP systems/species.
-- **Bananogmius:** excluded because no usable complete implementation with behavior and animations is available.
+- **Bananogmius:** excluded. Residual files or partial implementations do not override this decision.
+- **Coelophysis:** remains integrated but paused. Do not resume implicitly.
+- **Austroraptor:** remains paused. Do not reactivate implicitly.
 - **Eryon:** retired.
-- **Dimorphodon:** deferred until the user's existing working 1.20.1 source is supplied.
-- **Coelophysis and Austroraptor:** remain paused. Do not resume implicitly.
+- **Dimorphodon:** deferred; do not use a different source unless the developer explicitly changes the source rule.
+- **Kimmeridgebrachypteraeschnidium:** far-future reserve only.
+- **AP:** Mosasaurus is the already-integrated, closed exception. No new AP species or systems are authorized.
+- **Hesperornis:** keep its known minor sideways-walking snap; no repair attempts unless requested.
 
 ## Build and port rules
 
-- Source integration, GitHub-hosted CI, dedicated-server/client loading and in-world acceptance are separate gates.
-- GitHub Actions must run on GitHub-hosted windows-2022 with Java 17 only. No Linux, WSL or self-hosted runners.
-- original-mods is read-only. The UP2 donor subtree and AP Mosasaurus donor remain read-only.
-- Keep AP Mosasaurus IDs in `average_prehistory`; keep Mammoth/Ichthyosaurus IDs in `unusual_prehistory`.
-- Do not refactor unrelated entities or reopen user-accepted work without explicit instruction.
+- GitHub Actions must use GitHub-hosted `windows-2022` with Java 17 only. No Ubuntu/Linux, WSL, self-hosted or local runner infrastructure.
+- The active branch is `main`; do not use old branch names or the former `Xinees/up2-recap` repository.
+- `original-mods` and all pinned source archives are read-only.
+- Keep source comparison, exact-HEAD CI, JAR/package checks, dedicated-server/client loading and user in-world acceptance as separate evidence gates.
+- Preserve existing UP3 behavior and accepted content. No unrelated refactors or silent feature drops.
+- Follow `AI_START_HERE.md` and `UP3_REFERENCE_LOCK.json` as the authoritative source policy and pinned-reference definitions.
 
-## CI history
+## Current build reference
 
-- Build #284 (run 46257189455, source 050b4eed72093a9176924bf288c7c66abfeda2ae) passed on windows-2022 / Java 17. The user later confirmed Brontoscorpio, Rhizodus and Thylacine work in-game.
-- Build #286 (run 46261314027, source df23cf65e88baa57b052161d78d0fd64f5694cd5) failed during compileJava because `UP3Poses.GRAB_END` lacked a `get()` adapter. The next combined source commit includes this correction. Build #286 is not a test JAR.
-
-- Build #284 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46257189455
-- Build #286 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46261314027
-
+- Build #311 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46297298975
+- Build #311 Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46297298975-attempt-1
