@@ -520,6 +520,15 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.sound(UP2SoundEvents.THERIZINOSAURUS_ROAR, "Therizinosaurus screams");
         this.sound(UP2SoundEvents.THERIZINOSAURUS_NOTICE, "Therizinosaurus takes notice");
 
+        this.sound(UP2SoundEvents.CONCAVENATOR_HURT, "Concavenator hurts");
+        this.sound(UP2SoundEvents.CONCAVENATOR_DEATH, "Concavenator dies");
+        this.sound(UP2SoundEvents.CONCAVENATOR_IDLE, "Concavenator calls");
+        this.sound(UP2SoundEvents.CONCAVENATOR_STEP, "Concavenator steps");
+        this.sound(UP2SoundEvents.LEEDSICHTHYS_HURT, "Leedsichthys hurts");
+        this.sound(UP2SoundEvents.LEEDSICHTHYS_DEATH, "Leedsichthys dies");
+        this.sound(UP2SoundEvents.LEEDSICHTHYS_IDLE, "Leedsichthys calls");
+        this.sound(UP2SoundEvents.LEEDSICHTHYS_SWIM, "Leedsichthys swims");
+
         this.sound(UP2SoundEvents.BUG_HURT, "Bug hurts");
         this.sound(UP2SoundEvents.BUG_DEATH, "Bug dies");
         this.sound(UP2SoundEvents.BUG_BUZZ, "Bug buzzes");
@@ -593,6 +602,12 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.translateAdvancement("revive_tartuosteus", "Thinkin’ Bout Moss Balls", "Revive a Tartuosteus");
         this.translateAdvancement("revive_telecrex", "From a Singular Femur", "Revive a Telecrex");
         this.translateAdvancement("revive_therizinosaurus", "Tickle Chicken", "Revive a Therizinosaurus");
+
+        this.translateAdvancement("obtain_therizinosaurus_egg", "Scythe Lizard", "Obtain a Therizinosaurus egg");
+        this.translateAdvancement("obtain_concavenator_egg", "Cuenca's Hunter", "Obtain a Concavenator egg");
+        this.translateAdvancement("revive_concavenator", "Pack Hunter", "Revive a Concavenator");
+        this.translateAdvancement("obtain_leedsichthys_roe", "Gargantuan Appetite", "Obtain Leedsichthys roe");
+        this.translateAdvancement("revive_leedsichthys", "The Big Fish", "Revive a Leedsichthys");
         this.translateAdvancement("revive_ulughbegsaurus", "How Do You Pronounce That?", "Revive an Ulughbegsaurus");
 
         this.translateEffect(UP2MobEffects.FURY, "Gain increased speed and attack speed as your health gets lower");

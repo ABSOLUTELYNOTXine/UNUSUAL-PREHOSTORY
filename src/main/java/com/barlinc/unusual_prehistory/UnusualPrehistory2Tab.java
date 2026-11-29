@@ -61,6 +61,9 @@ public class UnusualPrehistory2Tab {
                         output.accept(MEGALANIA_SPAWN_EGG.get());
                         output.accept(METRIORHYNCHUS_SPAWN_EGG.get());
                         output.accept(MOSASAURUS_SPAWN_EGG.get());
+                        output.accept(THERIZINOSAURUS_SPAWN_EGG.get());
+                        output.accept(LEEDSICHTHYS_SPAWN_EGG.get());
+                        output.accept(CONCAVENATOR_SPAWN_EGG.get());
                         output.accept(ONCHOPRISTIS_SPAWN_EGG.get());
                         output.accept(PACHYCEPHALOSAURUS_SPAWN_EGG.get());
                         output.accept(PACHYRHINOSAURUS_SPAWN_EGG.get());
@@ -210,6 +213,10 @@ public class UnusualPrehistory2Tab {
                         output.accept(THUNDEROUS_FOSSIL.get());
                         output.accept(MOLAR_FOSSIL.get());
                         output.accept(FISH_REPTILE_FOSSIL.get());
+                        output.accept(CONCAVE_FOSSIL.get());
+                        output.accept(GARGANTUAN_FOSSIL.get());
+                        output.accept(SCYTHE_FOSSIL.get());
+                        output.accept(LEEDSICHTHYS_SLICE.get());
                         output.accept(SUCTION_FOSSIL.get());
                         output.accept(STRIPED_PELT.get());
                         output.accept(SHORT_WING_FOSSIL.get());
@@ -246,6 +253,9 @@ public class UnusualPrehistory2Tab {
                         output.accept(UP2Blocks.CAMEROCERAS_EGGS.get());
                         output.accept(UP2Blocks.GIANT_CAMPANILE_EGGS.get());
                         output.accept(UP2Blocks.ARTHROPLEURA_EGGS.get());
+                        output.accept(UP2Blocks.CONCAVENATOR_EGG.get());
+                        output.accept(UP2Blocks.THERIZINOSAURUS_EGG.get());
+                        output.accept(UP2Blocks.LEEDSICHTHYS_ROE.get());
                         output.accept(HESPERORNIS_EGG.get());
                         output.accept(ANUROGNATHUS_EGG.get());
                         output.accept(UP2Blocks.BRACHIOSAURUS_EGG.get());
@@ -290,6 +300,9 @@ public class UnusualPrehistory2Tab {
                         output.accept(UP2Blocks.STETHACANTHUS_SAC.get());
                         output.accept(UP2Blocks.TARTUOSTEUS_ROE.get());
                         output.accept(UP2Blocks.RHIZODUS_ROE.get());
+                        output.accept(UP2Blocks.LEEDSICHTHYS_SLICE_BLOCK.get());
+                        output.accept(UP2Blocks.LEEDSICHTHYS_SLICE_STAIRS.get());
+                        output.accept(UP2Blocks.LEEDSICHTHYS_SLICE_SLAB.get());
 
 
                         // plants

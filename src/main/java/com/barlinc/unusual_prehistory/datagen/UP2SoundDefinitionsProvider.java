@@ -1066,6 +1066,48 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
                 sound(UnusualPrehistory2.modPrefix("entity/mob/ichthyosaurus/dash_ready3")).volume(0.7F)
         );
 
+
+        this.sound(UP2SoundEvents.CONCAVENATOR_DEATH,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/concavenator/death1"))
+        );
+        this.sound(UP2SoundEvents.CONCAVENATOR_HURT,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/concavenator/hurt1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/concavenator/hurt2")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/concavenator/hurt3"))
+        );
+        this.sound(UP2SoundEvents.CONCAVENATOR_IDLE,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/concavenator/idle1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/concavenator/idle2")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/concavenator/idle3")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/concavenator/idle4")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/concavenator/idle5"))
+        );
+        this.sound(UP2SoundEvents.CONCAVENATOR_STEP,
+                sound("mob/pig/step1").pitch(0.85F),
+                sound("mob/pig/step2").pitch(0.85F),
+                sound("mob/pig/step3").pitch(0.85F),
+                sound("mob/pig/step4").pitch(0.85F),
+                sound("mob/pig/step5").pitch(0.85F)
+        );
+
+        this.sound(UP2SoundEvents.LEEDSICHTHYS_DEATH,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/leedsichthys/death1")).volume(0.75F)
+        );
+        this.sound(UP2SoundEvents.LEEDSICHTHYS_HURT,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/leedsichthys/hurt1")).volume(0.5F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/leedsichthys/hurt2")).volume(0.5F)
+        );
+        this.sound(UP2SoundEvents.LEEDSICHTHYS_IDLE,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/leedsichthys/idle1")).volume(0.8F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/leedsichthys/idle2")).volume(0.8F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/leedsichthys/idle3")).volume(0.8F)
+        );
+        this.sound(UP2SoundEvents.LEEDSICHTHYS_SWIM,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/leedsichthys/swim1")).volume(0.5F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/leedsichthys/swim2")).volume(0.5F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/leedsichthys/swim3")).volume(0.5F)
+        );
+
         // Update 5
     }
 
