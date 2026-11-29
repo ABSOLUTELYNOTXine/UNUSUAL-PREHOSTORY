@@ -222,25 +222,27 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
 
     private void positionHeldMob() {
         Entity entity = level().getEntity(this.getHeldMobId());
-        if (entity != null) {
-            if (grabTicks < 60) {
-                Vec3 heldPos = this.getEyePosition().add(new Vec3(0.0F, 0.0F, 4.5F).yRot(-yBodyRot * ((float) Math.PI / 180F)));
-                Vec3 minus = new Vec3(heldPos.x - entity.getX(), heldPos.y - entity.getY(), heldPos.z - entity.getZ());
-                entity.setDeltaMovement(minus);
-                entity.fallDistance = 0.0F;
-                entity.setYRot(0.0F);
-                entity.setYBodyRot(0.0F);
-                entity.setYHeadRot(0.0F);
-                entity.setXRot(0.0F);
-                entity.setDeltaMovement(minus);
-                if (grabTicks % 20 == 0) {
-                    entity.hurt(damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5F);
-                }
-            } else {
-                entity.setDeltaMovement(entity.getDeltaMovement().scale(0.6F));
+        if (entity == null || entity instanceof Player player && (player.isSpectator() || player.isCreative())
+                || entity instanceof LivingEntity livingEntity && !livingEntity.isAlive()) {
+            this.setHeldMobId(-1);
+            return;
+        }
+
+        if (grabTicks < 60) {
+            Vec3 heldPos = this.getEyePosition().add(new Vec3(0.0F, 0.0F, 4.5F).yRot(-yBodyRot * ((float) Math.PI / 180F)));
+            Vec3 minus = new Vec3(heldPos.x - entity.getX(), heldPos.y - entity.getY(), heldPos.z - entity.getZ());
+            entity.setDeltaMovement(minus);
+            entity.fallDistance = 0.0F;
+            entity.setYRot(0.0F);
+            entity.setYBodyRot(0.0F);
+            entity.setYHeadRot(0.0F);
+            entity.setXRot(0.0F);
+            entity.setDeltaMovement(minus);
+            if (grabTicks % 20 == 0) {
+                entity.hurt(damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5F);
             }
         } else {
-            this.setHeldMobId(-1);
+            entity.setDeltaMovement(entity.getDeltaMovement().scale(0.6F));
         }
     }
 
