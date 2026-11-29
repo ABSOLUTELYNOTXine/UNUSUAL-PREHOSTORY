@@ -50,8 +50,6 @@ public class UnusualPrehistory2 {
         UP2Entities.ENTITY_TYPE.register(bus);
         UP2Blocks.BLOCKS.register(bus);
         UP2Items.ITEMS.register(bus);
-        APEntities.ENTITY_TYPE.register(bus);
-        APItems.ITEMS.register(bus);
         UP2Fluids.FLUIDS.register(bus);
         UP2Fluids.TYPES.register(bus);
         UP2BlockEntities.BLOCK_ENTITIES.register(bus);

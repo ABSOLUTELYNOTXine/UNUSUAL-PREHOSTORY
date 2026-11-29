@@ -140,7 +140,7 @@ public class WoollyMammothModel extends UP2Model<WoollyMammoth> {
         float partialTicks = ageInTicks - entity.tickCount;
 
         this.animateWalk(WoollyMammothAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 3.0F);
-		this.animateIdleSmooth(entity.idleAnimationState, WoollyMammothAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 1.0F);
+		this.animateIdleSmooth(entity.idleAnimationState, WoollyMammothAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 1.5F);
         if (this.young) this.applyStatic(WoollyMammothAnimations.BABY_TRANSFORM);
         this.faceTarget(entity, netHeadYaw, headPitch, 3, head);
 	}

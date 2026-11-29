@@ -216,7 +216,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.THYLACINE.get(), ThylacineRenderer::new);
         event.registerEntityRenderer(UP2Entities.WOOLLY_MAMMOTH.get(), WoollyMammothRenderer::new);
         event.registerEntityRenderer(UP2Entities.ICHTHYOSAURUS.get(), IchthyosaurusRenderer::new);
-        event.registerEntityRenderer(APEntities.MOSASAURUS.get(), MosasaurusRenderer::new);
+        event.registerEntityRenderer(UP2Entities.MOSASAURUS.get(), MosasaurusRenderer::new);
 
         // Future
 //        event.registerEntityRenderer(UP2Entities.BARINASUCHUS.get(), BarinasuchusRenderer::new);
@@ -339,7 +339,7 @@ public class ClientModEvents {
 //        event.registerLayerDefinition(UP2ModelLayers.THERIZINOSAURUS, TherizinosaurusModel::createBodyLayer);
 //        event.registerLayerDefinition(UP2ModelLayers.THERIZINOSAURUS_BABY, TherizinosaurusBabyModel::createBodyLayer);
 //        event.registerLayerDefinition(UP2ModelLayers.WONAMBI, WonambiModel::createBodyLayer);
-        event.registerLayerDefinition(APModelLayers.MOSASAURUS, MosasaurusModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.MOSASAURUS, MosasaurusModel::createBodyLayer);
     }
 
     @SubscribeEvent

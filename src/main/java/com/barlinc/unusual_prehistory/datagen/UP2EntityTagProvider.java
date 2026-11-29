@@ -205,7 +205,9 @@ public class UP2EntityTagProvider extends EntityTypeTagsProvider {
                 HESPERORNIS.get(),
                 BANANOGMIUS.get(),
                 LORRAINOSAURUS.get(),
-                CRYPTOCLIDUS.get()
+                CRYPTOCLIDUS.get(),
+                ICHTHYOSAURUS.get(),
+                MOSASAURUS.get()
         );
 
         this.tag(UP2EntityTags.THYLACINE_AVOIDS).add(EntityType.WOLF, EntityType.FOX);
@@ -240,7 +242,8 @@ public class UP2EntityTagProvider extends EntityTypeTagsProvider {
                 MEGALANIA.get(),
                 TALPANAS.get(),
                 NIHOHAE.get(),
-                THYLACINE.get()
+                THYLACINE.get(),
+                WOOLLY_MAMMOTH.get()
         );
 
         // Minecraft

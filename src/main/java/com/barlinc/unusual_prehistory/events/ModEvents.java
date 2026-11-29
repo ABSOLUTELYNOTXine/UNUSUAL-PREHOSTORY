@@ -34,7 +34,6 @@ import com.barlinc.unusual_prehistory.entity.mob.update_5.*;
 import com.barlinc.unusual_prehistory.entity.mob.update_5.ambient.Delitzschala;
 import com.barlinc.unusual_prehistory.entity.mob.update_5.ambient.Zhangsolva;
 import com.barlinc.unusual_prehistory.registry.UP2Entities;
-import com.barlinc.unusual_prehistory.registry.APEntities;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -169,7 +168,7 @@ public class ModEvents {
         event.put(UP2Entities.THYLACINE.get(), Thylacine.createAttributes().build());
         event.put(UP2Entities.WOOLLY_MAMMOTH.get(), WoollyMammoth.createAttributes().build());
         event.put(UP2Entities.ICHTHYOSAURUS.get(), Ichthyosaurus.createAttributes().build());
-        event.put(APEntities.MOSASAURUS.get(), Mosasaurus.createAttributes().build());
+        event.put(UP2Entities.MOSASAURUS.get(), Mosasaurus.createAttributes().build());
 
         // Future
 //        event.put(UP2Entities.BARINASUCHUS.get(), Barinasuchus.createAttributes().build());

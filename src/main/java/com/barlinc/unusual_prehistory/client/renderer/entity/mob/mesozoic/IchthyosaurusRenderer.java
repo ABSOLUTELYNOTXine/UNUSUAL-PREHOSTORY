@@ -3,6 +3,7 @@ package com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic;
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.IchthyosaurusModel;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.layers.IchthyosaurusRiderLayer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.layers.CustomPlayerRidePose;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Ichthyosaurus;
 import com.barlinc.unusual_prehistory.registry.UP2ModelLayers;
 import net.minecraft.client.renderer.RenderType;
@@ -15,7 +16,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 @OnlyIn(Dist.CLIENT)
-public class IchthyosaurusRenderer extends MobRenderer<Ichthyosaurus, IchthyosaurusModel> {
+public class IchthyosaurusRenderer extends MobRenderer<Ichthyosaurus, IchthyosaurusModel> implements CustomPlayerRidePose {
 
     private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/ichthyosaurus/ichthyosaurus.png");
 

@@ -309,6 +309,8 @@ public class UP2Items {
     public static final RegistryObject<Item> FISH_REPTILE_FOSSIL = registerFossilItem("fish_reptile");
     public static final RegistryObject<Item> WOOLLY_MAMMOTH_EMBRYO = registerEmbryoItem("woolly_mammoth", UP2Entities.WOOLLY_MAMMOTH);
     public static final RegistryObject<Item> ICHTHYOSAURUS_EMBRYO = registerEmbryoItem("ichthyosaurus", UP2Entities.ICHTHYOSAURUS);
+    public static final RegistryObject<Item> MOSASAURUS_SPAWN_EGG = registerSpawnEggItem("mosasaurus", UP2Entities.MOSASAURUS, 0x0a100d, 0x808584);
+    public static final RegistryObject<Item> MOSASAURUS_EMBRYO = registerEmbryoItem("mosasaurus", UP2Entities.MOSASAURUS);
 
     private static RegistryObject<Item> registerEmbryoItem(String name, Supplier<? extends EntityType<?>> entityType) {
         return registerItem(name + "_embryo", () -> new EmbryoItem(new Item.Properties(), entityType));

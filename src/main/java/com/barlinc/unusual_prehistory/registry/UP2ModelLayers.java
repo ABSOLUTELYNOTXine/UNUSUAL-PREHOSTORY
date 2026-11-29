@@ -115,6 +115,7 @@ public class UP2ModelLayers {
     public static final ModelLayerLocation THYLACINE = mainLayer("thylacine");
     public static final ModelLayerLocation WOOLLY_MAMMOTH = mainLayer("woolly_mammoth");
     public static final ModelLayerLocation ICHTHYOSAURUS = mainLayer("ichthyosaurus");
+    public static final ModelLayerLocation MOSASAURUS = mainLayer("mosasaurus");
 
     private static ModelLayerLocation mainLayer(String id) {
         return registerLayer(id, "main");

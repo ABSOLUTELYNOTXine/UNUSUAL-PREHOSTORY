@@ -14,7 +14,9 @@
     "SweetBerryBushBlockMixin"
   ],
   "client": [
-    "client.EntityRenderDispatcherMixin"
+    "client.EntityRenderDispatcherMixin",
+    "client.HumanoidModelMixin",
+    "client.LivingEntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

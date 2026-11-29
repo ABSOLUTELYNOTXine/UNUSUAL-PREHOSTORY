@@ -11,7 +11,7 @@ import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
 import com.barlinc.unusual_prehistory.entity.ai.control.average_prehistory.MosasaurusMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.goals.average_prehistory.MosasaurusAttackGoal;
 import com.barlinc.unusual_prehistory.entity.utils.UP3Poses;
-import com.barlinc.unusual_prehistory.registry.APEntities;
+import com.barlinc.unusual_prehistory.registry.UP2Entities;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -272,7 +272,7 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(@NotNull ServerLevel level, @NotNull AgeableMob ageableMob) {
-        return APEntities.MOSASAURUS.get().create(level);
+        return UP2Entities.MOSASAURUS.get().create(level);
     }
 
     @Override

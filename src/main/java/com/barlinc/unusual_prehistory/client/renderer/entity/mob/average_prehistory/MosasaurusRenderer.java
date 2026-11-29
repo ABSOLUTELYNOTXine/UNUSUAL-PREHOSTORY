@@ -4,7 +4,7 @@ package com.barlinc.unusual_prehistory.client.renderer.entity.mob.average_prehis
 import com.barlinc.unusual_prehistory.client.models.entity.mob.average_prehistory.MosasaurusModel;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.average_prehistory.layers.MosasaurusHeldMobLayer;
 import com.barlinc.unusual_prehistory.entity.mob.average_prehistory.Mosasaurus;
-import com.barlinc.unusual_prehistory.registry.APModelLayers;
+import com.barlinc.unusual_prehistory.registry.UP2ModelLayers;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -17,10 +17,10 @@ import org.jetbrains.annotations.Nullable;
 @OnlyIn(Dist.CLIENT)
 public class MosasaurusRenderer extends MobRenderer<Mosasaurus, MosasaurusModel> {
 
-    private static final ResourceLocation TEXTURE = new ResourceLocation("average_prehistory", "textures/entity/mosasaurus.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mosasaurus.png");
 
     public MosasaurusRenderer(EntityRendererProvider.Context context) {
-        super(context, new MosasaurusModel(context.bakeLayer(APModelLayers.MOSASAURUS)), 1.0F);
+        super(context, new MosasaurusModel(context.bakeLayer(UP2ModelLayers.MOSASAURUS)), 1.0F);
         this.addLayer(new MosasaurusHeldMobLayer(this));
     }
 
