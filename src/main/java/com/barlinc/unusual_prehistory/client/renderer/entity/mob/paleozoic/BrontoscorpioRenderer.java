@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class BrontoscorpioRenderer extends MobRenderer<Brontoscorpio, BrontoscorpioModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/brontoscorpio.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/brontoscorpio/brontoscorpio.png");
 
     public BrontoscorpioRenderer(EntityRendererProvider.Context context) {
         super(context, new BrontoscorpioModel(context.bakeLayer(UP2ModelLayers.BRONTOSCORPIO)), 0.3F);

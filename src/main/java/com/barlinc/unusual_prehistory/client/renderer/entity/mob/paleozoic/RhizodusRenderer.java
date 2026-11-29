@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class RhizodusRenderer extends MobRenderer<Rhizodus, RhizodusModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/rhizodus.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/rhizodus/rhizodus.png");
 
     public RhizodusRenderer(EntityRendererProvider.Context context) {
         super(context, new RhizodusModel(context.bakeLayer(UP2ModelLayers.RHIZODUS)), 1.0F);
