@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.barlinc.unusual_prehistory.client.animations.entity.mob.average_prehistory.MosasaurusAnimations;
 import com.barlinc.unusual_prehistory.entity.mob.average_prehistory.Mosasaurus;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.util.Mth;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import org.jetbrains.annotations.NotNull;
@@ -150,6 +151,11 @@ public class MosasaurusModel extends UP2Model<Mosasaurus> {
         } else if (entity.isLeaping()) {
             this.swim_control.xRot = headPitch * deg;
         }
+
+        float tailYaw = entity.getTailYaw(partialTicks);
+        this.tail1.yRot = Mth.lerp(0.2F, this.tail1.yRot, tailYaw * 0.35F);
+        this.tail2.yRot = Mth.lerp(0.2F, this.tail2.yRot, tailYaw * 0.30F);
+        this.tail3.yRot = Mth.lerp(0.2F, this.tail3.yRot, tailYaw * 0.25F);
 	}
 
     @Override

@@ -8,6 +8,8 @@ import com.barlinc.unusual_prehistory.entity.utils.UP2Poses;
 import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
 import com.barlinc.unusual_prehistory.registry.tags.UP2EntityTags;
 import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
+import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricBodyRotationControl;
+import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricSwimmingLookControl;
 import com.barlinc.unusual_prehistory.entity.ai.control.average_prehistory.MosasaurusMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.goals.average_prehistory.MosasaurusAttackGoal;
 import com.barlinc.unusual_prehistory.entity.utils.UP3Poses;
@@ -25,7 +27,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.item.ItemStack;
@@ -85,8 +87,21 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
         this.tailPart2 = new MosasaurusPart(this, this.tailPart1, 2.1F, 1.7F);
         this.allParts = new MosasaurusPart[]{this.headPart, this.tailPart1, this.tailPart2};
         this.setId(ENTITY_COUNTER.getAndAdd(this.allParts.length + 1) + 1);
-        this.moveControl = new MosasaurusMoveControl(this, 20, 0.02F, 0.1F);
-        this.lookControl = new SmoothSwimmingLookControl(this, 10);
+        this.moveControl = new MosasaurusMoveControl(this, 1000, 5, 0.02F);
+        this.lookControl = new PrehistoricSwimmingLookControl(this, 4);
+    }
+
+    @Override
+    protected BodyRotationControl createBodyControl() {
+        return new PrehistoricBodyRotationControl(
+                this,
+                0.4F,
+                25.0F,
+                0.2F,
+                20.0F,
+                0.8F,
+                this.getMaxHeadYRot()
+        );
     }
 
     public static AttributeSupplier.Builder createAttributes() {

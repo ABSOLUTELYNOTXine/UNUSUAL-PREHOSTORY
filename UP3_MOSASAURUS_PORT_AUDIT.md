@@ -78,3 +78,14 @@ On 2026-11-29 the developer supplied the UP2 1.4.3 Forge JAR and explicitly auth
 The current AP bite/grab state machine, held-target positioning/rendering, aquatic movement controller, and animation goals remain in place. The new multipart system supplements that behavior; it does not replace the AP mob or merge the UP2 1.4.3 AI implementation into it.
 
 Source transfer status: integrated in the current source update; exact-HEAD Windows 2022 CI and in-game multipart/collision/audio checks are pending.
+
+
+## Follow-up: visible tail physics and movement controllers
+
+The user reported that the tail physics was not visible and asked for the controllers to be audited. The supplied UP2 1.4.3 JAR was inspected directly (SHA-256: `9da01cd8c77b17735a2b5f59d2581f044afa9adaf74b129bdc1e88e42de4d84a`).
+
+- Root cause: UP3 already updated the three multipart collision regions from a 128-sample yaw buffer, but `MosasaurusModel.setupAnim()` never read `entity.getTailYaw(partialTicks)`. The rendered body therefore used only the looping swim animation; the collision tail lag did not reach the visible model.
+- Restored the UP2 visual tail blend: tail1 = 0.35, tail2 = 0.30, tail3 = 0.25 of the smoothed tail yaw, each blended with factor 0.2 after animation application.
+- Replaced the AP random-target controller with a species-scoped wrapper around Minecraft's `SmoothSwimmingMoveControl`, matching the UP2 controller parameters and `refuseToMove()` guard. It no longer invents a target at (0,0,0) or uses a collision raycast that cannot reliably select water.
+- Restored UP2 swimming look control and body rotation control parameters.
+- Dedicated client runtime and in-world swimming/turning/tail acceptance are still pending; CI proves compile/source regressions only.

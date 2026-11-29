@@ -7,6 +7,8 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 > **Ichthyosaurus user-reported regressions being corrected (2026-11-29):** the body atlas was selected from old-main instead of the requested old-future-stuff archive; the visual passenger pose was too high while the entity hitbox remained correct; and the direct-mount branch bypassed feeding/taming. The new source revision pins the historical atlas, lowers only the rider render-layer offset, and gates adult owner riding behind piscivore-food taming. Build CI checks the archive asset/model pairing and targeted regressions; the user must still verify the visual seat and taming interaction in-game.
 >
+> **Mosasaurus tail/controller correction (2026-11-29):** the multipart hitbox yaw buffer existed, but the visible model never applied the inherited tail yaw. The render model now blends the live smoothed tail yaw across its three visible segments. The AP random-target movement controller has been replaced with the UP2 1.4.3 smooth swimming controller parameters; look and body rotation controls are restored to the donor values. Exact-HEAD CI and in-world acceptance are pending.
+>
 ## Current count
 
 - **22 species source-integrated** into the UP3 work. This counts species with their mob/entity implementation connected to the project, not every pre-existing registration in the base mod.
