@@ -27,7 +27,7 @@
     "neoforge": "21.1.235",
     "java": 21,
     "version": "2.0.0",
-    "role": "read_only_up2_2_0_0_mob_and_content_donor",
+    "role": "historical_read_only_source_provenance_for_existing_UP3_species_only; not authorized for future creature ports",
     "source_tree": "534107f09cf3b3ade3b0a29057ef3a5b63389e69",
     "source_url": "https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main"
   },
@@ -52,11 +52,14 @@
     "ap_is_not_a_separate_mod_in_final_combined_project": true,
     "preserve_up2_resource_namespace": "unusual_prehistory",
     "donor_snapshot_is_read_only": true,
-    "new_up2_mobs_must_be_sourced_from": "original-mods/Unusual-Prehistory-2-old-main/",
+    "new_up2_mobs_must_be_sourced_from": "original-mods/Unusual-Prehistory-2-old-future-stuff/",
     "external_1_20_1_branch_is_target_template_not_2_0_0_mob_source": true,
     "historical_future_mob_exception": "Coelophysis (and any later explicitly approved historical-future species) may use original-mods/Unusual-Prehistory-2-old-future-stuff pinned at dee4e3a02a5ef460f213090be8ae4e10f58b3f1e; the archive remains read-only.",
     "coelophysis_source_parity_gate": "CI compares the Forge-adapted Coelophysis entity, full model, renderer, animation definitions and textures byte-for-byte against the read-only historical-future archive pinned in historical_future_reference; only documented Forge API adaptations are normalized, including the additive Forge step-height mapping.",
-    "unify_ap_resource_namespace": "unusual_prehistory"
+    "unify_ap_resource_namespace": "unusual_prehistory",
+    "old_main_future_port_authorized": false,
+    "future_creature_ports_source": "historical_future_reference",
+    "ap_future_ports_authorized": false
   },
   "supplemental_visual_asset_reference": {
     "repository": "YoussefMEGA/Unusual-Prehistory-2",
@@ -81,6 +84,11 @@
     "neoforge": "21.1.234",
     "java": 21,
     "version": "2.0.0",
-    "role": "read_only_historical_source_for_Coelophysis_and_Bananogmius"
+    "role": "sole_authorized_read_only_source_for_all_future_creature_ports; also historical source for existing Coelophysis",
+    "scope": [
+      "all future creature ports, subject to explicit species exclusions and pauses",
+      "Coelophysis historical source provenance"
+    ],
+    "future_port_policy": "Use only this pinned archive for new creature source, behavior, models, animations and resources. Do not use old-main, AP, external forks or unpinned revisions for new ports."
   }
 }
