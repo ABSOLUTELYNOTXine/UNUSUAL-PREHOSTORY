@@ -71,6 +71,17 @@ public class AttackGoal extends Goal {
         return mob.getBbWidth() * 2.0F * mob.getBbWidth() * 2.0F + target.getBbWidth();
     }
 
+    protected double getAttackReachSqr(LivingEntity target, double distance) {
+        return mob.getBbWidth() * distance * mob.getBbWidth() * distance + target.getBbWidth();
+    }
+
+    protected void strongKnockback(Entity entity, double horizontalStrength, double verticalStrength) {
+        double x = entity.getX() - mob.getX();
+        double z = entity.getZ() - mob.getZ();
+        double scale = Math.max(x * x + z * z, 0.001D);
+        entity.push(x / scale * horizontalStrength, verticalStrength, z / scale * horizontalStrength);
+    }
+
     protected boolean isInAttackRange(LivingEntity target, double reach) {
         return mob.hasLineOfSight(target) && mob.distanceTo(target) < mob.getBbWidth() + target.getBbWidth() + reach;
     }

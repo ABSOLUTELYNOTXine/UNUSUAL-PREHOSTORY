@@ -75,6 +75,11 @@ import net.minecraft.world.entity.ai.control.BodyRotationControl;
      }
 
      @Override
+     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+         return 0.45F;
+     }
+
+     @Override
      protected void registerGoals() {
          this.goalSelector.addGoal(1, new AmphibiousPanicGoal(this, 1.7D));
          this.goalSelector.addGoal(2, new BrontoscorpioAttackGoal(this));
@@ -82,9 +87,9 @@ import net.minecraft.world.entity.ai.control.BodyRotationControl;
          this.goalSelector.addGoal(4, new PrehistoricWanderGoal(this, 1.0D, false));
          this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
          this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
-         this.goalSelector.addGoal(6, new IdleAnimationGoal(this, 20, 1, false, 0.001F));
-         this.goalSelector.addGoal(6, new IdleAnimationGoal(this, 60, 2, true, 0.001F));
-         this.goalSelector.addGoal(6, new IdleAnimationGoal(this, 80, 3, true, 0.001F, this::canFeed));
+         this.goalSelector.addGoal(6, new UP2IdleAnimationGoal(this, 20, 1, false, 0.001F));
+         this.goalSelector.addGoal(6, new UP2IdleAnimationGoal(this, 60, 2, true, 0.001F));
+         this.goalSelector.addGoal(6, new UP2IdleAnimationGoal(this, 80, 3, true, 0.001F, this::canFeed));
          this.targetSelector.addGoal(1, new BrontoscorpioTargetNearbyPlayersGoal(this, this::canAttack));
      }
 

@@ -1,12 +1,19 @@
 package com.barlinc.unusual_prehistory.utils;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.phys.Vec3;
 
 public final class UP2MobUtils {
     private UP2MobUtils() {
+    }
+
+    public static float getSurfacePathfindingFavor(BlockPos pos, LevelReader world) {
+        int y = Math.abs(world.getMaxBuildHeight()) - pos.getY();
+        return 1.0F / (float) (y == 0 ? 1 : y);
     }
 
     public static void travelInWater(Mob mob, Vec3 travelVector) {

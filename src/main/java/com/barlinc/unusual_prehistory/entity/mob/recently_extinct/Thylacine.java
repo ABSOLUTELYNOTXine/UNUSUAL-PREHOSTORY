@@ -67,6 +67,8 @@ public class Thylacine extends PrehistoricBreedableMob implements LeapingMob {
     public final SmoothAnimationState idleBipedalAnimationState = new SmoothAnimationState();
     public final SmoothAnimationState chewAnimationState = new SmoothAnimationState();
     public final SmoothAnimationState attackAnimationState = new SmoothAnimationState(1.0F);
+    public final AnimationState eatAnimationState = new AnimationState();
+    private boolean panicking;
 
     private final byte EAT = 67;
 
@@ -86,6 +88,18 @@ public class Thylacine extends PrehistoricBreedableMob implements LeapingMob {
             public boolean canUse() {
                 return (Thylacine.this.isBaby() || Thylacine.this.getChewTime() > 0) && super.canUse();
             }
+
+            @Override
+            public void start() {
+                super.start();
+                Thylacine.this.panicking = true;
+            }
+
+            @Override
+            public void stop() {
+                super.stop();
+                Thylacine.this.panicking = false;
+            }
         });
         this.goalSelector.addGoal(5, new PrehistoricFollowOwnerGoal(this, 1.2D, 1.5D, 5.0F, 2.5F));
         this.goalSelector.addGoal(6, new ThylacineBreedGoal(this, 0.8D));
@@ -95,8 +109,8 @@ public class Thylacine extends PrehistoricBreedableMob implements LeapingMob {
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(11, new EepyGoal(this));
-        this.goalSelector.addGoal(12, new IdleAnimationGoal(this, 40, 1, false, 0.001F, this::canPlayIdles));
-        this.goalSelector.addGoal(12, new IdleAnimationGoal(this, 80, 2, true, 0.001F, this::canPlayIdles));
+        this.goalSelector.addGoal(12, new UP2IdleAnimationGoal(this, 40, 1, false, 0.001F, this::canPlayIdles));
+        this.goalSelector.addGoal(12, new UP2IdleAnimationGoal(this, 80, 2, true, 0.001F, this::canPlayIdles));
         this.targetSelector.addGoal(1, new PrehistoricOwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new PrehistoricOwnerHurtTargetGoal(this));
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
@@ -221,6 +235,15 @@ public class Thylacine extends PrehistoricBreedableMob implements LeapingMob {
     }
 
     @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return 0.7F;
+    }
+
+    public boolean isPanicking() {
+        return this.panicking;
+    }
+
+    @Override
     public boolean canOwnerCommand(Player player) {
         return true;
     }
@@ -228,7 +251,7 @@ public class Thylacine extends PrehistoricBreedableMob implements LeapingMob {
     @Override
     @SuppressWarnings("deprecation")
     public boolean canBeAffected(MobEffectInstance effectInstance) {
-        return !effectInstance.is(MobEffects.HUNGER) && super.canBeAffected(effectInstance);
+        return effectInstance.getEffect() != MobEffects.HUNGER && super.canBeAffected(effectInstance);
     }
 
     private void spawnEatingParticles(ItemStack itemStack) {

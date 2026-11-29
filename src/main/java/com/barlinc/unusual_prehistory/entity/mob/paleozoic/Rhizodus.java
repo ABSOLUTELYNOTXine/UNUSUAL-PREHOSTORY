@@ -135,6 +135,11 @@ public class Rhizodus extends PrehistoricAmphibiousMob {
     }
 
     @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return 0.9F;
+    }
+
+    @Override
     public float getWalkTargetValue(@NotNull BlockPos pos, @NotNull LevelReader level) {
         return this.isInWaterOrBubble() ? UP2MobUtils.getSurfacePathfindingFavor(pos, level) : super.getWalkTargetValue(pos, level);
     }
@@ -394,8 +399,8 @@ public class Rhizodus extends PrehistoricAmphibiousMob {
     }
 
     @Override
-    public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor level, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType spawnType, @Nullable SpawnGroupData spawnData) {
-        spawnData = super.finalizeSpawn(level, difficulty, spawnType, spawnData);
+    public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor level, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType spawnType, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag compoundTag) {
+        spawnData = super.finalizeSpawn(level, difficulty, spawnType, spawnData, compoundTag);
         float cubed = level.getRandom().nextFloat();
         cubed = cubed * cubed * cubed;
         int size = Mth.floor(cubed * 16.0F);
@@ -519,7 +524,7 @@ public class Rhizodus extends PrehistoricAmphibiousMob {
                     entity.hurt(entity.damageSources().mobAttack(rhizodus), (float) rhizodus.getAttributeValue(Attributes.ATTACK_DAMAGE));
                     this.strongKnockback(entity, 0.5D, 0.1D);
                     if (entity.isDamageSourceBlocked(rhizodus.damageSources().mobAttack(rhizodus)) && entity instanceof Player player) {
-                        player.disableShield();
+                        player.disableShield(true);
                     }
                 });
             }
