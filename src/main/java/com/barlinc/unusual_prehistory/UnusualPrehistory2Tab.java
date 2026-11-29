@@ -273,7 +273,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(CRYPTOCLIDUS_EMBRYO.get());
                         output.accept(METRIORHYNCHUS_EMBRYO.get());
                         output.accept(MOSASAURUS_EMBRYO.get());
-                        output.accept(APItems.SURGE_FOSSIL.get());
+                        
                         output.accept(LEPTICTIDIUM_EMBRYO.get());
                         output.accept(NIHOHAE_EMBRYO.get());
                         output.accept(PRAEPUSA_EMBRYO.get());
