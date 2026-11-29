@@ -1,6 +1,17 @@
 package com.barlinc.unusual_prehistory.events;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Therizinosaurus;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Leedsichthys;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Concavenator;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.TherizinosaurusModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.TherizinosaurusBabyModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.LeedsichthysModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.LeedsichthysBabyModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.ConcavenatorModel;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.TherizinosaurusRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.LeedsichthysRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.ConcavenatorRenderer;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteCrioceratitesModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteHoplitesModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteNostocerasModel;
@@ -117,6 +128,9 @@ public class ClientModEvents {
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.CAMEROCERAS_EGGS.get(), RenderType.cutout()));
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.GIANT_CAMPANILE_EGGS.get(), RenderType.cutout()));
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.RHIZODUS_ROE.get(), RenderType.cutout()));
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.CONCAVENATOR_EGG.get(), RenderType.cutout()));
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.LEEDSICHTHYS_ROE.get(), RenderType.cutout()));
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.THERIZINOSAURUS_EGG.get(), RenderType.cutout()));
         Sheets.addWoodType(UP2BlockProperties.DRYOPHYLLUM_WOOD_TYPE);
         Sheets.addWoodType(UP2BlockProperties.GINKGO_WOOD_TYPE);
         Sheets.addWoodType(UP2BlockProperties.LEPIDODENDRON_WOOD_TYPE);
@@ -135,6 +149,7 @@ public class ClientModEvents {
         event.registerSpriteSet(UP2Particles.SNOWFLAKE.get(), SnowflakeParticle.Provider::new);
         event.registerSpriteSet(UP2Particles.IMPACT_STUN.get(), ImpactStunParticle.Provider::new);
         event.registerSpriteSet(UP2Particles.POPPING_BUBBLE.get(), PoppingBubbleParticle.BubbleFactory::new);
+        event.registerSpriteSet(UP2Particles.SAND_SNORT.get(), SandSnortParticle.Provider::new);
     }
 
     @SubscribeEvent
@@ -217,6 +232,9 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.WOOLLY_MAMMOTH.get(), WoollyMammothRenderer::new);
         event.registerEntityRenderer(UP2Entities.ICHTHYOSAURUS.get(), IchthyosaurusRenderer::new);
         event.registerEntityRenderer(UP2Entities.MOSASAURUS.get(), MosasaurusRenderer::new);
+        event.registerEntityRenderer(UP2Entities.THERIZINOSAURUS.get(), TherizinosaurusRenderer::new);
+        event.registerEntityRenderer(UP2Entities.LEEDSICHTHYS.get(), LeedsichthysRenderer::new);
+        event.registerEntityRenderer(UP2Entities.CONCAVENATOR.get(), ConcavenatorRenderer::new);
 
         // Future
 //        event.registerEntityRenderer(UP2Entities.BARINASUCHUS.get(), BarinasuchusRenderer::new);
@@ -340,6 +358,11 @@ public class ClientModEvents {
 //        event.registerLayerDefinition(UP2ModelLayers.THERIZINOSAURUS_BABY, TherizinosaurusBabyModel::createBodyLayer);
 //        event.registerLayerDefinition(UP2ModelLayers.WONAMBI, WonambiModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.MOSASAURUS, MosasaurusModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.THERIZINOSAURUS, TherizinosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.THERIZINOSAURUS_BABY, TherizinosaurusBabyModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.LEEDSICHTHYS, LeedsichthysModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.LEEDSICHTHYS_BABY, LeedsichthysBabyModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.CONCAVENATOR, ConcavenatorModel::createBodyLayer);
     }
 
     @SubscribeEvent

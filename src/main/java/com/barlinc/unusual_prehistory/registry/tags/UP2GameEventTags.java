@@ -1,4 +1,4 @@
-package com.barlinc.unusual_prehistory.tags;
+package com.barlinc.unusual_prehistory.registry.tags;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import net.minecraft.core.registries.Registries;
@@ -19,6 +19,6 @@ public class UP2GameEventTags {
     }
 
     public static TagKey<GameEvent> gameEventTag(String modId, String name) {
-        return TagKey.create(Registries.GAME_EVENT, ResourceLocation.fromNamespaceAndPath(modId, name));
+        return TagKey.create(Registries.GAME_EVENT, new ResourceLocation(modId, name));
     }
 }
