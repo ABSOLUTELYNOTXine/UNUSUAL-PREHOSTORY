@@ -219,15 +219,19 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
         return (entity.isInWaterOrBubble() || ((Ichthyosaurus) entity).isLeaping()) && !entity.hasControllingPassenger();
     }
 
+    private boolean isTamingBucket(ItemStack itemStack) {
+        return itemStack.is(Items.COD_BUCKET) || itemStack.is(Items.TROPICAL_FISH_BUCKET);
+    }
+
     @Override
     public @NotNull InteractionResult mobInteract(Player player, @NotNull InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
 
-        if (!this.isTame() && this.getEatCooldown() <= 0 && this.isFood(itemStack)) {
+        if (!this.isTame() && this.getEatCooldown() <= 0 && this.isTamingBucket(itemStack)) {
             this.setEatCooldown(25);
             if (!this.level().isClientSide) {
                 if (!player.getAbilities().instabuild) {
-                    itemStack.shrink(1);
+                    player.setItemInHand(hand, new ItemStack(Items.BUCKET));
                 }
                 this.gameEvent(GameEvent.ENTITY_INTERACT);
                 this.playSound(this.getEatingSound(), 1.0F, this.getVoicePitch());
@@ -244,12 +248,13 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
                     this.setTameAttempts(this.getTameAttempts() + 1);
                 }
             } else {
-                this.spawnEatingParticles(itemStack);
+                ItemStack fish = new ItemStack(itemStack.is(Items.COD_BUCKET) ? Items.COD : Items.TROPICAL_FISH);
+                this.spawnEatingParticles(fish);
             }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
-        if (!this.isTame() && this.getEatCooldown() > 0 && this.isFood(itemStack)) {
+        if (!this.isTame() && this.getEatCooldown() > 0 && this.isTamingBucket(itemStack)) {
             return InteractionResult.PASS;
         }
         return super.mobInteract(player, hand);

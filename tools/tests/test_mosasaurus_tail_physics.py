@@ -25,18 +25,17 @@ class MosasaurusTailPhysicsTests(unittest.TestCase):
         self.assertIn("protected boolean shouldTickTailYaw() {\n        return true;", source)
         self.assertIn("public float getTailYaw(float partialTick)", source)
 
-    def test_mosasaurus_uses_the_up2_swimming_and_body_rotation_controls(self) -> None:
+    def test_mosasaurus_uses_the_original_swimming_look_and_shared_body_rotation(self) -> None:
         source = ENTITY.read_text(encoding="utf-8")
+        base = BASE_MOB.read_text(encoding="utf-8")
+        model = MODEL.read_text(encoding="utf-8")
         self.assertIn("new MosasaurusMoveControl(this, 1000, 5, 0.02F)", source)
-        self.assertIn("new PrehistoricSwimmingLookControl(this, 4)", source)
-        self.assertIn("protected BodyRotationControl createBodyControl()", source)
-        self.assertIn("new PrehistoricBodyRotationControl(", source)
-        self.assertIn("0.4F,", source)
-        self.assertIn("25.0F,", source)
-        self.assertIn("0.2F,", source)
-        self.assertIn("20.0F,", source)
-        self.assertIn("0.8F,", source)
-        self.assertIn("this.getMaxHeadYRot()", source)
+        self.assertIn("new PrehistoricSwimmingLookControl(this, 10)", source)
+        self.assertNotIn("createBodyControl()", source)
+        self.assertNotIn("PrehistoricBodyRotationControl", source)
+        self.assertIn("return new PrehistoricBodyRotationControl(this);", base)
+        self.assertIn("this.head.xRot += headPitch * deg / 4;", model)
+        self.assertIn("this.head.yRot += netHeadYaw * deg - netHeadYaw * deg / 2;", model)
 
     def test_move_control_uses_the_original_smooth_swimming_navigation(self) -> None:
         source = MOVE_CONTROL.read_text(encoding="utf-8")

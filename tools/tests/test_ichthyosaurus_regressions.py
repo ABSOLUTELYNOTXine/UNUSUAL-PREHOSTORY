@@ -43,8 +43,13 @@ class IchthyosaurusRegressionsTest(unittest.TestCase):
 
     def test_wild_ichthyosaurus_requires_feeding_to_tame_before_owner_mount(self) -> None:
         source = ENTITY.read_text(encoding="utf-8")
-        self.assertIn('!this.isTame() && this.getEatCooldown() <= 0 && this.isFood(itemStack)', source)
+        self.assertIn('!this.isTame() && this.getEatCooldown() <= 0 && this.isTamingBucket(itemStack)', source)
+        self.assertIn('itemStack.is(Items.COD_BUCKET) || itemStack.is(Items.TROPICAL_FISH_BUCKET)', source)
+        self.assertIn('player.setItemInHand(hand, new ItemStack(Items.BUCKET));', source)
+        self.assertIn('new ItemStack(itemStack.is(Items.COD_BUCKET) ? Items.COD : Items.TROPICAL_FISH)', source)
+        self.assertIn('return stack.is(UP2ItemTags.DIET_PISCIVORE);', source)
         self.assertIn('this.getTameAttempts() > 3 && this.getRandom().nextBoolean()', source)
+        self.assertNotIn('!this.isTame() && this.getEatCooldown() <= 0 && this.isFood(itemStack)', source)
         self.assertIn('this.tame(player);', source)
         self.assertIn('public boolean canOwnerMount(Player player)', source)
         self.assertIn('return !this.isBaby();', source)

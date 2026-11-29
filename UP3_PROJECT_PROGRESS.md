@@ -5,9 +5,9 @@ Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`
 Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
-> **Ichthyosaurus user-reported regressions being corrected (2026-11-29):** the body atlas was selected from old-main instead of the requested old-future-stuff archive; the visual passenger pose was too high while the entity hitbox remained correct; and the direct-mount branch bypassed feeding/taming. The new source revision pins the historical atlas, lowers only the rider render-layer offset, and gates adult owner riding behind piscivore-food taming. Build CI checks the archive asset/model pairing and targeted regressions; the user must still verify the visual seat and taming interaction in-game.
+> **Ichthyosaurus corrections (2026-11-29):** the body atlas now uses the requested historical old-future-stuff source, the visible rider offset is lowered without changing the passenger hitbox, and wild taming now requires exactly a cod bucket or tropical-fish bucket. In survival the filled bucket becomes an empty bucket; bare fish and other piscivore-food items no longer tame it. The existing attempt cadence and adult owner-only mount rule remain. Exact-HEAD CI and in-game checks for the seat, both bucket types and empty-bucket return remain required.
 >
-> **Mosasaurus tail/controller correction (2026-11-29):** the multipart hitbox yaw buffer existed, but the visible model never applied the inherited tail yaw. The render model now blends the live smoothed tail yaw across its three visible segments. The AP random-target movement controller has been replaced with the UP2 1.4.3 smooth swimming controller parameters; look and body rotation controls are restored to the donor values. Exact-HEAD CI and in-world acceptance are pending.
+> **Mosasaurus tail/head-controller correction (2026-11-29):** the visible model now blends the multipart yaw-buffer result into its three tail segments. The AP random-target movement controller is replaced by the smooth swimming controller. Head-look control now uses the donor's 10-degree limit instead of the port's 4-degree limit; the non-donor Mosasaurus-only body-rotation override is removed in favor of UP3's shared base controller. The head animation and model look mapping remain donor-identical. Exact-HEAD CI and in-world acceptance are pending.
 >
 ## Current count
 

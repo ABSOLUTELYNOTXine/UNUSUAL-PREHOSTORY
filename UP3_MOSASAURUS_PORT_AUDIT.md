@@ -89,3 +89,13 @@ The user reported that the tail physics was not visible and asked for the contro
 - Replaced the AP random-target controller with a species-scoped wrapper around Minecraft's `SmoothSwimmingMoveControl`, matching the UP2 controller parameters and `refuseToMove()` guard. It no longer invents a target at (0,0,0) or uses a collision raycast that cannot reliably select water.
 - Restored UP2 swimming look control and body rotation control parameters.
 - Dedicated client runtime and in-world swimming/turning/tail acceptance are still pending; CI proves compile/source regressions only.
+
+
+## Follow-up: head look and body rotation
+
+The user reported that the Mosasaurus head movement looked unnatural. A comparison with the AP Mosasaurus source shows:
+
+- The original AP entity constructs `SmoothSwimmingLookControl(this, 10)`. UP3 had narrowed that controller to 4 degrees; the port now uses the equivalent `PrehistoricSwimmingLookControl(this, 10)` wrapper.
+- The original AP entity does not declare its own `createBodyControl()` override. UP3 had introduced a Mosasaurus-only `PrehistoricBodyRotationControl` configuration with a 75-degree head/body clamp. That override has been removed so the entity uses the shared UP3 `PrehistoricMob` body-rotation controller, rather than a port-only setting.
+- `MosasaurusModel.setupAnim()` keeps the same authored head-look mapping as AP (`headPitch / 4` and half of `netHeadYaw`). The model mesh, animation keyframes and head animation channels are intentionally unchanged because they match the donor.
+- Regression checks lock the look-control limit, inherited shared body-control path and retained donor model look mapping. Exact-HEAD Windows CI and in-game head-turn/looking acceptance remain pending; do not report runtime acceptance before the user tests it.
