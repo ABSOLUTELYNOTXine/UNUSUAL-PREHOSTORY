@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 @OnlyIn(Dist.CLIENT)
 public class IchthyosaurusRenderer extends MobRenderer<Ichthyosaurus, IchthyosaurusModel> implements CustomPlayerRidePose {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/ichthyosaurus/ichthyosaurus.png");
+    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/mob/ichthyosaurus.png");
 
     public IchthyosaurusRenderer(EntityRendererProvider.Context context) {
         super(context, new IchthyosaurusModel(context.bakeLayer(UP2ModelLayers.ICHTHYOSAURUS)), 0.5F);

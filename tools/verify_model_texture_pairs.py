@@ -1681,6 +1681,18 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
         if target_builder != create_body_layer(donor_model):
             source_label = "historical source" if source_kind == "historical" else "pinned UP2 donor"
             raise AssertionError(f"{label}: createBodyLayer() differs from {source_label}.")
+        if entry.get("historical_model"):
+            if historical_root is None:
+                raise AssertionError(f"{label}: historical model atlas reference requires --historical-root.")
+            historical_model_path = (
+                historical_root
+                / "src/main/java/com/barlinc/unusual_prehistory"
+                / entry["historical_model"]
+            )
+            historical_model_source = read_text(historical_model_path)
+            if target_builder != create_body_layer(historical_model_source):
+                raise AssertionError(f"{label}: createBodyLayer() differs from the pinned historical Ichthyosaurus model.")
+            historical_checks["historical_model_createBodyLayer"] = True
         independent_model_source = None
         if entry.get("independent_model"):
             independent_model_source = read_text(independent_root / entry["independent_model"])

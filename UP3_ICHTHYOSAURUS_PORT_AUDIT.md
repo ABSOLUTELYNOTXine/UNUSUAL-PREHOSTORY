@@ -11,8 +11,10 @@ Donor branch snapshot: `original-mods@aaa81c13796a0754745de3c67489fac787cb0e47`
 - Entity: `Ichthyosaurus.java`, with 16 health, movement speed 1.1, water swim controls, smooth water navigation, deep-water preference at night, bubble trail and donor schooling behavior (max school size 6).
 - AI includes panic, aquatic leap, piscivore temptation, swim-with-player, random/deep-water swimming, follow-parent, variant leader following, boat following and the donor idle roll/dash sequence.
 - Underwater player riding retains donor `PlayerRideableJumping` behavior: directional swimming, charged dash, cooldown and underwater passenger Water Breathing. Passengers are ejected in the donor's on-land/baby conditions.
-- Model, animations, renderer and separate rider layer retained; body atlas path is aligned to the actual nested donor texture.
-- Body texture, Spawn Egg, Ichthyosaurus Embryo, Fish-Reptile Fossil, sound files and Paleopedia icon/render/unknown render copied from the pinned donor.
+- Model and animations retain the UP2 2.0.0 mesh and UV layout. The active body atlas is now the historical old-future-stuff Ichthyosaurus atlas at textures/entity/mob/ichthyosaurus.png; it is byte-checked against the pinned archive and the target model's createBodyLayer() is checked against that archive's model.
+- The original UP2 rider layer's player-render offset is lowered from -1.2 to -0.65 for the rendered passenger only. No passenger entity position, riding hitbox or server-side seat position is changed.
+- Wild Ichthyosaurus now accepts piscivore diet items for taming, using the existing persisted TAME_ATTEMPTS field and the project's established four-failed-attempts-then-50%-chance pattern. Feeding has a 25-tick cooldown. A tamed adult can be mounted only by its owner through the inherited owner-interaction path; untamed players can no longer mount directly.
+- Spawn Egg, Ichthyosaurus Embryo, Fish-Reptile Fossil, sound files and Paleopedia icon/render/unknown render remain integrated.
 
 ## Acquisition and resources
 
@@ -31,10 +33,9 @@ Donor branch snapshot: `original-mods@aaa81c13796a0754745de3c67489fac787cb0e47`
 - Corrected the renderer from the donor's stale flat texture path to the actual nested pinned donor texture path and recorded it in `tools/model_texture_pair_manifest.json`.
 - Kept `original-mods` read-only.
 
-## Verification state
+## Verification requirements
 
-- Source integration: done.
-- Donor textures/audio copied byte-for-byte: done.
-- Exact-HEAD GitHub Actions CI: pending for the combined three-mob source update.
-- Dedicated-server startup, client model/rider-layer bake, water riding/dash, schooling, passenger breathing, sounds, spawn egg and in-world acceptance: pending.
+- GitHub Actions verifies the old-future-stuff atlas byte-for-byte, compares the Ichthyosaurus model mesh/UV geometry to the pinned historical model and runs focused regression tests for taming, owner-only riding and the visual passenger offset.
+- The rider correction is render-layer-only. In-game acceptance must confirm that the player's visible model now sits on the Ichthyosaurus while the player's hitbox stays unchanged.
+- In-game acceptance must also confirm piscivore feeding, taming feedback, successful owner-only mounting after taming, water controls/dash, schooling, passenger breathing, sounds and spawn-egg behavior.
 

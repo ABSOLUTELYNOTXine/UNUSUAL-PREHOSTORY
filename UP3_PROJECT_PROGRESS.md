@@ -5,6 +5,8 @@ Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`
 Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
+> **Ichthyosaurus user-reported regressions being corrected (2026-11-29):** the body atlas was selected from old-main instead of the requested old-future-stuff archive; the visual passenger pose was too high while the entity hitbox remained correct; and the direct-mount branch bypassed feeding/taming. The new source revision pins the historical atlas, lowers only the rider render-layer offset, and gates adult owner riding behind piscivore-food taming. Build CI checks the archive asset/model pairing and targeted regressions; the user must still verify the visual seat and taming interaction in-game.
+>
 ## Current count
 
 - **22 species source-integrated** into the UP3 work. This counts species with their mob/entity implementation connected to the project, not every pre-existing registration in the base mod.

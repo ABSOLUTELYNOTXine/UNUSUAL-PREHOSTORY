@@ -25,7 +25,7 @@ public class IchthyosaurusRiderLayer extends RiderLayer<Ichthyosaurus, Ichthyosa
     @Override
     public void render(@NotNull PoseStack poseStack, @NotNull MultiBufferSource bufferSource, int packedLight, Ichthyosaurus entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (entity.isVehicle()) {
-            Vec3 offset = new Vec3(0, -1.2F, 1.4F);
+            Vec3 offset = new Vec3(0, -0.65F, 1.4F);
             Vec3 ridePos = this.getParentModel().getRiderPosition(offset);
             for (Entity passenger : entity.getPassengers()) {
                 if (passenger == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {

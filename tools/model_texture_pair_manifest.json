@@ -507,22 +507,24 @@
       "layer_constant": "ICHTHYOSAURUS",
       "layer_name": "ichthyosaurus",
       "target_renderer_mode": "static",
-      "target_resource": "textures/entity/mob/ichthyosaurus/ichthyosaurus.png",
+      "target_resource": "textures/entity/mob/ichthyosaurus.png",
       "donor_renderer_mode": "static",
       "donor_renderer_resource": "textures/entity/mob/ichthyosaurus.png",
       "renderer_path_override": {
         "donor_resource": "textures/entity/mob/ichthyosaurus.png",
-        "reason": "The pinned donor renderer refers to a flat texture path that is absent from the pinned resource tree. The original donor PNG is nested under the species directory; the UP3 renderer resolves that exact nested source atlas."
+        "reason": "The UP3 body atlas is intentionally sourced from the pinned old-future-stuff Ichthyosaurus historical archive, not the old-main donor. Its original renderer uses this flat resource path; the old-main model geometry is independently checked against the historical model before this atlas is accepted."
       },
       "assets": [
         {
-          "target_path": "textures/entity/mob/ichthyosaurus/ichthyosaurus.png",
-          "source": "donor",
-          "source_path": "textures/entity/mob/ichthyosaurus/ichthyosaurus.png",
+          "target_path": "textures/entity/mob/ichthyosaurus.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/ichthyosaurus.png",
           "role": "body",
           "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/IchthyosaurusRenderer.java"
         }
-      ]
+      ],
+      "historical_source": "original-mods@dee4e3a02a5ef460f213090be8ae4e10f58b3f1e:Unusual-Prehistory-2-old-future-stuff",
+      "historical_model": "client/models/entity/mob/mesozoic/IchthyosaurusModel.java"
     }
   ],
   "multipart_species": [

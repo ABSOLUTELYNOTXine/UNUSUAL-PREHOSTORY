@@ -13,6 +13,7 @@ import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
 import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
 import com.barlinc.unusual_prehistory.utils.UP2MobUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -221,11 +222,58 @@ public class Ichthyosaurus extends SchoolingAquaticMob implements LeapingMob, Pl
     @Override
     public @NotNull InteractionResult mobInteract(Player player, @NotNull InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
-        if (!this.isVehicle() && !this.isFood(itemStack) && !this.isBaby() && !itemStack.is(Items.LEAD)) {
-            player.startRiding(this);
-            return InteractionResult.SUCCESS;
+
+        if (!this.isTame() && this.getEatCooldown() <= 0 && this.isFood(itemStack)) {
+            this.setEatCooldown(25);
+            if (!this.level().isClientSide) {
+                if (!player.getAbilities().instabuild) {
+                    itemStack.shrink(1);
+                }
+                this.gameEvent(GameEvent.ENTITY_INTERACT);
+                this.playSound(this.getEatingSound(), 1.0F, this.getVoicePitch());
+                if (this.getNavigation().getPath() != null) {
+                    this.getNavigation().stop();
+                }
+                if (this.getTameAttempts() > 3 && this.getRandom().nextBoolean()) {
+                    this.level().broadcastEntityEvent(this, (byte) 7);
+                    this.tame(player);
+                    this.setTameAttempts(0);
+                    this.heal(this.getMaxHealth());
+                } else {
+                    this.level().broadcastEntityEvent(this, (byte) 6);
+                    this.setTameAttempts(this.getTameAttempts() + 1);
+                }
+            } else {
+                this.spawnEatingParticles(itemStack);
+            }
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        }
+
+        if (!this.isTame() && this.getEatCooldown() > 0 && this.isFood(itemStack)) {
+            return InteractionResult.PASS;
         }
         return super.mobInteract(player, hand);
+    }
+
+    @Override
+    public boolean canOwnerMount(Player player) {
+        return !this.isBaby();
+    }
+
+    private void spawnEatingParticles(ItemStack itemStack) {
+        for (int i = 0; i < 8; i++) {
+            Vec3 eatPos = this.getEyePosition().add(this.getViewVector(0.0F).add(0, -0.5F, -this.getBbWidth() * 0.1F));
+            Vec3 particleVelocity = new Vec3(
+                    (this.getRandom().nextFloat() - 0.5F) * 0.1F,
+                    this.getRandom().nextFloat() * 0.1F + 0.1F,
+                    0.0F
+            ).yRot(-this.getYRot() * ((float) Math.PI / 180F));
+            this.level().addParticle(
+                    new ItemParticleOption(ParticleTypes.ITEM, itemStack),
+                    eatPos.x, eatPos.y, eatPos.z,
+                    particleVelocity.x, particleVelocity.y + 0.05D, particleVelocity.z
+            );
+        }
     }
 
     @Override
