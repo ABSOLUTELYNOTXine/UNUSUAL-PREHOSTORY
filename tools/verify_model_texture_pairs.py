@@ -89,6 +89,10 @@ def validate_renderer(source: str, entry: dict, label: str, mode_key: str) -> li
             raise AssertionError(f"{label}: expected body/sleep renderer paths {expected}, found {refs}.")
         if not re.search(r"return\s+entity\.isEepy\s*\(\s*\)\s*\?\s*TEXTURE_EEPY\s*:\s*TEXTURE\s*;", source):
             raise AssertionError(f"{label}: sleep renderer must select TEXTURE_EEPY while entity.isEepy() is true.")
+    elif mode == "adult_baby":
+        expected = entry["target_resources"] if mode_key == "target_renderer_mode" else entry["donor_renderer_resources"]
+        if refs != expected:
+            raise AssertionError(f"{label}: expected adult/baby renderer paths {expected}, found {refs}.")
     elif mode == "variant":
         if not re.search(r"return\s+entity\.getVariantTexture\s*\(\s*\)\s*;", source):
             raise AssertionError(f"{label}: variant renderer must return entity.getVariantTexture().")
@@ -544,6 +548,27 @@ def validate_named_layer(layers: str, events: str, constant: str, layer_id: str,
         events,
     ):
         raise AssertionError(f"{label}: model-layer registration is missing or points to another model.")
+
+
+def validate_additional_historical_model(project_root: Path, historical_root: Path, target_layers: str, target_events: str, donor_layers: str, donor_events: str, model: dict, species_id: str) -> dict:
+    label = f"{species_id}/{model['class']}"
+    target_source = read_text(project_root / model["target_model"])
+    relative_model = Path(model["target_model"]).relative_to("src/main/java/com/barlinc/unusual_prehistory")
+    historical_prefix = historical_root / "src/main/java/com/barlinc/unusual_prehistory"
+    source_source = read_text(historical_prefix / relative_model)
+    normalized = target_source.replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
+    if normalized != source_source:
+        raise AssertionError(f"{label}: target model differs from its pinned historical source.")
+    if create_body_layer(target_source) != create_body_layer(source_source):
+        raise AssertionError(f"{label}: createBodyLayer() differs from its pinned historical source.")
+    atlas_size = verify_model_uvs.texture_size(target_source)
+    if not atlas_size or atlas_size != tuple(model["atlas_size"]) or verify_model_uvs.texture_size(source_source) != atlas_size:
+        raise AssertionError(f"{label}: target and historical LayerDefinition dimensions differ.")
+    model_class = model["class"] + "Model"
+    validate_named_layer(target_layers, target_events, model["layer_constant"], model["layer_id"], model_class, f"{label}/target")
+    validate_named_layer(donor_layers, donor_events, model["layer_constant"], model["layer_id"], model_class, f"{label}/historical")
+    boxes, visible = validate_uv_bounds(target_source, atlas_size, label)
+    return {"model": model["target_model"], "layer_size": list(atlas_size), "boxes": boxes, "visible_faces": visible, "matches_pinned_historical_createBodyLayer": True}
 
 
 def normalize_arthropleura_target_source(source: str, relative_path: str) -> str:
@@ -1591,6 +1616,8 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
     found = discovered_models(project_root, manifest["tracked_model_categories"])
     declared = {entry["target_model"] for entry in entries}
     declared.update(entry["target_model"] for entry in historical_entries)
+    for entry in entries:
+        declared.update(model["target_model"] for model in entry.get("additional_models", []))
     for multipart in multipart_entries:
         declared.add(multipart["root_model"])
         declared.update(model["target_model"] for model in multipart["part_models"])
@@ -1744,6 +1771,15 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
                 raise AssertionError(f"{label}: donor fallback texture path differs from the manifest.")
 
         boxes, visible = validate_uv_bounds(target_model, atlas_size, label)
+        additional_model_reports = []
+        for model in entry.get("additional_models", []):
+            if source_kind != "historical" or historical_root is None:
+                raise AssertionError(f"{label}: additional historical models require a pinned historical source.")
+            additional_model_reports.append(validate_additional_historical_model(
+                project_root, historical_root, target_layers, target_events,
+                donor_layers, donor_events, model, entry["id"]
+            ))
+
         assets = []
         for asset in entry["assets"]:
             asset_label = f"{label}/{asset.get('role', 'body')}"
@@ -1765,6 +1801,10 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
                 sleep_asset = next((a for a in assets if a["target_path"] == entry["sleep_resource"]), None)
                 if not sleep_asset:
                     raise AssertionError(f"{label}: sleep renderer resource has no matching texture asset.")
+        if entry["target_renderer_mode"] == "adult_baby":
+            for required_path in entry["target_resources"]:
+                if not any(asset["target_path"] == required_path for asset in assets):
+                    raise AssertionError(f"{label}: adult/baby renderer texture has no matching pinned PNG: {required_path}.")
         if entry["target_renderer_mode"] == "variant":
             fallback = entry["fallback"]
             fallback_path = fallback.get("literal") or fallback.get("resolved")
@@ -1784,6 +1824,7 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
             "source_kind": source_kind,
             "historical_source": entry.get("historical_source"),
             "historical_checks": historical_checks,
+            "additional_models": additional_model_reports,
             "matches_pinned_donor_createBodyLayer": source_kind != "historical",
             "matches_declared_source_createBodyLayer": True,
             "matches_independent_createBodyLayer": bool(independent_model_source),

@@ -525,6 +525,199 @@
       ],
       "historical_source": "original-mods@dee4e3a02a5ef460f213090be8ae4e10f58b3f1e:Unusual-Prehistory-2-old-future-stuff",
       "historical_model": "client/models/entity/mob/mesozoic/IchthyosaurusModel.java"
+    },
+    {
+      "id": "therizinosaurus",
+      "class": "Therizinosaurus",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/TherizinosaurusModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/TherizinosaurusRenderer.java",
+      "layer_constant": "THERIZINOSAURUS",
+      "layer_name": "therizinosaurus",
+      "target_renderer_mode": "adult_baby",
+      "target_resources": [
+        "textures/entity/mob/therizinosaurus/therizinosaurus.png",
+        "textures/entity/mob/therizinosaurus/therizinosaurus_baby.png"
+      ],
+      "target_resource": "textures/entity/mob/therizinosaurus/therizinosaurus.png",
+      "donor_renderer_mode": "adult_baby",
+      "donor_renderer_resources": [
+        "textures/entity/mob/therizinosaurus/therizinosaurus.png",
+        "textures/entity/mob/therizinosaurus/therizinosaurus_baby.png"
+      ],
+      "source_kind": "historical",
+      "historical_source": "original-mods@dee4e3a02a5ef460f213090be8ae4e10f58b3f1e:Unusual-Prehistory-2-old-future-stuff",
+      "source_animations": "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/TherizinosaurusAnimations.java",
+      "additional_models": [
+        {
+          "class": "TherizinosaurusBaby",
+          "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/TherizinosaurusBabyModel.java",
+          "layer_constant": "THERIZINOSAURUS_BABY",
+          "layer_id": "therizinosaurus_baby",
+          "atlas_size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/therizinosaurus/therizinosaurus.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/therizinosaurus/therizinosaurus.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/TherizinosaurusRenderer.java",
+          "atlas_size": [
+            512,
+            512
+          ]
+        },
+        {
+          "target_path": "textures/entity/mob/therizinosaurus/therizinosaurus_baby.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/therizinosaurus/therizinosaurus_baby.png",
+          "role": "baby",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/TherizinosaurusRenderer.java",
+          "atlas_size": [
+            64,
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leedsichthys",
+      "class": "Leedsichthys",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/LeedsichthysModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/LeedsichthysRenderer.java",
+      "layer_constant": "LEEDSICHTHYS",
+      "layer_name": "leedsichthys",
+      "target_renderer_mode": "adult_baby",
+      "target_resources": [
+        "textures/entity/mob/leedsichthys/leedsichthys.png",
+        "textures/entity/mob/leedsichthys/leedsichthys_baby.png"
+      ],
+      "target_resource": "textures/entity/mob/leedsichthys/leedsichthys.png",
+      "donor_renderer_mode": "adult_baby",
+      "donor_renderer_resources": [
+        "textures/entity/mob/leedsichthys/leedsichthys.png",
+        "textures/entity/mob/leedsichthys/leedsichthys_baby.png"
+      ],
+      "source_kind": "historical",
+      "historical_source": "original-mods@dee4e3a02a5ef460f213090be8ae4e10f58b3f1e:Unusual-Prehistory-2-old-future-stuff",
+      "source_animations": "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/LeedsichthysAnimations.java",
+      "additional_models": [
+        {
+          "class": "LeedsichthysBaby",
+          "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/LeedsichthysBabyModel.java",
+          "layer_constant": "LEEDSICHTHYS_BABY",
+          "layer_id": "leedsichthys_baby",
+          "atlas_size": [
+            32,
+            32
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/leedsichthys/leedsichthys.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/leedsichthys/leedsichthys.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/LeedsichthysRenderer.java",
+          "atlas_size": [
+            512,
+            512
+          ]
+        },
+        {
+          "target_path": "textures/entity/mob/leedsichthys/leedsichthys_baby.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/leedsichthys/leedsichthys_baby.png",
+          "role": "baby",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/LeedsichthysRenderer.java",
+          "atlas_size": [
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concavenator",
+      "class": "Concavenator",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/ConcavenatorModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/ConcavenatorRenderer.java",
+      "layer_constant": "CONCAVENATOR",
+      "layer_name": "concavenator",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/concavenator/concavenator.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/concavenator/concavenator.png",
+      "source_kind": "historical",
+      "historical_source": "original-mods@dee4e3a02a5ef460f213090be8ae4e10f58b3f1e:Unusual-Prehistory-2-old-future-stuff",
+      "source_animations": "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/ConcavenatorAnimations.java",
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/concavenator/concavenator.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/concavenator/concavenator.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/ConcavenatorRenderer.java",
+          "atlas_size": [
+            256,
+            256
+          ]
+        },
+        {
+          "target_path": "textures/entity/mob/concavenator/armor_sand.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/concavenator/armor_sand.png",
+          "role": "armor",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/layers/ConcavenatorArmorLayer.java",
+          "atlas_size": [
+            256,
+            256
+          ],
+          "renderer_layer_class": "ConcavenatorArmorLayer"
+        },
+        {
+          "target_path": "textures/entity/mob/concavenator/armor_red_sand.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/concavenator/armor_red_sand.png",
+          "role": "armor",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/layers/ConcavenatorArmorLayer.java",
+          "atlas_size": [
+            256,
+            256
+          ],
+          "renderer_layer_class": "ConcavenatorArmorLayer"
+        },
+        {
+          "target_path": "textures/entity/mob/concavenator/armor_soul_sand.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/concavenator/armor_soul_sand.png",
+          "role": "armor",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/layers/ConcavenatorArmorLayer.java",
+          "atlas_size": [
+            256,
+            256
+          ],
+          "renderer_layer_class": "ConcavenatorArmorLayer"
+        },
+        {
+          "target_path": "textures/entity/mob/concavenator/armor_soul_sand_glow.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/concavenator/armor_soul_sand_glow.png",
+          "role": "glow",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/layers/ConcavenatorGlowLayer.java",
+          "atlas_size": [
+            256,
+            256
+          ],
+          "renderer_layer_class": "ConcavenatorGlowLayer",
+          "render_type": "eyes"
+        }
+      ]
     }
   ],
   "multipart_species": [
