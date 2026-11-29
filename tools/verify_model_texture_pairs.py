@@ -1742,9 +1742,11 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
         target_refs = validate_renderer(target_renderer, entry, f"{label}/target", "target_renderer_mode")
         donor_refs = validate_renderer(donor_renderer, entry, f"{label}/source", "donor_renderer_mode")
 
-        if entry["target_renderer_mode"] in ("static", "sleep"):
+        if entry["target_renderer_mode"] in ("static", "sleep", "adult_baby"):
             if entry["target_renderer_mode"] == "static" and target_refs != [entry["target_resource"]]:
                 raise AssertionError(f"{label}: target renderer/manifest ResourceLocation mismatch.")
+            if entry["target_renderer_mode"] == "adult_baby" and target_refs != entry["target_resources"]:
+                raise AssertionError(f"{label}: adult/baby renderer does not match its declared two textures.")
         else:
             if not entry.get("fallback"):
                 raise AssertionError(f"{label}: variant renderer has no declared fallback texture.")
