@@ -150,6 +150,11 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
                 .addCriterion("eggs", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(UP2ItemTags.CENOZOIC_EGGS).build()))
                 .requirements(RequirementsStrategy.OR).save(consumer, UnusualPrehistory2.modPrefix("holocene_root"), helper);
 
+        Advancement obtainBrontoscorpio = createAdvancement("obtain_brontoscorpio_embryo", devonianRoot, UP2Items.BRONTOSCORPIO_EMBRYO.get(), FrameType.TASK, true, true, true)
+                .addCriterion("item", InventoryChangeTrigger.TriggerInstance.hasItems(UP2Items.BRONTOSCORPIO_EMBRYO.get()))
+                .save(consumer, UnusualPrehistory2.modPrefix("obtain_brontoscorpio_embryo"), helper);
+        Advancement reviveBrontoscorpio = reviveMobAdvancement("revive_brontoscorpio", devonianRoot, UP2Items.BRONTOSCORPIO_EMBRYO.get(), UP2Entities.BRONTOSCORPIO.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_brontoscorpio"), helper);
+
         // Ordovician
         Advancement reviveAegirocassis = reviveMobAdvancement("revive_aegirocassis", ordovicianRoot, UP2Blocks.AEGIROCASSIS_EGGS.get(), UP2Entities.AEGIROCASSIS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_aegirocassis"), helper);
 
@@ -165,6 +170,11 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
         Advancement reviveDiplocaulus = reviveMobAdvancement("revive_diplocaulus", carboniferousRoot, UP2Blocks.DIPLOCAULUS_EGGS.get(), UP2Entities.DIPLOCAULUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_diplocaulus"), helper);
         Advancement reviveHibbertopterus = reviveMobAdvancement("revive_hibbertopterus", reviveDiplocaulus, UP2Blocks.HIBBERTOPTERUS_EGGS.get(), UP2Entities.HIBBERTOPTERUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_hibbertopterus"), helper);
         Advancement reviveLobeFinnedFish = reviveMobAdvancement("revive_lobe_finned_fish", reviveHibbertopterus, UP2Blocks.LOBE_FINNED_FISH_ROE.get(), UP2Entities.LOBE_FINNED_FISH.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_lobe_finned_fish"), helper);
+
+        Advancement obtainRhizodus = createAdvancement("obtain_rhizodus_roe", carboniferousRoot, UP2Blocks.RHIZODUS_ROE.get(), FrameType.TASK, true, true, true)
+                .addCriterion("item", InventoryChangeTrigger.TriggerInstance.hasItems(UP2Blocks.RHIZODUS_ROE.get().asItem()))
+                .save(consumer, UnusualPrehistory2.modPrefix("obtain_rhizodus_roe"), helper);
+        Advancement reviveRhizodus = reviveMobAdvancement("revive_rhizodus", carboniferousRoot, UP2Blocks.RHIZODUS_ROE.get(), UP2Entities.RHIZODUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_rhizodus"), helper);
 
         // Permian
         Advancement reviveCoelacanthus = reviveMobAdvancement("revive_coelacanthus", permianRoot, UP2Blocks.COELACANTHUS_ROE.get(), UP2Entities.COELACANTHUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_coelacanthus"), helper);
@@ -205,6 +215,10 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
 
         // Holocene
         Advancement reviveTalpanas = reviveMobAdvancement("revive_talpanas", holoceneRoot, UP2Items.TALPANAS_EGG.get(), UP2Entities.TALPANAS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_talpanas"), helper);
+        Advancement obtainThylacine = createAdvancement("obtain_thylacine_embryo", holoceneRoot, UP2Items.THYLACINE_EMBRYO.get(), FrameType.TASK, true, true, true)
+                .addCriterion("item", InventoryChangeTrigger.TriggerInstance.hasItems(UP2Items.THYLACINE_EMBRYO.get()))
+                .save(consumer, UnusualPrehistory2.modPrefix("obtain_thylacine_embryo"), helper);
+        Advancement reviveThylacine = reviveMobAdvancement("revive_thylacine", holoceneRoot, UP2Items.THYLACINE_EMBRYO.get(), UP2Entities.THYLACINE.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_thylacine"), helper);
     }
 
     private static Advancement.Builder createAdvancement(String name, Advancement parent, ItemLike icon, FrameType frame, boolean hidden) {

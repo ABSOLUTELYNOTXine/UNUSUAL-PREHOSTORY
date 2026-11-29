@@ -27,6 +27,9 @@ public class UnusualPrehistory2Tab {
                         output.accept(GIANT_CAMPANILE_SPAWN_EGG.get());
                         output.accept(ANUROGNATHUS_SPAWN_EGG.get());
                         output.accept(ARTHROPLEURA_SPAWN_EGG.get());
+                        output.accept(BRONTOSCORPIO_SPAWN_EGG.get());
+                        output.accept(RHIZODUS_SPAWN_EGG.get());
+                        output.accept(THYLACINE_SPAWN_EGG.get());
                         output.accept(AQUILOLAMNA_SPAWN_EGG.get());
                         output.accept(BRACHIOSAURUS_SPAWN_EGG.get());
                         output.accept(CARNOTAURUS_SPAWN_EGG.get());
@@ -200,6 +203,9 @@ public class UnusualPrehistory2Tab {
                         output.accept(SPIRAL_FOSSIL.get());
                         output.accept(ROCKET_FOSSIL.get());
                         output.accept(PILLAR_FOSSIL.get());
+                        output.accept(THUNDEROUS_FOSSIL.get());
+                        output.accept(SUCTION_FOSSIL.get());
+                        output.accept(STRIPED_PELT.get());
                         output.accept(SHORT_WING_FOSSIL.get());
                         output.accept(FOOTPRINT_FOSSIL.get());
                         output.accept(FORCIPULE_FOSSIL.get()); // arthropleura
@@ -263,6 +269,8 @@ public class UnusualPrehistory2Tab {
                         output.accept(LEPTICTIDIUM_EMBRYO.get());
                         output.accept(NIHOHAE_EMBRYO.get());
                         output.accept(PRAEPUSA_EMBRYO.get());
+                        output.accept(BRONTOSCORPIO_EMBRYO.get());
+                        output.accept(THYLACINE_EMBRYO.get());
 
                         output.accept(UP2Blocks.COELACANTHUS_ROE.get());
                         output.accept(UP2Blocks.DUNKLEOSTEUS_SAC.get());
@@ -271,6 +279,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(UP2Blocks.ONCHOPRISTIS_SAC.get());
                         output.accept(UP2Blocks.STETHACANTHUS_SAC.get());
                         output.accept(UP2Blocks.TARTUOSTEUS_ROE.get());
+                        output.accept(UP2Blocks.RHIZODUS_ROE.get());
 
 
                         // plants

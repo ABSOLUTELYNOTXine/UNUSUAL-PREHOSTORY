@@ -177,6 +177,12 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(UP2Blocks.ARTHROPLEURA_EGGS);
         this.item(UP2Blocks.DESMATOSUCHUS_EGG);
         this.item(PSILOPTERUS_EGG);
+        this.item(UP2Items.BRONTOSCORPIO_EMBRYO);
+        this.item(UP2Items.THYLACINE_EMBRYO);
+        this.item(UP2Items.THUNDEROUS_FOSSIL);
+        this.item(UP2Items.SUCTION_FOSSIL);
+        this.item(UP2Items.STRIPED_PELT);
+        this.item(UP2Blocks.RHIZODUS_ROE);
 
         this.item(PALEOZOIC_BANNER_PATTERN);
         this.item(MESOZOIC_BANNER_PATTERN);

@@ -15,6 +15,9 @@ import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Pachyrhinosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Hynerpeton;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Arthropleura;
+import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Brontoscorpio;
+import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Rhizodus;
+import com.barlinc.unusual_prehistory.entity.mob.recently_extinct.Thylacine;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Lorrainosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Cryptoclidus;
 import com.barlinc.unusual_prehistory.entity.mob.ambient.Ampyx;
@@ -156,6 +159,10 @@ public class ModEvents {
         event.put(UP2Entities.SALTOPUS.get(), Saltopus.createAttributes().build());
         event.put(UP2Entities.COELOPHYSIS.get(), Coelophysis.createAttributes().build());
         event.put(UP2Entities.BANANOGMIUS.get(), Bananogmius.createAttributes().build());
+
+        event.put(UP2Entities.BRONTOSCORPIO.get(), Brontoscorpio.createAttributes().build());
+        event.put(UP2Entities.RHIZODUS.get(), Rhizodus.createAttributes().build());
+        event.put(UP2Entities.THYLACINE.get(), Thylacine.createAttributes().build());
 
         // Future
 //        event.put(UP2Entities.BARINASUCHUS.get(), Barinasuchus.createAttributes().build());

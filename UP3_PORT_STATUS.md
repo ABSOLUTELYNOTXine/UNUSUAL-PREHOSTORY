@@ -10,7 +10,7 @@ The current source contains post-Build-#253 cleanup of the rejected Coelophysis 
 
 **PREVIOUS BUILD RECORD — 2026-11-27:** Build #209 (run `46081186883`, source commit `6ff381b971e6fc010b9fd1dbcd0d7cef1ddf64e5`) passed its complete GitHub-hosted `windows-2022` / Java 17 pipeline and five original Coelophysis combat regressions. It predates the stop-before-strike and Hesperornis turn-smoothing changes documented below.
 
-Last reconciled: 2026-11-28  
+Last reconciled: 2026-11-29  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
@@ -18,9 +18,19 @@ Authoritative donor: UP2 2.0.0, pinned source subtree SHA 534107f09cf3b3ade3b0a2
 
 This file replaces the earlier long status history. Its counts and states are current as of the reconciliation date. Resolve live main HEAD and current Actions runs before treating them as unchanged.
 
+## New pinned-donor ports — 2026-11-29
+
+Brontoscorpio, Rhizodus and Thylacine have now been source-integrated from the pinned UP2 2.0.0 donor subtree (`534107f09cf3b3ade3b0a29057ef3a5b63389e69`). Their Forge 1.20.1 source, entity/item/block/effect/network registrations, model layers, renderers, animations, required tags, recipes, advancements, Paleopedia entries and available donor textures are connected. The exact-HEAD GitHub Actions build is pending; do not treat compilation, client model bake or in-world behavior as accepted until their respective gates pass. See `UP3_BRONTOSCORPIO_RHIZODUS_THYLACINE_PORT_AUDIT.md`.
+
+| Species | Source state | Important caveat |
+|---|---|---|
+| Brontoscorpio | Pinned-donor entity, amphibious AI, sting, Paralysis effect, model/animation/renderer, Spawn Egg and embryo pipeline source-integrated | Forge 1.20.1 adaptation replaces NeoForge-only damage and navigation APIs; exact-HEAD build, client model bake and in-world sting/AI checks pending |
+| Rhizodus | Pinned-donor aquatic AI, suction attacks, three-part multipart body, model/animations/renderer, Spawn Egg and underwater roe pipeline source-integrated | Forge multipart networking and hitbox behavior require exact-HEAD build and in-world validation; donor has no natural-spawn configuration |
+| Thylacine | Pinned-donor taming, owner commands/defense, prey targeting, breeding/joey behavior, model/animations/renderer, Spawn Egg and embryo pipeline source-integrated | Exact-HEAD build and in-world taming, commands, breeding, save/reload and animation checks pending; donor has no separate Paleopedia render image |
+
 ## Source-integration inventory
 
-Eleven previously integrated species from the 34-species pinned UP2 2.0.0 donor set remain after Antarctopelta's removal. Ammonite, Cameroceras and Giant Campanile are three additional source integrations from the pinned donor; their focused source corrections passed Build #190. Anurognathus is an additional historical old-future port:
+Eleven previously integrated species from the 34-species pinned UP2 2.0.0 donor set remain after Antarctopelta's removal. Ammonite, Cameroceras, Giant Campanile, Brontoscorpio, Rhizodus and Thylacine are additional pinned-donor source integrations; focused mollusk source corrections passed Build #190, while the three new ports are awaiting their first exact-HEAD CI run. Anurognathus is an additional historical old-future port:
 
 | Species | Source state | Important caveat |
 |---|---|---|
@@ -40,10 +50,13 @@ Eleven previously integrated species from the 34-species pinned UP2 2.0.0 donor 
 | Saltopus | Integrated | Runtime movement/navigation QA remains |
 | Coelophysis | Historical `old-future-stuff` source integrated; development temporarily paused after the user accepted the Build #253 chase/stop/tail-whip sequence | Entity/model/renderer/animations, attributes and Spawn Egg remain. All seven original animation definitions and tail-whip keyframes are preserved. The custom Long Fossil, ordinary throwable Coelophysis Egg, Transmogrifier recipe, projectile registration and renderer were removed at the developer's request. Keep the mob and Spawn Egg; do not resume work until explicitly requested. See `UP3_COELOPHYSIS_COMBAT_AUDIT.md` and `UP3_COELOPHYSIS_REVIVAL_AUDIT.md`. |
 | Setapedites | Integrated | Runtime movement/render QA remains |
+| Brontoscorpio | Pinned UP2 2.0.0 source-integrated; exact-HEAD CI pending | Amphibious behavior, sting/Paralysis, model, animation, renderer, Spawn Egg and embryo are connected. Verify effect timing, movement restriction and model bake in Forge 1.20.1. |
+| Rhizodus | Pinned UP2 2.0.0 source-integrated; exact-HEAD CI pending | Aquatic AI, suction attack, three multipart hitboxes, model/animations/renderer, Spawn Egg and underwater roe are connected. Verify multipart packets, collisions, hit forwarding, roe hatching and size stages in-world. |
+| Thylacine | Pinned UP2 2.0.0 source-integrated; exact-HEAD CI pending | Taming, owner commands/defense, prey targeting, breeding/joey, model/animations/renderer, Spawn Egg and embryo are connected. Verify ownership, commands, breeding, baby stages, save/reload and rendering in-world. |
 
 This is a **source-integrated count**, not a count of species with every runtime gate complete. Anurognathus is a separate historical-archive port, outside the 34-species pinned-donor denominator. Its in-world behavior was accepted by the user on 2026-11-24; dedicated-server smoke has not been separately recorded.
 
-Coelophysis remains source-integrated but is temporarily paused; do not remove it or resume development until explicitly requested. Austroraptor is also paused, outside the current 16-species source-integration roster, after being removed from the active integration queue because of persistent 360-degree wandering/turning behavior; Anurognathus was selected as its replacement port. Do not reactivate Austroraptor implicitly. Bananogmius is excluded because no usable complete implementation is available to port. Dimorphodon is deferred until the developer supplies the existing working 1.20.1 source, and Eryon remains retired. The current counts and reasons are recorded in `UP3_PROJECT_PROGRESS.md`. See `UP3_NEXT_PRIORITY.md`. `arthropleura_part` is a multipart helper entity, not a separate species. Dire Wolf and Grug remain removed.
+Coelophysis remains source-integrated but is temporarily paused; do not remove it or resume development until explicitly requested. Austroraptor is also paused, outside the current 19-species source-integration roster, after being removed from the active integration queue because of persistent 360-degree wandering/turning behavior; Anurognathus was selected as its replacement port. Do not reactivate Austroraptor implicitly. Bananogmius is excluded because no usable complete implementation is available to port. Dimorphodon is deferred until the developer supplies the existing working 1.20.1 source, and Eryon remains retired. The current counts and reasons are recorded in `UP3_PROJECT_PROGRESS.md`. See `UP3_NEXT_PRIORITY.md`. `arthropleura_part` is a multipart helper entity, not a separate species. Dire Wolf and Grug remain removed.
 
 ## Current exact build state
 

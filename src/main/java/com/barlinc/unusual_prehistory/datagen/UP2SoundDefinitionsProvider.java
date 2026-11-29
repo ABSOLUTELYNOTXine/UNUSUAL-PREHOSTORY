@@ -982,6 +982,41 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
                 sound(UnusualPrehistory2.modPrefix("entity/mob/ambient/bug_buzz1")).attenuationDistance(4)
         );
 
+        // Brontoscorpio
+        this.sound(UP2SoundEvents.BRONTOSCORPIO_DEATH, sound("mob/spider/death").pitch(1.25F).volume(0.8F));
+        this.sound(UP2SoundEvents.BRONTOSCORPIO_HURT,
+                sound("mob/spider/say1").pitch(1.25F).volume(0.8F),
+                sound("mob/spider/say2").pitch(1.25F).volume(0.8F),
+                sound("mob/spider/say3").pitch(1.25F).volume(0.8F),
+                sound("mob/spider/say4").pitch(1.25F).volume(0.8F));
+        this.sound(UP2SoundEvents.BRONTOSCORPIO_IDLE,
+                sound("mob/spider/say1").pitch(1.3F).volume(0.8F),
+                sound("mob/spider/say2").pitch(1.3F).volume(0.8F),
+                sound("mob/spider/say3").pitch(1.3F).volume(0.8F),
+                sound("mob/spider/say4").pitch(1.3F).volume(0.8F));
+        this.sound(UP2SoundEvents.BRONTOSCORPIO_STEP,
+                sound("mob/spider/step1").pitch(1.25F).volume(0.8F),
+                sound("mob/spider/step2").pitch(1.25F).volume(0.8F),
+                sound("mob/spider/step3").pitch(1.25F).volume(0.8F),
+                sound("mob/spider/step4").pitch(1.25F).volume(0.8F));
+
+        // Rhizodus
+        this.sound(UP2SoundEvents.RHIZODUS_HURT,
+                sound("entity/fish/hurt1").pitch(0.8F),
+                sound("entity/fish/hurt2").pitch(0.8F),
+                sound("entity/fish/hurt3").pitch(0.8F),
+                sound("entity/fish/hurt4").pitch(0.8F));
+        this.sound(UP2SoundEvents.RHIZODUS_DEATH,
+                sound("entity/fish/hurt1").pitch(0.75F),
+                sound("entity/fish/hurt2").pitch(0.75F),
+                sound("entity/fish/hurt3").pitch(0.75F),
+                sound("entity/fish/hurt4").pitch(0.75F));
+        this.sound(UP2SoundEvents.RHIZODUS_STEP,
+                sound("mob/frog/step1").pitch(0.8F),
+                sound("mob/frog/step2").pitch(0.8F),
+                sound("mob/frog/step3").pitch(0.8F),
+                sound("mob/frog/step4").pitch(0.8F));
+
         // Update 5
     }
 

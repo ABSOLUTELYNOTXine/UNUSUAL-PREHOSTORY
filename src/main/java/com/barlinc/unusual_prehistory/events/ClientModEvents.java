@@ -27,6 +27,9 @@ import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.Hynerpe
 import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.ArthropleuraHeadModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.ArthropleuraBodyModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.ArthropleuraTailModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.BrontoscorpioModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.RhizodusModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.recently_extinct.ThylacineModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.ambient.AmpyxModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.ambient.SetapeditesModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.update_1.diplocaulus.DiplocaulusDwarfModel;
@@ -62,6 +65,9 @@ import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.Lorrai
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.CryptoclidusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.HynerpetonRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.ArthropleuraRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.BrontoscorpioRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.RhizodusRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.recently_extinct.ThylacineRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.ArthropleuraPartRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.ambient.AmpyxRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.ambient.SetapeditesRenderer;
@@ -104,6 +110,7 @@ public class ClientModEvents {
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.AMMONITE_EGGS.get(), RenderType.cutout()));
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.CAMEROCERAS_EGGS.get(), RenderType.cutout()));
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.GIANT_CAMPANILE_EGGS.get(), RenderType.cutout()));
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(UP2Blocks.RHIZODUS_ROE.get(), RenderType.cutout()));
         Sheets.addWoodType(UP2BlockProperties.DRYOPHYLLUM_WOOD_TYPE);
         Sheets.addWoodType(UP2BlockProperties.GINKGO_WOOD_TYPE);
         Sheets.addWoodType(UP2BlockProperties.LEPIDODENDRON_WOOD_TYPE);
@@ -197,6 +204,10 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.SALTOPUS.get(), SaltopusRenderer::new);
         event.registerEntityRenderer(UP2Entities.COELOPHYSIS.get(), CoelophysisRenderer::new);
         event.registerEntityRenderer(UP2Entities.BANANOGMIUS.get(), BananogmiusRenderer::new);
+
+        event.registerEntityRenderer(UP2Entities.BRONTOSCORPIO.get(), BrontoscorpioRenderer::new);
+        event.registerEntityRenderer(UP2Entities.RHIZODUS.get(), RhizodusRenderer::new);
+        event.registerEntityRenderer(UP2Entities.THYLACINE.get(), ThylacineRenderer::new);
 
         // Future
 //        event.registerEntityRenderer(UP2Entities.BARINASUCHUS.get(), BarinasuchusRenderer::new);
@@ -301,6 +312,10 @@ public class ClientModEvents {
         event.registerLayerDefinition(UP2ModelLayers.SALTOPUS, SaltopusModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.COELOPHYSIS, CoelophysisModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.BANANOGMIUS, BananogmiusModel::createBodyLayer);
+
+        event.registerLayerDefinition(UP2ModelLayers.BRONTOSCORPIO, BrontoscorpioModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.RHIZODUS, RhizodusModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.THYLACINE, ThylacineModel::createBodyLayer);
 
         // Future
 //        event.registerLayerDefinition(UP2ModelLayers.BARINASUCHUS, BarinasuchusModel::createBodyLayer);

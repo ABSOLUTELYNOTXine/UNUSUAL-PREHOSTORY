@@ -129,6 +129,7 @@ public class UP2BlockLootTableProvider extends BlockLootSubProvider {
 
         // Update 3
         this.dropSelf(TARTUOSTEUS_ROE.get());
+        this.dropSelf(RHIZODUS_ROE.get());
 
         // Update 4
         this.add(BRACHIOSAURUS_EGG.get(), (block) -> this.createSinglePropConditionTable(block, TallEggBlock.HALF, DoubleBlockHalf.LOWER));

@@ -177,7 +177,9 @@ public class UP2EntityTagProvider extends EntityTypeTagsProvider {
                 HYNERPETON.get(),
                 LOBE_FINNED_FISH.get(),
                 COELACANTHUS.get(),
-                LYSTROSAURUS.get()
+                LYSTROSAURUS.get(),
+                BRONTOSCORPIO.get(),
+                RHIZODUS.get()
         );
 
         this.tag(UP2EntityTags.MESOZOIC_MOBS).add(
@@ -206,6 +208,10 @@ public class UP2EntityTagProvider extends EntityTypeTagsProvider {
                 CRYPTOCLIDUS.get()
         );
 
+        this.tag(UP2EntityTags.THYLACINE_AVOIDS).add(EntityType.WOLF, EntityType.FOX);
+        this.tag(UP2EntityTags.THYLACINE_TARGETS).add(EntityType.CHICKEN, EntityType.PARROT);
+        this.tag(UP2EntityTags.UNAFFECTED_BY_PARALYSIS).add(EntityType.ENDER_DRAGON, EntityType.WITHER, BRONTOSCORPIO.get());
+
         this.tag(UP2EntityTags.CRYPTOCLIDUS_TARGETS).add(
                 EntityType.SQUID,
                 EntityType.GLOW_SQUID,
@@ -233,7 +239,8 @@ public class UP2EntityTagProvider extends EntityTypeTagsProvider {
                 PRAEPUSA.get(),
                 MEGALANIA.get(),
                 TALPANAS.get(),
-                NIHOHAE.get()
+                NIHOHAE.get(),
+                THYLACINE.get()
         );
 
         // Minecraft

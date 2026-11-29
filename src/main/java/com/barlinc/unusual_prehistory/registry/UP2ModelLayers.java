@@ -110,6 +110,10 @@ public class UP2ModelLayers {
     public static final ModelLayerLocation ARTHROPLEURA_BODY = mainLayer("arthropleura_body");
     public static final ModelLayerLocation ARTHROPLEURA_TAIL = mainLayer("arthropleura_tail");
 
+    public static final ModelLayerLocation BRONTOSCORPIO = mainLayer("brontoscorpio");
+    public static final ModelLayerLocation RHIZODUS = mainLayer("rhizodus");
+    public static final ModelLayerLocation THYLACINE = mainLayer("thylacine");
+
     private static ModelLayerLocation mainLayer(String id) {
         return registerLayer(id, "main");
     }

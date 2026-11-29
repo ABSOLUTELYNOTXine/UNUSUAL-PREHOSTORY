@@ -199,6 +199,10 @@ public class UP2RecipeProvider extends RecipeProvider implements IConditionBuild
         transmogrification(consumer, UP2Items.METASEQUOIA_FOSSIL.get(), METASEQUOIA_SAPLING.get().asItem(), 600);
         transmogrification(consumer, UP2Items.DRYOPHYLLUM_FOSSIL.get(), DRYOPHYLLUM_SAPLING.get().asItem(), 600);
 
+        transmogrification(consumer, UP2Items.THUNDEROUS_FOSSIL.get(), UP2Items.BRONTOSCORPIO_EMBRYO.get(), 1.0F, 1200);
+        transmogrification(consumer, UP2Items.SUCTION_FOSSIL.get(), UP2Blocks.RHIZODUS_ROE.get().asItem(), 1.5F, 2400);
+        transmogrification(consumer, UP2Items.STRIPED_PELT.get(), UP2Items.THYLACINE_EMBRYO.get(), 1.0F, 1200);
+
     }
 
     private static void conditionalRecipe(RecipeBuilder recipe, ICondition condition, Consumer<FinishedRecipe> consumer, ResourceLocation id) {

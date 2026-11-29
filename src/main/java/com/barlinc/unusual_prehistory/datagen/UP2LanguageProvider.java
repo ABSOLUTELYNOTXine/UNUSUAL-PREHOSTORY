@@ -456,6 +456,22 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.add("advancements.unusual_prehistory.revive_anurognathus.description", "Revive an Anurognathus");
 
 
+        this.addItem(UP2Items.STRIPED_PELT, "Striped Pelt");
+        this.sound(UP2SoundEvents.BRONTOSCORPIO_HURT, "Brontoscorpio hurts");
+        this.sound(UP2SoundEvents.BRONTOSCORPIO_DEATH, "Brontoscorpio dies");
+        this.sound(UP2SoundEvents.BRONTOSCORPIO_IDLE, "Brontoscorpio moves");
+        this.sound(UP2SoundEvents.BRONTOSCORPIO_STEP, "Brontoscorpio steps");
+        this.sound(UP2SoundEvents.RHIZODUS_HURT, "Rhizodus hurts");
+        this.sound(UP2SoundEvents.RHIZODUS_DEATH, "Rhizodus dies");
+        this.sound(UP2SoundEvents.RHIZODUS_STEP, "Rhizodus swims");
+        this.translateEffect(UP2MobEffects.PARALYSIS, "Slows movement and periodically damages affected creatures");
+        this.translateAdvancement("obtain_brontoscorpio_embryo", "Thunder-scorpion", "Obtain a Brontoscorpio embryo");
+        this.translateAdvancement("revive_brontoscorpio", "Thunderous Sting", "Revive a Brontoscorpio");
+        this.translateAdvancement("obtain_rhizodus_roe", "Root Tooth", "Obtain Rhizodus roe");
+        this.translateAdvancement("revive_rhizodus", "Whirlpool", "Revive a Rhizodus");
+        this.translateAdvancement("obtain_thylacine_embryo", "Striped Survivor", "Obtain a Thylacine embryo");
+        this.translateAdvancement("revive_thylacine", "Tasmanian Tiger", "Revive a Thylacine");
+
         // Future
         this.addItem(UP2Items.PETRIFIED_LUCA, "Petrified L.U.C.A");
         this.addItem(UP2Items.LUCA, "L.U.C.A");

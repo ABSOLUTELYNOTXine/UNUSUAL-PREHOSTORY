@@ -295,7 +295,9 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 GLUTTONOUS_FOSSIL.get(),
                 IMPERVIOUS_FOSSIL.get(),
                 UP2Items.SPIRAL_FOSSIL.get(),
-                UP2Items.ROCKET_FOSSIL.get()
+                UP2Items.ROCKET_FOSSIL.get(),
+                THUNDEROUS_FOSSIL.get(),
+                SUCTION_FOSSIL.get()
         );
         this.tag(UP2ItemTags.MESOZOIC_FOSSILS).add(
                 IMPERVIOUS_FOSSIL.get(),
@@ -327,7 +329,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 THERMAL_FOSSIL.get(),
                 DOLPHIN_FOSSIL.get(),
                 AGED_FEATHER.get(),
-                UP2Items.PILLAR_FOSSIL.get()
+                UP2Items.PILLAR_FOSSIL.get(),
+                STRIPED_PELT.get()
         );
         this.tag(UP2ItemTags.PLANT_FOSSILS).add(
                 BENNETTITALES_FOSSIL.get(),
@@ -374,7 +377,9 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 UP2Blocks.LOBE_FINNED_FISH_ROE.get().asItem(),
                 UP2Blocks.LYSTROSAURUS_EGG.get().asItem(),
                 UP2Blocks.STETHACANTHUS_SAC.get().asItem(),
-                UP2Blocks.TARTUOSTEUS_ROE.get().asItem()
+                UP2Blocks.TARTUOSTEUS_ROE.get().asItem(),
+                BRONTOSCORPIO_EMBRYO.get(),
+                UP2Blocks.RHIZODUS_ROE.get().asItem()
         );
         this.tag(UP2ItemTags.MESOZOIC_EGGS).add(
                 HESPERORNIS_EGG.get(),
@@ -405,7 +410,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 PSILOPTERUS_EGG.get(),
                 TALPANAS_EGG.get(),
                 TELECREX_EGG.get(),
-                UP2Blocks.GIANT_CAMPANILE_EGGS.get().asItem()
+                UP2Blocks.GIANT_CAMPANILE_EGGS.get().asItem(),
+                THYLACINE_EMBRYO.get()
         );
         this.tag(UP2ItemTags.EGGS)
                 .addTag(UP2ItemTags.PALEOZOIC_EGGS)
@@ -430,6 +436,13 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         this.tag(UP2ItemTags.HYNERPETON_RECIPE_MAPPINGS).add(HYNERPETON_SPAWN_EGG.get(), COMBUSTIBLE_FOSSIL.get(), UP2Blocks.HYNERPETON_EGGS.get().asItem(), HYNERPETON_BUCKET.get());
         this.tag(UP2ItemTags.LORRAINOSAURUS_RECIPE_MAPPINGS).add(LORRAINOSAURUS_SPAWN_EGG.get(), CLAMP_JAW_FOSSIL.get(), LORRAINOSAURUS_EMBRYO.get());
         this.tag(UP2ItemTags.CRYPTOCLIDUS_RECIPE_MAPPINGS).add(CRYPTOCLIDUS_SPAWN_EGG.get(), CRYPTIC_FOSSIL.get(), CRYPTOCLIDUS_EMBRYO.get());
+
+        this.tag(UP2ItemTags.BRONTOSCORPIO_RECIPE_MAPPINGS).add(BRONTOSCORPIO_SPAWN_EGG.get(), THUNDEROUS_FOSSIL.get(), BRONTOSCORPIO_EMBRYO.get());
+        this.tag(UP2ItemTags.RHIZODUS_RECIPE_MAPPINGS).add(RHIZODUS_SPAWN_EGG.get(), SUCTION_FOSSIL.get(), UP2Blocks.RHIZODUS_ROE.get().asItem());
+        this.tag(UP2ItemTags.THYLACINE_RECIPE_MAPPINGS).add(THYLACINE_SPAWN_EGG.get(), STRIPED_PELT.get(), THYLACINE_EMBRYO.get());
+
+        this.tag(UP2ItemTags.TAMES_THYLACINE).add(Items.COOKED_CHICKEN, Items.CHICKEN);
+        this.tag(UP2ItemTags.TEMPTS_THYLACINE).addTags(UP2ItemTags.DIET_CARNIVORE, UP2ItemTags.TAMES_THYLACINE);
 
         // minecraft
         this.copy(BlockTags.LEAVES, ItemTags.LEAVES);

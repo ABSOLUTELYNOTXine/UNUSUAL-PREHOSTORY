@@ -1,19 +1,19 @@
 # UP3 project progress
 
-Last reconciled: 2026-11-28  
+Last reconciled: 2026-11-29  
 Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`  
 Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 ## Current count
 
-- **16 species source-integrated** into the UP3 work. This counts species with their mob/entity implementation connected to the project, not every pre-existing registration in the base mod.
+- **19 species source-integrated** into the UP3 work. This counts species with their mob/entity implementation connected to the project, not every pre-existing registration in the base mod.
 - **2 species temporarily paused:** Coelophysis and Austroraptor.
 - **3 other species are not active for separate reasons:** Bananogmius is excluded because no usable complete implementation is available; Eryon was retired by the developer; Dimorphodon is deferred until the developer's existing working Minecraft 1.20.1 implementation is supplied.
 
 Coelophysis is source-integrated but paused because its recent development work became disproportionately complex. Austroraptor was removed from the active integration queue because of persistent 360-degree wandering/turning behavior; it remains paused, not an approved active port. Neither pause should be confused with Bananogmius' lack of a complete donor implementation, Eryon's retirement or Dimorphodon's later source-transfer plan.
 
-## Integrated roster (16)
+## Integrated roster (19)
 
 1. Ampyx
 2. Aquilolamna
@@ -31,6 +31,9 @@ Coelophysis is source-integrated but paused because its recent development work 
 14. Anurognathus
 15. Arthropleura
 16. Pachyrhinosaurus
+17. Brontoscorpio
+18. Rhizodus
+19. Thylacine
 
 **Source-integrated does not mean runtime-accepted.** Each species still has its own client rendering, dedicated-server and in-world acceptance gates; see `UP3_PORT_STATUS.md` and `UP3_RUNTIME_AUDIT_TASKS.md`.
 
@@ -39,7 +42,7 @@ Coelophysis is source-integrated but paused because its recent development work 
 | Species | State | Reason / boundary |
 |---|---|---|
 | Coelophysis | Temporarily paused; remains integrated | The user accepted its chase → stop → tail-whip sequence in Build #253, but further work has consumed disproportionate development effort. Leave the mob, model, renderer, animations, behavior and Spawn Egg intact. Do not continue work until explicitly resumed. Its rejected Long Fossil and ordinary throwable egg acquisition chain has been removed. |
-| Austroraptor | Temporarily paused; not part of the current 16-species integration count | Removed from the active integration queue because of persistent 360-degree wandering/turning behavior. Keep it on hold; do not reactivate or treat it as integrated until explicitly requested and its behavior can be addressed. Anurognathus was selected as the replacement port at that time. |
+| Austroraptor | Temporarily paused; not part of the current 19-species integration count | Removed from the active integration queue because of persistent 360-degree wandering/turning behavior. Keep it on hold; do not reactivate or treat it as integrated until explicitly requested and its behavior can be addressed. Anurognathus was selected as the replacement port at that time. |
 | Bananogmius | Excluded | No usable complete code, animation and behavior implementation is available to port. Partial residual files do not count as an integrated species. |
 | Eryon | Retired | Explicit developer decision on 2026-11-26. Keep the unfinished WIP dormant. |
 | Dimorphodon | Deferred | The developer reports an existing working Minecraft 1.20.1 implementation; resume only by transferring that concrete source. |
@@ -49,5 +52,5 @@ Coelophysis is source-integrated but paused because its recent development work 
 - Count one species once when its entity/mob implementation is source-integrated, even if it has multiple variants, models or helper entities.
 - Do not count Spawn Eggs, multipart helpers, projectile entities, fossils or egg items as species.
 - Do not count a successful compile or a registry entry as runtime acceptance.
-- Keep the 16 integrated species separate from the base mod's overall active entity-registration total.
+- Keep the 19 integrated species separate from the base mod's overall active entity-registration total.
 - Reconcile this document whenever a species is integrated, paused, resumed, excluded, retired or deferred. Update `AI_START_HERE.md` when the authoritative project state changes.

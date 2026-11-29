@@ -295,6 +295,15 @@ public class UP2Items {
         return registerItem(name + "_egg", () -> new ThrowableEggItem(new Item.Properties().stacksTo(16), entityType));
     }
 
+    public static final RegistryObject<Item> BRONTOSCORPIO_SPAWN_EGG = registerSpawnEggItem("brontoscorpio", UP2Entities.BRONTOSCORPIO, 0x2f3a4a, 0x5bb548);
+    public static final RegistryObject<Item> RHIZODUS_SPAWN_EGG = registerSpawnEggItem("rhizodus", UP2Entities.RHIZODUS, 0x2b4426, 0x54adaa);
+    public static final RegistryObject<Item> THYLACINE_SPAWN_EGG = registerSpawnEggItem("thylacine", UP2Entities.THYLACINE, 0xca8e2d, 0x2a231b);
+    public static final RegistryObject<Item> THUNDEROUS_FOSSIL = registerFossilItem("thunderous");
+    public static final RegistryObject<Item> SUCTION_FOSSIL = registerFossilItem("suction");
+    public static final RegistryObject<Item> STRIPED_PELT = registerItemNoLang("striped_pelt", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> BRONTOSCORPIO_EMBRYO = registerEmbryoItem("brontoscorpio", UP2Entities.BRONTOSCORPIO);
+    public static final RegistryObject<Item> THYLACINE_EMBRYO = registerEmbryoItem("thylacine", UP2Entities.THYLACINE);
+
     private static RegistryObject<Item> registerEmbryoItem(String name, Supplier<? extends EntityType<?>> entityType) {
         return registerItem(name + "_embryo", () -> new EmbryoItem(new Item.Properties(), entityType));
     }
