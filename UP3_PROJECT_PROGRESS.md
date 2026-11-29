@@ -35,6 +35,8 @@ Coelophysis is source-integrated but paused because its recent development work 
 18. Rhizodus
 19. Thylacine
 
+**Latest exact-HEAD validation:** Build #284 (run `46257189455`, tested source `050b4eed72093a9176924bf288c7c66abfeda2ae`) passed the full GitHub-hosted `windows-2022` / Java 17 pipeline. This includes the corrected Brontoscorpio/Rhizodus/Thylacine texture provenance and animation playback calls. The user has not yet re-tested that build in-game, so these three species remain source-integrated, not runtime-accepted. Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46257189455-attempt-1.
+
 **Source-integrated does not mean runtime-accepted.** Each species still has its own client rendering, dedicated-server and in-world acceptance gates; see `UP3_PORT_STATUS.md` and `UP3_RUNTIME_AUDIT_TASKS.md`.
 
 ## Paused / deferred / excluded

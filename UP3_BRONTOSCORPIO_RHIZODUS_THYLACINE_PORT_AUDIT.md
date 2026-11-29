@@ -8,7 +8,7 @@ Pinned donor source subtree: `534107f09cf3b3ade3b0a29057ef3a5b63389e69`
 
 ## Status
 
-The three species and their connected content are source-integrated. The exact-HEAD GitHub Actions build on the GitHub-hosted `windows-2022` runner is pending. Source integration is not build verification or in-world acceptance.
+The three species and their connected content are source-integrated. Corrective source commit `050b4eed72093a9176924bf288c7c66abfeda2ae` passed Build #284 on the GitHub-hosted `windows-2022` runner with Java 17. CI success is not in-world acceptance; the user must re-test the corrected build.
 
 ## Donor behavior retained
 
@@ -48,7 +48,7 @@ The donor is Minecraft 1.21.1 / NeoForge 21.1.235 / Java 21. The target remains 
 
 Entity types, attributes, Spawn Eggs, items, roe block, mob effect, sound events, model layers, renderers, animation classes, multipart network packet, item/entity tags, creative-tab entries, Transmogrifier recipes, loot, advancements, translations and Paleopedia entries are connected.
 
-Available donor PNGs were copied from the pinned `old-main` snapshot. The donor contains no separate Thylacine Paleopedia mob-render preview image, so none was fabricated. The donor's sound mappings use existing vanilla sound assets; no custom Thylacine sound event or natural-spawn configuration was invented.
+Initial behavior/content integration used pinned `old-main`; for this user's explicit visual correction request, the three body PNGs and renderer resource paths now follow the separately pinned historical `old-future-stuff` revision `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`. The archive contains no separate Thylacine Paleopedia mob-render preview image, so none was fabricated. The donor's sound mappings use existing vanilla sound assets; no custom Thylacine sound event or natural-spawn configuration was invented.
 
 ## Donor boundaries
 
@@ -93,4 +93,11 @@ The UP3 Rhizodus Paleopedia entry's `suction_fossil` reference is intentional an
 
 ### Corrective regression gates and status
 
-A regression test now verifies the three models use the partial-tick adapter, checks the exact historical Git blob identity and dimensions of all three body PNGs, and checks renderer paths plus absence of the incorrect nested texture files. Exact-HEAD GitHub Actions `windows-2022` / Java 17 build and runtime re-test are still required. Do not mark the species runtime-accepted until the user verifies them in-game.
+A regression test verifies the three models use the partial-tick adapter, checks the exact historical Git blob identity and dimensions of all three body PNGs, and checks renderer paths plus absence of the incorrect nested texture files. Build #284 (run `46257189455`) passed all exact-HEAD GitHub Actions `windows-2022` / Java 17 gates and published its JARs. Tested source commit: `050b4eed72093a9176924bf288c7c66abfeda2ae`. Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46257189455-attempt-1. Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46257189455-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar. All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46257189455-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar. Runtime acceptance is still pending the user's in-world re-test.
+
+A complete body/item/block/Paleopedia PNG scan compared UP3 with the exact historical archive: 14 species-related PNGs match byte-for-byte, no target-only or changed PNGs remain, and the only two historical-only PNGs are inactive Brontoscorpio/Rhizodus bucket images without item registrations in either UP2 source tree or UP3. An additional species-resource scan found 18 exact matches and one intentional Paleopedia text/placeholder difference: UP3 references the real `suction_fossil`; the historical page uses `minecraft:barrier`. The original model geometry, UV rectangles and sizes (64×64 / 256×256 / 64×64) are checked against the archive and the exact-UV CI audit passed.
+
+
+## Build #284 exact-HEAD CI result
+
+Build #284 completed successfully on the GitHub-hosted `windows-2022` runner with Java 17. DataGen completed all providers and wrote HashCache; strict JSON/model/sound validation and exact ModelPart UV audit passed; Forge build finished with `BUILD SUCCESSFUL`; both distributable JARs and checksums were validated; Actions artifact `UP3-Forge-1.20.1-284` and prerelease were published. This closes the CI gate only. The user must test the new build in-game for Rhizodus atlas appearance, Brontoscorpio claw/sting timing and the Thylacine appearance/animation before these species are marked runtime-accepted.
