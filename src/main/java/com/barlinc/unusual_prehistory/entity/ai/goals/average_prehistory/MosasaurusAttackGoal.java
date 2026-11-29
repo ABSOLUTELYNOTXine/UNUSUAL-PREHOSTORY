@@ -46,8 +46,11 @@ public class MosasaurusAttackGoal extends AttackGoal {
     protected void tickBite() {
         this.timer++;
         LivingEntity target = mosasaurus.getTarget();
-        if (timer == 1) mosasaurus.setPose(UP2Poses.ATTACKING.get());
-        if (timer == 7) mosasaurus.playSound(UP2SoundEvents.METRIORHYNCHUS_BITE.get(), 1.0F, mosasaurus.getVoicePitch());
+        if (timer == 1) {
+            mosasaurus.setPose(UP2Poses.ATTACKING.get());
+            mosasaurus.playSound(UP2SoundEvents.MOSASAURUS_ATTACK.get(), 2.0F,
+                    1.0F + mosasaurus.getRandom().nextFloat() * 0.2F);
+        }
         if (timer == 9) {
             if (mosasaurus.distanceTo(Objects.requireNonNull(target)) < getAttackReachSqr(target)) {
                 this.mosasaurus.doHurtTarget(target);
@@ -65,8 +68,11 @@ public class MosasaurusAttackGoal extends AttackGoal {
     protected void tickGrab() {
         this.timer++;
         LivingEntity target = mosasaurus.getTarget();
-        if (timer == 1) mosasaurus.setPose(UP2Poses.GRAB_START.get());
-        if (timer == 7) mosasaurus.playSound(UP2SoundEvents.METRIORHYNCHUS_BITE.get(), 1.0F, mosasaurus.getVoicePitch() * 0.9F);
+        if (timer == 1) {
+            mosasaurus.setPose(UP2Poses.GRAB_START.get());
+            mosasaurus.playSound(UP2SoundEvents.MOSASAURUS_ATTACK.get(), 2.0F,
+                    1.0F + mosasaurus.getRandom().nextFloat() * 0.2F);
+        }
         if (timer == 9) {
             if (mosasaurus.distanceTo(target) < 5.5F) {
                 mosasaurus.setHeldMobId(target.getId());

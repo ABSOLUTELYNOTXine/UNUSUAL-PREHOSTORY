@@ -40,7 +40,7 @@ The entity keeps AP IDs average_prehistory:mosasaurus, average_prehistory:mosasa
 - AP's APPoses.GRAB_END maps to existing UP3Poses.GRAB_END.
 - The current unified UP3 PoseMixin already registers UP3Poses; no AP mixin or duplicate Pose enum extension is included.
 - Reuses UP3's current PrehistoricAquaticMob, GrabbingMob, LeapingMob, goals, tags, EmbryoItem and proxy rendering guard.
-- Reuses existing UP2 METRIORHYNCHUS_IDLE/HURT/DEATH/BITE sounds exactly as AP does. AP does not define separate Mosasaurus sounds.
+- The AP behavior port initially reused UP2 METRIORHYNCHUS_IDLE/HURT/DEATH/BITE events. The supplied UP2 1.4.3 Forge JAR provides the additional Mosasaurus-specific sound bank, now migrated into UP3 as MOSASAURUS_IDLE/HURT/DEATH/ATTACK with its original nine OGG resources and subtitle strings.
 
 ## Items and acquisition
 
@@ -64,3 +64,17 @@ AP does not define a natural-spawn placement for Mosasaurus. This port does not 
 - Dedicated-server startup, client model bake/renderer, spawn egg, Transmogrifier recipe and in-world AI/animation checks: pending.
 
 Do not report runtime acceptance until the user tests the resulting build. This audit covers Mosasaurus only.
+
+
+## User-supplied UP2 1.4.3 tail and sound supplement
+
+On 2026-11-29 the developer supplied the UP2 1.4.3 Forge JAR and explicitly authorized direct transfer of the Mosasaurus multipart tail implementation and sound assets. The following behavior is copied from that exact JAR without replacing the AP behavior integration:
+
+- Three multipart hit regions: head (2.5 × 2.1), tail segment 1 (2.3 × 2.4), and tail segment 2 (2.1 × 1.7).
+- Two trailing yaw samples from a 128-tick circular buffer, using offsets 2 and 4, with the original 10-degree body-yaw catch-up and 0.33 pitch factor.
+- Original adult/baby offsets, 0.25 baby part scale, per-part dimension refresh after age transitions, unique part entity IDs, parent damage forwarding, non-persistent parts, and the parent bounding-box expansion.
+- Original Mosasaurus-specific attack/idle/hurt/death sound events, subtitles, and all nine OGG samples from the supplied JAR.
+
+The current AP bite/grab state machine, held-target positioning/rendering, aquatic movement controller, and animation goals remain in place. The new multipart system supplements that behavior; it does not replace the AP mob or merge the UP2 1.4.3 AI implementation into it.
+
+Source transfer status: integrated in the current source update; exact-HEAD Windows 2022 CI and in-game multipart/collision/audio checks are pending.

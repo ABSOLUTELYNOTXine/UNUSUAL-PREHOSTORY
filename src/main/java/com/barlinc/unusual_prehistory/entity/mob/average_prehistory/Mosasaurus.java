@@ -13,6 +13,7 @@ import com.barlinc.unusual_prehistory.entity.ai.goals.average_prehistory.Mosasau
 import com.barlinc.unusual_prehistory.entity.utils.UP3Poses;
 import com.barlinc.unusual_prehistory.registry.UP2Entities;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.util.Mth;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -30,7 +31,9 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.entity.PartEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -39,6 +42,15 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
 
     private static final EntityDataAccessor<Integer> HELD_MOB_ID = SynchedEntityData.defineId(Mosasaurus.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> LEAPING = SynchedEntityData.defineId(Mosasaurus.class, EntityDataSerializers.BOOLEAN);
+
+    public final MosasaurusPart headPart;
+    public final MosasaurusPart tailPart1;
+    public final MosasaurusPart tailPart2;
+    private final MosasaurusPart[] allParts;
+    private boolean wasPreviouslyBaby;
+    private float fakeYRot;
+    private final float[] yawBuffer = new float[128];
+    private int yawPointer = -1;
 
     public int biteCooldown = 0;
     public int grabCooldown = 0;
@@ -68,6 +80,11 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
 
     public Mosasaurus(EntityType<? extends PrehistoricAquaticMob> entityType, Level level) {
         super(entityType, level);
+        this.headPart = new MosasaurusPart(this, this, 2.5F, 2.1F);
+        this.tailPart1 = new MosasaurusPart(this, this, 2.3F, 2.4F);
+        this.tailPart2 = new MosasaurusPart(this, this.tailPart1, 2.1F, 1.7F);
+        this.allParts = new MosasaurusPart[]{this.headPart, this.tailPart1, this.tailPart2};
+        this.setId(Entity.ENTITY_COUNTER.getAndAdd(this.allParts.length + 1) + 1);
         this.moveControl = new MosasaurusMoveControl(this, 20, 0.02F, 0.1F);
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
     }
@@ -119,7 +136,16 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
 
     @Override
     public void tick() {
+        this.tickMultipart();
         super.tick();
+        this.fakeYRot = Mth.approachDegrees(this.fakeYRot, this.yBodyRot, 10.0F);
+        if (this.wasPreviouslyBaby != this.isBaby()) {
+            this.wasPreviouslyBaby = this.isBaby();
+            this.refreshDimensions();
+            for (MosasaurusPart part : this.allParts) {
+                part.refreshDimensions();
+            }
+        }
         if (biteCooldown > 0 && this.getHeldMobId() == -1) biteCooldown--;
         if (grabCooldown > 0) grabCooldown--;
         if (grabTicks > 0) grabTicks--;
@@ -132,6 +158,106 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
             this.getNavigation().moveTo(this.getTarget(), this.getHeldMobId() != -1 ? 3.0D : 2.4D);
             this.lookAt(EntityAnchorArgument.Anchor.EYES, this.getTarget().getEyePosition());
         }
+    }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+        if (this.allParts != null) {
+            for (int i = 0; i < this.allParts.length; i++) {
+                this.allParts[i].setId(id + i + 1);
+            }
+        }
+    }
+
+    @Override
+    public float getScale() {
+        return this.isBaby() ? 0.25F : 1.0F;
+    }
+
+    @Override
+    public boolean isMultipartEntity() {
+        return true;
+    }
+
+    @Override
+    public PartEntity<?>[] getParts() {
+        return this.allParts;
+    }
+
+    @Override
+    public AABB getBoundingBox() {
+        return super.getBoundingBox().inflate(3.0D, 3.0D, 3.0D);
+    }
+
+    private void tickMultipart() {
+        if (this.yawPointer == -1) {
+            this.fakeYRot = this.yBodyRot;
+            java.util.Arrays.fill(this.yawBuffer, this.fakeYRot);
+        }
+
+        this.yawPointer = (this.yawPointer + 1) % this.yawBuffer.length;
+        this.yawBuffer[this.yawPointer] = this.fakeYRot;
+
+        Vec3[] previousPositions = new Vec3[this.allParts.length];
+        for (int i = 0; i < this.allParts.length; i++) {
+            previousPositions[i] = this.allParts[i].position();
+        }
+
+        Vec3 rootCenter = this.position().add(0.0D, this.getBbHeight() * 0.5F, 0.0D);
+        float headOffset = this.isBaby() ? 1.0F : 3.7F;
+
+        this.headPart.setPosCenteredY(
+                this.rotateOffsetVec(new Vec3(0.0D, 0.0D, headOffset), this.getXRot() * 0.33F, this.getYRot())
+                        .add(rootCenter)
+        );
+
+        double firstTailOffset = this.isBaby() ? -0.7D : -3.2D;
+        this.tailPart1.setPosCenteredY(
+                this.rotateOffsetVec(new Vec3(0.0D, 0.0D, firstTailOffset), this.getXRot() * 0.33F,
+                        this.getYawFromBuffer(2, 1.0F)).add(rootCenter)
+        );
+
+        double secondTailOffset = this.isBaby() ? -0.6D : -2.9D;
+        this.tailPart2.setPosCenteredY(
+                this.rotateOffsetVec(new Vec3(0.0D, 0.0D, secondTailOffset), this.getXRot() * 0.33F,
+                        this.getYawFromBuffer(4, 1.0F)).add(this.tailPart1.centeredPosition())
+        );
+
+        for (int i = 0; i < this.allParts.length; i++) {
+            MosasaurusPart part = this.allParts[i];
+            Vec3 previous = previousPositions[i];
+            part.xo = previous.x;
+            part.yo = previous.y;
+            part.zo = previous.z;
+            part.xOld = previous.x;
+            part.yOld = previous.y;
+            part.zOld = previous.z;
+        }
+    }
+
+    public float getTrailTransformation(int offset, float partialTick) {
+        if (this.isDeadOrDying()) {
+            partialTick = 1.0F;
+        }
+
+        int currentIndex = (this.yawPointer - offset) & 127;
+        int previousIndex = (this.yawPointer - offset - 1) & 127;
+        float previousYaw = this.yawBuffer[previousIndex];
+        float yawDelta = this.yawBuffer[currentIndex] - previousYaw;
+        return previousYaw + yawDelta * partialTick;
+    }
+
+    private Vec3 rotateOffsetVec(Vec3 vector, float xRot, float yRot) {
+        return vector.xRot(-xRot * Mth.DEG_TO_RAD).yRot(-yRot * Mth.DEG_TO_RAD);
+    }
+
+    public float getYawFromBuffer(int offset, float partialTick) {
+        int currentIndex = (this.yawPointer - offset) & 127;
+        int previousIndex = (this.yawPointer - offset - 1) & 127;
+        float previousYaw = this.yawBuffer[previousIndex];
+        float yawDelta = this.yawBuffer[currentIndex] - previousYaw;
+        return previousYaw + yawDelta * partialTick;
     }
 
     @Override
@@ -313,19 +439,19 @@ public class Mosasaurus extends PrehistoricAquaticMob implements LeapingMob, Gra
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
-        return UP2SoundEvents.METRIORHYNCHUS_IDLE.get();
+        return UP2SoundEvents.MOSASAURUS_IDLE.get();
     }
 
     @Override
     @Nullable
     protected SoundEvent getHurtSound(@NotNull DamageSource damageSource) {
-        return UP2SoundEvents.METRIORHYNCHUS_HURT.get();
+        return UP2SoundEvents.MOSASAURUS_HURT.get();
     }
 
     @Override
     @Nullable
     protected SoundEvent getDeathSound() {
-        return UP2SoundEvents.METRIORHYNCHUS_DEATH.get();
+        return UP2SoundEvents.MOSASAURUS_DEATH.get();
     }
 
     @Override

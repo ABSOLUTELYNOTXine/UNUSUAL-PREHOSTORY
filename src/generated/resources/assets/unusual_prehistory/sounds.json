@@ -955,6 +955,53 @@
     ],
     "subtitle": "subtitles.living_ooze_squish"
   },
+  "lorrainosaurus_attack": {
+    "sounds": [
+      {
+        "name": "unusual_prehistory:entity/mob/prognathodon/attack1",
+        "pitch": 1.13
+      },
+      {
+        "name": "unusual_prehistory:entity/mob/prognathodon/attack2",
+        "pitch": 1.13
+      }
+    ],
+    "subtitle": "subtitles.lorrainosaurus_attack"
+  },
+  "lorrainosaurus_death": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/lorrainosaurus/death1"
+    ],
+    "subtitle": "subtitles.lorrainosaurus_death"
+  },
+  "lorrainosaurus_hurt": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/lorrainosaurus/hurt1",
+      "unusual_prehistory:entity/mob/lorrainosaurus/hurt2"
+    ],
+    "subtitle": "subtitles.lorrainosaurus_hurt"
+  },
+  "lorrainosaurus_idle": {
+    "sounds": [
+      {
+        "name": "unusual_prehistory:entity/mob/lorrainosaurus/idle1",
+        "volume": 0.9
+      },
+      {
+        "name": "unusual_prehistory:entity/mob/lorrainosaurus/idle2",
+        "volume": 0.9
+      },
+      {
+        "name": "unusual_prehistory:entity/mob/lorrainosaurus/idle3",
+        "volume": 0.9
+      },
+      {
+        "name": "unusual_prehistory:entity/mob/lorrainosaurus/idle4",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.lorrainosaurus_idle"
+  },
   "lystrosaurus_chainsmoker": {
     "sounds": [
       "unusual_prehistory:entity/mob/lystrosaurus/cough1",
@@ -1336,6 +1383,35 @@
       "unusual_prehistory:entity/mob/metriorhynchus/idle4"
     ],
     "subtitle": "subtitles.metriorhynchus_idle"
+  },
+  "mosasaurus_attack": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/mosasaurus/attack1",
+      "unusual_prehistory:entity/mob/mosasaurus/attack2"
+    ],
+    "subtitle": "subtitles.mosasaurus_attack"
+  },
+  "mosasaurus_death": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/mosasaurus/death1"
+    ],
+    "subtitle": "subtitles.mosasaurus_death"
+  },
+  "mosasaurus_hurt": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/mosasaurus/hurt1",
+      "unusual_prehistory:entity/mob/mosasaurus/hurt2"
+    ],
+    "subtitle": "subtitles.mosasaurus_hurt"
+  },
+  "mosasaurus_idle": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/mosasaurus/idle1",
+      "unusual_prehistory:entity/mob/mosasaurus/idle2",
+      "unusual_prehistory:entity/mob/mosasaurus/idle3",
+      "unusual_prehistory:entity/mob/mosasaurus/idle4"
+    ],
+    "subtitle": "subtitles.mosasaurus_idle"
   },
   "onchopristis_death": {
     "sounds": [
@@ -1838,52 +1914,5 @@
       "unusual_prehistory:entity/mob/unicorn/idle4"
     ],
     "subtitle": "subtitles.unicorn_idle"
-  },
-  "lorrainosaurus_death": {
-    "sounds": [
-      "unusual_prehistory:entity/mob/lorrainosaurus/death1"
-    ],
-    "subtitle": "subtitles.lorrainosaurus_death"
-  },
-  "lorrainosaurus_hurt": {
-    "sounds": [
-      "unusual_prehistory:entity/mob/lorrainosaurus/hurt1",
-      "unusual_prehistory:entity/mob/lorrainosaurus/hurt2"
-    ],
-    "subtitle": "subtitles.lorrainosaurus_hurt"
-  },
-  "lorrainosaurus_idle": {
-    "sounds": [
-      {
-        "name": "unusual_prehistory:entity/mob/lorrainosaurus/idle1",
-        "volume": 0.9
-      },
-      {
-        "name": "unusual_prehistory:entity/mob/lorrainosaurus/idle2",
-        "volume": 0.9
-      },
-      {
-        "name": "unusual_prehistory:entity/mob/lorrainosaurus/idle3",
-        "volume": 0.9
-      },
-      {
-        "name": "unusual_prehistory:entity/mob/lorrainosaurus/idle4",
-        "volume": 0.9
-      }
-    ],
-    "subtitle": "subtitles.lorrainosaurus_idle"
-  },
-  "lorrainosaurus_attack": {
-    "sounds": [
-      {
-        "name": "unusual_prehistory:entity/mob/prognathodon/attack1",
-        "pitch": 1.13
-      },
-      {
-        "name": "unusual_prehistory:entity/mob/prognathodon/attack2",
-        "pitch": 1.13
-      }
-    ],
-    "subtitle": "subtitles.lorrainosaurus_attack"
   }
 }

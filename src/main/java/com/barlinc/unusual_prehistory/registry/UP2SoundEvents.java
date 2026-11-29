@@ -113,6 +113,11 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> METRIORHYNCHUS_BITE = registerSoundEvent("metriorhynchus_bite");
     public static final RegistryObject<SoundEvent> METRIORHYNCHUS_BELLOW = registerSoundEvent("metriorhynchus_bellow");
 
+    public static final RegistryObject<SoundEvent> MOSASAURUS_ATTACK = registerSoundEvent("mosasaurus_attack");
+    public static final RegistryObject<SoundEvent> MOSASAURUS_DEATH = registerSoundEvent("mosasaurus_death");
+    public static final RegistryObject<SoundEvent> MOSASAURUS_HURT = registerSoundEvent("mosasaurus_hurt");
+    public static final RegistryObject<SoundEvent> MOSASAURUS_IDLE = registerSoundEvent("mosasaurus_idle");
+
     public static final RegistryObject<SoundEvent> LIVING_OOZE_HURT = registerSoundEvent("living_ooze_hurt");
     public static final RegistryObject<SoundEvent> LIVING_OOZE_DEATH = registerSoundEvent("living_ooze_death");
     public static final RegistryObject<SoundEvent> LIVING_OOZE_SQUISH = registerSoundEvent("living_ooze_squish");
