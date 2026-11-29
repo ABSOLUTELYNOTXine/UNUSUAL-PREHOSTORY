@@ -182,6 +182,12 @@ public class UP2EntityTagProvider extends EntityTypeTagsProvider {
                 RHIZODUS.get()
         );
 
+
+        this.tag(UP2EntityTags.CONCAVENATOR_TARGETS).add(EntityType.COW, EntityType.PIG, EntityType.RABBIT, EntityType.VILLAGER);
+        this.tag(UP2EntityTags.MEDIUM_CONCAVENATOR_PACK_TARGETS).add(EntityType.CAMEL, DESMATOSUCHUS.get());
+        this.tag(UP2EntityTags.LARGE_CONCAVENATOR_PACK_TARGETS);
+        this.tag(UP2EntityTags.CONCAVENATOR_AVOIDS).add(CARNOTAURUS.get());
+
         this.tag(UP2EntityTags.MESOZOIC_MOBS).add(
                 DESMATOSUCHUS.get(),
                 LYSTROSAURUS.get(),
@@ -207,7 +213,10 @@ public class UP2EntityTagProvider extends EntityTypeTagsProvider {
                 LORRAINOSAURUS.get(),
                 CRYPTOCLIDUS.get(),
                 ICHTHYOSAURUS.get(),
-                MOSASAURUS.get()
+                MOSASAURUS.get(),
+                UP2Entities.THERIZINOSAURUS.get(),
+                UP2Entities.LEEDSICHTHYS.get(),
+                UP2Entities.CONCAVENATOR.get()
         );
 
         this.tag(UP2EntityTags.THYLACINE_AVOIDS).add(EntityType.WOLF, EntityType.FOX);

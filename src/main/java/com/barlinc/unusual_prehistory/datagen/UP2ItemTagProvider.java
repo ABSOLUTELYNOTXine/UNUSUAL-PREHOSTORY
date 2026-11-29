@@ -331,7 +331,10 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 CLAMP_JAW_FOSSIL.get(),
                 CRYPTIC_FOSSIL.get(),
                 FOOTPRINT_FOSSIL.get(),
-                FISH_REPTILE_FOSSIL.get()
+                FISH_REPTILE_FOSSIL.get(),
+                UP2Items.CONCAVE_FOSSIL.get(),
+                UP2Items.GARGANTUAN_FOSSIL.get(),
+                UP2Items.SCYTHE_FOSSIL.get()
         );
         this.tag(UP2ItemTags.CENOZOIC_FOSSILS).add(
                 TRUNK_MOUSE_FOSSIL.get(),
@@ -414,7 +417,10 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 PTERODACTYLUS_EGG.get(),
                 UP2Blocks.ULUGHBEGSAURUS_EGG.get().asItem(),
                 LORRAINOSAURUS_EMBRYO.get(),
-                CRYPTOCLIDUS_EMBRYO.get()
+                CRYPTOCLIDUS_EMBRYO.get(),
+                UP2Blocks.CONCAVENATOR_EGG.get().asItem(),
+                UP2Blocks.LEEDSICHTHYS_ROE.get().asItem(),
+                UP2Blocks.THERIZINOSAURUS_EGG.get().asItem()
         );
         this.tag(UP2ItemTags.CENOZOIC_EGGS).add(
                 LEPTICTIDIUM_EMBRYO.get(),
@@ -454,12 +460,22 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
 
         this.tag(UP2ItemTags.BRONTOSCORPIO_RECIPE_MAPPINGS).add(BRONTOSCORPIO_SPAWN_EGG.get(), THUNDEROUS_FOSSIL.get(), BRONTOSCORPIO_EMBRYO.get());
         this.tag(UP2ItemTags.RHIZODUS_RECIPE_MAPPINGS).add(RHIZODUS_SPAWN_EGG.get(), SUCTION_FOSSIL.get(), UP2Blocks.RHIZODUS_ROE.get().asItem());
+        this.tag(UP2ItemTags.CONCAVENATOR_RECIPE_MAPPINGS).add(UP2Items.CONCAVENATOR_SPAWN_EGG.get(), UP2Items.CONCAVE_FOSSIL.get(), UP2Blocks.CONCAVENATOR_EGG.get().asItem());
+        this.tag(UP2ItemTags.LEEDSICHTHYS_RECIPE_MAPPINGS).add(UP2Items.LEEDSICHTHYS_SPAWN_EGG.get(), UP2Items.GARGANTUAN_FOSSIL.get(), UP2Blocks.LEEDSICHTHYS_ROE.get().asItem(), UP2Items.LEEDSICHTHYS_SLICE.get());
+        this.tag(UP2ItemTags.THERIZINOSAURUS_RECIPE_MAPPINGS).add(UP2Items.THERIZINOSAURUS_SPAWN_EGG.get(), UP2Items.SCYTHE_FOSSIL.get(), UP2Blocks.THERIZINOSAURUS_EGG.get().asItem());
         this.tag(UP2ItemTags.THYLACINE_RECIPE_MAPPINGS).add(THYLACINE_SPAWN_EGG.get(), STRIPED_PELT.get(), THYLACINE_EMBRYO.get());
         this.tag(UP2ItemTags.ICHTHYOSAURUS_RECIPE_MAPPINGS).add(ICHTHYOSAURUS_SPAWN_EGG.get(), FISH_REPTILE_FOSSIL.get(), ICHTHYOSAURUS_EMBRYO.get());
         this.tag(UP2ItemTags.WOOLLY_MAMMOTH_RECIPE_MAPPINGS).add(WOOLLY_MAMMOTH_SPAWN_EGG.get(), MOLAR_FOSSIL.get(), WOOLLY_MAMMOTH_EMBRYO.get());
 
         this.tag(UP2ItemTags.TAMES_THYLACINE).add(Items.COOKED_CHICKEN, Items.CHICKEN);
         this.tag(UP2ItemTags.TEMPTS_THYLACINE).addTags(UP2ItemTags.DIET_CARNIVORE, UP2ItemTags.TAMES_THYLACINE);
+        this.tag(UP2ItemTags.DIET_PISCIVORE).add(UP2Items.LEEDSICHTHYS_SLICE.get());
+        this.tag(UP2ItemTags.TAMES_CONCAVENATOR).addTags(ItemTags.SAND).add(Items.SOUL_SAND, Items.SOUL_SOIL);
+        this.tag(UP2ItemTags.TEMPTS_CONCAVENATOR).addTags(UP2ItemTags.DIET_CARNIVORE, UP2ItemTags.TAMES_CONCAVENATOR);
+        this.tag(UP2ItemTags.CONCAVENATOR_SAND_ARMOR_ITEMS).add(Blocks.SANDSTONE.asItem());
+        this.tag(UP2ItemTags.CONCAVENATOR_RED_SAND_ARMOR_ITEMS).add(Blocks.RED_SANDSTONE.asItem());
+        this.tag(UP2ItemTags.CONCAVENATOR_SOUL_SAND_ARMOR_ITEMS).add(Blocks.SOUL_SAND.asItem(), Blocks.SOUL_SOIL.asItem());
+        this.tag(UP2ItemTags.ARMORS_CONCAVENATOR).addTags(UP2ItemTags.CONCAVENATOR_SAND_ARMOR_ITEMS, UP2ItemTags.CONCAVENATOR_RED_SAND_ARMOR_ITEMS, UP2ItemTags.CONCAVENATOR_SOUL_SAND_ARMOR_ITEMS);
 
         // minecraft
         this.copy(BlockTags.LEAVES, ItemTags.LEAVES);

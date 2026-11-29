@@ -233,6 +233,11 @@ public class UP2BlockTagProvider extends BlockTagsProvider {
         this.tag(UP2BlockTags.THERIZINOSAURUS_SPAWNABLE_ON).add(
                 Blocks.GRASS_BLOCK
         );
+        this.tag(UP2BlockTags.CONCAVENATOR_SWIMS_ON).addTag(BlockTags.SAND).add(Blocks.SOUL_SAND, Blocks.SOUL_SOIL);
+        this.tag(UP2BlockTags.CONCAVENATOR_SAND_ARMOR_BLOCKS).add(Blocks.SAND);
+        this.tag(UP2BlockTags.CONCAVENATOR_RED_SAND_ARMOR_BLOCKS).add(Blocks.RED_SAND);
+        this.tag(UP2BlockTags.CONCAVENATOR_SOUL_SAND_ARMOR_BLOCKS).add(Blocks.SOUL_SAND, Blocks.SOUL_SOIL);
+
 
         this.tag(UP2BlockTags.ULUGHBEGSAURUS_SPAWNABLE_ON).add(
                 Blocks.GRASS_BLOCK
