@@ -91,11 +91,19 @@ The user reported that the tail physics was not visible and asked for the contro
 - Dedicated client runtime and in-world swimming/turning/tail acceptance are still pending; CI proves compile/source regressions only.
 
 
-## Follow-up: head look and body rotation
+## Follow-up: water movement and navigation from the supplied UP2 1.4.3 JAR
 
-The user reported that the Mosasaurus head movement looked unnatural. A comparison with the AP Mosasaurus source shows:
+The developer clarified that the uploaded Forge 1.4.3 JAR is the reference for Mosasaurus water movement only. Its SHA-256 is `9da01cd8c77b17735a2b5f59d2581f044afa9adaf74b129bdc1e88e42de4d84a`. The AP-main comparison previously used for head look is not authoritative for this task; the supplied 1.4.3 class bytecode was inspected directly.
 
-- The original AP entity constructs `SmoothSwimmingLookControl(this, 10)`. UP3 had narrowed that controller to 4 degrees; the port now uses the equivalent `PrehistoricSwimmingLookControl(this, 10)` wrapper.
-- The original AP entity does not declare its own `createBodyControl()` override. UP3 had introduced a Mosasaurus-only `PrehistoricBodyRotationControl` configuration with a 75-degree head/body clamp. That override has been removed so the entity uses the shared UP3 `PrehistoricMob` body-rotation controller, rather than a port-only setting.
-- `MosasaurusModel.setupAnim()` keeps the same authored head-look mapping as AP (`headPitch / 4` and half of `netHeadYaw`). The model mesh, animation keyframes and head animation channels are intentionally unchanged because they match the donor.
-- Regression checks lock the look-control limit, inherited shared body-control path and retained donor model look mapping. Exact-HEAD Windows CI and in-game head-turn/looking acceptance remain pending; do not report runtime acceptance before the user tests it.
+Verified water-behavior differences:
+
+- The 1.4.3 Mosasaurus constructor installs `PrehistoricSwimmingMoveControl(this, 1000, 5, 0.02F)`. In UP3, the species-scoped `MosasaurusMoveControl` already wraps Minecraft's `SmoothSwimmingMoveControl` with the same constructor parameters, outside-water factor `1.0F`, `buoyant=false`, and `refuseToMove()` guard. This control was therefore retained rather than rewritten.
+- The 1.4.3 Mosasaurus uses `PrehistoricSwimmingLookControl(this, 4)`, not 10. UP3 now matches the JAR's 4-degree look controller.
+- The 1.4.3 aquatic base creates vanilla `WaterBoundPathNavigation`. UP3's shared aquatic base instead creates `SmoothWaterNavigation`, which patches waypoint positioning through `ExtendedNavigator` and a mob-width-derived lateral offset. That custom waypoint path is not present in the 1.4.3 Mosasaurus. UP3 now overrides navigation only for Mosasaurus to use vanilla `WaterBoundPathNavigation`; other aquatic species keep their existing navigation.
+- The 1.4.3 Mosasaurus applies water drag `0.9D`, a small upward correction when horizontally colliding while its eyes remain underwater and it is pathfinding, and a small downward correction when its eyes are above the water surface. UP3 lacked the last correction; it is now restored.
+- The 1.4.3 Mosasaurus has its own body-rotation parameters `0.4F, 25.0F, 0.2F, 20.0F, 0.8F, getMaxHeadYRot()`. The species override is restored instead of relying on the shared base defaults.
+- `CustomizableRandomSwimGoal`'s constructor defaults and random swimmable-position lookup match the supplied JAR. It remains unchanged.
+
+Scope guard: the attack goal, target goals, leap goal, bite/grab state machine, attack cooldowns, held-target code, and animation definitions are intentionally untouched. In particular, the current `MosasaurusAttackGoal` remains registered as before.
+
+Regression tests now check the 1.4.3 navigation/control/travel settings and assert the attack registration remains intact. The user must still test corner traversal, turns, surface transitions and free swimming in-game; a passing source/build test is not runtime acceptance.
