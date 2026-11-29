@@ -242,8 +242,9 @@ def validate_asset(project_root: Path, donor_root: Path, independent_root: Path,
     owner = asset.get("resource_owner")
     if owner:
         owner_refs = resource_refs(read_text(project_root / owner))
-        if asset["target_path"] not in owner_refs:
-            raise AssertionError(f"{label}: resource owner {owner} does not reference {asset['target_path']}; found {owner_refs}.")
+        resource_path = asset["target_path"]
+        if not any(resource_path == reference or (reference.endswith("/") and resource_path.startswith(reference)) for reference in owner_refs):
+            raise AssertionError(f"{label}: resource owner {owner} does not reference {asset['target_path']} or its containing resource directory; found {owner_refs}.")
 
     result = {
         "role": asset.get("role", "body"),
