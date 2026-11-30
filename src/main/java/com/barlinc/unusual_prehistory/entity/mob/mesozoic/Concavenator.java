@@ -72,6 +72,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
     private static final EntityDataAccessor<Integer> SAND_SWIM_COOLDOWN = SynchedEntityData.defineId(Concavenator.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SAND_SWIM_TIME = SynchedEntityData.defineId(Concavenator.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TAME_ATTEMPTS = SynchedEntityData.defineId(Concavenator.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> EAT_TICKS = SynchedEntityData.defineId(Concavenator.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> PACK_LEADER = SynchedEntityData.defineId(Concavenator.class, EntityDataSerializers.BOOLEAN);
 
     private static final EntityDimensions EEPY_DIMENSIONS = EntityDimensions.scalable(1.5F, 1.4F);
@@ -356,7 +357,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
             }
             return InteractionResult.SUCCESS;
         }
-        else if (!this.isTame() && itemStack.is(UP2ItemTags.TAMES_CONCAVENATOR) && this.eatTimer <= 0) {
+        else if (!this.isTame() && itemStack.is(UP2ItemTags.TAMES_CONCAVENATOR) && this.getEatTicks() <= 0) {
             if (!this.level().isClientSide) {
                 int attempts = this.getTameAttempts();
                 int remaining = 256 - attempts;
@@ -381,7 +382,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
             } else {
                 this.spawnEatingParticles(itemStack);
             }
-            this.eatTimer = 30;
+            this.setEatTicks(30);
             return InteractionResult.SUCCESS;
         }
         else if (this.isTame() && itemStack.is(UP2ItemTags.ARMORS_CONCAVENATOR) && !this.hasArmor() && this.isOwnedBy(player)) {
@@ -648,7 +649,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
         this.scratch1AnimationState.animateWhen(this.getIdleState() == 1 && !scratchAlt, this.tickCount);
         this.scratch2AnimationState.animateWhen(this.getIdleState() == 1 && scratchAlt, this.tickCount);
         this.sandSnortAnimationState.animateWhen(this.getIdleState() == 2, this.tickCount);
-        this.eatAnimationState.animateWhen(this.eatTimer > 0, this.tickCount);
+        this.eatAnimationState.animateWhen(this.getEatTicks() > 0, this.tickCount);
     }
 
     public boolean isSwitchingToSandSwim() {
@@ -658,6 +659,9 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
     @Override
     public void tickCooldowns() {
         super.tickCooldowns();
+        if (this.getEatTicks() > 0) {
+            this.setEatTicks(this.getEatTicks() - 1);
+        }
         if (attackCooldown > 0) attackCooldown--;
         if (diveAttackCooldown > 0) diveAttackCooldown--;
         if (slashAttackCooldown > 0) slashAttackCooldown--;
@@ -731,6 +735,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
         this.entityData.define(SAND_SWIM_COOLDOWN, 80 + this.getRandom().nextInt(80));
         this.entityData.define(SAND_SWIM_TIME, 0);
         this.entityData.define(TAME_ATTEMPTS, 0);
+        this.entityData.define(EAT_TICKS, 0);
         this.entityData.define(PACK_LEADER, false);
     }
 
@@ -785,6 +790,14 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
 
     public void setSandSwimTime(int time) {
         this.entityData.set(SAND_SWIM_TIME, time);
+    }
+
+    public int getEatTicks() {
+        return this.entityData.get(EAT_TICKS);
+    }
+
+    public void setEatTicks(int eatTicks) {
+        this.entityData.set(EAT_TICKS, eatTicks);
     }
 
     public void setTameAttempts(int tameAttempts) {
