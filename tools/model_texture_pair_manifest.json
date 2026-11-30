@@ -556,7 +556,9 @@
           "atlas_size": [
             64,
             64
-          ]
+          ],
+          "historical_model_adapter": "partial_tick_animation_helper",
+          "partial_tick_animation_calls": 1
         }
       ],
       "assets": [
@@ -582,7 +584,9 @@
             64
           ]
         }
-      ]
+      ],
+      "historical_model_adapter": "partial_tick_animation_helper",
+      "partial_tick_animation_calls": 8
     },
     {
       "id": "leedsichthys",
@@ -640,7 +644,9 @@
             32
           ]
         }
-      ]
+      ],
+      "historical_model_adapter": "partial_tick_animation_helper",
+      "partial_tick_animation_calls": 4
     },
     {
       "id": "concavenator",
@@ -717,7 +723,9 @@
           "renderer_layer_class": "ConcavenatorGlowLayer",
           "render_type": "eyes"
         }
-      ]
+      ],
+      "historical_model_adapter": "partial_tick_animation_helper",
+      "partial_tick_animation_calls": 12
     }
   ],
   "multipart_species": [
