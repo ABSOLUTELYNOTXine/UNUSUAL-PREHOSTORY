@@ -555,6 +555,18 @@ def validate_named_layer(layers: str, events: str, constant: str, layer_id: str,
         raise AssertionError(f"{label}: model-layer registration is missing or points to another model.")
 
 
+def normalize_partial_tick_animation_helper(source: str, expected_calls: int, label: str) -> str:
+    """Map the Forge helper name back to the donor's partialTicks overload for exact source parity."""
+    target_call = "this.animateSmoothWithPartialTicks("
+    actual_calls = source.count(target_call)
+    if actual_calls != expected_calls:
+        raise AssertionError(
+            f"{label}: expected {expected_calls} donor-equivalent partial-tick animation calls, "
+            f"found {actual_calls}."
+        )
+    return source.replace(target_call, "this.animateSmooth(")
+
+
 def validate_additional_historical_model(project_root: Path, historical_root: Path, target_layers: str, target_events: str, donor_layers: str, donor_events: str, model: dict, species_id: str) -> dict:
     label = f"{species_id}/{model['class']}"
     target_source = read_text(project_root / model["target_model"])
@@ -562,6 +574,10 @@ def validate_additional_historical_model(project_root: Path, historical_root: Pa
     historical_prefix = historical_root / "src/main/java/com/barlinc/unusual_prehistory"
     source_source = read_text(historical_prefix / relative_model)
     normalized = target_source.replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
+    if model.get("historical_model_adapter") == "partial_tick_animation_helper":
+        normalized = normalize_partial_tick_animation_helper(
+            normalized, int(model["partial_tick_animation_calls"]), label
+        )
     if normalized != source_source:
         raise AssertionError(f"{label}: target model differs from its pinned historical source.")
     if create_body_layer(target_source) != create_body_layer(source_source):
@@ -1672,6 +1688,10 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
                 )
                 if component == "model" and entry.get("historical_model_adapter") == "coelophysis_attack_state_hooks":
                     normalized = normalize_coelophysis_model_source(normalized)
+                elif component == "model" and entry.get("historical_model_adapter") == "partial_tick_animation_helper":
+                    normalized = normalize_partial_tick_animation_helper(
+                        normalized, int(entry["partial_tick_animation_calls"]), label
+                    )
                 if component == "renderer" and entry.get("historical_renderer_adapter") == "coelophysis_eepy":
                     normalized = normalize_coelophysis_renderer_source(normalized)
                 if normalized != source_source:
