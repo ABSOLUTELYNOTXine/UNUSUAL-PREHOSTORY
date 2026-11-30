@@ -115,7 +115,7 @@ public class TherizinosaurusBabyModel extends UP2Model<Therizinosaurus> {
         }
 
 		this.animateIdleSmooth(entity.idleAnimationState, TherizinosaurusAnimations.BABY_IDLE, ageInTicks, partialTicks, limbSwingAmount, entity.isRunning() ? 2 : 3);
-        this.animateSmooth(entity.swimAnimationState, TherizinosaurusAnimations.BABY_SWIM, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.swimAnimationState, TherizinosaurusAnimations.BABY_SWIM, ageInTicks, partialTicks);
 
         this.faceTarget(entity, netHeadYaw, headPitch, 2, head, neck);
         float tailYaw = entity.getTailYaw(partialTicks);
