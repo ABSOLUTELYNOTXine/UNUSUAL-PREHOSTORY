@@ -35,6 +35,64 @@ def main() -> int:
     if invalid:
         raise SystemExit("Generated resources contain invalid JSON:\n" + "\n".join(invalid))
 
+    # Require the models for every acquired item in the three newly ported species.
+    required_item_models = {
+        "concave_fossil": ("minecraft:item/generated", "unusual_prehistory:item/concave_fossil"),
+        "gargantuan_fossil": ("minecraft:item/generated", "unusual_prehistory:item/gargantuan_fossil"),
+        "scythe_fossil": ("minecraft:item/generated", "unusual_prehistory:item/scythe_fossil"),
+        "concavenator_egg": ("minecraft:item/generated", "unusual_prehistory:item/concavenator_egg"),
+        "concavenator_spawn_egg": ("minecraft:item/template_spawn_egg", None),
+        "leedsichthys_roe": ("minecraft:item/generated", "unusual_prehistory:item/leedsichthys_roe"),
+        "leedsichthys_spawn_egg": ("minecraft:item/template_spawn_egg", None),
+        "leedsichthys_slice": ("minecraft:item/generated", "unusual_prehistory:item/leedsichthys_slice"),
+        "leedsichthys_slice_block": ("unusual_prehistory:block/leedsichthys_slice_block", None),
+        "leedsichthys_slice_slab": ("unusual_prehistory:block/leedsichthys_slice_slab", None),
+        "leedsichthys_slice_stairs": ("unusual_prehistory:block/leedsichthys_slice_stairs", None),
+        "therizinosaurus_egg": ("minecraft:item/generated", "unusual_prehistory:item/therizinosaurus_egg"),
+        "therizinosaurus_spawn_egg": ("minecraft:item/template_spawn_egg", None),
+    }
+    for item_name, (expected_parent, expected_layer0) in required_item_models.items():
+        model = load_json(root, f"assets/unusual_prehistory/models/item/{item_name}.json")
+        if model.get("parent") != expected_parent:
+            raise SystemExit(
+                f"{item_name} item model parent mismatch: "
+                f"expected {expected_parent!r}, got {model.get('parent')!r}"
+            )
+        if expected_layer0 is not None and model.get("textures", {}).get("layer0") != expected_layer0:
+            raise SystemExit(
+                f"{item_name} item model texture mismatch: "
+                f"expected {expected_layer0!r}, got {model.get('textures', {}).get('layer0')!r}"
+            )
+
+    required_leedsichthys_slice_models = (
+        "assets/unusual_prehistory/blockstates/leedsichthys_slice_block.json",
+        "assets/unusual_prehistory/blockstates/leedsichthys_slice_slab.json",
+        "assets/unusual_prehistory/blockstates/leedsichthys_slice_stairs.json",
+        "assets/unusual_prehistory/models/block/leedsichthys_slice_block.json",
+        "assets/unusual_prehistory/models/block/leedsichthys_slice_slab.json",
+        "assets/unusual_prehistory/models/block/leedsichthys_slice_slab_top.json",
+        "assets/unusual_prehistory/models/block/leedsichthys_slice_stairs.json",
+        "assets/unusual_prehistory/models/block/leedsichthys_slice_stairs_inner.json",
+        "assets/unusual_prehistory/models/block/leedsichthys_slice_stairs_outer.json",
+    )
+    for resource in required_leedsichthys_slice_models:
+        load_json(root, resource)
+
+    project_root = root.resolve().parents[2]
+    source_assets = project_root / "src/main/resources/assets/unusual_prehistory/textures"
+    for texture in (
+        "item/concave_fossil.png",
+        "item/gargantuan_fossil.png",
+        "item/scythe_fossil.png",
+        "item/concavenator_egg.png",
+        "item/leedsichthys_roe.png",
+        "item/leedsichthys_slice.png",
+        "item/therizinosaurus_egg.png",
+        "block/leedsichthys_slice_block.png",
+    ):
+        if not (source_assets / texture).is_file():
+            raise SystemExit(f"Missing source texture for newly ported item: {source_assets / texture}")
+
     advancement = load_json(root, "data/unusual_prehistory/advancements/revive_onchopristis.json")
     expected_parent = "unusual_prehistory:revive_majungasaurus"
     if advancement.get("parent") != expected_parent:
