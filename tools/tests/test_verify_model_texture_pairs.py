@@ -33,6 +33,15 @@ class ModelTexturePairTests(unittest.TestCase):
         b = "public static LayerDefinition createBodyLayer() { return LayerDefinition.create(mesh, 128, 128); }"
         self.assertEqual(pairs.create_body_layer(a), pairs.create_body_layer(b))
 
+    def test_partial_tick_animation_helper_is_normalized_only_at_expected_call_count(self):
+        target = (
+            "this.animateSmoothWithPartialTicks(state, animation, ageInTicks, partialTicks);\n" * 4
+        )
+        expected = "this.animateSmooth(state, animation, ageInTicks, partialTicks);\n" * 4
+        self.assertEqual(pairs.normalize_partial_tick_animation_helper(target, 4, "Leedsichthys"), expected)
+        with self.assertRaises(AssertionError):
+            pairs.normalize_partial_tick_animation_helper(target, 3, "Leedsichthys")
+
     def test_body_layer_changed_uv_is_detected(self):
         a = "public static LayerDefinition createBodyLayer(){CubeListBuilder.create().texOffs(0,0).addBox(0,0,0,1,1,1);return LayerDefinition.create(mesh,16,16);}"
         b = "public static LayerDefinition createBodyLayer(){CubeListBuilder.create().texOffs(1,0).addBox(0,0,0,1,1,1);return LayerDefinition.create(mesh,16,16);}"
