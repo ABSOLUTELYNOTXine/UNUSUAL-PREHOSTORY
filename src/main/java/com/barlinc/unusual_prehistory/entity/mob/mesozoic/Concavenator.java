@@ -32,6 +32,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -60,6 +61,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Predicate;
 
 @SuppressWarnings("deprecation")
@@ -405,6 +407,27 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
     }
 
     @Override
+    public InteractionResult interactTameCommands(Player player, InteractionHand hand) {
+        ItemStack itemStack = player.getItemInHand(hand);
+        if (this.isTame() && this.isOwnedBy(player) && !this.isFood(itemStack)) {
+            if (this.canOwnerCommand(player, hand)) {
+                this.setCommand(this.getCommand() + 1);
+                if (this.getCommand() == 3) {
+                    this.setCommand(0);
+                }
+                player.displayClientMessage(Component.translatable("entity.unusual_prehistory.all.command_" + this.getCommand(), this.getName()), true);
+                this.setOrderedToSit(this.getCommand() == 1);
+                return InteractionResult.SUCCESS;
+            } else if (this.canOwnerMount(player)) {
+                if (!this.level().isClientSide && player.startRiding(this)) {
+                    return InteractionResult.CONSUME;
+                }
+                return InteractionResult.SUCCESS;
+            }
+        }
+        return InteractionResult.PASS;
+    }
+
     public boolean canOwnerCommand(Player player, InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
         return !itemStack.is(UP2ItemTags.ARMORS_CONCAVENATOR) && !itemStack.is(ItemTags.PICKAXES) && !itemStack.is(ItemTags.SHOVELS);
@@ -625,7 +648,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
         this.scratch1AnimationState.animateWhen(this.getIdleState() == 1 && !scratchAlt, this.tickCount);
         this.scratch2AnimationState.animateWhen(this.getIdleState() == 1 && scratchAlt, this.tickCount);
         this.sandSnortAnimationState.animateWhen(this.getIdleState() == 2, this.tickCount);
-        this.eatAnimationState.animateWhen(this.getEatTicks() > 0, this.tickCount);
+        this.eatAnimationState.animateWhen(this.eatTimer > 0, this.tickCount);
     }
 
     public boolean isSwitchingToSandSwim() {

@@ -149,7 +149,7 @@ public class Leedsichthys extends PrehistoricAquaticMob {
                 if (!player.addItem(new ItemStack(UP2Items.LEEDSICHTHYS_SLICE.get()))) {
                     player.spawnAtLocation(UP2Items.LEEDSICHTHYS_SLICE.get());
                 }
-                itemStack.hurtAndBreak(2, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+                itemStack.hurtAndBreak(2, player, entity -> entity.broadcastBreakEvent(hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND));
                 player.getCooldowns().addCooldown(itemStack.getItem(), player.getAbilities().instabuild ? 0 : 10);
             }
             return InteractionResult.SUCCESS;
