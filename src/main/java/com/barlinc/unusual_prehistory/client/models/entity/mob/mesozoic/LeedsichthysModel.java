@@ -116,13 +116,13 @@ public class LeedsichthysModel extends UP2Model<Leedsichthys> {
         this.animateIdleSmooth(entity.swimIdleAnimationState, LeedsichthysAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 3);
 
         if ((entity.getId() & 1) == 0) {
-            this.animateSmooth(entity.flopAnimationState, LeedsichthysAnimations.BEACHED1, ageInTicks, partialTicks);
+            this.animateSmoothWithPartialTicks(entity.flopAnimationState, LeedsichthysAnimations.BEACHED1, ageInTicks, partialTicks);
         } else {
-            this.animateSmooth(entity.flopAnimationState, LeedsichthysAnimations.BEACHED2, ageInTicks, partialTicks);
+            this.animateSmoothWithPartialTicks(entity.flopAnimationState, LeedsichthysAnimations.BEACHED2, ageInTicks, partialTicks);
         }
 
-        this.animateSmooth(entity.gulpAnimationState, LeedsichthysAnimations.BIGGULP_BLEND, ageInTicks, partialTicks);
-        this.animateSmooth(entity.yawnAnimationState, LeedsichthysAnimations.YAWN_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.gulpAnimationState, LeedsichthysAnimations.BIGGULP_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.yawnAnimationState, LeedsichthysAnimations.YAWN_BLEND, ageInTicks, partialTicks);
 
         float tailYaw = entity.getTailYaw(partialTicks);
         this.tail1.yRot = Mth.lerp(0.2F, this.tail1.yRot, tailYaw * 0.325F);
