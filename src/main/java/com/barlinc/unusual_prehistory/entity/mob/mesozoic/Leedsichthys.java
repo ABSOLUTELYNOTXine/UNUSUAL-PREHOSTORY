@@ -27,18 +27,19 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.Tags;
 import net.minecraftforge.entity.PartEntity;
 import org.jetbrains.annotations.NotNull;
 
@@ -91,11 +92,10 @@ public class Leedsichthys extends PrehistoricAquaticMob {
     }
 
     @Override
-    public EntityDimensions getDefaultDimensions(Pose pose) {
-        return super.getDefaultDimensions(pose).withEyeHeight(2.25F * this.getAgeScale());
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions size) {
+        return 2.25F * this.getAgeScale();
     }
 
-    @Override
     public float getAgeScale() {
         return this.isBaby() ? 0.1F : 1.0F;
     }
@@ -142,14 +142,14 @@ public class Leedsichthys extends PrehistoricAquaticMob {
     public @NotNull InteractionResult mobInteract(Player player, @NotNull InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
         InteractionResult type = super.mobInteract(player, hand);
-        if (itemStack.is(Tags.Items.TOOLS_SHEAR) && !this.isBaby() && !player.getCooldowns().isOnCooldown(itemStack.getItem())) {
+        if (itemStack.is(Items.SHEARS) && !this.isBaby() && !player.getCooldowns().isOnCooldown(itemStack.getItem())) {
             if (!this.level().isClientSide) {
                 this.level().playSound(null, this, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 1.0F, 1.0F);
                 this.gameEvent(GameEvent.SHEAR, player);
                 if (!player.addItem(new ItemStack(UP2Items.LEEDSICHTHYS_SLICE.get()))) {
                     player.spawnAtLocation(UP2Items.LEEDSICHTHYS_SLICE.get());
                 }
-                itemStack.hurtAndBreak(2, player, getSlotForHand(hand));
+                itemStack.hurtAndBreak(2, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
                 player.getCooldowns().addCooldown(itemStack.getItem(), player.getAbilities().instabuild ? 0 : 10);
             }
             return InteractionResult.SUCCESS;

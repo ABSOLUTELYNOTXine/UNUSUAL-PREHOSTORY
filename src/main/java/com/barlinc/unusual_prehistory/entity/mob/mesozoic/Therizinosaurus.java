@@ -19,6 +19,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
@@ -97,7 +98,7 @@ public class Therizinosaurus extends PrehistoricMob implements VibrationSystem {
                 .add(Attributes.ATTACK_DAMAGE, 15.0D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.2F)
-                .add(Attributes.STEP_HEIGHT, 1.5D);
+                .add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 1.5D);
     }
 
     @Override
@@ -283,11 +284,10 @@ public class Therizinosaurus extends PrehistoricMob implements VibrationSystem {
     }
 
     @Override
-    public EntityDimensions getDefaultDimensions(Pose pose) {
-        return super.getDefaultDimensions(pose).withEyeHeight(5.2F * this.getAgeScale());
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions size) {
+        return 5.2F * this.getAgeScale();
     }
 
-    @Override
     public float getAgeScale() {
         return this.isBaby() ? 0.25F : 1.0F;
     }
@@ -412,7 +412,7 @@ public class Therizinosaurus extends PrehistoricMob implements VibrationSystem {
                     entity.hurt(entity.damageSources().mobAttack(therizinosaurus), (float) therizinosaurus.getAttributeValue(Attributes.ATTACK_DAMAGE));
                     this.strongKnockback(entity, 1.0D, 0.1D);
                     if (entity.isDamageSourceBlocked(therizinosaurus.damageSources().mobAttack(therizinosaurus)) && entity instanceof Player player) {
-                        player.disableShield();
+                        player.disableShield(true);
                     }
                 });
             }

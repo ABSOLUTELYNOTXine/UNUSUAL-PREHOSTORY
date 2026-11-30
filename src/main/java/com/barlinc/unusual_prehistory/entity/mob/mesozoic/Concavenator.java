@@ -39,6 +39,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
@@ -55,15 +56,10 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.function.Predicate;
 
 @SuppressWarnings("deprecation")
@@ -76,8 +72,8 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
     private static final EntityDataAccessor<Integer> TAME_ATTEMPTS = SynchedEntityData.defineId(Concavenator.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> PACK_LEADER = SynchedEntityData.defineId(Concavenator.class, EntityDataSerializers.BOOLEAN);
 
-    private static final EntityDimensions EEPY_DIMENSIONS = EntityDimensions.scalable(1.5F, 1.4F).withEyeHeight(1.3F);
-    private static final EntityDimensions SAND_SWIMMING_DIMENSIONS = EntityDimensions.scalable(1.5F, 1.1F).withEyeHeight(1.0F);
+    private static final EntityDimensions EEPY_DIMENSIONS = EntityDimensions.scalable(1.5F, 1.4F);
+    private static final EntityDimensions SAND_SWIMMING_DIMENSIONS = EntityDimensions.scalable(1.5F, 1.1F);
 
     public boolean isLandNavigator;
 
@@ -160,7 +156,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.25D)
                 .add(Attributes.MOVEMENT_SPEED, 0.24F)
                 .add(Attributes.ARMOR, 1.0D)
-                .add(Attributes.STEP_HEIGHT, 1.1D)
+                .add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 1.1D)
                 .add(Attributes.FOLLOW_RANGE, 20.0D);
     }
 
@@ -198,10 +194,21 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
     }
 
     @Override
-    public EntityDimensions getDefaultDimensions(Pose pose) {
+    public EntityDimensions getDimensions(Pose pose) {
         if (this.isEepy()) return EEPY_DIMENSIONS.scale(this.getAgeScale());
         else if (this.isSandSwimming()) return SAND_SWIMMING_DIMENSIONS.scale(this.getAgeScale());
-        return super.getDefaultDimensions(pose).withEyeHeight(2.2F * this.getAgeScale());
+        return super.getDimensions(pose);
+    }
+
+    public float getAgeScale() {
+        return this.isBaby() ? 0.5F : 1.0F;
+    }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions size) {
+        if (this.isEepy()) return 1.3F * this.getAgeScale();
+        else if (this.isSandSwimming()) return 1.0F * this.getAgeScale();
+        return 2.2F * this.getAgeScale();
     }
 
     @Override
@@ -253,9 +260,9 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
         float speedFactor = blockstate.getBlock().getSpeedFactor();
         if (blockstate.is(Blocks.SOUL_SAND) && this.isSandSwimming()) {
             // cancel out soul sand slowdown
-            return Mth.lerp((float) this.getAttributeValue(Attributes.MOVEMENT_EFFICIENCY), speedFactor * 2.5F, 1.0F);
+            return speedFactor * 2.5F;
         } else {
-            return Mth.lerp((float) this.getAttributeValue(Attributes.MOVEMENT_EFFICIENCY), super.getBlockSpeedFactor(), 1.0F);
+            return super.getBlockSpeedFactor();
         }
     }
 
@@ -273,9 +280,14 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
                 this.playSound(SoundEvents.SHIELD_BREAK, 1.0F, 0.9F + this.getRandom().nextFloat() * 0.2F);
             }
             if (this.getArmorType().armorBlock != null) {
-                LootTable lootTable = Objects.requireNonNull(this.level().getServer()).getLootTables().get(this.getArmorType().armorBlock.getLootTable());
-                LootContext lootContext = new LootContext.Builder((ServerLevel) this.level()).withParameter(LootContextParams.THIS_ENTITY, this).withParameter(LootContextParams.ORIGIN, this.position()).create(LootContextParamSets.PIGLIN_BARTER);
-                List<ItemStack> items = lootTable.getRandomItems(lootContext);
+                List<ItemStack> items = Block.getDrops(
+                        this.getArmorType().armorBlock.defaultBlockState(),
+                        (ServerLevel) this.level(),
+                        this.blockPosition(),
+                        null,
+                        this,
+                        living.getMainHandItem()
+                );
                 items.forEach(this::spawnAtLocation);
             }
             if (this.isSandSwimming()) {
@@ -342,7 +354,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
             }
             return InteractionResult.SUCCESS;
         }
-        else if (!this.isTame() && itemStack.is(UP2ItemTags.TAMES_CONCAVENATOR) && this.getEatTicks() == 0) {
+        else if (!this.isTame() && itemStack.is(UP2ItemTags.TAMES_CONCAVENATOR) && this.eatTimer <= 0) {
             if (!this.level().isClientSide) {
                 int attempts = this.getTameAttempts();
                 int remaining = 256 - attempts;
@@ -367,7 +379,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
             } else {
                 this.spawnEatingParticles(itemStack);
             }
-            this.setEatTicks(30);
+            this.eatTimer = 30;
             return InteractionResult.SUCCESS;
         }
         else if (this.isTame() && itemStack.is(UP2ItemTags.ARMORS_CONCAVENATOR) && !this.hasArmor() && this.isOwnedBy(player)) {
@@ -442,7 +454,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
 
     @Override
     public boolean canBeAffected(MobEffectInstance effectInstance) {
-        return !effectInstance.is(MobEffects.HUNGER) && !effectInstance.is(MobEffects.POISON) && super.canBeAffected(effectInstance);
+        return effectInstance.getEffect() != MobEffects.HUNGER && effectInstance.getEffect() != MobEffects.POISON && super.canBeAffected(effectInstance);
     }
 
     @Override
@@ -536,7 +548,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
         } else if (this.onGround()) {
             return false;
         }
-        return this.fallDistance > 0.0F && this.fallDistance < 0.2F && this.canStepDownBlock(this);
+        return this.fallDistance > 0.0F && this.fallDistance < 0.2F && this.isSandSwimmingBlockBelow(1);
     }
 
     private void spawnSandSwimmingParticles() {
@@ -545,8 +557,8 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
         Vec3 deltaMovement = this.getDeltaMovement();
         BlockPos blockPos = this.blockPosition();
         if (!blockstate.addRunningEffects(this.level(), onPos, this) && blockstate.getRenderShape() != RenderShape.INVISIBLE) {
-            double xPos = this.getX() + (this.getRandom().nextDouble() - (double) 0.5F) * (double) this.getDimensions(this.getPose()).width();
-            double zPos = this.getZ() + (this.getRandom().nextDouble() - (double) 0.5F) * (double) this.getDimensions(this.getPose()).width();
+            double xPos = this.getX() + (this.getRandom().nextDouble() - (double) 0.5F) * (double) this.getBbWidth();
+            double zPos = this.getZ() + (this.getRandom().nextDouble() - (double) 0.5F) * (double) this.getBbWidth();
             if (blockPos.getX() != onPos.getX()) {
                 xPos = Mth.clamp(xPos, onPos.getX(), (double) onPos.getX() + (double) 1.5F);
             }
@@ -892,11 +904,11 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnData) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag compoundTag) {
         var nearbyConcavenator = level.getEntitiesOfClass(Concavenator.class, this.getBoundingBox().inflate(16.0D));
         boolean hasPackLeader = nearbyConcavenator.stream().anyMatch(Concavenator::isPackLeader);
         this.setPackLeader(nearbyConcavenator.size() >= 2 && !hasPackLeader);
-        return super.finalizeSpawn(level, difficulty, spawnType, spawnData);
+        return super.finalizeSpawn(level, difficulty, spawnType, spawnData, compoundTag);
     }
 
     // Goals
