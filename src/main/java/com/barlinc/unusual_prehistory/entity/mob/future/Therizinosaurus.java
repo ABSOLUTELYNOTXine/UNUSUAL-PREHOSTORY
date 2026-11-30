@@ -462,7 +462,6 @@ public class Therizinosaurus extends PrehistoricMob implements VibrationSystem {
                 if (therizinosaurus.getAngerLevel() < 3) {
                     this.therizinosaurus.setPose(UP2Poses.ALERTED.get());
                     this.therizinosaurus.setAngerLevel(therizinosaurus.getAngerLevel() + 1);
-                    this.therizinosaurus.playSound(UP2SoundEvents.THERIZINOSAURUS_NOTICE.get(), 1.0F, 0.9F + therizinosaurus.getRandom().nextFloat() * 0.15F);
                 } else {
                     this.therizinosaurus.setPose(UP2Poses.ENRAGED.get());
                     this.therizinosaurus.setAngerLevel(therizinosaurus.getAngerLevel() + 1);
