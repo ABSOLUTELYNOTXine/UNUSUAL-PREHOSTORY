@@ -234,18 +234,18 @@ public class ConcavenatorModel extends UP2Model<Concavenator> {
 
         this.animateIdleSmooth(entity.idleAnimationState, ConcavenatorAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.8F);
         this.animateIdleSmooth(entity.sandSwimIdleAnimationState, ConcavenatorAnimations.SAND_IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.8F);
-        this.animateSmooth(entity.sandSwimStartAnimationState, ConcavenatorAnimations.DIVE_START, ageInTicks, partialTicks);
-        this.animateSmooth(entity.sandSwimEndAnimationState, ConcavenatorAnimations.DIVE_END, ageInTicks, partialTicks);
-        this.animateSmooth(entity.swimAnimationState, ConcavenatorAnimations.SWIM, ageInTicks, partialTicks);
-        this.animateSmooth(entity.attackAnimationState, ConcavenatorAnimations.BITE_BLEND, ageInTicks, partialTicks);
-        this.animateSmooth(entity.diveAttackAnimationState, ConcavenatorAnimations.DIVE_ATTACK, ageInTicks, partialTicks);
-        this.animateSmooth(entity.slashAttackAnimationState, ConcavenatorAnimations.SANDSLASH, ageInTicks, partialTicks);
-        this.animateSmooth(entity.eepyAnimationState, ConcavenatorAnimations.SLEEP, ageInTicks, partialTicks);
-        this.animateSmooth(entity.sitAnimationState, ConcavenatorAnimations.SIT, ageInTicks, partialTicks);
-        this.animateSmooth(entity.sandSitAnimationState, ConcavenatorAnimations.SAND_IDLE, ageInTicks, partialTicks);
-        this.animateSmooth(entity.scratch1AnimationState, ConcavenatorAnimations.IDLE_SCRATCH_BLEND1, ageInTicks, partialTicks);
-        this.animateSmooth(entity.scratch2AnimationState, ConcavenatorAnimations.IDLE_SCRATCH_BLEND2, ageInTicks, partialTicks);
-        this.animateSmooth(entity.sandSnortAnimationState, ConcavenatorAnimations.SANDSNORT_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.sandSwimStartAnimationState, ConcavenatorAnimations.DIVE_START, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.sandSwimEndAnimationState, ConcavenatorAnimations.DIVE_END, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.swimAnimationState, ConcavenatorAnimations.SWIM, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.attackAnimationState, ConcavenatorAnimations.BITE_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.diveAttackAnimationState, ConcavenatorAnimations.DIVE_ATTACK, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.slashAttackAnimationState, ConcavenatorAnimations.SANDSLASH, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.eepyAnimationState, ConcavenatorAnimations.SLEEP, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.sitAnimationState, ConcavenatorAnimations.SIT, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.sandSitAnimationState, ConcavenatorAnimations.SAND_IDLE, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.scratch1AnimationState, ConcavenatorAnimations.IDLE_SCRATCH_BLEND1, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.scratch2AnimationState, ConcavenatorAnimations.IDLE_SCRATCH_BLEND2, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.sandSnortAnimationState, ConcavenatorAnimations.SANDSNORT_BLEND, ageInTicks, partialTicks);
         this.animate(entity.eatAnimationState, ConcavenatorAnimations.EAT_BLEND, ageInTicks);
 
         if (this.young) this.applyStatic(ConcavenatorAnimations.BABY_TRANSFORM);
