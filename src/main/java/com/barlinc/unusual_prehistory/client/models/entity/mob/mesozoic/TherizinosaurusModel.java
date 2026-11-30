@@ -183,14 +183,14 @@ public class TherizinosaurusModel extends UP2Model<Therizinosaurus> {
         }
 
 		this.animateIdleSmooth(entity.idleAnimationState, TherizinosaurusAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 3);
-        this.animateSmooth(entity.attack1AnimationState, TherizinosaurusAnimations.SLASH1, ageInTicks, partialTicks);
-        this.animateSmooth(entity.attack2AnimationState, TherizinosaurusAnimations.SLASH2, ageInTicks, partialTicks);
-        this.animateSmooth(entity.roarAnimationState, TherizinosaurusAnimations.AGGRO_START_BLEND, ageInTicks, partialTicks);
-        this.animateSmooth(entity.eepyAnimationState, TherizinosaurusAnimations.SLEEP, ageInTicks, partialTicks);
-        this.animateSmooth(entity.swimAnimationState, TherizinosaurusAnimations.SWIM, ageInTicks, partialTicks);
-        this.animateSmooth(entity.shakeAnimationState, TherizinosaurusAnimations.IDLE_SHAKE_BLEND, ageInTicks, partialTicks);
-        this.animateSmooth(entity.stretchAnimationState, TherizinosaurusAnimations.IDLE_STRETCH_BLEND, ageInTicks, partialTicks);
-        this.animateSmooth(entity.angryAnimationState, TherizinosaurusAnimations.AGGRO_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.attack1AnimationState, TherizinosaurusAnimations.SLASH1, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.attack2AnimationState, TherizinosaurusAnimations.SLASH2, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.roarAnimationState, TherizinosaurusAnimations.AGGRO_START_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.eepyAnimationState, TherizinosaurusAnimations.SLEEP, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.swimAnimationState, TherizinosaurusAnimations.SWIM, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.shakeAnimationState, TherizinosaurusAnimations.IDLE_SHAKE_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.stretchAnimationState, TherizinosaurusAnimations.IDLE_STRETCH_BLEND, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.angryAnimationState, TherizinosaurusAnimations.AGGRO_BLEND, ageInTicks, partialTicks);
 
         this.faceTarget(entity, netHeadYaw, headPitch, 2, head, neck);
 	}
