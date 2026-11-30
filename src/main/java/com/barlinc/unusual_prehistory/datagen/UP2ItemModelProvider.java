@@ -194,6 +194,15 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(CENOZOIC_BANNER_PATTERN);
         this.item(OOZE_BANNER_PATTERN);
 
+        // Future creature ports
+        this.item(CONCAVE_FOSSIL);
+        this.item(GARGANTUAN_FOSSIL);
+        this.item(SCYTHE_FOSSIL);
+        this.item(UP2Blocks.CONCAVENATOR_EGG);
+        this.item(UP2Blocks.LEEDSICHTHYS_ROE);
+        this.item(LEEDSICHTHYS_SLICE);
+        this.item(UP2Blocks.THERIZINOSAURUS_EGG);
+
         // Future
 //        this.item(BRUTE_FOSSIL);
 //        this.item(BILL_FOSSIL);
