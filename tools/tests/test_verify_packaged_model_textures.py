@@ -32,6 +32,8 @@ class PackagedModelTextureTests(unittest.TestCase):
         with zipfile.ZipFile(jar, "w") as archive:
             archive.writestr("assets/unusual_prehistory/" + texture_path,
                              texture if packaged_bytes is None else packaged_bytes)
+            for model_path in packaged.REQUIRED_PACKAGED_MODELS:
+                archive.writestr(model_path, "{}")
         return manifest, jar, texture_path, texture
 
     def test_exact_source_texture_is_present_in_jar(self):
@@ -50,6 +52,17 @@ class PackagedModelTextureTests(unittest.TestCase):
             with zipfile.ZipFile(jar, "w") as archive:
                 archive.writestr("some/other/path.png", texture)
             with self.assertRaises(AssertionError):
+                packaged.verify(root, manifest, [jar])
+
+    def test_missing_required_new_port_model_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest, jar, _, texture = self.create_fixture(root)
+            with zipfile.ZipFile(jar, "w") as archive:
+                archive.writestr("assets/unusual_prehistory/textures/entity/mob/example.png", texture)
+                for model_path in packaged.REQUIRED_PACKAGED_MODELS[1:]:
+                    archive.writestr(model_path, "{}")
+            with self.assertRaisesRegex(AssertionError, "required new-port model resources are missing"):
                 packaged.verify(root, manifest, [jar])
 
     def test_changed_packaged_texture_fails(self):
