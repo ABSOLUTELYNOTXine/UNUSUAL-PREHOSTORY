@@ -51,6 +51,8 @@ class PackagedModelTextureTests(unittest.TestCase):
             manifest, jar, _, texture = self.create_fixture(root)
             with zipfile.ZipFile(jar, "w") as archive:
                 archive.writestr("some/other/path.png", texture)
+                for model_path in packaged.REQUIRED_PACKAGED_MODELS:
+                    archive.writestr(model_path, "{}")
             with self.assertRaises(AssertionError):
                 packaged.verify(root, manifest, [jar])
 
@@ -94,6 +96,8 @@ class PackagedModelTextureTests(unittest.TestCase):
             jar = root / "historical.jar"
             with zipfile.ZipFile(jar, "w") as archive:
                 archive.writestr("assets/unusual_prehistory/" + texture_path, texture)
+                for model_path in packaged.REQUIRED_PACKAGED_MODELS:
+                    archive.writestr(model_path, "{}")
 
             report = packaged.verify(root, manifest, [jar])
             self.assertEqual(report["acceptance"], "PASS")
