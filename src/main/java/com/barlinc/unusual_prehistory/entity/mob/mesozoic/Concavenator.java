@@ -287,7 +287,7 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
                 this.playSound(SoundEvents.SHIELD_BREAK, 1.0F, 0.9F + this.getRandom().nextFloat() * 0.2F);
             }
             if (this.getArmorType().armorBlock != null) {
-                LootTable lootTable = Objects.requireNonNull(this.level().getServer()).getLootTables().get(this.getArmorType().armorBlock.getLootTable());
+                LootTable lootTable = Objects.requireNonNull(this.level().getServer()).getLootData().getLootTable(this.getArmorType().armorBlock.getLootTable());
                 List<ItemStack> items = lootTable.getRandomItems((new LootParams.Builder((ServerLevel) this.level()))
                         .withParameter(LootContextParams.THIS_ENTITY, this)
                         .create(LootContextParamSets.PIGLIN_BARTER));
