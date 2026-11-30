@@ -145,6 +145,11 @@ public class UP2BlockstateProvider extends BlockStateProvider {
         this.button(POLISHED_PETRIFIED_WOOD_BUTTON, this.blockTexture(POLISHED_PETRIFIED_WOOD.get()));
 
         this.simpleCross(PROTOTAXITES_CLUSTER);
+
+        // Leedsichthys slice
+        this.cubeAllBlock(LEEDSICHTHYS_SLICE_BLOCK);
+        this.stairs(LEEDSICHTHYS_SLICE_STAIRS, this.blockTexture(LEEDSICHTHYS_SLICE_BLOCK.get()));
+        this.slab(LEEDSICHTHYS_SLICE_SLAB, this.blockTexture(LEEDSICHTHYS_SLICE_BLOCK.get()));
     }
 
     // item
