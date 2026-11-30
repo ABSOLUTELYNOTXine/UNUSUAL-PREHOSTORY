@@ -57,6 +57,10 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -283,14 +287,10 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
                 this.playSound(SoundEvents.SHIELD_BREAK, 1.0F, 0.9F + this.getRandom().nextFloat() * 0.2F);
             }
             if (this.getArmorType().armorBlock != null) {
-                List<ItemStack> items = Block.getDrops(
-                        this.getArmorType().armorBlock.defaultBlockState(),
-                        (ServerLevel) this.level(),
-                        this.blockPosition(),
-                        null,
-                        this,
-                        living.getMainHandItem()
-                );
+                LootTable lootTable = Objects.requireNonNull(this.level().getServer()).getLootTables().get(this.getArmorType().armorBlock.getLootTable());
+                List<ItemStack> items = lootTable.getRandomItems((new LootParams.Builder((ServerLevel) this.level()))
+                        .withParameter(LootContextParams.THIS_ENTITY, this)
+                        .create(LootContextParamSets.PIGLIN_BARTER));
                 items.forEach(this::spawnAtLocation);
             }
             if (this.isSandSwimming()) {
@@ -572,7 +572,15 @@ public class Concavenator extends PrehistoricMob implements PackAnimal {
         } else if (this.onGround()) {
             return false;
         }
-        return this.fallDistance > 0.0F && this.fallDistance < 0.2F && this.isSandSwimmingBlockBelow(1);
+        return this.fallDistance > 0.0F && this.fallDistance < 0.2F && this.canStepDownBlock();
+    }
+
+    private boolean canStepDownBlock() {
+        BlockPos pos = this.blockPosition();
+        if (!this.level().getBlockState(pos.below()).getCollisionShape(this.level(), pos.below()).isEmpty()) {
+            return true;
+        }
+        return !this.level().getBlockState(pos.below(2)).getCollisionShape(this.level(), pos.below(2)).isEmpty();
     }
 
     private void spawnSandSwimmingParticles() {

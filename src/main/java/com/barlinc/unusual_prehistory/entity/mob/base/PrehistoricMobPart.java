@@ -43,7 +43,7 @@ public abstract class PrehistoricMobPart<T extends PrehistoricMob> extends PartE
 
     @Override
     public EntityDimensions getDimensions(Pose pose) {
-        return dimensions.scale(this.getParent().isBaby() ? 0.5F : 1.0F);
+        return dimensions.scale(this.getParent().getAgeScale());
     }
 
     @Override

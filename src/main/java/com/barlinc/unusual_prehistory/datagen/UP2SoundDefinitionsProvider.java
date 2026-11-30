@@ -864,17 +864,12 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
                 sound(UnusualPrehistory2.modPrefix("entity/mob/therizinosaurus/attack3"))
         );
         this.sound(UP2SoundEvents.THERIZINOSAURUS_STEP,
-                sound(UnusualPrehistory2.modPrefix("entity/mob/therizinosaurus/step1")),
-                sound(UnusualPrehistory2.modPrefix("entity/mob/therizinosaurus/step2")),
-                sound(UnusualPrehistory2.modPrefix("entity/mob/therizinosaurus/step3"))
+                sound(UnusualPrehistory2.modPrefix("entity/mob/woolly_mammoth/step1")).pitch(0.9F).volume(0.7F),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/woolly_mammoth/step2")).pitch(0.9F).volume(0.7F)
         );
         this.sound(UP2SoundEvents.THERIZINOSAURUS_ROAR,
                 sound(UnusualPrehistory2.modPrefix("entity/mob/therizinosaurus/roar1")).attenuationDistance(32),
                 sound(UnusualPrehistory2.modPrefix("entity/mob/therizinosaurus/roar2")).attenuationDistance(32)
-        );
-        this.sound(UP2SoundEvents.THERIZINOSAURUS_NOTICE,
-                sound(UnusualPrehistory2.modPrefix("entity/mob/therizinosaurus/notice1")),
-                sound(UnusualPrehistory2.modPrefix("entity/mob/therizinosaurus/notice2"))
         );
 
         // Ulughbegsaurus

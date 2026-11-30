@@ -235,7 +235,6 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> THERIZINOSAURUS_ATTACK = registerSoundEvent("therizinosaurus_attack");
     public static final RegistryObject<SoundEvent> THERIZINOSAURUS_STEP = registerSoundEvent("therizinosaurus_step");
     public static final RegistryObject<SoundEvent> THERIZINOSAURUS_ROAR = registerSoundEvent("therizinosaurus_roar");
-    public static final RegistryObject<SoundEvent> THERIZINOSAURUS_NOTICE = registerSoundEvent("therizinosaurus_notice");
 
     public static final RegistryObject<SoundEvent> AMMONITE_BLOCK = registerSoundEvent("ammonite_block");
     public static final RegistryObject<SoundEvent> AMMONITE_DEATH = registerSoundEvent("ammonite_death");

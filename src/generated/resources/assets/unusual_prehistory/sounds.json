@@ -1796,13 +1796,6 @@
     ],
     "subtitle": "subtitles.therizinosaurus_idle"
   },
-  "therizinosaurus_notice": {
-    "sounds": [
-      "unusual_prehistory:entity/mob/therizinosaurus/notice1",
-      "unusual_prehistory:entity/mob/therizinosaurus/notice2"
-    ],
-    "subtitle": "subtitles.therizinosaurus_notice"
-  },
   "therizinosaurus_roar": {
     "sounds": [
       {
@@ -1818,9 +1811,16 @@
   },
   "therizinosaurus_step": {
     "sounds": [
-      "unusual_prehistory:entity/mob/therizinosaurus/step1",
-      "unusual_prehistory:entity/mob/therizinosaurus/step2",
-      "unusual_prehistory:entity/mob/therizinosaurus/step3"
+      {
+        "name": "unusual_prehistory:entity/mob/woolly_mammoth/step1",
+        "pitch": 0.9,
+        "volume": 0.7
+      },
+      {
+        "name": "unusual_prehistory:entity/mob/woolly_mammoth/step2",
+        "pitch": 0.9,
+        "volume": 0.7
+      }
     ],
     "subtitle": "subtitles.therizinosaurus_step"
   },

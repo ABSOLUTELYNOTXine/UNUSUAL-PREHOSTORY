@@ -105,6 +105,10 @@ public abstract class PrehistoricMob extends TamableAnimal implements UP2Variant
         this.setPersistenceRequired();
     }
 
+    public float getAgeScale() {
+        return this.isBaby() ? 0.5F : 1.0F;
+    }
+
     @Override
     public int getExperienceReward() {
         return 0;
