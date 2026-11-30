@@ -436,7 +436,7 @@ public class Therizinosaurus extends PrehistoricMob implements VibrationSystem {
 
         @Override
         public int getListenerRadius() {
-            return 10;
+            return 32;
         }
 
         @Override
@@ -475,7 +475,7 @@ public class Therizinosaurus extends PrehistoricMob implements VibrationSystem {
 
         @Override
         public int getListenerRadius() {
-            return 10;
+            return 32;
         }
 
         @Override
