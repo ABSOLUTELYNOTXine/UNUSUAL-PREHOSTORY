@@ -9,6 +9,19 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 The Therizinosaurus, Leedsichthys and Concavenator source implementations are present in `main`. Their source/model/animation/resource fixes passed exact-source Build #360 (run `46478942945`, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`). The JARs were independently checked for the required item/block model and blockstate files. Do not repeat the Nov 30 "missing from main" audit as if it were current. The user's in-game acceptance of this trio remains a separate gate.
 
+## Recount — UP2 2.0.0 new-species set (2026-12-02)
+
+The original migration denominator is **34 species** (36 new active entity IDs, excluding `arthropleura_part` and `austroraptor_egg` support entities).
+
+- **22/34 directly integrated (64.7%)**: Ammonite, Ampyx, Aquilolamna, Arthropleura, Brontoscorpio, Cameroceras, Concavenator, Cryptoclidus, Giant Campanile, Hesperornis, Hynerpeton, Ichthyosaurus, Leedsichthys, Lorrainosaurus, Nihohae, Pachyrhinosaurus, Rhizodus, Saltopus, Setapedites, Therizinosaurus, Thylacine, Woolly Mammoth.
+- **8 not yet ported**: Cotylorhynchus, Gastric Brooding Frog, Henodus, King Lingcod, Lingcod, Shringasaurus, Spike-Toothed Salmon, Tusoteuthis.
+- **3 removed/paused**: Antarctopelta, Dire Wolf and Austroraptor.
+- **Prognathodon** is explicitly excluded; **Mosasaurus** is its already-integrated AP replacement. This does not increase the direct 22/34 count, but it means 23/34 intended content slots are represented.
+- **25 total UP3 port integrations** when adding the three outside-denominator species: Anurognathus, Coelophysis and Mosasaurus.
+
+Build #360 (run `46478942945`, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`) passed CI for the Therizinosaurus, Leedsichthys and Concavenator ports. Their in-game acceptance remains a separate gate.
+
+
 ### Woolly Mammoth animation audit
 
 Against the pinned UP2 2.0.0 donor, the active `WoollyMammothAnimations` class contains exactly three definitions, and the active `WoollyMammothModel` references all three:
@@ -48,7 +61,7 @@ This is the sole authorized source for all future creature ports:
 - Before choosing a candidate, inspect its complete entity, AI/behavior, model, renderer, animation definitions, texture atlas, sounds, registrations and original acquisition content in the pinned archive.
 - Only schedule a species when its old-future-stuff implementation is sufficiently complete to port faithfully. Do not invent missing mechanics, models, animations, textures, sounds, fossils, eggs, recipes or spawn rules.
 
-Resume the developer's explicitly requested Therizinosaurus, Leedsichthys and Concavenator port sequence first; its verified donor and target-tree audit is in `UP3_PORT_INTERRUPTION_HANDOFF_2026-11-30.md`. Do not claim or assume any of these ports are complete until the code, registrations, resources and exact-HEAD build are present and verified. After this scoped task, return to general donor inventory. Candidate selection is not permission to revive excluded or paused species.
+The Therizinosaurus, Leedsichthys and Concavenator sequence is now source/resource integrated and passed Build #360. Keep their in-game acceptance as a separate gate. For any next port, choose from the eight remaining candidates only after auditing the complete pinned `old-future-stuff` implementation and resources. Candidate selection is not permission to revive excluded or paused species.
 
 ## Explicit scope decisions
 
@@ -73,5 +86,6 @@ Resume the developer's explicitly requested Therizinosaurus, Leedsichthys and Co
 
 ## Current build reference
 
-- Build #311 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46297298975
-- Build #311 Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46297298975-attempt-1
+- Build #360 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46478942945
+- Build #360 Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46478942945-attempt-1
+- Build #311 remains the earlier baseline for the already accepted Ichthyosaurus, Mosasaurus and Woolly Mammoth.
