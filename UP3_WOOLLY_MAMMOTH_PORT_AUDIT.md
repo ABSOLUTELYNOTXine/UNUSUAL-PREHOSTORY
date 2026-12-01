@@ -66,3 +66,28 @@ The entity starts the idle animation state while it is not Eepy. The model reset
 The target also contains `future/MammothAnimations.java` with its own `IDLE` and `WALK` definitions and a matching `future/MammothModel`. That is a separate, unfinished `Mammoth` WIP, not the active `cenozoic/WoollyMammoth`: its entity registration in `UP2Entities`, renderer registration in `ClientModEvents`, and model-layer bake registration are commented out. It does not add unused clips to Woolly Mammoth.
 
 This was a source-level animation usage audit only. No animation, entity, damage, or knockback code was changed.
+
+
+## Combat behavior audit — 2026-12-01
+
+### What the donor actually implements
+
+The active donor `WoollyMammoth.registerGoals()` registers:
+
+- `FloatGoal`;
+- `PrehistoricBabyPanicGoal` at priority 1;
+- herbivore `TemptGoal`;
+- `PrehistoricWanderGoal`;
+- `FollowParentGoal`;
+- player look and random-look goals;
+- `HurtByTargetGoal` in the target selector.
+
+It does **not** register `MeleeAttackGoal` or a species-specific attack goal. The shared `PrehistoricMob` base does not provide a generic melee attack goal or an automatic hit call. `HurtByTargetGoal` only records/selects the attacker as the target; it does not move toward or hit that target. The class still declares `ATTACK_DAMAGE = 9.0D`, but no autonomous adult attack path calls damage with this attribute. `PrehistoricBabyPanicGoal` delegates to a condition that returns true only when `mob.isBaby()`; therefore hurt babies run away, while adults neither run away nor retaliate.
+
+### Why the hit can look ineffective
+
+The donor sets `KNOCKBACK_RESISTANCE = 1.0D`, which suppresses normal knockback. This explains the lack of visible pushback but is not incoming-damage resistance. The shared `PrehistoricMob.actuallyHurt` path eventually invokes `super.actuallyHurt(source, amount)`; the Mammoth does not override it to cancel or reduce damage. Its missing hurt/attack action clips also mean there is no species-specific physical reaction animation.
+
+### Port conclusion and boundary
+
+The adult's absent defense and absent action animations are already absent in the pinned donor. They were not dropped by the Forge port. Adding adult retaliation, a melee attack, damage reaction, or new animation would be a deliberate gameplay extension that diverges from donor behavior, not a parity repair. No such extension has been made in this audit.
