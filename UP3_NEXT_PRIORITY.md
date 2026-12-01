@@ -1,11 +1,11 @@
 # UP3 current work order
 
-Last reconciled: 2026-12-01
+Last reconciled: 2026-12-02
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
 Branch: main
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
-## Latest reconciliation — 2026-12-01
+## Latest reconciliation — 2026-12-02
 
 The Therizinosaurus, Leedsichthys and Concavenator source implementations are present in `main`. Their source/model/animation/resource fixes passed exact-source Build #360 (run `46478942945`, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`). The JARs were independently checked for the required item/block model and blockstate files. Do not repeat the Nov 30 "missing from main" audit as if it were current. The user's in-game acceptance of this trio remains a separate gate.
 
@@ -43,7 +43,7 @@ No replacement port is assigned by this document. Select the next species only a
 
 The existing UP3 content is considered working based on the developer's in-game confirmation. The only acknowledged exception is Hesperornis's brief whole-body snap during sideways walking. The developer previously asked not to spend more time on that cosmetic issue; do not reopen it unless explicitly requested.
 
-The three latest integrations are accepted:
+The previously runtime-accepted trio is:
 - Ichthyosaurus — in-game accepted.
 - Mosasaurus — in-game accepted.
 - Woolly Mammoth — in-game accepted.
