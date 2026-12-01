@@ -1,20 +1,26 @@
 # UP3 current work order
 
-Last reconciled: 2026-11-30
+Last reconciled: 2026-12-01
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
 Branch: main
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
-## Active interrupted port task — 2026-11-30
+## Latest reconciliation — 2026-12-01
 
-The developer's current requested sequence is:
+The Therizinosaurus, Leedsichthys and Concavenator source implementations are present in `main`. Their source/model/animation/resource fixes passed exact-source Build #360 (run `46478942945`, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`). The JARs were independently checked for the required item/block model and blockstate files. Do not repeat the Nov 30 "missing from main" audit as if it were current. The user's in-game acceptance of this trio remains a separate gate.
 
-1. **Therizinosaurus** — the target tree has an older partial implementation, but its entity registration, spawn egg, Scythe Fossil, egg block and entire `registerGoals()` block are commented out. Reconcile it against the pinned donor; do not simply enable the legacy goal block.
-2. **Leedsichthys** — absent from the target tree. Port the full donor implementation, including multipart behavior, baby/adult models, renderer, animations, roe, fossil, slice content and data.
-3. **Concavenator** — absent from the target tree. Port the full donor implementation, including pack behavior, sand swimming, dedicated attack goal, armor/glow layers, egg, fossil, tags and data.
-4. **Woolly Mammoth follow-up** — after the three ports, separately investigate the user's report that hits seem to be absorbed. Current `WoollyMammoth.java` has knockback resistance 1.0; do not confuse lack of knockback with damage reduction and do not modify this accepted mob without donor-backed evidence.
+### Woolly Mammoth animation audit
 
-The prior session's claimed source changes were not found in GitHub `main`. This is a task to resume, not a status declaration that those ports already exist. See `UP3_PORT_INTERRUPTION_HANDOFF_2026-11-30.md` for exact source paths, donor blob SHAs, missing target registrations and the ZIP audit.
+Against the pinned UP2 2.0.0 donor, the active `WoollyMammothAnimations` class contains exactly three definitions, and the active `WoollyMammothModel` references all three:
+- `WALK` — applied through `animateWalk`.
+- `IDLE` — driven by `idleAnimationState` and applied through `animateIdleSmooth`; the state runs while the mammoth is not Eepy.
+- `BABY_TRANSFORM` — applied as the static baby-only model transform when `young` is true.
+
+No active Woolly Mammoth animation definition is unused. The separate old `future/Mammoth` WIP has `WALK` and `IDLE` definitions, but its entity registration, renderer registration and model-layer registration are commented out; do not mix it up with the active Cenozoic Woolly Mammoth. This audit makes no gameplay or damage changes.
+
+### Next port selection
+
+No replacement port is assigned by this document. Select the next species only after checking its full implementation and resources in the pinned `old-future-stuff` donor. The next-port source restrictions and exclusions below remain in force.
 
 ## Current project state
 
@@ -25,7 +31,7 @@ The three latest integrations are accepted:
 - Mosasaurus — in-game accepted.
 - Woolly Mammoth — in-game accepted.
 
-Build #311 (run 46297298975, source HEAD 9f04b294532c0dac0cfa188c2eea5c565f48ea6a) passed the full GitHub-hosted windows-2022 / Java 17 pipeline. It remains the current source/build baseline. The developer subsequently confirmed all three mobs work in-game. Do not make further changes to them unless a regression is reported.
+Build #311 (run 46297298975, source HEAD 9f04b294532c0dac0cfa188c2eea5c565f48ea6a) remains the previous baseline for the already accepted Ichthyosaurus, Mosasaurus and Woolly Mammoth integrations. The later trio update passed Build #360 (run 46478942945) on tested source HEAD 588ea0a8f257ee28e19593eccc4b25b9d89fdf21. The developer subsequently confirmed all three mobs work in-game. Do not make further changes to them unless a regression is reported.
 
 ## Next development direction
 
@@ -43,6 +49,7 @@ Resume the developer's explicitly requested Therizinosaurus, Leedsichthys and Co
 ## Explicit scope decisions
 
 - **Bananogmius:** excluded. Residual files or partial implementations do not override this decision.
+- **Prognathodon:** explicitly excluded from the mod; Mosasaurus already occupies its place in the roster and is integrated. Do not port or re-add Prognathodon.
 - **Coelophysis:** remains integrated but paused. Do not resume implicitly.
 - **Austroraptor:** remains paused. Do not reactivate implicitly.
 - **Eryon:** retired.
