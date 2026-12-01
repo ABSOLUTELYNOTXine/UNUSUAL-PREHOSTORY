@@ -18,6 +18,10 @@ Against the pinned UP2 2.0.0 donor, the active `WoollyMammothAnimations` class c
 
 No active Woolly Mammoth animation definition is unused. The separate old `future/Mammoth` WIP has `WALK` and `IDLE` definitions, but its entity registration, renderer registration and model-layer registration are commented out; do not mix it up with the active Cenozoic Woolly Mammoth. This audit makes no gameplay or damage changes.
 
+### Woolly Mammoth combat behavior found in donor
+
+The adult Woolly Mammoth has no melee/attack goal in the pinned donor. `HurtByTargetGoal` only assigns the attacker as target; without a melee goal it does not cause pursuit or an attack. Its `ATTACK_DAMAGE = 9` is therefore not used by an autonomous adult attack. The inherited `PrehistoricBabyPanicGoal` is explicitly baby-only, so babies flee when hurt while adults neither attack nor panic-run. The donor animation class contains no attack/hurt/death/eating action clip: it defines only `WALK`, `IDLE` and static `BABY_TRANSFORM`. The donor's `KNOCKBACK_RESISTANCE = 1.0` suppresses normal hit knockback, which can make hits look unresponsive, but incoming damage is still applied through `super.actuallyHurt`; this is not damage reduction. The absence of adult defense is present in the donor itself, not caused by the 1.20.1 port. No combat or animation code has been changed pending an explicit behavior decision.
+
 ### Next port selection
 
 No replacement port is assigned by this document. Select the next species only after checking its full implementation and resources in the pinned `old-future-stuff` donor. The next-port source restrictions and exclusions below remain in force.
