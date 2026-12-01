@@ -1,4 +1,4 @@
-**LATEST RECONCILIATION — 2026-12-01:** The live `main` tree now contains the Therizinosaurus, Leedsichthys and Concavenator implementations, registrations, model layers and renderers. These are no longer missing as described by the earlier 2026-11-30 interruption handoff. Their source/resource/package corrections passed **Build #360** on GitHub-hosted `windows-2022` / Java 17 at tested source commit `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`. The three species still require the developer's in-game acceptance; a CI pass is not runtime proof. The interruption handoff remains historical evidence, not current working-tree status.
+**LATEST RECONCILIATION — 2026-12-02:** The live `main` tree now contains the Therizinosaurus, Leedsichthys and Concavenator implementations, registrations, model layers and renderers. These are no longer missing as described by the earlier 2026-11-30 interruption handoff. Their source/resource/package corrections passed **Build #360** on GitHub-hosted `windows-2022` / Java 17 at tested source commit `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`. The three species still require the developer's in-game acceptance; a CI pass is not runtime proof. The interruption handoff remains historical evidence, not current working-tree status.
 
 **PROGNATHODON — EXCLUDED:** The developer explicitly removed Prognathodon from the mod's planned content. **Mosasaurus occupies its place and is already integrated** as the existing approved exception. Do not port or re-add Prognathodon, and do not duplicate Mosasaurus.
 
@@ -27,7 +27,7 @@ Build #311 remains the prior validated base for the previously accepted Ichthyos
 **PREVIOUS SUCCESSFUL BUILD BEFORE BASELINE #311 — 2026-11-29:** Build #293 (run `46267840270`, tested source commit `b34e0dfa29b85d4797a64b55b15d0250463da625`) passed CI and published its test JARs. It is historical validation only; Build #311 is the current baseline. Its former artifact/release links and checksums are superseded for current testing. Run: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46267840270
 
 Build #284 contains the corrected Rhizodus historical atlas/resource path and the partial-tick animation adapter fix in all three species. It passed CI, and the user subsequently confirmed the three species work in-game. Build #283 was the rejected pre-correction test build and must not be used for further acceptance checks. Build #284 has passed exact-HEAD CI; its runtime behavior still needs the user's in-game verification.
-Last reconciled: 2026-11-29  
+Last reconciled: 2026-12-02  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main
 
@@ -84,35 +84,72 @@ Before selecting a creature, inspect the complete old-future-stuff implementatio
 
 ## 4. Current implementation and verification state
 
-Eleven of the 34 pinned UP2 2.0.0 donor species remain in the previously integrated baseline after Antarctopelta was retired. Ammonite, Cameroceras and Giant Campanile are three additional pinned-donor source integrations; their focused source corrections passed Build #190. Anurognathus remains a separate historical old-future archive port:
+### Recount of the UP2 2.0.0 34-species migration set — 2026-12-02
 
-- Ampyx
-- Aquilolamna
-- Cryptoclidus
-- Hesperornis
-- Hynerpeton
-- Lorrainosaurus
-- Nihohae
-- Saltopus
-- Coelophysis (historical old-future source port; temporarily paused; entity, model, renderer, all seven original animation definitions and body/sleep atlases remain; rabbit prey/player retaliation and chase/stop/tail-whip behavior remain; Build #253 sequence was accepted in-game; Spawn Egg retained; custom Long Fossil and ordinary Egg acquisition removed)
-- Setapedites
-- Ammonite (entity/model/animation/renderer, schooling and bucket-owner corrections integrated; Build #190 passed source/build gates; runtime school and bucket round-trip checks remain)
-- Cameroceras (entity/model/animation/renderer and donor startup cooldown corrections integrated; Build #190 passed source/build gates; movement/rocket runtime checks remain)
-- Giant Campanile (multipart entity/model/animation/renderer, registrations, packet and donor interaction/helper corrections integrated; Build #190 passed source/build gates; in-world multipart checks remain)
-- Anurognathus (historical old-future source integrated; Build #145 passed on `f6df2be` including retaliation dive/flee and nighttime-only YAWN; the user confirmed its in-world behavior works correctly on 2026-11-24)
-- Arthropleura (source-integrated; exact-HEAD Build #158 passed with the egg-hatch correction; dedicated-server, client and in-world multipart/hatching/riding checks remain open)
-- Pachyrhinosaurus (mob source integrated from pinned old-main; the UP3-only Nose Bump Fossil → placed egg extension and three developer-supplied hatch textures passed exact-HEAD Build #164; in-game acceptance remains open)
-- Brontoscorpio (pinned old-main behavior source integrated; historical old-future body texture; model/animation/renderer and acquisition pipeline; corrective exact-HEAD CI passed in Build #284; runtime checks pending)
-- Rhizodus (pinned old-main behavior source integrated; historical old-future body atlas; aquatic AI, suction, multipart body and underwater roe; corrective exact-HEAD CI passed in Build #284; runtime checks pending)
-- Thylacine (pinned old-main behavior source integrated; historical old-future body texture; tame companion, owner commands/defense, prey targeting, breeding/joey and embryo; corrective exact-HEAD CI passed in Build #284; runtime checks pending)
+The denominator is the **34 actual mob species** represented by 36 new active UP2 2.0.0 entity registrations compared with UP2 1.4.3. The two non-species registrations are `arthropleura_part` (multipart helper) and `austroraptor_egg` (supporting egg entity).
 
-**Source-integrated does not mean runtime-accepted.** Corrective Build #284 (run `46257189455`, source `050b4eed72093a9176924bf288c7c66abfeda2ae`) passed the full Windows 2022 / Java 17 pipeline, including DataGen, strict model/renderer/atlas and UV validation, Forge build, JAR integrity, checksum, artifact upload and private Release publication. Build #283 was rejected after the user's in-game report about Rhizodus's atlas and slow/incomplete attack animations; Build #284 contains the fixes. The user confirmed in-game on 2026-11-29 that Brontoscorpio, Rhizodus and Thylacine all work correctly in Build #284; treat those three as runtime-accepted unless a regression is reported. Coelophysis's chase/stop/tail-whip sequence was accepted in Build #253, but this is not full acceptance of all its behavior. Hesperornis is accepted by the user with a known minor sideways-walking body snap; do not reopen repairs unless explicitly requested.
+<badge color="success">22 / 34 directly integrated (64.7%)</badge>
 
-Arthropleura's egg extension now has an exact-HEAD build and regression coverage, but dedicated-server startup, client model bake/rendering and in-world multipart, five-variant hatching, AI and riding behavior remain open. See `UP3_ARTHROPLEURA_PORT_AUDIT.md`.
+The following 22 species from that exact 34-species set have active UP3 entity registrations and connected entity/model/renderer implementation:
 
-Pachyrhinosaurus is source-integrated from the pinned `old-main` donor and passed the source/resource/package gates in Build #158. On 2026-11-25 UP3 added a separate revival-acquisition extension: donor Nose Bump Fossil and egg icons, a Transmogrifier recipe, and a placed EggBlock with the shared incubation lifecycle. The donor itself does not contain that registration/recipe/block logic; this is documented as UP3-only. The new extension has not yet passed a build or in-game acceptance. Spawn Egg insertion, atlas rendering, egg rendering/hatching, Transmogrifier interaction, headbutt behavior, herd/baby AI, swimming, breeding and sound playback still require in-game acceptance. See `UP3_PACHYRHINOSAURUS_PORT_AUDIT.md`.
+1. Ammonite
+2. Ampyx
+3. Aquilolamna
+4. Arthropleura
+5. Brontoscorpio
+6. Cameroceras
+7. Concavenator
+8. Cryptoclidus
+9. Giant Campanile
+10. Hesperornis
+11. Hynerpeton
+12. Ichthyosaurus
+13. Leedsichthys
+14. Lorrainosaurus
+15. Nihohae
+16. Pachyrhinosaurus
+17. Rhizodus
+18. Saltopus
+19. Setapedites
+20. Therizinosaurus
+21. Thylacine
+22. Woolly Mammoth
 
-Antarctopelta was retired from the active target and its remaining source/resource paths were deleted in commit `4daab1584408918a3d08c54813b216da8a9809e0`. Keep its audit documents as historical records; do not restore the mob or revival extension unless explicitly requested.
+**8 species from the 34 remain unported:**
+- Cotylorhynchus
+- Gastric Brooding Frog
+- Henodus
+- King Lingcod
+- Lingcod
+- Shringasaurus
+- Spike-Toothed Salmon
+- Tusoteuthis
+
+**4 of the original 34 are not in the active port set:**
+- Antarctopelta (removed)
+- Austroraptor (paused)
+- Dire Wolf (removed)
+- Prognathodon (excluded; replaced by Mosasaurus)
+
+**Prognathodon replacement accounting:** Mosasaurus is already integrated from the separately authorized AP source and occupies Prognathodon's former content slot. It does not count as a direct UP2 2.0.0 donor port. Therefore the strict donor-port count is **22/34**, while the intended roster has **23/34 slots represented** when the Mosasaurus substitution is included (67.6%).
+
+Three additional integrations sit outside the original 34 denominator:
+- **Anurognathus** — separate historical `old-future-stuff` port.
+- **Coelophysis** — existing historical integration, currently paused.
+- **Mosasaurus** — AP replacement for Prognathodon.
+
+That makes **25 ported species integrated into UP3 overall** when counting the 22 direct members of the 34 plus these three separate integrations. This is a source-integration count, not a claim that all 25 have individually completed client, dedicated-server and in-world acceptance.
+
+**Latest code/build validation:** the Therizinosaurus, Leedsichthys and Concavenator integrations passed exact-source Build #360 on GitHub-hosted `windows-2022` / Java 17, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`. Their in-game acceptance remains separate. The three species are included in the 22/34 count.
+
+**Other project-state distinctions:**
+- Austroraptor is paused and not counted as ported.
+- Coelophysis remains integrated but paused; it is outside the 34-species set.
+- Bananogmius is excluded because the donor implementation is incomplete; it is outside the 34-species set.
+- Eryon is retired; Dimorphodon is deferred; neither belongs to the 34-species set.
+- Kimmeridgebrachypteraeschnidium remains a far-future reserve.
+
+Source-integrated does not mean runtime-accepted. Preserve the separate evidence gates: source integration, exact-HEAD CI, JAR/package checks, dedicated-server startup, client/model bake, and user in-world acceptance.
 
 ### Current Arthropleura build state
 
