@@ -37,3 +37,32 @@ Donor branch snapshot: `original-mods@aaa81c13796a0754745de3c67489fac787cb0e47`
 - Exact-HEAD GitHub Actions CI: pending for the combined three-mob source update.
 - Dedicated-server startup, renderer/model bake, spawn egg, sounds, breeding and in-world acceptance: pending.
 
+
+
+## Animation coverage audit — 2026-12-01
+
+Compared the active Forge 1.20.1 Woolly Mammoth entity/model/animation files with the pinned UP2 2.0.0 donor under `original-mods/Unusual-Prehistory-2-old-main/` (read-only donor subtree SHA `534107f09cf3b3ade3b0a29057ef3a5b63389e69`).
+
+### Active animation definitions and call sites
+
+The active `WoollyMammothAnimations.java` contains exactly three `AnimationDefinition` constants:
+
+| Definition | Active call site | Actual role |
+|---|---|---|
+| `WALK` | `WoollyMammothModel.setupAnim → animateWalk` | Looping walk cycle (2 seconds) |
+| `IDLE` | `WoollyMammothModel.setupAnim → animateIdleSmooth` | Looping idle movement (8 seconds), driven by `idleAnimationState` |
+| `BABY_TRANSFORM` | `WoollyMammothModel.setupAnim → applyStatic` when `young` | Static baby proportions/part scaling, not a triggered action sequence |
+
+The entity starts the idle animation state while it is not Eepy. The model resets its parts each setup pass, applies the walk and idle animations through their corresponding helpers, and applies the baby transform only for young entities. **All three definitions are referenced by the active model; there is no unused animation definition in the active Woolly Mammoth animation class.**
+
+### Donor comparison
+
+- The three animation definitions and their keyframes/durations are retained. The only animation-file source adaptations are the NeoForge-to-Forge `Dist` / `OnlyIn` imports.
+- The active model retains the donor's `WALK`, `IDLE` and `BABY_TRANSFORM` call sites. Its `animateIdleSmooth` call additionally passes `1.5F` as the Forge-side helper's speed parameter; this is the already documented target adapter/deadzone correction, not a missing or unused animation.
+- There are no separate active Woolly Mammoth clips for attack, hurt, death, eating or an Eepy/sleep sequence in this animation class. Hurt/death/idle/step sounds are separate from model animation definitions.
+
+### Separate inactive Mammoth WIP
+
+The target also contains `future/MammothAnimations.java` with its own `IDLE` and `WALK` definitions and a matching `future/MammothModel`. That is a separate, unfinished `Mammoth` WIP, not the active `cenozoic/WoollyMammoth`: its entity registration in `UP2Entities`, renderer registration in `ClientModEvents`, and model-layer bake registration are commented out. It does not add unused clips to Woolly Mammoth.
+
+This was a source-level animation usage audit only. No animation, entity, damage, or knockback code was changed.
