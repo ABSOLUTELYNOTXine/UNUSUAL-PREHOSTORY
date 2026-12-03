@@ -334,7 +334,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 FISH_REPTILE_FOSSIL.get(),
                 UP2Items.CONCAVE_FOSSIL.get(),
                 UP2Items.GARGANTUAN_FOSSIL.get(),
-                UP2Items.SCYTHE_FOSSIL.get()
+                UP2Items.SCYTHE_FOSSIL.get(),
+                UP2Items.HENODUS_FOSSIL.get()
         );
         this.tag(UP2ItemTags.CENOZOIC_FOSSILS).add(
                 TRUNK_MOUSE_FOSSIL.get(),
@@ -420,7 +421,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 CRYPTOCLIDUS_EMBRYO.get(),
                 UP2Blocks.CONCAVENATOR_EGG.get().asItem(),
                 UP2Blocks.LEEDSICHTHYS_ROE.get().asItem(),
-                UP2Blocks.THERIZINOSAURUS_EGG.get().asItem()
+                UP2Blocks.THERIZINOSAURUS_EGG.get().asItem(),
+                UP2Blocks.HENODUS_EGGS.get().asItem()
         );
         this.tag(UP2ItemTags.CENOZOIC_EGGS).add(
                 LEPTICTIDIUM_EMBRYO.get(),
@@ -466,6 +468,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         this.tag(UP2ItemTags.THYLACINE_RECIPE_MAPPINGS).add(THYLACINE_SPAWN_EGG.get(), STRIPED_PELT.get(), THYLACINE_EMBRYO.get());
         this.tag(UP2ItemTags.ICHTHYOSAURUS_RECIPE_MAPPINGS).add(ICHTHYOSAURUS_SPAWN_EGG.get(), FISH_REPTILE_FOSSIL.get(), ICHTHYOSAURUS_EMBRYO.get());
         this.tag(UP2ItemTags.WOOLLY_MAMMOTH_RECIPE_MAPPINGS).add(WOOLLY_MAMMOTH_SPAWN_EGG.get(), MOLAR_FOSSIL.get(), WOOLLY_MAMMOTH_EMBRYO.get());
+        this.tag(UP2ItemTags.HENODUS_RECIPE_MAPPINGS).add(HENODUS_SPAWN_EGG.get(), HENODUS_FOSSIL.get(), UP2Blocks.HENODUS_EGGS.get().asItem());
 
         this.tag(UP2ItemTags.TAMES_THYLACINE).add(Items.COOKED_CHICKEN, Items.CHICKEN);
         this.tag(UP2ItemTags.TEMPTS_THYLACINE).addTags(UP2ItemTags.DIET_CARNIVORE, UP2ItemTags.TAMES_THYLACINE);
