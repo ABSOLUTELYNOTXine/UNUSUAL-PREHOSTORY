@@ -182,11 +182,6 @@ public class UP2AdvancementProvider implements AdvancementGenerator {
         // Triassic
         Advancement reviveDesmatosuchus = reviveMobAdvancement("revive_desmatosuchus", triassicRoot, UP2Blocks.DESMATOSUCHUS_EGG.get(), UP2Entities.DESMATOSUCHUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_desmatosuchus"), helper);
         Advancement reviveLystrosaurus = reviveMobAdvancement("revive_lystrosaurus", reviveDesmatosuchus, UP2Blocks.LYSTROSAURUS_EGG.get(), UP2Entities.LYSTROSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_lystrosaurus"), helper);
-        Advancement obtainHenodusEggs = createAdvancement("obtain_henodus_eggs", triassicRoot, UP2Blocks.HENODUS_EGGS.get(), FrameType.TASK, true, true, true)
-                .addCriterion("item", InventoryChangeTrigger.TriggerInstance.hasItems(UP2Blocks.HENODUS_EGGS.get().asItem()))
-                .save(consumer, UnusualPrehistory2.modPrefix("obtain_henodus_eggs"), helper);
-        Advancement reviveHenodus = reviveMobAdvancement("revive_henodus", obtainHenodusEggs, UP2Blocks.HENODUS_EGGS.get(), UP2Entities.HENODUS.get())
-                .save(consumer, UnusualPrehistory2.modPrefix("revive_henodus"), helper);
 
         // Jurassic
         Advancement reviveBrachiosaurus = reviveMobAdvancement("revive_brachiosaurus", jurassicRoot, UP2Blocks.BRACHIOSAURUS_EGG.get(), UP2Entities.BRACHIOSAURUS.get()).save(consumer, UnusualPrehistory2.modPrefix("revive_brachiosaurus"), helper);

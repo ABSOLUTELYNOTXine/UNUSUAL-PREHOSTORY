@@ -10,7 +10,7 @@ Donor: read-only `original-mods/Unusual-Prehistory-2-old-future-stuff` at `dee4e
 
 Both species now have source-level entity, model, animation, renderer, registration, attributes, required data tags, Spawn Egg and donor-backed assets connected in UP3. Cotylorhynchus additionally has its Rotund Fossil and Sweet/Foul Grog items, sounds, and particle resources.
 
-Core Cotylorhynchus and Henodus integration passed Build #377. After the rejected Plushie/Kit experiment and its resource cleanup, Build #383 (run `47112902690`, source `22dbd3b8c2eb289fdf6d8b0ef4abc11446e5b3b8`) passed the full GitHub Actions pipeline. The item-acquisition correction described below is newer than Build #383 and still needs exact-HEAD CI. Dedicated-server startup, client model bake and in-world acceptance remain separate gates.
+Core Cotylorhynchus and Henodus integration passed Build #377. After the rejected Plushie/Kit experiment and its resource cleanup, Build #383 (run `47112902690`, source `22dbd3b8c2eb289fdf6d8b0ef4abc11446e5b3b8`) passed the full GitHub Actions pipeline. The donor-alignment item correction then triggered Build #384 (run `47140101443`) on exact source commit `9880b778781e0f7c14527f1557e80a591a5bfc83`; it failed during `compileJava` because the Henodus-only advancement, block-loot and recipe DataGen providers still referenced the removed `HENODUS_EGGS` / `HENODUS_FOSSIL` registrations. The three stale provider references have now been removed. A new exact-HEAD CI build is required to validate DataGen, Forge compilation and packaging. Dedicated-server startup, client model bake and in-world acceptance remain separate gates.
 
 ## Cotylorhynchus
 
