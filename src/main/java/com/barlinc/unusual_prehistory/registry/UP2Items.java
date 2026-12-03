@@ -316,12 +316,12 @@ public class UP2Items {
     public static final RegistryObject<Item> CONCAVENATOR_SPAWN_EGG = registerSpawnEggItem("concavenator", UP2Entities.CONCAVENATOR, 0x6e3f34, 0xcdbc91);
     public static final RegistryObject<Item> COTYLORHYNCHUS_SPAWN_EGG = registerSpawnEggItem("cotylorhynchus", UP2Entities.COTYLORHYNCHUS, 0x944e32, 0xebe0c5);
     public static final RegistryObject<Item> HENODUS_SPAWN_EGG = registerSpawnEggItem("henodus", UP2Entities.HENODUS, 0x7f4617, 0xb2d746);
-    public static final RegistryObject<Item> HENODUS_FOSSIL = registerFossilItem("henodus");
     public static final RegistryObject<Item> LEEDSICHTHYS_SPAWN_EGG = registerSpawnEggItem("leedsichthys", UP2Entities.LEEDSICHTHYS, 0x415778, 0x0f0f16);
     public static final RegistryObject<Item> THERIZINOSAURUS_SPAWN_EGG = registerSpawnEggItem("therizinosaurus", UP2Entities.THERIZINOSAURUS, 0x0f0e0e, 0x514699);
     public static final RegistryObject<Item> CONCAVE_FOSSIL = registerFossilItem("concave");
     public static final RegistryObject<Item> GARGANTUAN_FOSSIL = registerFossilItem("gargantuan");
     public static final RegistryObject<Item> ROTUND_FOSSIL = registerFossilItem("rotund");
+    public static final RegistryObject<Item> COTYLORHYNCHUS_EGG = registerItem("cotylorhynchus_egg", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SCYTHE_FOSSIL = registerFossilItem("scythe");
     public static final RegistryObject<Item> LEEDSICHTHYS_SLICE = registerItem("leedsichthys_slice", () -> new Item(registerFoodValue(UP2FoodValues.LEEDSICHTHYS_SLICE)));
 

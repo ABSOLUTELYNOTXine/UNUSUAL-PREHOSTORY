@@ -10,7 +10,7 @@ Donor: read-only `original-mods/Unusual-Prehistory-2-old-future-stuff` at `dee4e
 
 Both species now have source-level entity, model, animation, renderer, registration, attributes, required data tags, Spawn Egg and donor-backed assets connected in UP3. Cotylorhynchus additionally has its Rotund Fossil and Sweet/Foul Grog items, sounds, and particle resources.
 
-Core Cotylorhynchus and Henodus integration passed the full GitHub Actions pipeline in Build #377 (run `47103181979`, tested source `7f094ede852bfdd101a17589ab2aa4f31d894aa7`), including DataGen, strict resources, UV checks, Forge compilation, distributable JAR validation, artifact upload and private test Release. A later Cotylorhynchus Plushie/Kit experiment was explicitly rejected by the developer and fully removed. Build #380 (run `47107372732`) failed at compileJava on the optional `PlushableMob` Forge API mismatch; Build #381 (run `47108746024`) was cancelled during DataGen; Build #382 (run `47109571013`) failed strict resource validation due to a missing particle texture referenced by the now-deleted plushie model. None of those runs produced a usable JAR or Release. Build #377 remains the latest successful core validation. Post-removal CI, dedicated-server startup, client model bake and in-world tests remain separate gates.
+Core Cotylorhynchus and Henodus integration passed Build #377. After the rejected Plushie/Kit experiment and its resource cleanup, Build #383 (run `47112902690`, source `22dbd3b8c2eb289fdf6d8b0ef4abc11446e5b3b8`) passed the full GitHub Actions pipeline. The item-acquisition correction described below is newer than Build #383 and still needs exact-HEAD CI. Dedicated-server startup, client model bake and in-world acceptance remain separate gates.
 
 ## Cotylorhynchus
 
@@ -26,7 +26,7 @@ Behavior carried into the target:
 - Glass Bottle collection into Sweet Grog Bottle or Foul Grog Bottle, with donor particles and Cotylorhynchus sound set.
 - Parent following, panic, sleep and idle goals, breeding, and donor movement/pose restrictions.
 
-Donor-backed acquisition content: Cotylorhynchus Spawn Egg, Rotund Fossil, Sweet Grog Bottle and Foul Grog Bottle. The donor does **not** register an active Cotylorhynchus egg item or egg block; the orphan egg artwork is not turned into game content here.
+Donor-backed acquisition content: Cotylorhynchus Spawn Egg, Rotund Fossil, Sweet Grog Bottle and Foul Grog Bottle. The pinned donor also contains Cotylorhynchus egg item/block artwork, but no registered Cotylorhynchus egg item, egg block or egg entity. UP3 now exposes the original donor item PNG as a plain, non-placeable Cotylorhynchus Egg item at the developer's request. No projectile, placement or hatching behavior is invented.
 
 **Explicit content exclusion:** The Cotylorhynchus Plushie/Kit experiment was withdrawn on the developer's request and removed completely from active UP3 source/resources. No plushie blocks, kits, hooks, renderers, registrations, generated content or assets are permitted anywhere in the mod. Do not restore the experiment from prior commits or donor material. This exclusion does not affect Cotylorhynchus itself, its normal model/animations, sounds, Grog content or Rotund Fossil.
 
@@ -40,7 +40,7 @@ Behavior carried into the target:
 - Land/water navigation and move/look control switching.
 - Donor attributes, collision behavior, breeding and animation-state selection.
 
-Donor-backed acquisition content is the Henodus Spawn Egg only. The pinned donor has no Henodus-specific fossil or egg registration. UP3 adds an explicit acquisition extension: the Henodus Fossil is included in rare Mesozoic archaeology loot, and the Transmogrifier converts it into a placeable Henodus Eggs block. The block uses the existing underwater egg lifecycle and hatches one baby Henodus. The fossil, egg block, archaeology entry, Transmogrifier recipe, tags, Creative Tab entries, recipe mapping and Paleopedia entry are target-only additions, not claims about donor parity.
+Donor-backed acquisition content is the Henodus Spawn Egg only. The pinned donor has no Henodus-specific fossil or egg registration or artwork. The former UP3-only Henodus Fossil and Henodus Eggs extension has been removed: no custom item/block registration, texture, archaeology drop, recipe-mapping entry or Creative Tab entry remains. The informational Paleopedia page now uses barrier placeholders for unavailable fossil/egg slots and maps only the donor Spawn Egg.
 
 The donor class implements `Bucketable`, but its `getBucketItemStack()` returns `HYNERPETON_BUCKET`; the donor does not register a Henodus bucket. This broken cross-species conversion is deliberately not carried over as working Henodus bucket functionality. Henodus continues to use the donor's shared Hynerpeton sound events.
 
@@ -64,11 +64,11 @@ The donor class implements `Bucketable`, but its `getBucketItemStack()` returns 
 - [x] Animation definitions
 - [x] Renderers
 - [x] Spawn Eggs and creative tab entries
-- [x] Henodus Fossil and Henodus Eggs extension: archaeology loot, Transmogrifier recipe, underwater hatch block, Mesozoic tags, recipe mapping and Paleopedia
-- [x] Cotylorhynchus Rotund Fossil and Grog items
+- [x] Henodus acquisition constrained to the donor: Spawn Egg only; local Fossil/Egg extension removed
+- [x] Cotylorhynchus Rotund Fossil, donor-art Egg item-only and Grog items
 - [x] Cotylorhynchus food/block tags and recipe-mapping tags
 - [x] Donor body textures, Cotylorhynchus sounds, Grog particle definitions/textures and item models
-- [ ] Exact-HEAD JAR/resource verification for Henodus acquisition and partial-tick parity adapter
+- [ ] Exact-HEAD JAR/resource verification for the item correction and partial-tick parity adapter
 - [ ] Dedicated-server startup
 - [ ] Client model bake/rendering
 - [ ] In-world AI, interaction, breeding and visual acceptance

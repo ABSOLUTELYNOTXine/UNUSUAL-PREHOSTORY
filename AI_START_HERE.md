@@ -1,3 +1,5 @@
+**LATEST ACQUISITION-CONTENT CORRECTION — 2026-12-03:** Cotylorhynchus keeps the donor-backed Rotund Fossil (its PNG was verified byte-for-byte against the pinned donor) and now exposes the donor's orphan `cotylorhynchus_egg.png` as a plain, non-placeable item. The donor does not implement a Cotylorhynchus egg entity, throwable item, placed egg or hatch lifecycle, so none has been invented. Henodus is limited to its donor Spawn Egg: the UP3-only Henodus Fossil/Egg registrations, textures, item/block models, archaeology drop, recipe-mapping entries and synthetic advancement strings have been removed. Its Paleopedia entry no longer points to those removed items. **This source correction is newer than Build #383 and is not yet CI-validated.**
+
 **LATEST RECONCILIATION — 2026-12-03:** Build #383 (Actions run 47112902690) passed on GitHub-hosted windows-2022 / Java 17 at exact source commit 22dbd3b8c2eb289fdf6d8b0ef4abc11446e5b3b8. It passed pinned-source/model checks, DataGen, strict JSON/model/sound references, UV validation, Forge compilation, distributable JAR/checksum verification, artifact upload and private Release publication. This is the first successful full build after the global plushie removal and supersedes post-removal failures/cancellation #381 and #382. Client model bake, dedicated-server startup and in-game acceptance remain separate gates. Cotylorhynchus and Henodus runtime acceptance remains pending.
 
 - Build #383 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47112902690
@@ -93,9 +95,9 @@ Before selecting a creature, inspect the complete old-future-stuff implementatio
 
 6. Continue to keep source integration, exact-HEAD CI, dedicated-server/client loading and user in-world acceptance as separate evidence states.
 
-7. **Cotylorhynchus and Henodus — source integrated:** Build #377 validated their initial core; post-removal Build #383 also passed the exact current source. The Plushie/Kit experiment was rejected and removed completely under the global no-plushie rule. Do not reintroduce any part of it. Client/server/in-game acceptance remains pending.
+7. **Cotylorhynchus and Henodus — core source integrated; acquisition reconciled:** Cotylorhynchus has the donor Rotund Fossil and a plain item using the donor's orphan egg icon; Henodus has only its donor Spawn Egg, with the target-only Fossil/Egg experiment removed. Build #383 predates this item correction, so the current source still needs exact-HEAD CI. Client/server/in-game acceptance remains pending. The global no-plushie rule remains absolute.
 
-8. **Next authorized AP ports:** the Cotylorhynchus/Henodus source-build gate is closed by Build #383. Prepare the separate Animation Lab, inspect all 40 Triceratops/Tyrannosaurus clips and record the developer's decisions; then port Triceratops first and Tyrannosaurus second. Use only AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`. Preserve every definition; clips not currently model-connected are not to be deleted or dismissed.
+8. **Next authorized AP ports:** the Cotylorhynchus/Henodus item correction now needs a fresh exact-HEAD build; do not treat Build #383 as validating it or advance the dependent port sequence until it passes. Prepare the separate Animation Lab, inspect all 40 Triceratops/Tyrannosaurus clips and record the developer's decisions; then port Triceratops first and Tyrannosaurus second. Use only AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`. Preserve every definition; clips not currently model-connected are not to be deleted or dismissed.
 
 ## 4. Current implementation and verification state
 
@@ -155,7 +157,7 @@ Three additional integrations sit outside the original 34 denominator:
 
 That makes **27 ported species integrated into UP3 overall** when counting the 24 direct members of the 34 plus these three separate integrations. This is a source-integration count, not a claim that all 25 have individually completed client, dedicated-server and in-world acceptance.
 
-**Latest code/build validation:** Cotylorhynchus and Henodus core passed Build #377 (tested source `7f094ede852bfdd101a17589ab2aa4f31d894aa7`). The later Plushie/Kit experiment was rejected and removed completely. Build #381 was cancelled; Build #382 failed strict-resource validation on a missing particle texture referenced only by the removed model. Neither produced a JAR. Build #377 remains the latest successful core build; post-removal CI has not yet run. Runtime acceptance is separate.
+**Latest code/build validation:** Cotylorhynchus and Henodus core passed Build #377. After the rejected Plushie/Kit experiment and resource cleanup, Build #383 (Actions run `47112902690`, tested source `22dbd3b8c2eb289fdf6d8b0ef4abc11446e5b3b8`) passed the complete GitHub-hosted `windows-2022` / Java 17 pipeline. The donor-alignment item correction described at the top of this file is newer than Build #383 and has not yet been built. Treat #383 as the last successful pre-correction validation only. Dedicated-server startup, client model bake and in-world acceptance remain separate gates.
 
 **Other project-state distinctions:**
 - Austroraptor is paused and not counted as ported.

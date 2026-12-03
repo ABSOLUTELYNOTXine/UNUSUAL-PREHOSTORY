@@ -310,7 +310,6 @@ public class UP2Blocks {
     public static final RegistryObject<Block> LEEDSICHTHYS_SLICE_SLAB = registerBlock("leedsichthys_slice_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(LEEDSICHTHYS_SLICE_BLOCK.get())));
 
     public static final RegistryObject<Block> RHIZODUS_ROE = registerEggBlock("rhizodus_roe", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.RHIZODUS::get, 1));
-    public static final RegistryObject<Block> HENODUS_EGGS = registerEggBlock("henodus_eggs", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.HENODUS::get, 1));
 
     private static <T extends Block> RegistryObject<T> registerEggBlock(String name, Supplier<T> supplier) {
         RegistryObject<T> block = BLOCKS.register(name, supplier);

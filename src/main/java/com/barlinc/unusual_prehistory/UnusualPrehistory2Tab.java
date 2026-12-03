@@ -226,7 +226,6 @@ public class UnusualPrehistory2Tab {
                         output.accept(ROTUND_FOSSIL.get());
                         output.accept(SHORT_WING_FOSSIL.get());
                         output.accept(FOOTPRINT_FOSSIL.get());
-                        output.accept(HENODUS_FOSSIL.get());
                         output.accept(FORCIPULE_FOSSIL.get()); // arthropleura
                         output.accept(ANVIL_FOSSIL.get()); // stethacanthus
                         output.accept(AGED_FEATHER.get()); // talpanas
@@ -256,12 +255,12 @@ public class UnusualPrehistory2Tab {
 
                         output.accept(UP2Blocks.AEGIROCASSIS_EGGS.get());
                         output.accept(UP2Blocks.AMMONITE_EGGS.get());
-                        output.accept(UP2Blocks.HENODUS_EGGS.get());
                         output.accept(UP2Blocks.CAMEROCERAS_EGGS.get());
                         output.accept(UP2Blocks.GIANT_CAMPANILE_EGGS.get());
                         output.accept(UP2Blocks.ARTHROPLEURA_EGGS.get());
                         output.accept(UP2Blocks.CONCAVENATOR_EGG.get());
                         output.accept(UP2Blocks.THERIZINOSAURUS_EGG.get());
+                        output.accept(COTYLORHYNCHUS_EGG.get());
                         output.accept(UP2Blocks.LEEDSICHTHYS_ROE.get());
                         output.accept(HESPERORNIS_EGG.get());
                         output.accept(ANUROGNATHUS_EGG.get());
