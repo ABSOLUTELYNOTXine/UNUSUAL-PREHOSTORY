@@ -593,6 +593,8 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.translateAdvancement("revive_leptictidium", "Plague Carriers", "Revive a Leptictidium");
         this.translateAdvancement("revive_lobe_finned_fish", "Shark Bait, Hoo Ha Ha!", "Revive a Lobe Finned Fish");
         this.translateAdvancement("revive_lystrosaurus", "Survivalist", "Revive a Lystrosaurus");
+        this.translateAdvancement("obtain_henodus_eggs", "Eggs in the Depths", "Obtain Henodus eggs");
+        this.translateAdvancement("revive_henodus", "Return of the Shell", "Revive a Henodus");
         this.translateAdvancement("revive_majungasaurus", "Camouflaging Cannibal", "Revive a Majungasaurus");
         this.translateAdvancement("revive_manipulator", "Mandibles", "Revive a Manipulator");
         this.translateAdvancement("revive_megalania", "The Giant Goanna", "Revive a Megalania");

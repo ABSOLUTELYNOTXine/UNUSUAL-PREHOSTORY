@@ -205,6 +205,8 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(UP2Blocks.LEEDSICHTHYS_ROE);
         this.item(LEEDSICHTHYS_SLICE);
         this.item(UP2Blocks.THERIZINOSAURUS_EGG);
+        this.item(UP2Items.HENODUS_FOSSIL);
+        this.item(UP2Blocks.HENODUS_EGGS);
 
         // Future
 //        this.item(BRUTE_FOSSIL);
