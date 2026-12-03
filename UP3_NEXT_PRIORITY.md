@@ -7,7 +7,7 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 ## Latest reconciliation — 2026-12-03
 
-The Therizinosaurus, Leedsichthys and Concavenator source implementations are present in `main`. Their source/model/animation/resource fixes passed exact-source Build #360 (run `46478942945`, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`). The JARs were independently checked for the required item/block model and blockstate files. Do not repeat the Nov 30 "missing from main" audit as if it were current. The user's in-game acceptance of this trio remains a separate gate. Cotylorhynchus and Henodus were then source-integrated on 2026-12-03; this later source state has not yet passed exact-HEAD CI or runtime acceptance.
+The Therizinosaurus, Leedsichthys and Concavenator source implementations are present in `main`. Their source/model/animation/resource fixes passed exact-source Build #360 (run `46478942945`, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`). The JARs were independently checked for the required item/block model and blockstate files. Do not repeat the Nov 30 "missing from main" audit as if it were current. The user's in-game acceptance of this trio remains a separate gate. Cotylorhynchus and Henodus were source-integrated on 2026-12-03 and their core ports passed Build #377; the later Plushie/Kit experiment was rejected and completely removed. Runtime acceptance remains pending.
 
 ## Recount — UP2 2.0.0 new-species set (2026-12-03)
 
@@ -64,6 +64,8 @@ This is the sole authorized source for all future creature ports:
 The Therizinosaurus, Leedsichthys and Concavenator sequence is now source/resource integrated and passed Build #360. Cotylorhynchus and Henodus are now source-integrated separately, pending exact-HEAD CI, client model bake and in-game tests. Keep all in-game acceptance as a separate gate. For any next UP2 2.0.0 port, choose from the six remaining candidates only after auditing the complete pinned `old-future-stuff` implementation and resources. Candidate selection is not permission to revive excluded or paused species.
 
 ## Explicit scope decisions
+
+**Global content exclusion — plushies:** no plushie items, blocks, kits, mob hooks, renderers, recipes, registrations or assets are allowed anywhere in UP3. The Cotylorhynchus Plushie/Kit experiment was rejected and fully removed. Never restore it from historical commits or donor archives.
 
 - **Bananogmius:** excluded. Residual files or partial implementations do not override this decision.
 - **Prognathodon:** explicitly excluded from the mod; Mosasaurus already occupies its place in the roster and is integrated. Do not port or re-add Prognathodon.

@@ -1,4 +1,4 @@
-**LATEST RECONCILIATION — 2026-12-03:** Live `main` contains Cotylorhynchus and Henodus core ports plus the Cotylorhynchus Plushie/Kit source integration. The core mob ports passed Build #377 (run `47103181979`, tested source `7f094ede852bfdd101a17589ab2aa4f31d894aa7`). Build #380 (run `47107372732`) failed at `compileJava` on one Forge 1.20.1 API mismatch in `PlushableMob`: base `Entity#getRandom()` is unavailable. Commit `e9dedb9bbfecdfd33b5fab79f6606f26cedd57f8` fixes it to `entity.level().getRandom()`. Build #381 (run `47108746024`, tested source `4df22ea6cd5dfbe618b8c2d20c8dc27fdaba53b6`) is validating the combined state. Its DataGen step is in progress; no new JAR or Release is available yet. Client model bake, dedicated-server startup and in-game acceptance remain separate gates. The earlier Therizinosaurus, Leedsichthys and Concavenator changes remain covered by Build #360.
+**LATEST RECONCILIATION — 2026-12-03:** Live `main` contains the Cotylorhynchus and Henodus core ports. Those core ports passed GitHub Actions Build #377 (run `47103181979`, tested source `7f094ede852bfdd101a17589ab2aa4f31d894aa7`). The later Cotylorhynchus Plushie/Kit experiment was explicitly rejected by the developer and fully removed from active source: no plushie block/item, kit, mob hook, renderer, registry entry or asset may exist in UP3. Build #381 (run `47108746024`) was cancelled during DataGen. Build #382 (run `47109571013`) failed strict resource validation because the now-removed plushie model referenced a missing mod-local particle texture. Neither run produced a JAR or Release. Build #377 remains the latest successful CI/JAR for the Cotylorhynchus and Henodus core ports; no post-removal build has been run. Client model bake, dedicated-server startup and in-game acceptance remain separate gates. The earlier Therizinosaurus, Leedsichthys and Concavenator changes remain covered by Build #360.
 
 **PROGNATHODON — EXCLUDED:** The developer explicitly removed Prognathodon from the mod's planned content. **Mosasaurus occupies its place and is already integrated** as the existing approved exception. Do not port or re-add Prognathodon, and do not duplicate Mosasaurus.
 
@@ -27,7 +27,7 @@ Build #311 remains the prior validated base for the previously accepted Ichthyos
 **PREVIOUS SUCCESSFUL BUILD BEFORE BASELINE #311 — 2026-11-29:** Build #293 (run `46267840270`, tested source commit `b34e0dfa29b85d4797a64b55b15d0250463da625`) passed CI and published its test JARs. It is historical validation only; Build #311 is the current baseline. Its former artifact/release links and checksums are superseded for current testing. Run: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46267840270
 
 Build #284 contains the corrected Rhizodus historical atlas/resource path and the partial-tick animation adapter fix in all three species. It passed CI, and the user subsequently confirmed the three species work in-game. Build #283 was the rejected pre-correction test build and must not be used for further acceptance checks. Build #284 has passed exact-HEAD CI; its runtime behavior still needs the user's in-game verification.
-Last reconciled: 2026-12-02  
+Last reconciled: 2026-12-03  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Working branch: main
 
@@ -62,6 +62,8 @@ Before selecting a creature, inspect the complete old-future-stuff implementatio
 
 **Explicit exclusions and pauses still apply:** Bananogmius remains excluded even though residual/incomplete files exist; do not revive it automatically. Coelophysis and Austroraptor remain paused. Eryon remains retired. Dimorphodon remains deferred. These decisions are not overridden by the new donor-source rule.
 
+**PLUSHIES — GLOBALLY PROHIBITED:** Do not add plushie items, blocks, kits, drop hooks, mob interfaces, renderers, recipes, registrations, tags, models, textures or any other plushie content anywhere in UP3. The Cotylorhynchus Plushie/Kit experiment was explicitly rejected and completely removed. Do not restore it from an earlier commit, donor archive or stale document.
+
 **AP:** Mosasaurus remains the existing AP replacement for Prognathodon. The user has separately authorized only Triceratops then Tyrannosaurus from pinned AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; no other AP species or systems are authorized.
 
 ## 3. Current work order
@@ -82,7 +84,7 @@ Before selecting a creature, inspect the complete old-future-stuff implementatio
 
 6. Continue to keep source integration, exact-HEAD CI, dedicated-server/client loading and user in-world acceptance as separate evidence states.
 
-7. **Cotylorhynchus and Henodus — source integrated:** core ports passed Build #377; the Cotylorhynchus Plushie/Kit follow-up is source-integrated and is being checked by Build #381 after the Forge 1.20.1 random-source adapter correction. In-game acceptance is still pending.
+7. **Cotylorhynchus and Henodus — source integrated:** core ports passed Build #377. The later Plushie/Kit experiment was rejected and removed completely under the global no-plushie rule. Do not reintroduce any part of it. In-game acceptance remains pending.
 
 8. **Next authorized AP ports:** Triceratops first, Tyrannosaurus second, only after the current Cotylorhynchus/Henodus build gate is closed. Use pinned AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda` only for these two named species. Their animation pre-audit is in `UP3_TRICERATOPS_TYRANNOSAURUS_ANIMATION_AUDIT.md`; do not infer behavior from unused clip names.
 
@@ -144,7 +146,7 @@ Three additional integrations sit outside the original 34 denominator:
 
 That makes **27 ported species integrated into UP3 overall** when counting the 24 direct members of the 34 plus these three separate integrations. This is a source-integration count, not a claim that all 25 have individually completed client, dedicated-server and in-world acceptance.
 
-**Latest code/build validation:** Cotylorhynchus and Henodus core passed Build #377 (tested source `7f094ede852bfdd101a17589ab2aa4f31d894aa7`). Their Plushie/Kit follow-up is source-integrated and is under exact-HEAD verification in Build #381 (`4df22ea6cd5dfbe618b8c2d20c8dc27fdaba53b6`). The Therizinosaurus, Leedsichthys and Concavenator corrections remain covered by Build #360. Runtime acceptance is separate.
+**Latest code/build validation:** Cotylorhynchus and Henodus core passed Build #377 (tested source `7f094ede852bfdd101a17589ab2aa4f31d894aa7`). The later Plushie/Kit experiment was rejected and removed completely. Build #381 was cancelled; Build #382 failed strict-resource validation on a missing particle texture referenced only by the removed model. Neither produced a JAR. Build #377 remains the latest successful core build; post-removal CI has not yet run. Runtime acceptance is separate.
 
 **Other project-state distinctions:**
 - Austroraptor is paused and not counted as ported.

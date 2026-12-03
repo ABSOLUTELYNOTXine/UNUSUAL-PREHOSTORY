@@ -1,7 +1,6 @@
 package com.barlinc.unusual_prehistory.events;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
-import com.barlinc.unusual_prehistory.client.renderer.block.PlushieBlockRenderer;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Therizinosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Leedsichthys;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Concavenator;
@@ -162,7 +161,6 @@ public class ClientModEvents {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(UP2BlockEntities.PLUSHIE_BLOCK_ENTITY.get(), PlushieBlockRenderer::new);
         // Update 1
         event.registerEntityRenderer(UP2Entities.CARNOTAURUS.get(), CarnotaurusRenderer::new);
         event.registerEntityRenderer(UP2Entities.DIPLOCAULUS.get(), DiplocaulusRenderer::new);

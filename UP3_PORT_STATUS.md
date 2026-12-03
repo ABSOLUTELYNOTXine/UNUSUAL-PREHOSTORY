@@ -5,6 +5,8 @@ Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`
 Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
+**Global exclusion:** plushies are not allowed anywhere in UP3. The Cotylorhynchus Plushie/Kit experiment was rejected and completely removed. Never reintroduce plushie items, blocks, kits, hooks, renderers, registrations or assets.
+
 ## Current source-integration count
 
 The UP2 2.0.0 migration set contains **34 actual new mob species** (36 new active entity IDs minus the multipart helper and supporting egg projectile). Live `main` contains **24/34 direct integrations (70.6%)** with active entity registrations and connected entity/model/renderer implementation.
@@ -25,9 +27,9 @@ Mosasaurus is the approved AP-sourced replacement for Prognathodon. It is not a 
 
 Three other integrations are outside the 34-species denominator: Coelophysis, Anurognathus and Mosasaurus. Therefore the overall UP3 port-integration roster is **27 species** (24 + 3), excluding all mobs already present in the UP2 1.4.3 base.
 
-## Latest exact-source validation — Build #360
+## Earlier exact-source validation — Build #360
 
-Cotylorhynchus and Henodus were subsequently source-integrated on 2026-12-03. They are **not covered by Build #360**; exact-HEAD CI, packaged-JAR checks, client model bake and in-game behavior remain pending. Their donor-boundary decisions are recorded in `UP3_COTYLORHYNCHUS_HENODUS_PORT_AUDIT.md`.
+Cotylorhynchus and Henodus were subsequently source-integrated on 2026-12-03 and their core ports passed Build #377 (run `47103181979`, tested source `7f094ede852bfdd101a17589ab2aa4f31d894aa7`). The later Plushie/Kit experiment was explicitly rejected and removed completely. Build #381 was cancelled; Build #382 failed strict resource validation on the missing particle texture from the now-deleted plushie model. No JAR was produced by either run. Current post-removal source has not yet received a fresh exact-HEAD build or runtime acceptance.
 
 Build #360 (Actions run `46478942945`) completed successfully on GitHub-hosted `windows-2022` / Java 17 using tested source commit `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`. It validated the Therizinosaurus, Leedsichthys and Concavenator corrections, animation parity, DataGen/generated resources, strict JSON/model/sound/texture checks, UV audit, Forge compilation, packaged JARs and checksums, artifact upload and Release publication.
 
@@ -49,11 +51,11 @@ The new trio is source/build/resource integrated; user in-game acceptance remain
 | Brontoscorpio | Registered and source-integrated |
 | Cameroceras | Registered and source-integrated |
 | Concavenator | Registered and source-integrated |
-| Cotylorhynchus | Registered and source-integrated; exact-HEAD validation pending |
+| Cotylorhynchus | Registered and source-integrated; core passed Build #377; runtime acceptance pending |
 | Cryptoclidus | Registered and source-integrated |
 | Giant Campanile | Registered and source-integrated |
 | Hesperornis | Registered and source-integrated |
-| Henodus | Registered and source-integrated; exact-HEAD validation pending |
+| Henodus | Registered and source-integrated; core passed Build #377; runtime acceptance pending |
 | Hynerpeton | Registered and source-integrated |
 | Ichthyosaurus | Registered and source-integrated |
 | Leedsichthys | Registered and source-integrated |
