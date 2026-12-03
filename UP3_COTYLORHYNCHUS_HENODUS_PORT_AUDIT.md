@@ -40,7 +40,7 @@ Behavior carried into the target:
 - Land/water navigation and move/look control switching.
 - Donor attributes, collision behavior, breeding and animation-state selection.
 
-Donor-backed acquisition content is the Henodus Spawn Egg only. The pinned donor has no Henodus-specific fossil or egg registration.
+Donor-backed acquisition content is the Henodus Spawn Egg only. The pinned donor has no Henodus-specific fossil or egg registration. UP3 adds an explicit acquisition extension: the Henodus Fossil is included in rare Mesozoic archaeology loot, and the Transmogrifier converts it into a placeable Henodus Eggs block. The block uses the existing underwater egg lifecycle and hatches one baby Henodus. The fossil, egg block, archaeology entry, Transmogrifier recipe, tags, Creative Tab entries, recipe mapping and Paleopedia entry are target-only additions, not claims about donor parity.
 
 The donor class implements `Bucketable`, but its `getBucketItemStack()` returns `HYNERPETON_BUCKET`; the donor does not register a Henodus bucket. This broken cross-species conversion is deliberately not carried over as working Henodus bucket functionality. Henodus continues to use the donor's shared Hynerpeton sound events.
 
@@ -51,6 +51,7 @@ The donor class implements `Bucketable`, but its `getBucketItemStack()` returns 
 - Cotylorhynchus and Henodus preserve the donor's fixed `eyeHeight` values (`1.6F` and `0.2F`) through `getStandingEyeHeight(Pose, EntityDimensions)` overrides because the Forge 1.20.1 `EntityType.Builder` has no `eyeHeight(...)` method.
 - STEP_HEIGHT is represented with `ForgeMod.STEP_HEIGHT_ADDITION` using the donor-equivalent additional height.
 - Henodus uses UP3's `BlockPathTypes.WATER` and existing amphibious navigation/goals.
+- Henodus `IDLE` and `SWIM_IDLE` blending use the explicit partial-tick helper scale `1.5F`, matching the adapter already used by Lorrainosaurus. This corrects the overload selected by Forge 1.20.1 without changing donor `WALK` or `SWIM` keyframes.
 - Grog particles use the donor's `SpellParticle.Provider` registrations and donor particle JSON/frame textures.
 - No donor natural-spawn rule was found/added. No extra eggs, fossils, sounds, loot or spawn rules were invented.
 
@@ -63,10 +64,11 @@ The donor class implements `Bucketable`, but its `getBucketItemStack()` returns 
 - [x] Animation definitions
 - [x] Renderers
 - [x] Spawn Eggs and creative tab entries
+- [x] Henodus Fossil and Henodus Eggs extension: archaeology loot, Transmogrifier recipe, underwater hatch block, Mesozoic tags, recipe mapping and Paleopedia
 - [x] Cotylorhynchus Rotund Fossil and Grog items
 - [x] Cotylorhynchus food/block tags and recipe-mapping tags
 - [x] Donor body textures, Cotylorhynchus sounds, Grog particle definitions/textures and item models
-- [ ] JAR/resource verification
+- [ ] Exact-HEAD JAR/resource verification for Henodus acquisition and partial-tick parity adapter
 - [ ] Dedicated-server startup
 - [ ] Client model bake/rendering
 - [ ] In-world AI, interaction, breeding and visual acceptance

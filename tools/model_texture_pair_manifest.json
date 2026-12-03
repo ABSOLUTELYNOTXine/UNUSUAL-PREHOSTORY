@@ -775,7 +775,8 @@
           "role": "body",
           "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/HenodusRenderer.java"
         }
-      ]
+      ],
+      "historical_model_adapter": "henodus_partial_tick_animation_helper"
     }
   ],
   "multipart_species": [

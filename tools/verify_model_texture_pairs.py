@@ -567,6 +567,27 @@ def normalize_partial_tick_animation_helper(source: str, expected_calls: int, la
     return source.replace(target_call, "this.animateSmooth(")
 
 
+def normalize_henodus_partial_tick_animation_helper(source: str, label: str) -> str:
+    """Normalize only Henodus's two Forge 1.20 partial-tick idle-animation adapter calls."""
+    calls = (
+        (
+            "this.animateIdleSmooth(entity.idleAnimationState, HenodusAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 1.5F);",
+            "this.animateIdleSmooth(entity.idleAnimationState, HenodusAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount);",
+        ),
+        (
+            "this.animateIdleSmooth(entity.swimIdleAnimationState, HenodusAnimations.SWIM_IDLE, ageInTicks, partialTicks, limbSwingAmount, 1.5F);",
+            "this.animateIdleSmooth(entity.swimIdleAnimationState, HenodusAnimations.SWIM_IDLE, ageInTicks, partialTicks, limbSwingAmount);",
+        ),
+    )
+    if source.count("this.animateIdleSmooth(") != 2:
+        raise AssertionError(f"{label}: expected exactly two Henodus idle blend calls.")
+    for target_call, donor_call in calls:
+        if source.count(target_call) != 1:
+            raise AssertionError(f"{label}: missing or altered Henodus partial-tick blend call: {target_call}")
+        source = source.replace(target_call, donor_call)
+    return source
+
+
 def validate_additional_historical_model(project_root: Path, historical_root: Path, target_layers: str, target_events: str, donor_layers: str, donor_events: str, model: dict, species_id: str) -> dict:
     label = f"{species_id}/{model['class']}"
     target_source = read_text(project_root / model["target_model"])
@@ -1692,6 +1713,8 @@ def verify(project_root: Path, donor_root: Path, independent_root: Path, manifes
                     normalized = normalize_partial_tick_animation_helper(
                         normalized, int(entry["partial_tick_animation_calls"]), label
                     )
+                elif component == "model" and entry.get("historical_model_adapter") == "henodus_partial_tick_animation_helper":
+                    normalized = normalize_henodus_partial_tick_animation_helper(normalized, label)
                 if component == "renderer" and entry.get("historical_renderer_adapter") == "coelophysis_eepy":
                     normalized = normalize_coelophysis_renderer_source(normalized)
                 if normalized != source_source:

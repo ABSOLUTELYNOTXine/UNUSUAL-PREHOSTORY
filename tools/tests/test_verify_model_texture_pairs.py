@@ -28,6 +28,21 @@ class ModelTexturePairTests(unittest.TestCase):
         self.assertIn("this.pickVariantForSpawn(level)", shared_finalize)
         self.assertIn("hasExplicitVariant", shared_finalize)
 
+    def test_henodus_partial_tick_idle_calls_normalize_only_the_two_expected_adapters(self):
+        target = """\
+this.animateIdleSmooth(entity.idleAnimationState, HenodusAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 1.5F);
+this.animateIdleSmooth(entity.swimIdleAnimationState, HenodusAnimations.SWIM_IDLE, ageInTicks, partialTicks, limbSwingAmount, 1.5F);
+"""
+        expected = """\
+this.animateIdleSmooth(entity.idleAnimationState, HenodusAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount);
+this.animateIdleSmooth(entity.swimIdleAnimationState, HenodusAnimations.SWIM_IDLE, ageInTicks, partialTicks, limbSwingAmount);
+"""
+        self.assertEqual(pairs.normalize_henodus_partial_tick_animation_helper(target, "HenodusModel"), expected)
+        with self.assertRaises(AssertionError):
+            pairs.normalize_henodus_partial_tick_animation_helper(target.replace("1.5F", "1.0F", 1), "HenodusModel")
+        with self.assertRaises(AssertionError):
+            pairs.normalize_henodus_partial_tick_animation_helper(target.replace("SWIM_IDLE", "IDLE", 1), "HenodusModel")
+
     def test_body_layer_whitespace_normalization(self):
         a = "public static LayerDefinition createBodyLayer(){return LayerDefinition.create(mesh,128,128);}"
         b = "public static LayerDefinition createBodyLayer() { return LayerDefinition.create(mesh, 128, 128); }"

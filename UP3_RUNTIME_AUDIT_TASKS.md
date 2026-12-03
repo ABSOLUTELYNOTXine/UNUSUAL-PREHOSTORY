@@ -26,10 +26,12 @@ Build #383 passed source/resource/package checks for its tested commit. It is no
 - [ ] Confirm correct texture/model/animation playback in-world.
 - [ ] Check adult/baby rendering, dimensions, attributes and Spawn Eggs.
 - [ ] Check preserved donor AI, movement, interactions and sounds.
-- [ ] Verify existing revival/acquisition content and Paleopedia links.
+- [ ] Verify Cotylorhynchus revival/acquisition content and Paleopedia links.
+- [ ] Henodus extension: excavate Henodus Fossil from rare Mesozoic archaeology; verify Transmogrifier output; place Henodus Eggs underwater; confirm the block survives/reloads and hatches one baby Henodus; verify owner advancement and Paleopedia recipe mapping.
+- [ ] Henodus animation: verify land walk/run transition, swimming, idle and swim-idle on the exact current JAR. Confirm corrected partial-tick blending removes visible snapping without changing donor WALK/SWIM motion.
 - [ ] Dedicated-server startup and save/reload smoke for both entities.
 
-Their core source passed Build #377. The post-removal exact-source Build #383 also passed. No plushie content is allowed or expected.
+Their core source passed Build #377. Post-removal builds #383 and #384 passed before the latest Henodus correction/acquisition additions. Build #385 exposed a strict model-parity validator gap for the two-call Henodus partial-tick adapter; do not revert the source correction to satisfy the old validator. A targeted normalizer and full acquisition extension are included in the next exact-HEAD build. No plushie content is allowed or expected.
 
 ### Triceratops and Tyrannosaurus — not yet ported
 
