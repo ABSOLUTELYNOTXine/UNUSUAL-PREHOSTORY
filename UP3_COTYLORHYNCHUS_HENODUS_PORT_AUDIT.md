@@ -16,6 +16,8 @@ This is a source integration only. Build #360 predates these changes and does no
 
 The pinned donor defines 10 animation clips: `BABY_TRANSFORM`, `IDLE`, `SIT`, `SLEEP`, `WALK`, `RUN`, `SWIM`, `EAT_BLEND`, `GROG_BREW_BLEND` and `GROG_BURP_BLEND`. The donor model and animation class are transferred; the Forge 1.20 model uses UP3's partial-tick smooth-animation helper for the smooth states.
 
+The donor and target both leave `SIT` defined but unused by the model; this is an existing dormant donor clip, not a missing ported state.
+
 Behavior carried into the target:
 - Frugivore temptation and feeding via the existing UP3 diet tag.
 - Grazing when standing over donor-listed food blocks.
@@ -30,7 +32,7 @@ The donor also supplies a Cotylorhynchus Plushie and `PlushableMob` hook. The cu
 
 ## Henodus
 
-The pinned donor defines eight animation clips: `SWIM_IDLE`, `SWIM`, `IDLE`, `WALK`, `SIFTING`, `HIDE`, `KOOPA` and `KOOPA_SPIN_BLEND`. The donor model, animation class and renderer are transferred.
+The pinned donor defines eight animation clips: `SWIM_IDLE`, `SWIM`, `IDLE`, `WALK`, `SIFTING`, `HIDE`, `KOOPA` and `KOOPA_SPIN_BLEND`. The donor model, animation class and renderer are transferred. The donor and target model both call only `SWIM_IDLE`, `SWIM`, `IDLE` and `WALK`; `SIFTING`, `HIDE`, `KOOPA` and `KOOPA_SPIN_BLEND` are defined but already unused in the pinned donor.
 
 Behavior carried into the target:
 - Amphibious panic, herbivore temptation, leave-water and enter-water goals.
