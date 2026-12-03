@@ -86,8 +86,8 @@ public class HenodusModel extends UP2Model<Henodus> {
             this.animateWalk(HenodusAnimations.WALK, limbSwing, limbSwingAmount, 2, 4);
         }
 
-		this.animateIdleSmooth(entity.idleAnimationState, HenodusAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount);
-        this.animateIdleSmooth(entity.swimIdleAnimationState, HenodusAnimations.SWIM_IDLE, ageInTicks, partialTicks, limbSwingAmount);
+		this.animateIdleSmooth(entity.idleAnimationState, HenodusAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 1.5F);
+        this.animateIdleSmooth(entity.swimIdleAnimationState, HenodusAnimations.SWIM_IDLE, ageInTicks, partialTicks, limbSwingAmount, 1.5F);
 
         this.faceTarget(entity, netHeadYaw, headPitch, 2, head);
 
