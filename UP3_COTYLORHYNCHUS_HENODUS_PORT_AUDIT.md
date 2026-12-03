@@ -10,7 +10,7 @@ Donor: read-only `original-mods/Unusual-Prehistory-2-old-future-stuff` at `dee4e
 
 Both species now have source-level entity, model, animation, renderer, registration, attributes, required data tags, Spawn Egg and donor-backed assets connected in UP3. Cotylorhynchus additionally has its Rotund Fossil and Sweet/Foul Grog items, sounds, and particle resources.
 
-This is a source integration only. Build #360 predates these changes and does not validate them. No new build, JAR inspection, dedicated-server startup, client model bake or in-world test is claimed here.
+This is a source integration with an exact-HEAD GitHub Actions validation in progress: Build #376, run `47101993039`, source commit `7ec29b98f6cc4e755df6cfad747528c1a917c5e8`. Build #360 predates these changes and does not validate them. Do not treat Build #376 as passed until its full DataGen, strict-resource, UV, Forge compile, JAR and Release pipeline completes. Dedicated-server startup, client model bake and in-world tests remain separate gates.
 
 ## Cotylorhynchus
 
@@ -48,6 +48,7 @@ The donor class implements `Bucketable`, but its `getBucketItemStack()` returns 
 
 - Cotylorhynchus uses Forge 1.20.1's `defineSynchedData()` / `entityData.define(...)` form instead of the donor's newer builder signature.
 - Cotylorhynchus uses Forge 1.20.1's `getDimensions(Pose)` override instead of the donor's newer `getDefaultDimensions(Pose)` API; the Eepy dimensions and baby scale are unchanged.
+- Cotylorhynchus and Henodus preserve the donor's fixed `eyeHeight` values (`1.6F` and `0.2F`) through `getStandingEyeHeight(Pose, EntityDimensions)` overrides because the Forge 1.20.1 `EntityType.Builder` has no `eyeHeight(...)` method.
 - STEP_HEIGHT is represented with `ForgeMod.STEP_HEIGHT_ADDITION` using the donor-equivalent additional height.
 - Henodus uses UP3's `BlockPathTypes.WATER` and existing amphibious navigation/goals.
 - Grog particles use the donor's `SpellParticle.Provider` registrations and donor particle JSON/frame textures.
@@ -57,6 +58,7 @@ The donor class implements `Bucketable`, but its `getBucketItemStack()` returns 
 
 - [x] Entity classes and registrations
 - [x] Attributes
+- [x] Entity dimensions and donor eye-height values
 - [x] Models and model layers
 - [x] Animation definitions
 - [x] Renderers

@@ -1,6 +1,6 @@
 # UP3 project progress
 
-Last reconciled: 2026-12-02  
+Last reconciled: 2026-12-03  
 Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`  
 Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
@@ -11,13 +11,13 @@ The migration denominator is **34 actual mob species**: the 36 new active entity
 
 | Measure | Count | Meaning |
 |---|---:|---|
-| Directly integrated from the 34-species set | **22 / 34 (64.7%)** | Active entity registration plus connected entity/model/renderer implementation |
+| Directly integrated from the 34-species set | **24 / 34 (70.6%)** | Active entity registration plus connected entity/model/renderer implementation |
 | Content slots represented including Mosasaurus replacement | **23 / 34 (67.6%)** | Mosasaurus replaces excluded Prognathodon but is sourced from AP, not the 34-species donor set |
-| Not yet ported | **8** | Remaining candidates not currently integrated |
+| Not yet ported | **6** | Remaining candidates not currently integrated |
 | Removed/paused/excluded from original set | **3** | Antarctopelta, Dire Wolf and Austroraptor |
 | Prognathodon | **1 replacement** | Explicitly excluded; Mosasaurus fills its former content slot |
 
-### The 22 integrated species from the 34
+### The 24 integrated species from the 34
 
 1. Ammonite
 2. Ampyx
@@ -26,27 +26,27 @@ The migration denominator is **34 actual mob species**: the 36 new active entity
 5. Brontoscorpio
 6. Cameroceras
 7. Concavenator
-8. Cryptoclidus
-9. Giant Campanile
-10. Hesperornis
-11. Hynerpeton
-12. Ichthyosaurus
-13. Leedsichthys
-14. Lorrainosaurus
-15. Nihohae
-16. Pachyrhinosaurus
-17. Rhizodus
-18. Saltopus
-19. Setapedites
-20. Therizinosaurus
-21. Thylacine
-22. Woolly Mammoth
+8. Cotylorhynchus
+9. Cryptoclidus
+10. Giant Campanile
+11. Henodus
+12. Hesperornis
+13. Hynerpeton
+14. Ichthyosaurus
+15. Leedsichthys
+16. Lorrainosaurus
+17. Nihohae
+18. Pachyrhinosaurus
+19. Rhizodus
+20. Saltopus
+21. Setapedites
+22. Therizinosaurus
+23. Thylacine
+24. Woolly Mammoth
 
-### The 8 not yet ported from the 34
+### The 6 not yet ported from the 34
 
-- Cotylorhynchus
 - Gastric Brooding Frog
-- Henodus
 - King Lingcod
 - Lingcod
 - Shringasaurus
@@ -70,13 +70,13 @@ These are included in the overall UP3 source-integration roster but are not memb
 - **Coelophysis** — historical source integration; currently paused. Its combat extension's chase/stop/tail-whip sequence was accepted, but development remains paused.
 - **Mosasaurus** — scoped AP exception replacing Prognathodon; in-world behavior accepted by the developer.
 
-Therefore, the overall UP3 port-integration roster currently contains **25 species**: 22 direct members of the 34 plus these three outside-denominator integrations. This does not count the many mobs already present in the original UP2 1.4.3 Forge base.
+Therefore, the overall UP3 port-integration roster currently contains **27 species**: 24 direct members of the 34 plus these three outside-denominator integrations. This does not count the many mobs already present in the original UP2 1.4.3 Forge base.
 
 ## Roster/runtime status notes
 
 The developer has confirmed the following in-game: Ichthyosaurus, Mosasaurus, Woolly Mammoth, Brontoscorpio, Rhizodus, Thylacine and Anurognathus. The rest of the existing UP3 content is considered operational based on the developer's reports, with the known Hesperornis sideways-walking body snap retained as a minor accepted limitation.
 
-The three latest source integrations — Therizinosaurus, Leedsichthys and Concavenator — are included in the 22/34 count. Their source, animation, generated-resource, packaging and Forge-build checks passed Build #360, but separate in-game acceptance remains pending.
+Cotylorhynchus and Henodus are now source-integrated, bringing the direct migration count to 24/34. Their exact-HEAD validation is running in GitHub Actions run `47101993039` (Build #376) at source commit `7ec29b98f6cc4e755df6cfad747528c1a917c5e8`; do not treat the run as passed until its complete pipeline finishes. The earlier Therizinosaurus, Leedsichthys and Concavenator changes remain covered by Build #360. Client model bake and in-game acceptance for Cotylorhynchus and Henodus remain separate gates.
 
 ## Latest validated build
 
@@ -105,7 +105,7 @@ Build #311 remains the earlier verified baseline for the accepted Ichthyosaurus,
 
 - Count one species once regardless of variants, model layers or helper entities.
 - Do not count `arthropleura_part`, thrown eggs, projectiles, Spawn Eggs, fossils, embryos or egg/roe blocks as species.
-- Mosasaurus is not a direct port from the 34-species UP2 set. It is an AP-sourced replacement for Prognathodon; report both the direct 22/34 count and the roster-slot replacement count.
+- Mosasaurus is not a direct port from the 34-species UP2 set. It is an AP-sourced replacement for Prognathodon; report both the direct 24/34 count and the roster-slot replacement count.
 - Source integration, successful CI, client model bake, dedicated-server startup and in-world acceptance are separate evidence states.
 - New creature ports must use only the pinned, read-only `old-future-stuff` archive at `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`. Historical `old-main` imports remain as-is; do not use it as a donor for new ports.
 - GitHub Actions must use GitHub-hosted `windows-2022` / Java 17 only.
