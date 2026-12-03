@@ -130,11 +130,11 @@ public class Cotylorhynchus extends PrehistoricMob {
     }
 
     @Override
-    public @NotNull EntityDimensions getDefaultDimensions(@NotNull Pose pose) {
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose pose) {
         if (this.isEepy()) {
             return EEPY_DIMENSIONS.scale(this.getAgeScale());
         }
-        return super.getDefaultDimensions(pose);
+        return super.getDimensions(pose);
     }
 
     @Override
