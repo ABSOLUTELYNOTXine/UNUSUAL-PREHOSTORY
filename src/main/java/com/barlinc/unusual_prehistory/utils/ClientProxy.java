@@ -7,6 +7,7 @@ import com.barlinc.unusual_prehistory.entity.mob.base.AmbientMob;
 import com.barlinc.unusual_prehistory.entity.mob.update_1.Kimmeridgebrachypteraeschnidium;
 import com.barlinc.unusual_prehistory.entity.mob.update_5.Aegirocassis;
 import com.barlinc.unusual_prehistory.events.ClientForgeEvents;
+import com.barlinc.unusual_prehistory.events.GroogedClientEvents;
 import com.barlinc.unusual_prehistory.events.ScreenShakeEvent;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -33,6 +34,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void clientInit() {
         MinecraftForge.EVENT_BUS.register(new ClientForgeEvents());
+        MinecraftForge.EVENT_BUS.register(new GroogedClientEvents());
     }
 
     @Override
