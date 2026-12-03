@@ -4,7 +4,7 @@
 	"texture_size": [64, 64],
 	"textures": {
 		"0": "unusual_prehistory:block/cotylorhynchus_egg",
-		"particle": "unusual_prehistory:block/cotylorhynchus_egg"
+		"particle": "unusual_prehistory:block/cotylorhynchus_egg_particle"
 	},
 	"elements": [
 		{

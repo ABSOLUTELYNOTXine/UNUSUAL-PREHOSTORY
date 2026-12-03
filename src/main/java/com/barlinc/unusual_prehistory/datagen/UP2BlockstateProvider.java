@@ -1,6 +1,7 @@
 package com.barlinc.unusual_prehistory.datagen;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
+import com.barlinc.unusual_prehistory.blocks.egg.EggBlock;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
@@ -26,7 +27,21 @@ public class UP2BlockstateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
 
         this.cubeAllBlock(ASPHALT);
-        this.simpleBlock(COTYLORHYNCHUS_EGG.get(), this.models().getExistingFile(modLoc("block/cotylorhynchus_egg")));
+        ModelFile cotylorhynchusEgg = this.models().getExistingFile(modLoc("block/cotylorhynchus_egg"));
+        ModelFile cotylorhynchusEggCracked = this.models()
+                .withExistingParent("cotylorhynchus_egg_cracked", modLoc("block/cotylorhynchus_egg"))
+                .texture("0", modLoc("block/cotylorhynchus_egg_cracked"))
+                .texture("particle", modLoc("block/cotylorhynchus_egg_particle"));
+        ModelFile cotylorhynchusEggVeryCracked = this.models()
+                .withExistingParent("cotylorhynchus_egg_very_cracked", modLoc("block/cotylorhynchus_egg"))
+                .texture("0", modLoc("block/cotylorhynchus_egg_very_cracked"))
+                .texture("particle", modLoc("block/cotylorhynchus_egg_particle"));
+        this.getVariantBuilder(COTYLORHYNCHUS_EGG.get()).forAllStates(state -> {
+            int hatch = state.getValue(EggBlock.HATCH);
+            ModelFile model = hatch == 0 ? cotylorhynchusEgg
+                    : hatch == 1 ? cotylorhynchusEggCracked : cotylorhynchusEggVeryCracked;
+            return ConfiguredModel.builder().modelFile(model).build();
+        });
 
         this.cubeAllBlock(PALEOSTONE);
         this.stairs(PALEOSTONE_STAIRS, this.blockTexture(PALEOSTONE.get()));
