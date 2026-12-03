@@ -1,10 +1,7 @@
 package com.barlinc.unusual_prehistory.events;
 
-import com.barlinc.unusual_prehistory.UnusualPrehistory2;
-import com.barlinc.unusual_prehistory.mixins.client.PostChainAccessor;
 import com.barlinc.unusual_prehistory.registry.UP2MobEffects;
 import com.barlinc.unusual_prehistory.registry.UP2Entities;
-import com.mojang.blaze3d.shaders.Uniform;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -15,17 +12,10 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.PostChain;
-import net.minecraft.client.renderer.PostPass;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.sounds.SoundInstance;
-import net.minecraft.client.resources.sounds.TickableSoundInstance;
-import net.minecraft.client.sounds.SoundManager;
-import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -43,8 +33,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.client.event.RenderLivingEvent;
-import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.client.event.sound.PlaySoundEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
@@ -55,24 +43,21 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Client-only alternate-reality presentation for Grooged.
+ * Client-only apparition presentation for Grooged.
  * Apparitions are detached render objects: they are never inserted into ClientLevel
  * and have no server presence, AI updates, collision, hitbox or gameplay interaction.
+ * Grooged does not modify world rendering, fog, camera motion or ambient sound pitch.
  */
 public class GroogedClientEvents {
-    private static final ResourceLocation GROOGED_SHADER =
-            UnusualPrehistory2.modPrefix("shaders/post/grooged.json");
     private static final ResourceLocation SHEEP_FUR_TEXTURE =
             new ResourceLocation("minecraft", "textures/entity/sheep/sheep_fur.png");
 
     private static final int INTRO_TICKS = 100;
     private static final int FLOCK_SIZE = 60;
     private static final int FLOCK_HOLD_TICKS = 100;
-    private static final int DISSOLVE_TICKS = 54;
-    private static final int FOG_START_TICK = 930;
-    private static final int SOUND_START_TICK = 990;
+    private static final int DISSOLVE_TICKS = 16;
+    private static final int ECHO_START_TICK = 990;
     private static final int PHANTOM_START_TICK = 1200;
-    private static final int LENS_START_TICK = 1300;
 
     private static final double GOLDEN_ANGLE = 2.399963229728653D;
 
@@ -93,33 +78,19 @@ public class GroogedClientEvents {
             {0.94F, 0.70F, 0.54F}
     };
 
-    private static final float[][] FOG_PALETTE = {
-            {0.17F, 0.08F, 0.36F},
-            {0.04F, 0.23F, 0.31F},
-            {0.31F, 0.10F, 0.24F},
-            {0.20F, 0.25F, 0.09F},
-            {0.28F, 0.17F, 0.38F}
-    };
-
     private static final List<PhantomMob> PHANTOMS = new ArrayList<>();
     private static final Map<LivingEntity, PhantomMob> PHANTOM_LOOKUP = new IdentityHashMap<>();
     private static final RandomSource RANDOM = RandomSource.create();
 
     private static boolean active;
-    private static int shaderRetryCooldown;
     private static int age;
-    private static int amplifier;
     private static int flockCount;
     private static int nextFlockTick = INTRO_TICKS;
     private static int lastFlockTick = -1;
     private static int nextApparitionTick = PHANTOM_START_TICK;
     private static int nextEchoTick = PHANTOM_START_TICK + 45;
-    private static int nextRealityGlitchTick = FOG_START_TICK + 80;
     private static int lastApparitionType = -1;
     private static ClientLevel activeLevel;
-    private static float fogStrength;
-    private static float soundStrength;
-    private static float lensStrength;
     private static SheepFurModel<Sheep> sheepFurModel;
 
     @SubscribeEvent
@@ -132,12 +103,8 @@ public class GroogedClientEvents {
         LocalPlayer player = minecraft.player;
         ClientLevel level = minecraft.level;
 
-        if (shaderRetryCooldown > 0) {
-            shaderRetryCooldown--;
-        }
-
         if (player == null || level == null || !player.hasEffect(UP2MobEffects.GROOGED.get())) {
-            resetSequence(minecraft);
+            resetSequence();
             return;
         }
 
@@ -146,59 +113,37 @@ public class GroogedClientEvents {
         }
 
         age++;
-        amplifier = player.getEffect(UP2MobEffects.GROOGED.get()).getAmplifier();
-        fogStrength = getFogStrength(age);
-        soundStrength = getSoundStrength(age);
-        lensStrength = getLensStrength(age);
 
         updateFlock(player, level);
         updateApparitions(player, level);
         updateEchoes(player, level);
-        updateRealityGlitches(player, level);
-        tickPhantoms(player, level);
+        tickPhantoms(player);
     }
 
     private static void beginSequence(ClientLevel level) {
         active = true;
         activeLevel = level;
         age = 0;
-        amplifier = 0;
         flockCount = 0;
         nextFlockTick = INTRO_TICKS;
         lastFlockTick = -1;
         nextApparitionTick = PHANTOM_START_TICK;
         nextEchoTick = PHANTOM_START_TICK + 45;
-        nextRealityGlitchTick = FOG_START_TICK + 80;
         lastApparitionType = -1;
         apparitionTypes = collectApparitionTypes();
-        fogStrength = 0.0F;
-        soundStrength = 0.0F;
-        lensStrength = 0.0F;
-        shaderRetryCooldown = 0;
         PHANTOMS.clear();
         PHANTOM_LOOKUP.clear();
     }
 
-    private static void resetSequence(Minecraft minecraft) {
+    private static void resetSequence() {
         active = false;
         activeLevel = null;
         age = 0;
-        fogStrength = 0.0F;
-        soundStrength = 0.0F;
-        lensStrength = 0.0F;
         flockCount = 0;
         lastFlockTick = -1;
         PHANTOMS.clear();
         PHANTOM_LOOKUP.clear();
         apparitionTypes = List.of();
-        shaderRetryCooldown = 0;
-
-        if (minecraft.gameRenderer != null) {
-            PostChain current = minecraft.gameRenderer.currentEffect();
-            if (current != null && GROOGED_SHADER.toString().equals(current.getName())) {
-                minecraft.gameRenderer.checkEntityPostEffect(null);
-            }
-        }
     }
 
     private static void updateFlock(LocalPlayer player, ClientLevel level) {
@@ -263,7 +208,7 @@ public class GroogedClientEvents {
     }
 
     private static void updateEchoes(LocalPlayer player, ClientLevel level) {
-        if (age < nextEchoTick || age < SOUND_START_TICK) {
+        if (age < nextEchoTick || age < ECHO_START_TICK) {
             return;
         }
 
@@ -283,34 +228,7 @@ public class GroogedClientEvents {
         nextEchoTick = age + 100 + RANDOM.nextInt(90);
     }
 
-    private static void updateRealityGlitches(LocalPlayer player, ClientLevel level) {
-        if (age < nextRealityGlitchTick || age < FOG_START_TICK) {
-            return;
-        }
-
-        double baseAngle = RANDOM.nextDouble() * Math.PI * 2.0D;
-        double radius = 2.8D + RANDOM.nextDouble() * 3.2D;
-        for (int i = 0; i < 9; i++) {
-            double angle = baseAngle + i * (Math.PI * 2.0D / 9.0D);
-            double x = player.getX() + Math.cos(angle) * radius;
-            double z = player.getZ() + Math.sin(angle) * radius;
-            double y = player.getY() + 0.25D + RANDOM.nextDouble() * 1.8D;
-            double drift = 0.018D + RANDOM.nextDouble() * 0.035D;
-
-            level.addParticle(ParticleTypes.PORTAL, x, y, z,
-                    -Math.sin(angle) * drift,
-                    0.025D + RANDOM.nextDouble() * 0.035D,
-                    Math.cos(angle) * drift);
-            if (i % 3 == 0) {
-                level.addParticle(ParticleTypes.END_ROD, x, y + 0.25D, z,
-                        0.0D, 0.035D, 0.0D);
-            }
-        }
-
-        nextRealityGlitchTick = age + 105 + RANDOM.nextInt(115);
-    }
-
-    private static void tickPhantoms(LocalPlayer player, ClientLevel level) {
+    private static void tickPhantoms(LocalPlayer player) {
         boolean dissolveFlock = flockCount >= FLOCK_SIZE
                 && lastFlockTick >= 0
                 && age >= lastFlockTick + FLOCK_HOLD_TICKS;
@@ -318,7 +236,7 @@ public class GroogedClientEvents {
         Iterator<PhantomMob> iterator = PHANTOMS.iterator();
         while (iterator.hasNext()) {
             PhantomMob phantom = iterator.next();
-            phantom.tick(player, level, dissolveFlock && !phantom.spectral);
+            phantom.tick(player, dissolveFlock && !phantom.spectral);
             if (phantom.isDone()) {
                 PHANTOM_LOOKUP.remove(phantom.entity);
                 iterator.remove();
@@ -554,150 +472,8 @@ public class GroogedClientEvents {
                 alpha);
     }
 
-    @SubscribeEvent
-    public void renderGroogedShader(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY) {
-            return;
-        }
-
-        Minecraft minecraft = Minecraft.getInstance();
-        var renderer = minecraft.gameRenderer;
-        boolean shouldRender = active && lensStrength > 0.01F && visualScale(minecraft) > 0.01F;
-        PostChain current = renderer.currentEffect();
-        boolean currentIsGrooged = current != null && GROOGED_SHADER.toString().equals(current.getName());
-
-        if (shouldRender && currentIsGrooged) {
-            updateShaderUniforms(current, lensStrength * visualScale(minecraft));
-        } else if (shouldRender && current == null && shaderRetryCooldown <= 0) {
-            renderer.loadEffect(GROOGED_SHADER);
-            current = renderer.currentEffect();
-            currentIsGrooged = current != null && GROOGED_SHADER.toString().equals(current.getName());
-            if (currentIsGrooged) {
-                updateShaderUniforms(current, lensStrength * visualScale(minecraft));
-            } else {
-                shaderRetryCooldown = 100;
-                UnusualPrehistory2.LOGGER.warn("Could not load the Grooged post shader; it will retry after a short delay");
-            }
-        } else if (!shouldRender && currentIsGrooged) {
-            renderer.checkEntityPostEffect(null);
-        }
-    }
-
-    private static void updateShaderUniforms(PostChain chain, float strength) {
-        float time = age / 20.0F;
-        float mode = Math.max(0.0F, (age - LENS_START_TICK) / 230.0F);
-        for (PostPass pass : ((PostChainAccessor) chain).unusualPrehistory$getPasses()) {
-            Uniform timeUniform = pass.getEffect().getUniform("Time");
-            if (timeUniform != null) {
-                timeUniform.set(time);
-            }
-            Uniform strengthUniform = pass.getEffect().getUniform("Strength");
-            if (strengthUniform != null) {
-                strengthUniform.set(strength * (amplifier > 0 ? 1.12F : 1.0F));
-            }
-            Uniform modeUniform = pass.getEffect().getUniform("Mode");
-            if (modeUniform != null) {
-                modeUniform.set(mode);
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public void renderFog(ViewportEvent.RenderFog event) {
-        float strength = fogStrength * visualScale(Minecraft.getInstance());
-        if (!active || strength <= 0.01F) {
-            return;
-        }
-
-        event.setNearPlaneDistance(0.0F);
-        event.setFarPlaneDistance(Mth.lerp(strength, event.getFarPlaneDistance(),
-                amplifier > 0 ? 6.5F : 9.0F));
-        event.setCanceled(true);
-    }
-
-    @SubscribeEvent
-    public void tintFog(ViewportEvent.ComputeFogColor event) {
-        float strength = fogStrength * visualScale(Minecraft.getInstance());
-        if (!active || strength <= 0.01F) {
-            return;
-        }
-
-        int paletteIndex = Math.floorMod(age / 260, FOG_PALETTE.length);
-        int nextIndex = (paletteIndex + 1) % FOG_PALETTE.length;
-        float blend = smooth((age % 260) / 260.0F);
-        float red = Mth.lerp(blend, FOG_PALETTE[paletteIndex][0], FOG_PALETTE[nextIndex][0]);
-        float green = Mth.lerp(blend, FOG_PALETTE[paletteIndex][1], FOG_PALETTE[nextIndex][1]);
-        float blue = Mth.lerp(blend, FOG_PALETTE[paletteIndex][2], FOG_PALETTE[nextIndex][2]);
-
-        if (amplifier > 0) {
-            red = Mth.clamp(red * 1.16F, 0.0F, 1.0F);
-            green *= 0.82F;
-            blue = Mth.clamp(blue * 1.08F, 0.0F, 1.0F);
-        }
-
-        event.setRed(Mth.lerp(strength, event.getRed(), red));
-        event.setGreen(Mth.lerp(strength, event.getGreen(), green));
-        event.setBlue(Mth.lerp(strength, event.getBlue(), blue));
-    }
-
-    @SubscribeEvent
-    public void warpCamera(ViewportEvent.ComputeCameraAngles event) {
-        float strength = lensStrength * visualScale(Minecraft.getInstance());
-        if (!active || strength <= 0.01F) {
-            return;
-        }
-
-        float time = age + (float) event.getPartialTick();
-        float slowDrift = Mth.sin(time * 0.006F);
-        float secondaryDrift = Mth.sin(time * 0.017F + 1.7F);
-        event.setRoll(event.getRoll() + (slowDrift * 0.42F + secondaryDrift * 0.16F) * strength);
-        event.setYaw(event.getYaw() + Mth.sin(time * 0.008F + 0.4F) * strength * 0.65F);
-        event.setPitch(event.getPitch() + Mth.sin(time * 0.011F + 2.0F) * strength * 0.42F);
-    }
-
-    @SubscribeEvent
-    public void distortWorldSounds(PlaySoundEvent event) {
-        if (!active || soundStrength <= 0.01F || event.getSound() == null) {
-            return;
-        }
-
-        SoundInstance original = event.getSound();
-        if (original instanceof TickableSoundInstance
-                || original.getSource() == SoundSource.MUSIC
-                || original.getSource() == SoundSource.RECORDS
-                || original.getSource() == SoundSource.MASTER) {
-            return;
-        }
-
-        float targetPitch = amplifier > 0 ? 0.34F : 0.48F;
-        float pulse = Mth.sin(age * 0.035F) * 0.055F;
-        float pitchScale = Mth.lerp(soundStrength, 1.0F, targetPitch + pulse);
-        event.setSound(new PitchShiftedSound(original, pitchScale));
-    }
-
     private static float visualScale(Minecraft minecraft) {
         return Mth.clamp(minecraft.options.screenEffectScale().get().floatValue(), 0.0F, 1.0F);
-    }
-
-    private static float getFogStrength(int tick) {
-        if (tick < FOG_START_TICK) return 0.0F;
-        if (tick < 1160) return smooth((tick - FOG_START_TICK) / 230.0F);
-        if (tick < 2350) return 1.0F;
-        return 1.0F - smooth((tick - 2350) / 250.0F);
-    }
-
-    private static float getSoundStrength(int tick) {
-        if (tick < SOUND_START_TICK) return 0.0F;
-        if (tick < 1210) return smooth((tick - SOUND_START_TICK) / 220.0F);
-        if (tick < 2350) return 1.0F;
-        return 1.0F - smooth((tick - 2350) / 250.0F);
-    }
-
-    private static float getLensStrength(int tick) {
-        if (tick < LENS_START_TICK) return 0.0F;
-        if (tick < 1780) return smooth((tick - LENS_START_TICK) / 480.0F);
-        if (tick < 2300) return 1.0F;
-        return 1.0F - smooth((tick - 2300) / 300.0F);
     }
 
     private static float smooth(float value) {
@@ -729,26 +505,12 @@ public class GroogedClientEvents {
             this.blue = blue;
         }
 
-        private void tick(LocalPlayer player, ClientLevel level, boolean forceDissolve) {
+        private void tick(LocalPlayer player, boolean forceDissolve) {
             age++;
             if (fadeTicks < 0 && (forceDissolve
                     || age >= maximumAge
                     || player.distanceToSqr(entity) <= 6.25D)) {
                 fadeTicks = 0;
-            }
-
-            if (fadeTicks >= 0 && fadeTicks % 5 == 0) {
-                double x = entity.getX() + (RANDOM.nextDouble() - 0.5D) * entity.getBbWidth();
-                double y = entity.getY() + RANDOM.nextDouble() * entity.getBbHeight();
-                double z = entity.getZ() + (RANDOM.nextDouble() - 0.5D) * entity.getBbWidth();
-                level.addParticle(ParticleTypes.PORTAL, x, y, z,
-                        (RANDOM.nextDouble() - 0.5D) * 0.025D,
-                        0.025D + RANDOM.nextDouble() * 0.045D,
-                        (RANDOM.nextDouble() - 0.5D) * 0.025D);
-                if (RANDOM.nextInt(4) == 0) {
-                    level.addParticle(ParticleTypes.END_ROD, x, y + 0.15D, z,
-                            0.0D, 0.025D, 0.0D);
-                }
             }
 
             if (fadeTicks >= 0) {
@@ -773,88 +535,4 @@ public class GroogedClientEvents {
         }
     }
 
-    private static class PitchShiftedSound implements SoundInstance {
-        private final SoundInstance original;
-        private final float pitchScale;
-
-        private PitchShiftedSound(SoundInstance original, float pitchScale) {
-            this.original = original;
-            this.pitchScale = pitchScale;
-        }
-
-        @Override
-        public ResourceLocation getLocation() {
-            return original.getLocation();
-        }
-
-        @Override
-        public WeighedSoundEvents resolve(SoundManager soundManager) {
-            return original.resolve(soundManager);
-        }
-
-        @Override
-        public net.minecraft.client.resources.sounds.Sound getSound() {
-            return original.getSound();
-        }
-
-        @Override
-        public SoundSource getSource() {
-            return original.getSource();
-        }
-
-        @Override
-        public boolean isLooping() {
-            return original.isLooping();
-        }
-
-        @Override
-        public boolean isRelative() {
-            return original.isRelative();
-        }
-
-        @Override
-        public int getDelay() {
-            return original.getDelay();
-        }
-
-        @Override
-        public float getVolume() {
-            return original.getVolume();
-        }
-
-        @Override
-        public float getPitch() {
-            return original.getPitch() * pitchScale;
-        }
-
-        @Override
-        public double getX() {
-            return original.getX();
-        }
-
-        @Override
-        public double getY() {
-            return original.getY();
-        }
-
-        @Override
-        public double getZ() {
-            return original.getZ();
-        }
-
-        @Override
-        public SoundInstance.Attenuation getAttenuation() {
-            return original.getAttenuation();
-        }
-
-        @Override
-        public boolean canStartSilent() {
-            return original.canStartSilent();
-        }
-
-        @Override
-        public boolean canPlaySound() {
-            return original.canPlaySound();
-        }
-    }
 }

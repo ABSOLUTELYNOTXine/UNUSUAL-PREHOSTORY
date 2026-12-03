@@ -16,8 +16,7 @@
   "client": [
     "client.EntityRenderDispatcherMixin",
     "client.HumanoidModelMixin",
-    "client.LivingEntityRendererMixin",
-    "client.PostChainAccessor"
+    "client.LivingEntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
