@@ -14,7 +14,7 @@ Run the complete UP3 workflow on the exact main HEAD:
 - Run exact ModelPart UV audits and Forge compilation.
 - Inspect distributable JARs, compute SHA-256 checksums and publish a test Release only after all required gates pass.
 
-Do not resume or alter Coelophysis, Austroraptor, Bananogmius, Eryon or Dimorphodon. Do not change gameplay/source as part of this build request.
+Do not resume or alter Coelophysis, Austroraptor, Bananogmius, Eryon or Dimorphodon. Do not change gameplay/source beyond the Cotylorhynchus/Henodus implementation already committed; this run validates that exact implementation.
 
 CI success verifies source/resource/build/package gates only; it is not in-game acceptance. After completion, verify the exact tested source commit and all Release assets before sharing the main JAR link.
-Build request: verify Ichthyosaurus wolf-style bone taming fix at source d88bcfbd4dfe2299489f4a46c669eb50c50d15f6.
+Build request: validate the Cotylorhynchus and Henodus port plus the Cotylorhynchus Plushie/Kit on the exact current main HEAD, including Forge 1.20.1 compatibility, generated resources, UV checks, distributable JAR integrity and private test Release.
