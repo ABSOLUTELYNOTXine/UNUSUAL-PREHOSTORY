@@ -618,7 +618,6 @@ public class UP2LanguageProvider extends LanguageProvider {
 
         this.translateEffect(UP2MobEffects.FURY, "Gain increased speed and attack speed as your health gets lower");
         this.translateEffect(UP2MobEffects.TRANQUILITY, "Heals over time and prevents mobs from targeting entities");
-        this.translateEffect(UP2MobEffects.GROOGED, "Opens a temporary passage into an unstable alternate reality");
 
         // Book
         this.add("item.unusual_prehistory.paleopedia.landing", "This book acts as a guide to the revival process of various ancient plants and animals, along with any notable traits or uses that they may have.");

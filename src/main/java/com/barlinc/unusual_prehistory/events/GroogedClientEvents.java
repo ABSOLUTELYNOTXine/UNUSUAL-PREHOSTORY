@@ -440,7 +440,6 @@ public class GroogedClientEvents {
         if (original instanceof TickableSoundInstance
                 || original.getSource() == SoundSource.MUSIC
                 || original.getSource() == SoundSource.RECORDS
-                || original.getSource() == SoundSource.UI
                 || original.getSource() == SoundSource.MASTER) {
             return;
         }
