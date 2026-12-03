@@ -726,6 +726,56 @@
       ],
       "historical_model_adapter": "partial_tick_animation_helper",
       "partial_tick_animation_calls": 12
+    },
+    {
+      "id": "cotylorhynchus",
+      "class": "Cotylorhynchus",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/paleozoic/CotylorhynchusModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/CotylorhynchusRenderer.java",
+      "layer_constant": "COTYLORHYNCHUS",
+      "layer_name": "cotylorhynchus",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/cotylorhynchus.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/cotylorhynchus.png",
+      "source_kind": "historical",
+      "historical_source": "original-mods@dee4e3a02a5ef460f213090be8ae4e10f58b3f1e:Unusual-Prehistory-2-old-future-stuff",
+      "source_animations": "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/paleozoic/CotylorhynchusAnimations.java",
+      "historical_model_adapter": "partial_tick_animation_helper",
+      "partial_tick_animation_calls": 5,
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/cotylorhynchus.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/cotylorhynchus.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/CotylorhynchusRenderer.java"
+        }
+      ]
+    },
+    {
+      "id": "henodus",
+      "class": "Henodus",
+      "target_model": "src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/HenodusModel.java",
+      "target_renderer": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/HenodusRenderer.java",
+      "layer_constant": "HENODUS",
+      "layer_name": "henodus",
+      "target_renderer_mode": "static",
+      "target_resource": "textures/entity/mob/henodus.png",
+      "donor_renderer_mode": "static",
+      "donor_renderer_resource": "textures/entity/mob/henodus.png",
+      "source_kind": "historical",
+      "historical_source": "original-mods@dee4e3a02a5ef460f213090be8ae4e10f58b3f1e:Unusual-Prehistory-2-old-future-stuff",
+      "source_animations": "src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/HenodusAnimations.java",
+      "assets": [
+        {
+          "target_path": "textures/entity/mob/henodus.png",
+          "source": "historical",
+          "source_path": "textures/entity/mob/henodus.png",
+          "role": "body",
+          "resource_owner": "src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/HenodusRenderer.java"
+        }
+      ]
     }
   ],
   "multipart_species": [

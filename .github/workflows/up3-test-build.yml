@@ -164,6 +164,14 @@ jobs:
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/CoelophysisRenderer.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/CoelophysisAnimations.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Coelophysis.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/paleozoic/CotylorhynchusModel.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/paleozoic/CotylorhynchusRenderer.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/paleozoic/CotylorhynchusAnimations.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/entity/mob/paleozoic/Cotylorhynchus.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/HenodusModel.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/HenodusRenderer.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/HenodusAnimations.java
+            Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/entity/mob/mesozoic/Henodus.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/models/entity/mob/mesozoic/BananogmiusModel.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/BananogmiusRenderer.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/client/animations/entity/mob/mesozoic/BananogmiusAnimations.java
@@ -193,6 +201,8 @@ jobs:
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/registry/UP2ModelLayers.java
             Unusual-Prehistory-2-old-future-stuff/src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java
             Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/coelophysis.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/cotylorhynchus.png
+            Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/henodus.png
             Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/coelophysis.png
             Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/entity/mob/bananogmius.png
             Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/gui/paleopedia/icons/bananogmius.png
