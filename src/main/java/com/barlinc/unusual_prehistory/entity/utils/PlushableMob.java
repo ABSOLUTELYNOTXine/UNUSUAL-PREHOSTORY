@@ -16,7 +16,7 @@ public interface PlushableMob {
         if (this instanceof Entity entity) {
             ItemEntity itemEntity = entity.spawnAtLocation(drop, entity.getBbHeight() + 0.1F);
             if (itemEntity != null) {
-                RandomSource random = entity.getRandom();
+                RandomSource random = entity.level().getRandom();
                 Vec3 velocity = itemEntity.getDeltaMovement().add(
                         (random.nextFloat() - random.nextFloat()) * 0.1F,
                         random.nextFloat() * 0.05F,
