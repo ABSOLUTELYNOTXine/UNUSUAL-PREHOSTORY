@@ -59,7 +59,16 @@
     "future_creature_ports_source": "historical_future_reference",
     "ap_future_ports_authorized": false,
     "existing_old_main_ports_keep_historical_source_parity": true,
-    "sole_authorized_future_creature_donor": "historical_future_reference"
+    "sole_authorized_future_creature_donor": "historical_future_reference",
+    "ap_scoped_future_ports_authorized": {
+      "source_commit": "34c67daacb9e93ccbd1aaceec12a53b13e608fda",
+      "ordered_species": [
+        "Triceratops",
+        "Tyrannosaurus"
+      ],
+      "user_authorized": true,
+      "scope": "Only these two named AP species, in this order, after Cotylorhynchus and Henodus. No blanket authorization for other AP species or systems."
+    }
   },
   "supplemental_visual_asset_reference": {
     "repository": "YoussefMEGA/Unusual-Prehistory-2",
