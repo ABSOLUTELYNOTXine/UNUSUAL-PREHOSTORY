@@ -100,11 +100,6 @@ public class Cotylorhynchus extends PrehistoricMob {
     }
 
     @Override
-    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return 1.6F * this.getAgeScale();
-    }
-
-    @Override
     public boolean isFood(ItemStack stack) {
         return stack.is(UP2ItemTags.DIET_FRUGIVORE);
     }
