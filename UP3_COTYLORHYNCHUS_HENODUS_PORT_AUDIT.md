@@ -45,6 +45,7 @@ The donor class implements `Bucketable`, but its `getBucketItemStack()` returns 
 ## Forge 1.20.1 adaptations
 
 - Cotylorhynchus uses Forge 1.20.1's `defineSynchedData()` / `entityData.define(...)` form instead of the donor's newer builder signature.
+- Cotylorhynchus uses Forge 1.20.1's `getDimensions(Pose)` override instead of the donor's newer `getDefaultDimensions(Pose)` API; the Eepy dimensions and baby scale are unchanged.
 - STEP_HEIGHT is represented with `ForgeMod.STEP_HEIGHT_ADDITION` using the donor-equivalent additional height.
 - Henodus uses UP3's `BlockPathTypes.WATER` and existing amphibious navigation/goals.
 - Grog particles use the donor's `SpellParticle.Provider` registrations and donor particle JSON/frame textures.
