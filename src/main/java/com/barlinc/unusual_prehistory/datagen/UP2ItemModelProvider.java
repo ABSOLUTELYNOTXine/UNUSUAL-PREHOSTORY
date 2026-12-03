@@ -30,6 +30,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(GINKGO_FRUIT);
         this.item(SWEET_GROG_BOTTLE);
         this.item(FOUL_GROG_BOTTLE);
+        this.item(PLUSHIE_KIT);
 
         this.item(KIMMERIDGEBRACHYPTERAESCHNIDIUM_BOTTLE);
         this.item(KIMMERIDGEBRACHYPTERAESCHNIDIUM_NYMPH_BUCKET);

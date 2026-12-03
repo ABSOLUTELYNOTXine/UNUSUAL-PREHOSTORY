@@ -24,6 +24,10 @@ public class UP2BlockstateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
+        ModelFile cotylorhynchusPlushieModel = this.models().getExistingFile(this.modLoc("block/cotylorhynchus_plushie"));
+        this.getVariantBuilder(COTYLORHYNCHUS_PLUSHIE.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(cotylorhynchusPlushieModel).build());
+        this.itemModel(COTYLORHYNCHUS_PLUSHIE);
+
         this.cubeAllBlock(ASPHALT);
 
         this.cubeAllBlock(PALEOSTONE);

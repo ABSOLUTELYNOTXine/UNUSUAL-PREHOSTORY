@@ -97,7 +97,9 @@ public class UnusualPrehistory2Tab {
                         output.accept(MACHINE_PARTS.get());
                         output.accept(SWEET_GROG_BOTTLE.get());
                         output.accept(FOUL_GROG_BOTTLE.get());
+                        output.accept(PLUSHIE_KIT.get());
                         output.accept(UP2Blocks.TRANSMOGRIFIER.get());
+                        output.accept(UP2Blocks.COTYLORHYNCHUS_PLUSHIE.get());
 
                         output.accept(UP2Blocks.PALEOSTONE.get());
                         output.accept(UP2Blocks.PALEOSTONE_STAIRS.get());

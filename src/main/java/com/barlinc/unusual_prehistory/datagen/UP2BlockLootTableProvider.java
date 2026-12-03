@@ -54,6 +54,7 @@ public class UP2BlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+        this.dropSelf(COTYLORHYNCHUS_PLUSHIE.get());
         this.dropSelf(ASPHALT.get());
 
         this.dropSelf(PALEOSTONE.get());

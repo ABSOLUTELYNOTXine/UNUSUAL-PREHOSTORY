@@ -5,6 +5,7 @@ import com.barlinc.unusual_prehistory.entity.ai.goals.IdleAnimationGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.PrehistoricPanicGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.PrehistoricWanderGoal;
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricMob;
+import com.barlinc.unusual_prehistory.entity.utils.PlushableMob;
 import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
 import com.barlinc.unusual_prehistory.entity.utils.UP2Poses;
 import com.barlinc.unusual_prehistory.registry.*;
@@ -39,7 +40,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class Cotylorhynchus extends PrehistoricMob {
+public class Cotylorhynchus extends PrehistoricMob implements PlushableMob {
 
     private static final EntityDataAccessor<Integer> GROG_TICKS = SynchedEntityData.defineId(Cotylorhynchus.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> GROG_TYPE = SynchedEntityData.defineId(Cotylorhynchus.class, EntityDataSerializers.INT);
@@ -348,6 +349,11 @@ public class Cotylorhynchus extends PrehistoricMob {
     @Override
     protected void playStepSound(@NotNull BlockPos pos, @NotNull BlockState state) {
         this.playSound(UP2SoundEvents.COTYLORHYNCHUS_STEP.get(), 0.2F, 1.0F);
+    }
+
+    @Override
+    public ItemStack getPlushieItemStack() {
+        return new ItemStack(UP2Blocks.COTYLORHYNCHUS_PLUSHIE.get());
     }
 
     public enum GrogType {
