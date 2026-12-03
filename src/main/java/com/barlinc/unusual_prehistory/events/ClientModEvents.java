@@ -247,7 +247,6 @@ public class ClientModEvents {
 
         // Future
 //        event.registerEntityRenderer(UP2Entities.BARINASUCHUS.get(), BarinasuchusRenderer::new);
-//        event.registerEntityRenderer(UP2Entities.COTYLORHYNCHUS.get(), CotylorhynchusRenderer::new);
 //        event.registerEntityRenderer(UP2Entities.DIMORPHODON.get(), DimorphodonRenderer::new);
 //        event.registerEntityRenderer(UP2Entities.ERYON.get(), EryonRenderer::new);
 //        event.registerEntityRenderer(UP2Entities.MAMMOTH.get(), MammothRenderer::new);
@@ -357,7 +356,6 @@ public class ClientModEvents {
 
         // Future
 //        event.registerLayerDefinition(UP2ModelLayers.BARINASUCHUS, BarinasuchusModel::createBodyLayer);
-//        event.registerLayerDefinition(UP2ModelLayers.COTYLORHYNCHUS, CotylorhynchusModel::createBodyLayer);
 //        event.registerLayerDefinition(UP2ModelLayers.DIMORPHODON, DimorphodonModel::createBodyLayer);
 //        event.registerLayerDefinition(UP2ModelLayers.ERYON, EryonModel::createBodyLayer);
 //        event.registerLayerDefinition(UP2ModelLayers.MAMMOTH, MammothModel::createBodyLayer);
