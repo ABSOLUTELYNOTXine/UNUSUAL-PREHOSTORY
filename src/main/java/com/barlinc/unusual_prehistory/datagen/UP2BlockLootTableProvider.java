@@ -152,6 +152,7 @@ public class UP2BlockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(CAMEROCERAS_EGGS.get());
         this.dropSelf(GIANT_CAMPANILE_EGGS.get());
         this.dropSelf(CONCAVENATOR_EGG.get());
+        this.dropSelf(COTYLORHYNCHUS_EGG.get());
         this.dropSelf(LEEDSICHTHYS_ROE.get());
         this.dropSelf(THERIZINOSAURUS_EGG.get());
         this.dropSelf(LEEDSICHTHYS_SLICE_BLOCK.get());

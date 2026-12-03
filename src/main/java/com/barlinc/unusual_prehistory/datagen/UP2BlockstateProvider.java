@@ -26,6 +26,7 @@ public class UP2BlockstateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
 
         this.cubeAllBlock(ASPHALT);
+        this.simpleBlock(COTYLORHYNCHUS_EGG.get(), this.models().getExistingFile(modLoc("block/cotylorhynchus_egg")));
 
         this.cubeAllBlock(PALEOSTONE);
         this.stairs(PALEOSTONE_STAIRS, this.blockTexture(PALEOSTONE.get()));

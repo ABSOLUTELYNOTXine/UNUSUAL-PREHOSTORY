@@ -321,7 +321,6 @@ public class UP2Items {
     public static final RegistryObject<Item> CONCAVE_FOSSIL = registerFossilItem("concave");
     public static final RegistryObject<Item> GARGANTUAN_FOSSIL = registerFossilItem("gargantuan");
     public static final RegistryObject<Item> ROTUND_FOSSIL = registerFossilItem("rotund");
-    public static final RegistryObject<Item> COTYLORHYNCHUS_EGG = registerItem("cotylorhynchus_egg", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SCYTHE_FOSSIL = registerFossilItem("scythe");
     public static final RegistryObject<Item> LEEDSICHTHYS_SLICE = registerItem("leedsichthys_slice", () -> new Item(registerFoodValue(UP2FoodValues.LEEDSICHTHYS_SLICE)));
 

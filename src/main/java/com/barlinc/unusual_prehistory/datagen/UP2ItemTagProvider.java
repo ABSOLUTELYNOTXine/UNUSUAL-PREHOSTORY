@@ -395,7 +395,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 UP2Blocks.STETHACANTHUS_SAC.get().asItem(),
                 UP2Blocks.TARTUOSTEUS_ROE.get().asItem(),
                 BRONTOSCORPIO_EMBRYO.get(),
-                UP2Blocks.RHIZODUS_ROE.get().asItem()
+                UP2Blocks.RHIZODUS_ROE.get().asItem(),
+                UP2Blocks.COTYLORHYNCHUS_EGG.get().asItem()
         );
         this.tag(UP2ItemTags.MESOZOIC_EGGS).add(
                 HESPERORNIS_EGG.get(),

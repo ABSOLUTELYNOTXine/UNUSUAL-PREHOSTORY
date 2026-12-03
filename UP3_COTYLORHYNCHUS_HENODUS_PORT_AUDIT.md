@@ -10,7 +10,7 @@ Donor: read-only `original-mods/Unusual-Prehistory-2-old-future-stuff` at `dee4e
 
 Both species now have source-level entity, model, animation, renderer, registration, attributes, required data tags, Spawn Egg and donor-backed assets connected in UP3. Cotylorhynchus additionally has its Rotund Fossil and Sweet/Foul Grog items, sounds, and particle resources.
 
-Core Cotylorhynchus and Henodus integration passed Build #377. Build #383 (run `47112902690`) passed after the rejected Plushie/Kit experiment was removed. The subsequent donor-alignment correction exposed six stale Henodus item/block references across three DataGen providers; Build #384 (run `47140101443`, source `9880b778781e0f7c14527f1557e80a591a5bfc83`) failed at `compileJava`. Commit `feddaafe3403f49c70841e8a5adc15108723164c` removed those remaining advancement, block-loot and recipe references. **Build #393 (run `47146488386`) then passed exact-HEAD CI**, including DataGen, strict JSON/model/sound validation, UV audit, Forge compilation, JAR/checksum verification, artifact upload and private Release publication. Dedicated-server startup, client model bake and in-world acceptance remain separate gates.
+Core Cotylorhynchus and Henodus integration passed Build #377. Build #383 passed after the rejected Plushie/Kit experiment was removed. The donor-alignment correction exposed six stale Henodus item/block references; Build #384 failed at `compileJava`, and commit `feddaafe3403f49c70841e8a5adc15108723164c` removed those references. Build #393 (run `47146488386`) then passed exact-HEAD CI for that source. The current follow-up replaces the non-placeable Cotylorhynchus Item with a static placeable block and imports the donor block model/textures; exact-HEAD CI for this change is pending. Dedicated-server startup, client model bake and in-world acceptance remain separate gates.
 
 ## Cotylorhynchus
 
@@ -26,7 +26,7 @@ Behavior carried into the target:
 - Glass Bottle collection into Sweet Grog Bottle or Foul Grog Bottle, with donor particles and Cotylorhynchus sound set.
 - Parent following, panic, sleep and idle goals, breeding, and donor movement/pose restrictions.
 
-Donor-backed acquisition content: Cotylorhynchus Spawn Egg, Rotund Fossil, Sweet Grog Bottle and Foul Grog Bottle. The pinned donor also contains Cotylorhynchus egg item/block artwork, but no registered Cotylorhynchus egg item, egg block or egg entity. UP3 now exposes the original donor item PNG as a plain, non-placeable Cotylorhynchus Egg item at the developer's request. No projectile, placement or hatching behavior is invented.
+Donor-backed acquisition content: Cotylorhynchus Spawn Egg, Rotund Fossil, Sweet Grog Bottle and Foul Grog Bottle. The pinned donor contains the Cotylorhynchus egg's 2D item icon, 3D block model and block textures, but no active egg registration, blockstate or hatch implementation. UP3 now registers it as a placeable static BlockItem, using those exact donor assets and a selection/collision shape matching the donor model. It can be placed and picked back up; it does not crack or hatch because that lifecycle is absent from the donor.
 
 **Explicit content exclusion:** The Cotylorhynchus Plushie/Kit experiment was withdrawn on the developer's request and removed completely from active UP3 source/resources. No plushie blocks, kits, hooks, renderers, registrations, generated content or assets are permitted anywhere in the mod. Do not restore the experiment from prior commits or donor material. This exclusion does not affect Cotylorhynchus itself, its normal model/animations, sounds, Grog content or Rotund Fossil.
 
@@ -65,7 +65,7 @@ The donor class implements `Bucketable`, but its `getBucketItemStack()` returns 
 - [x] Renderers
 - [x] Spawn Eggs and creative tab entries
 - [x] Henodus acquisition constrained to the donor: Spawn Egg only; local Fossil/Egg extension removed
-- [x] Cotylorhynchus Rotund Fossil, donor-art Egg item-only and Grog items
+- [x] Cotylorhynchus Rotund Fossil, placeable donor-art Egg block item and Grog items
 - [x] Cotylorhynchus food/block tags and recipe-mapping tags
 - [x] Donor body textures, Cotylorhynchus sounds, Grog particle definitions/textures and item models
 - [x] Exact-HEAD JAR/resource verification for the donor-acquisition correction and partial-tick parity adapter (Build #393)

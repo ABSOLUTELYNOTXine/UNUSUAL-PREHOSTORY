@@ -200,7 +200,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(CONCAVE_FOSSIL);
         this.item(GARGANTUAN_FOSSIL);
         this.item(ROTUND_FOSSIL);
-        this.item(COTYLORHYNCHUS_EGG);
+        this.item(UP2Blocks.COTYLORHYNCHUS_EGG);
         this.item(SCYTHE_FOSSIL);
         this.item(UP2Blocks.CONCAVENATOR_EGG);
         this.item(UP2Blocks.LEEDSICHTHYS_ROE);
