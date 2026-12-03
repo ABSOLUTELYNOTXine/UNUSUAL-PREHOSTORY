@@ -1,93 +1,73 @@
 # UP3 current work order
 
-Last reconciled: 2026-12-03
-Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
-Branch: main
+Last reconciled: 2026-12-03  
+Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
+Branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
-## Latest reconciliation — 2026-12-03
+## Latest verified checkpoint
 
-The Therizinosaurus, Leedsichthys and Concavenator source implementations are present in `main`. Their source/model/animation/resource fixes passed exact-source Build #360 (run `46478942945`, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`). The JARs were independently checked for the required item/block model and blockstate files. Do not repeat the Nov 30 "missing from main" audit as if it were current. The user's in-game acceptance of this trio remains a separate gate. Cotylorhynchus and Henodus were source-integrated on 2026-12-03 and their core ports passed Build #377; the later Plushie/Kit experiment was rejected and completely removed. Runtime acceptance remains pending.
+Build #383 passed on GitHub-hosted windows-2022 / Java 17 at exact source commit 22dbd3b8c2eb289fdf6d8b0ef4abc11446e5b3b8. It is the first successful full build after global plushie removal. DataGen, strict JSON/model/sound reference checks, UV validation, Forge compilation, distributable JAR/checksum verification, artifact upload and private Release publication passed.
 
-## Recount — UP2 2.0.0 new-species set (2026-12-03)
+- Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47112902690
+- Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-47112902690-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47112902690-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47112902690-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
 
-The original migration denominator is **34 species** (36 new active entity IDs, excluding `arthropleura_part` and `austroraptor_egg` support entities).
+Build #383 validates source/resources/package at its tested commit. Client model bake, dedicated-server startup and in-game acceptance remain separate.
 
-- **24/34 directly integrated (70.6%)**: Ammonite, Ampyx, Aquilolamna, Arthropleura, Brontoscorpio, Cameroceras, Concavenator, Cotylorhynchus, Cryptoclidus, Giant Campanile, Henodus, Hesperornis, Hynerpeton, Ichthyosaurus, Leedsichthys, Lorrainosaurus, Nihohae, Pachyrhinosaurus, Rhizodus, Saltopus, Setapedites, Therizinosaurus, Thylacine, Woolly Mammoth.
-- **6 not yet ported**: Gastric Brooding Frog, King Lingcod, Lingcod, Shringasaurus, Spike-Toothed Salmon, Tusoteuthis.
-- **3 removed/paused**: Antarctopelta, Dire Wolf and Austroraptor.
-- **Prognathodon** is explicitly excluded; **Mosasaurus** is its already-integrated AP replacement. This does not increase the direct 24/34 count, but it means 25/34 intended content slots are represented.
-- **27 total UP3 port integrations** when adding the three outside-denominator species: Anurognathus, Coelophysis and Mosasaurus.
+## Current work order
 
-Build #360 (run `46478942945`, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`) passed CI for the Therizinosaurus, Leedsichthys and Concavenator ports. Their in-game acceptance remains a separate gate.
+1. **Standalone animation preview project.** Prepare a separate Forge 1.20.1 debug repository for the Triceratops and Tyrannosaurus donor models. Requirements: docs/UP3_ANIMATION_LAB_SPEC.md. Preview every authored clip and let the developer decide its intended use. Do not put debug viewer code in UP3 main.
+2. **Triceratops port.** First authorized new AP species. Use only AP commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda. Preserve all 16 definitions and use the Animation Lab to decide how they should be wired.
+3. **Tyrannosaurus port.** Second authorized new AP species. Use the same pinned AP commit. Preserve all 24 definitions, including HOLD and SHAKE clips not currently referenced by the active model.
+4. **Cotylorhynchus and Henodus runtime acceptance.** Their core implementation passed Build #377 and post-removal exact-source Build #383. Finish client/server/in-world checks without reintroducing plushies.
 
+## Animation policy
 
-### Woolly Mammoth animation audit
+There are 40 authored definitions total: 16 Triceratops and 24 Tyrannosaurus. Model call counts are wiring facts, not usefulness/deletion scores.
 
-Against the pinned UP2 2.0.0 donor, the active `WoollyMammothAnimations` class contains exactly three definitions, and the active `WoollyMammothModel` references all three:
-- `WALK` — applied through `animateWalk`.
-- `IDLE` — driven by `idleAnimationState` and applied through `animateIdleSmooth`; the state runs while the mammoth is not Eepy.
-- `BABY_TRANSFORM` — applied as the static baby-only model transform when `young` is true.
+- Triceratops: 4 definitions currently referenced by the active model; 12 more are in donor animation classes and await inspection.
+- Tyrannosaurus: 20 definitions currently referenced by the active model; 4 more are present and await inspection.
+- Do not create gameplay triggers just because a clip name sounds like a behavior.
+- The developer decides intended roles after seeing the animations in the lab.
+- Full inventory: UP3_TRICERATOPS_TYRANNOSAURUS_ANIMATION_AUDIT.md.
+- Viewer requirements: docs/UP3_ANIMATION_LAB_SPEC.md.
 
-No active Woolly Mammoth animation definition is unused. The separate old `future/Mammoth` WIP has `WALK` and `IDLE` definitions, but its entity registration, renderer registration and model-layer registration are commented out; do not mix it up with the active Cenozoic Woolly Mammoth. This audit makes no gameplay or damage changes.
+## Current roster and count
 
-### Woolly Mammoth combat behavior found in donor
+The UP2 2.0.0 migration denominator is 34 actual species. Live main contains 24/34 direct integrations (70.6%). Mosasaurus is the separately approved AP replacement for excluded Prognathodon, so 25/34 content slots are represented. Overall UP3 migration integrations also include Anurognathus, Coelophysis and Mosasaurus outside the 34-species denominator.
 
-The adult Woolly Mammoth has no melee/attack goal in the pinned donor. `HurtByTargetGoal` only assigns the attacker as target; without a melee goal it does not cause pursuit or an attack. Its `ATTACK_DAMAGE = 9` is therefore not used by an autonomous adult attack. The inherited `PrehistoricBabyPanicGoal` is explicitly baby-only, so babies flee when hurt while adults neither attack nor panic-run. The donor animation class contains no attack/hurt/death/eating action clip: it defines only `WALK`, `IDLE` and static `BABY_TRANSFORM`. The donor's `KNOCKBACK_RESISTANCE = 1.0` suppresses normal hit knockback, which can make hits look unresponsive, but incoming damage is still applied through `super.actuallyHurt`; this is not damage reduction. The absence of adult defense is present in the donor itself, not caused by the 1.20.1 port. No combat or animation code has been changed pending an explicit behavior decision.
+Direct integrations: Ammonite, Ampyx, Aquilolamna, Arthropleura, Brontoscorpio, Cameroceras, Concavenator, Cotylorhynchus, Cryptoclidus, Giant Campanile, Henodus, Hesperornis, Hynerpeton, Ichthyosaurus, Leedsichthys, Lorrainosaurus, Nihohae, Pachyrhinosaurus, Rhizodus, Saltopus, Setapedites, Therizinosaurus, Thylacine and Woolly Mammoth.
 
-### Next port selection
+Remaining inventory: Gastric Brooding Frog, King Lingcod, Lingcod, Shringasaurus, Spike-Toothed Salmon and Tusoteuthis. These are not automatically approved or prioritized ahead of the named AP sequence.
 
-No replacement port is assigned by this document. Select the next species only after checking its full implementation and resources in the pinned `old-future-stuff` donor. The next-port source restrictions and exclusions below remain in force.
+## Status and exclusions
 
-## Current project state
+- Cotylorhynchus and Henodus: source-integrated; Build #383 passed; runtime acceptance pending.
+- Lorrainosaurus: already source-integrated. Land-pursuit changes are committed. Original atlas/model/renderer parity passed run #32 on the Build #383 source HEAD. Old Lorrainosaurus P1 notes are parked QA, not a new port.
+- Ichthyosaurus, Mosasaurus and Woolly Mammoth: developer-confirmed in-game accepted.
+- Brontoscorpio, Rhizodus and Thylacine: developer-confirmed in-game accepted.
+- Anurognathus: developer-confirmed in-game accepted.
+- Hesperornis: accepted with the known brief sideways-walking snap; do not reopen without a request.
+- Ammonite and Tranquility: closed and accepted; do not reopen without a regression.
+- Coelophysis: integrated but paused.
+- Austroraptor: paused.
+- Bananogmius: excluded.
+- Eryon: retired.
+- Dimorphodon: deferred.
+- Kimmeridgebrachypteraeschnidium: far-future reserve.
+- Prognathodon: excluded; Mosasaurus occupies its slot.
+- Antarctopelta and Dire Wolf: removed.
+- Plushie content: globally prohibited in UP3.
 
-The existing UP3 content is considered working based on the developer's in-game confirmation. The only acknowledged exception is Hesperornis's brief whole-body snap during sideways walking. The developer previously asked not to spend more time on that cosmetic issue; do not reopen it unless explicitly requested.
+## Source and build rules
 
-The previously runtime-accepted trio is:
-- Ichthyosaurus — in-game accepted.
-- Mosasaurus — in-game accepted.
-- Woolly Mammoth — in-game accepted.
-
-Build #311 (run 46297298975, source HEAD 9f04b294532c0dac0cfa188c2eea5c565f48ea6a) remains the previous baseline for the already accepted Ichthyosaurus, Mosasaurus and Woolly Mammoth integrations. The later trio update passed Build #360 (run 46478942945) on tested source HEAD 588ea0a8f257ee28e19593eccc4b25b9d89fdf21. The developer subsequently confirmed all three mobs work in-game. Do not make further changes to them unless a regression is reported.
-
-## Next development direction
-
-Continue expanding UP3 with new creature ports, using **only** the read-only `original-mods/Unusual-Prehistory-2-old-future-stuff/` archive pinned at commit `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`.
-
-This is the sole authorized source for all future creature ports:
-- Do not use UP2 2.0.0 `old-main` for new mobs. It remains only as historical provenance and a read-only comparison source for creatures already integrated from it.
-- Do not use Average Prehistory or other external sources for new creature ports.
-- Do not mix source from different branches/revisions to fill gaps.
-- Before choosing a candidate, inspect its complete entity, AI/behavior, model, renderer, animation definitions, texture atlas, sounds, registrations and original acquisition content in the pinned archive.
-- Only schedule a species when its old-future-stuff implementation is sufficiently complete to port faithfully. Do not invent missing mechanics, models, animations, textures, sounds, fossils, eggs, recipes or spawn rules.
-
-The Therizinosaurus, Leedsichthys and Concavenator sequence is now source/resource integrated and passed Build #360. Cotylorhynchus and Henodus are now source-integrated separately, pending exact-HEAD CI, client model bake and in-game tests. Keep all in-game acceptance as a separate gate. For any next UP2 2.0.0 port, choose from the six remaining candidates only after auditing the complete pinned `old-future-stuff` implementation and resources. Candidate selection is not permission to revive excluded or paused species.
-
-## Explicit scope decisions
-
-**Global content exclusion — plushies:** no plushie items, blocks, kits, mob hooks, renderers, recipes, registrations or assets are allowed anywhere in UP3. The Cotylorhynchus Plushie/Kit experiment was rejected and fully removed. Never restore it from historical commits or donor archives.
-
-- **Bananogmius:** excluded. Residual files or partial implementations do not override this decision.
-- **Prognathodon:** explicitly excluded from the mod; Mosasaurus already occupies its place in the roster and is integrated. Do not port or re-add Prognathodon.
-- **Coelophysis:** remains integrated but paused. Do not resume implicitly.
-- **Austroraptor:** remains paused. Do not reactivate implicitly.
-- **Eryon:** retired.
-- **Dimorphodon:** deferred; do not use a different source unless the developer explicitly changes the source rule.
-- **Kimmeridgebrachypteraeschnidium:** far-future reserve only.
-- **AP:** Mosasaurus is the already-integrated, closed exception. No new AP species or systems are authorized.
-- **Hesperornis:** keep its known minor sideways-walking snap; no repair attempts unless requested.
-
-## Build and port rules
-
-- GitHub Actions must use GitHub-hosted `windows-2022` with Java 17 only. No Ubuntu/Linux, WSL, self-hosted or local runner infrastructure.
-- The active branch is `main`; do not use old branch names or the former `Xinees/up2-recap` repository.
-- `original-mods` and all pinned source archives are read-only.
-- Keep source comparison, exact-HEAD CI, JAR/package checks, dedicated-server/client loading and user in-world acceptance as separate evidence gates.
-- Preserve existing UP3 behavior and accepted content. No unrelated refactors or silent feature drops.
-- Follow `AI_START_HERE.md` and `UP3_REFERENCE_LOCK.json` as the authoritative source policy and pinned-reference definitions.
-
-## Current build reference
-
-- Build #360 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46478942945
-- Build #360 Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46478942945-attempt-1
-- Build #311 remains the earlier baseline for the already accepted Ichthyosaurus, Mosasaurus and Woolly Mammoth.
+- Normal donor for new UP2 creature ports: old-future-stuff commit dee4e3a02a5ef460f213090be8ae4e10f58b3f1e.
+- Only additional AP species authorized: Triceratops then Tyrannosaurus at commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda.
+- Historical old-main is not a donor for new work.
+- Keep original-mods read-only.
+- GitHub Actions: GitHub-hosted windows-2022, Java 17 only.
+- Preserve IDs, behavior and assets. No invented mechanics/content or unrelated refactors.
+- Keep source comparison, CI, JAR checks, server smoke, client/model bake and in-game acceptance separate.
+- Update AI_START_HERE.md and relevant audit/status docs when evidence changes.

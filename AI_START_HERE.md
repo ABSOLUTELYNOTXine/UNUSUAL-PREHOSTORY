@@ -1,4 +1,13 @@
-**LATEST RECONCILIATION — 2026-12-03:** Live `main` contains the Cotylorhynchus and Henodus core ports. Those core ports passed GitHub Actions Build #377 (run `47103181979`, tested source `7f094ede852bfdd101a17589ab2aa4f31d894aa7`). The later Cotylorhynchus Plushie/Kit experiment was explicitly rejected by the developer and fully removed from active source: no plushie block/item, kit, mob hook, renderer, registry entry or asset may exist in UP3. Build #381 (run `47108746024`) was cancelled during DataGen. Build #382 (run `47109571013`) failed strict resource validation because the now-removed plushie model referenced a missing mod-local particle texture. Neither run produced a JAR or Release. Build #377 remains the latest successful CI/JAR for the Cotylorhynchus and Henodus core ports; no post-removal build has been run. Client model bake, dedicated-server startup and in-game acceptance remain separate gates. The earlier Therizinosaurus, Leedsichthys and Concavenator changes remain covered by Build #360.
+**LATEST RECONCILIATION — 2026-12-03:** Build #383 (Actions run 47112902690) passed on GitHub-hosted windows-2022 / Java 17 at exact source commit 22dbd3b8c2eb289fdf6d8b0ef4abc11446e5b3b8. It passed pinned-source/model checks, DataGen, strict JSON/model/sound references, UV validation, Forge compilation, distributable JAR/checksum verification, artifact upload and private Release publication. This is the first successful full build after the global plushie removal and supersedes post-removal failures/cancellation #381 and #382. Client model bake, dedicated-server startup and in-game acceptance remain separate gates. Cotylorhynchus and Henodus runtime acceptance remains pending.
+
+- Build #383 Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47112902690
+- Build #383 Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-47112902690-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47112902690-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47112902690-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+
+Lorrainosaurus is already source-integrated; its land-pursuit corrections are in main. Original-model/renderer/atlas parity run #32 also passed on the same tested source commit. Neither that nor Build #383 proves in-world pursuit/combat acceptance.
+
+**ANIMATION POLICY — TRICERATOPS + TYRANNOSAURUS:** retain all 40 definitions from the pinned AP commit. Model-call counts are wiring facts, not a dead-code/deletion judgement. A separate Animation Lab will preview every clip so the developer can decide its intended use. See docs/UP3_ANIMATION_LAB_SPEC.md and UP3_TRICERATOPS_TYRANNOSAURUS_ANIMATION_AUDIT.md.
 
 **PROGNATHODON — EXCLUDED:** The developer explicitly removed Prognathodon from the mod's planned content. **Mosasaurus occupies its place and is already integrated** as the existing approved exception. Do not port or re-add Prognathodon, and do not duplicate Mosasaurus.
 
@@ -84,9 +93,9 @@ Before selecting a creature, inspect the complete old-future-stuff implementatio
 
 6. Continue to keep source integration, exact-HEAD CI, dedicated-server/client loading and user in-world acceptance as separate evidence states.
 
-7. **Cotylorhynchus and Henodus — source integrated:** core ports passed Build #377. The later Plushie/Kit experiment was rejected and removed completely under the global no-plushie rule. Do not reintroduce any part of it. In-game acceptance remains pending.
+7. **Cotylorhynchus and Henodus — source integrated:** Build #377 validated their initial core; post-removal Build #383 also passed the exact current source. The Plushie/Kit experiment was rejected and removed completely under the global no-plushie rule. Do not reintroduce any part of it. Client/server/in-game acceptance remains pending.
 
-8. **Next authorized AP ports:** Triceratops first, Tyrannosaurus second, only after the current Cotylorhynchus/Henodus build gate is closed. Use pinned AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda` only for these two named species. Their animation pre-audit is in `UP3_TRICERATOPS_TYRANNOSAURUS_ANIMATION_AUDIT.md`; do not infer behavior from unused clip names.
+8. **Next authorized AP ports:** the Cotylorhynchus/Henodus source-build gate is closed by Build #383. Prepare the separate Animation Lab, inspect all 40 Triceratops/Tyrannosaurus clips and record the developer's decisions; then port Triceratops first and Tyrannosaurus second. Use only AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`. Preserve every definition; clips not currently model-connected are not to be deleted or dismissed.
 
 ## 4. Current implementation and verification state
 
@@ -231,7 +240,8 @@ For model/texture work, UP3_UV_MAPPING_RULES.md is the current formula reference
 Read in this order:
 
 1. AI_START_HERE.md — authoritative current state and policies (this file).
-2. UP3_NEXT_PRIORITY.md — exact current species/system order.
+2. docs/UP3_DEVELOPER_HANDBOOK.md — repository structure, Forge basics, source/port rules and build workflow.
+3. UP3_NEXT_PRIORITY.md — exact current species/system order.
 3. UP3_PROJECT_PROGRESS.md — current integration and pause/defer counters.
 4. UP3_PORT_STATUS.md — source-integration and build status.
 5. UP3_MOB_CONTENT_AUDIT.md — full 49-mob source, model/renderer/animation, texture, sound, clutch/fossil, recipe/tag, Creative Tab and Paleopedia audit.
@@ -242,10 +252,12 @@ Read in this order:
 10. UP3_KIMMERIDGE_PORT_AUDIT.md — current target versus pinned UP2 2.0.0 wall-attachment and life-cycle behavior.
 11. UP3_REFERENCE_LOCK.json
 12. UP3_UV_MAPPING_RULES.md
+13. UP3_TRICERATOPS_TYRANNOSAURUS_ANIMATION_AUDIT.md — 40-clip source inventory and model-wiring facts.
+14. docs/UP3_ANIMATION_LAB_SPEC.md — standalone animation-preview project requirements.
 
 UP3_HANDOFF.md is only a pointer to this file. UP3_MIGRATION_LOG.md, UP3_MIGRATION_AUDIT.md, UP3_RESOURCE_AUDIT.md and UP3_RUNTIME_TEST_FINDINGS.md are historical technical records; their old branch names, counts, priority orders, runner notes and pending/successful build statements are not current status unless independently confirmed against live main and Actions.
 
-General AP preparation documents remain reference-only. The sole currently authorized AP port is Mosasaurus; all other AP integration remains deferred.
+General AP preparation documents are technical references, not permission for a general AP merge. Current AP content authorization is Mosasaurus (already integrated), followed by Triceratops then Tyrannosaurus from the pinned commit. Every other AP species/system remains deferred.
 
 ## 8. Documentation maintenance
 
