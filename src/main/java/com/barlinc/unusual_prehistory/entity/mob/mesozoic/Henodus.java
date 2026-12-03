@@ -103,7 +103,7 @@ public class Henodus extends PrehistoricAmphibiousMob {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return 0.2F * this.getAgeScale();
+        return 0.2F;
     }
 
     @Override
