@@ -37,23 +37,25 @@ Overall UP3 migration roster: 27 integrated species when counting the 24 direct 
 
 Developer-confirmed in-game acceptance: Ichthyosaurus, Mosasaurus, Woolly Mammoth, Brontoscorpio, Rhizodus, Thylacine and Anurognathus. Ammonite and Tranquility were also reported working and are closed. Hesperornis is accepted with the known brief whole-body snap during sideways walking; do not reopen unless asked.
 
-Cotylorhynchus and Henodus are source-integrated. Their core source passed Build #377, and post-removal source passed Build #383. Client/server/in-world acceptance remains pending.
+Cotylorhynchus and Henodus are source-integrated. Their donor-acquisition correction passed exact-HEAD Build #393. Client/server/in-world acceptance remains pending.
 
-## Latest verified build — Build #383
+## Latest verified build — Build #393
 
-Build #383 (Actions run 47112902690) completed successfully on GitHub-hosted windows-2022 / Java 17 using tested source commit 22dbd3b8c2eb289fdf6d8b0ef4abc11446e5b3b8. It is the first successful full build after global plushie removal.
+Build #393 (Actions run 47146488386) completed successfully on GitHub-hosted windows-2022 / Java 17 using exact tested source commit feddaafe3403f49c70841e8a5adc15108723164c. This is the first full build validating the Cotylorhynchus/Henodus donor-acquisition correction after the failed #384 attempt.
 
-Passed: pinned-source checks, DataGen/generated resources, strict JSON/model/sound references, UV audit, Forge compilation, distributable JAR/checksum verification, artifact upload and private Release publication.
+Passed: pinned-source checks, DataGen/generated resources, strict JSON/model/sound references, UV audit, Forge compilation, distributable JAR/checksum verification, Actions artifact upload and private Release publication.
 
-- Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47112902690
-- Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-47112902690-attempt-1
-- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47112902690-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
-- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47112902690-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
-- SHA-256 manifest: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47112902690-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt
+- Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47146488386
+- Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-47146488386-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47146488386-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47146488386-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+- SHA-256 manifest: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47146488386-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt
+- Main JAR SHA-256: `2f009bae1f0ef7c3bd2b0b922c3417c004ddb49466231d387c3fcbe708cb4656`
+- All-in-one JAR SHA-256: `08e73095d7bdf6ff1dae05de4bb1990ef5fe5782709b2a0b0e892816d28b5795`
 
 Lorrainosaurus original model/renderer/atlas parity passed run #32 (47112902525) on the same tested source commit. That was a focused atlas parity workflow, not a gameplay test.
 
-Build #383 validates source and packaging only, not dedicated-server startup, client model bake or in-game behavior.
+Build #393 validates source and packaging only, not dedicated-server startup, client model bake or in-game behavior.
 
 ## Parked, excluded and deferred projects
 

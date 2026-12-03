@@ -7,21 +7,24 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 ## Latest verified checkpoint
 
-Build #383 passed on GitHub-hosted windows-2022 / Java 17 at exact source commit 22dbd3b8c2eb289fdf6d8b0ef4abc11446e5b3b8. It is the first successful full build after global plushie removal. DataGen, strict JSON/model/sound reference checks, UV validation, Forge compilation, distributable JAR/checksum verification, artifact upload and private Release publication passed.
+Build #393 passed on GitHub-hosted windows-2022 / Java 17 at exact source commit feddaafe3403f49c70841e8a5adc15108723164c. It validates the Cotylorhynchus/Henodus donor-acquisition correction. DataGen, strict JSON/model/sound reference checks, UV validation, Forge compilation, distributable JAR/checksum verification, Actions artifact upload and private Release publication all passed.
 
-- Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47112902690
-- Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-47112902690-attempt-1
-- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47112902690-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
-- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47112902690-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+- Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47146488386
+- Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-47146488386-attempt-1
+- Main JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47146488386-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
+- All-in-one JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47146488386-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3-all.jar
+- SHA-256 manifest: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-47146488386-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt
+- Main JAR SHA-256: `2f009bae1f0ef7c3bd2b0b922c3417c004ddb49466231d387c3fcbe708cb4656`
+- All-in-one JAR SHA-256: `08e73095d7bdf6ff1dae05de4bb1990ef5fe5782709b2a0b0e892816d28b5795`
 
-Build #383 validates source/resources/package at its tested commit. Client model bake, dedicated-server startup and in-game acceptance remain separate.
+Build #393 validates source/resources/package at its tested commit. Client model bake, dedicated-server startup and in-game acceptance remain separate.
 
 ## Current work order
 
 1. **Standalone animation preview project.** Prepare a separate Forge 1.20.1 debug repository for the Triceratops and Tyrannosaurus donor models. Requirements: docs/UP3_ANIMATION_LAB_SPEC.md. Preview every authored clip and let the developer decide its intended use. Do not put debug viewer code in UP3 main.
 2. **Triceratops port.** First authorized new AP species. Use only AP commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda. Preserve all 16 definitions and use the Animation Lab to decide how they should be wired.
 3. **Tyrannosaurus port.** Second authorized new AP species. Use the same pinned AP commit. Preserve all 24 definitions, including HOLD and SHAKE clips not currently referenced by the active model.
-4. **Cotylorhynchus and Henodus runtime acceptance.** Their core implementation passed Build #377 and post-removal exact-source Build #383. Finish client/server/in-world checks without reintroducing plushies.
+4. **Cotylorhynchus and Henodus runtime acceptance.** Their donor-acquisition correction passed Build #393. Finish client/server/in-world checks without reintroducing plushies.
 
 ## Animation policy
 
@@ -44,7 +47,7 @@ Remaining inventory: Gastric Brooding Frog, King Lingcod, Lingcod, Shringasaurus
 
 ## Status and exclusions
 
-- Cotylorhynchus and Henodus: source-integrated; Build #383 passed; runtime acceptance pending.
+- Cotylorhynchus and Henodus: source-integrated; donor-acquisition correction passed Build #393; runtime acceptance pending.
 - Lorrainosaurus: already source-integrated. Land-pursuit changes are committed. Original atlas/model/renderer parity passed run #32 on the Build #383 source HEAD. Old Lorrainosaurus P1 notes are parked QA, not a new port.
 - Ichthyosaurus, Mosasaurus and Woolly Mammoth: developer-confirmed in-game accepted.
 - Brontoscorpio, Rhizodus and Thylacine: developer-confirmed in-game accepted.

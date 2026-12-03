@@ -10,7 +10,7 @@ Donor: read-only `original-mods/Unusual-Prehistory-2-old-future-stuff` at `dee4e
 
 Both species now have source-level entity, model, animation, renderer, registration, attributes, required data tags, Spawn Egg and donor-backed assets connected in UP3. Cotylorhynchus additionally has its Rotund Fossil and Sweet/Foul Grog items, sounds, and particle resources.
 
-Core Cotylorhynchus and Henodus integration passed Build #377. After the rejected Plushie/Kit experiment and its resource cleanup, Build #383 (run `47112902690`, source `22dbd3b8c2eb289fdf6d8b0ef4abc11446e5b3b8`) passed the full GitHub Actions pipeline. The donor-alignment item correction then triggered Build #384 (run `47140101443`) on exact source commit `9880b778781e0f7c14527f1557e80a591a5bfc83`; it failed during `compileJava` because the Henodus-only advancement, block-loot and recipe DataGen providers still referenced the removed `HENODUS_EGGS` / `HENODUS_FOSSIL` registrations. The three stale provider references have now been removed. A new exact-HEAD CI build is required to validate DataGen, Forge compilation and packaging. Dedicated-server startup, client model bake and in-world acceptance remain separate gates.
+Core Cotylorhynchus and Henodus integration passed Build #377. Build #383 (run `47112902690`) passed after the rejected Plushie/Kit experiment was removed. The subsequent donor-alignment correction exposed six stale Henodus item/block references across three DataGen providers; Build #384 (run `47140101443`, source `9880b778781e0f7c14527f1557e80a591a5bfc83`) failed at `compileJava`. Commit `feddaafe3403f49c70841e8a5adc15108723164c` removed those remaining advancement, block-loot and recipe references. **Build #393 (run `47146488386`) then passed exact-HEAD CI**, including DataGen, strict JSON/model/sound validation, UV audit, Forge compilation, JAR/checksum verification, artifact upload and private Release publication. Dedicated-server startup, client model bake and in-world acceptance remain separate gates.
 
 ## Cotylorhynchus
 
@@ -68,7 +68,7 @@ The donor class implements `Bucketable`, but its `getBucketItemStack()` returns 
 - [x] Cotylorhynchus Rotund Fossil, donor-art Egg item-only and Grog items
 - [x] Cotylorhynchus food/block tags and recipe-mapping tags
 - [x] Donor body textures, Cotylorhynchus sounds, Grog particle definitions/textures and item models
-- [ ] Exact-HEAD JAR/resource verification for the item correction and partial-tick parity adapter
+- [x] Exact-HEAD JAR/resource verification for the donor-acquisition correction and partial-tick parity adapter (Build #393)
 - [ ] Dedicated-server startup
 - [ ] Client model bake/rendering
 - [ ] In-world AI, interaction, breeding and visual acceptance

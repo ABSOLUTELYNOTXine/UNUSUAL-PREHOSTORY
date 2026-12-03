@@ -7,7 +7,7 @@ Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 ## Latest exact-source build
 
-Build #383 passed on GitHub-hosted windows-2022 / Java 17 at source 22dbd3b8c2eb289fdf6d8b0ef4abc11446e5b3b8. This is the first successful full build after global plushie removal. DataGen, strict JSON/model/sound validation, UV audit, Forge compilation, JAR checksums, artifact upload and Release publication passed. Runtime/client/server acceptance remains separate.
+Build #393 passed on GitHub-hosted windows-2022 / Java 17 at exact source commit `feddaafe3403f49c70841e8a5adc15108723164c`. It validated the Cotylorhynchus/Henodus donor-acquisition correction: DataGen, strict JSON/model/sound validation, UV audit, Forge compilation, JAR checksums, artifact upload and private Release publication all passed. Runtime/client/server acceptance remains separate.
 
 ## Global content boundary
 
@@ -27,7 +27,7 @@ The separately approved Mosasaurus replaces excluded Prognathodon, bringing the 
 
 ## Cotylorhynchus and Henodus
 
-Both are source-integrated. Their core passed Build #377; current post-removal source passed Build #383. Client model bake, dedicated-server startup and in-game acceptance remain pending. No plushie feature is permitted.
+Both are source-integrated. Their donor-acquisition correction passed Build #393. Client model bake, dedicated-server startup and in-game acceptance remain pending. No plushie feature is permitted.
 
 ## Lorrainosaurus
 
@@ -36,7 +36,7 @@ Lorrainosaurus is already integrated in main. Its land-pursuit quality changes a
 ## Historical validation references
 
 - Build #360 — source/model/animation/resource validation for Therizinosaurus, Leedsichthys and Concavenator: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46478942945
-- Build #383 — current post-removal exact-source build: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47112902690
+- Lorrainosaurus atlas parity #32:
 - Lorrainosaurus atlas parity #32: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47112902525
 
 ## Additional project decisions
