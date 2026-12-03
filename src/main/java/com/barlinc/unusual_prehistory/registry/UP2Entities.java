@@ -11,11 +11,13 @@ import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Cryptoclidus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Aquilolamna;
 import com.barlinc.unusual_prehistory.entity.mob.multi_era.Ammonite;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Cameroceras;
+import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Cotylorhynchus;
 import com.barlinc.unusual_prehistory.entity.mob.cenozoic.GiantCampanile;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Saltopus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Coelophysis;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Bananogmius;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Henodus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Pachyrhinosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Lorrainosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Hynerpeton;
@@ -149,10 +151,11 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<Therizinosaurus>> THERIZINOSAURUS = registerLivingEntity("therizinosaurus", Therizinosaurus::new, MobCategory.CREATURE, builder -> builder.sized(3.3F, 5.25F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Leedsichthys>> LEEDSICHTHYS = registerLivingEntity("leedsichthys", Leedsichthys::new, MobCategory.WATER_CREATURE, builder -> builder.sized(6.0F, 4.5F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Concavenator>> CONCAVENATOR = registerLivingEntity("concavenator", Concavenator::new, MobCategory.CREATURE, builder -> builder.sized(1.5F, 2.3F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Cotylorhynchus>> COTYLORHYNCHUS = registerLivingEntity("cotylorhynchus", Cotylorhynchus::new, MobCategory.CREATURE, builder -> builder.sized(2.1F, 1.7F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Henodus>> HENODUS = registerLivingEntity("henodus", Henodus::new, MobCategory.CREATURE, builder -> builder.sized(2.25F, 0.4F).setTrackingRange(10));
 
     // Future
 //    public static final RegistryObject<EntityType<Barinasuchus>> BARINASUCHUS = registerLivingEntity("barinasuchus", Barinasuchus::new, MobCategory.CREATURE, 1.5F, 2.1F);
-//    public static final RegistryObject<EntityType<Cotylorhynchus>> COTYLORHYNCHUS = registerLivingEntity("cotylorhynchus", Cotylorhynchus::new, MobCategory.CREATURE, 2.2F, 1.6F);
 //    public static final RegistryObject<EntityType<Dimorphodon>> DIMORPHODON = registerLivingEntity("dimorphodon", Dimorphodon::new, MobCategory.CREATURE, 0.9F, 0.9F);
 //    public static final RegistryObject<EntityType<Eryon>> ERYON = registerLivingEntity("eryon", Eryon::new, MobCategory.CREATURE, 0.5F, 0.3F);
 //    public static final RegistryObject<EntityType<Mammoth>> MAMMOTH = registerLivingEntity("mammoth", Mammoth::new, MobCategory.CREATURE, 3.2F, 5.2F);

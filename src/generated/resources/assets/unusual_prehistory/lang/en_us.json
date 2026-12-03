@@ -1338,5 +1338,17 @@
   "subtitles.unicorn_death": "Unicorn dies",
   "subtitles.unicorn_hurt": "Unicorn hurts",
   "subtitles.unicorn_idle": "Unicorn grunts",
-  "unusual_prehistory.jei.transmogrification": "Transmogrification"
+  "unusual_prehistory.jei.transmogrification": "Transmogrification",
+  "entity.unusual_prehistory.cotylorhynchus": "Cotylorhynchus",
+  "entity.unusual_prehistory.henodus": "Henodus",
+  "item.unusual_prehistory.cotylorhynchus_spawn_egg": "Cotylorhynchus Spawn Egg",
+  "item.unusual_prehistory.henodus_spawn_egg": "Henodus Spawn Egg",
+  "item.unusual_prehistory.rotund_fossil": "Rotund Fossil",
+  "item.unusual_prehistory.sweet_grog_bottle": "Sweet Grog Bottle",
+  "item.unusual_prehistory.foul_grog_bottle": "Foul Grog Bottle",
+  "subtitles.cotylorhynchus_burp": "Cotylorhynchus burps",
+  "subtitles.cotylorhynchus_death": "Cotylorhynchus dies",
+  "subtitles.cotylorhynchus_hurt": "Cotylorhynchus hurts",
+  "subtitles.cotylorhynchus_idle": "Cotylorhynchus calls",
+  "subtitles.cotylorhynchus_step": "Cotylorhynchus steps"
 }

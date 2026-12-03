@@ -73,6 +73,7 @@ public class UP2ModelLayers {
     // Future
     public static final ModelLayerLocation BARINASUCHUS = mainLayer("barinasuchus");
     public static final ModelLayerLocation COTYLORHYNCHUS = mainLayer("cotylorhynchus");
+    public static final ModelLayerLocation HENODUS = mainLayer("henodus");
     public static final ModelLayerLocation DIMORPHODON = mainLayer("dimorphodon");
     public static final ModelLayerLocation ERYON = mainLayer("eryon");
     public static final ModelLayerLocation MAMMOTH = mainLayer("mammoth");

@@ -9,9 +9,13 @@ import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.Therizin
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.LeedsichthysModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.LeedsichthysBabyModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.ConcavenatorModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.paleozoic.CotylorhynchusModel;
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.HenodusModel;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.TherizinosaurusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.LeedsichthysRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.ConcavenatorRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.CotylorhynchusRenderer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.HenodusRenderer;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteCrioceratitesModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteHoplitesModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteNostocerasModel;
@@ -99,6 +103,7 @@ import com.barlinc.unusual_prehistory.client.renderer.entity.mob.update_5.ambien
 import com.barlinc.unusual_prehistory.registry.*;
 import com.barlinc.unusual_prehistory.screens.TransmogrifierScreen;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.particle.SpellParticle;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -150,6 +155,8 @@ public class ClientModEvents {
         event.registerSpriteSet(UP2Particles.IMPACT_STUN.get(), ImpactStunParticle.Provider::new);
         event.registerSpriteSet(UP2Particles.POPPING_BUBBLE.get(), PoppingBubbleParticle.BubbleFactory::new);
         event.registerSpriteSet(UP2Particles.SAND_SNORT.get(), SandSnortParticle.Provider::new);
+        event.registerSpriteSet(UP2Particles.SWEET_GROG.get(), SpellParticle.Provider::new);
+        event.registerSpriteSet(UP2Particles.FOUL_GROG.get(), SpellParticle.Provider::new);
     }
 
     @SubscribeEvent
@@ -235,6 +242,8 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.THERIZINOSAURUS.get(), TherizinosaurusRenderer::new);
         event.registerEntityRenderer(UP2Entities.LEEDSICHTHYS.get(), LeedsichthysRenderer::new);
         event.registerEntityRenderer(UP2Entities.CONCAVENATOR.get(), ConcavenatorRenderer::new);
+        event.registerEntityRenderer(UP2Entities.COTYLORHYNCHUS.get(), CotylorhynchusRenderer::new);
+        event.registerEntityRenderer(UP2Entities.HENODUS.get(), HenodusRenderer::new);
 
         // Future
 //        event.registerEntityRenderer(UP2Entities.BARINASUCHUS.get(), BarinasuchusRenderer::new);
@@ -363,6 +372,8 @@ public class ClientModEvents {
         event.registerLayerDefinition(UP2ModelLayers.LEEDSICHTHYS, LeedsichthysModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.LEEDSICHTHYS_BABY, LeedsichthysBabyModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.CONCAVENATOR, ConcavenatorModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.COTYLORHYNCHUS, CotylorhynchusModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.HENODUS, HenodusModel::createBodyLayer);
     }
 
     @SubscribeEvent

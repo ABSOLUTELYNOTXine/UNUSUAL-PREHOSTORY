@@ -1,23 +1,23 @@
 # UP3 current work order
 
-Last reconciled: 2026-12-02
+Last reconciled: 2026-12-03
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
 Branch: main
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
-## Latest reconciliation — 2026-12-02
+## Latest reconciliation — 2026-12-03
 
-The Therizinosaurus, Leedsichthys and Concavenator source implementations are present in `main`. Their source/model/animation/resource fixes passed exact-source Build #360 (run `46478942945`, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`). The JARs were independently checked for the required item/block model and blockstate files. Do not repeat the Nov 30 "missing from main" audit as if it were current. The user's in-game acceptance of this trio remains a separate gate.
+The Therizinosaurus, Leedsichthys and Concavenator source implementations are present in `main`. Their source/model/animation/resource fixes passed exact-source Build #360 (run `46478942945`, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`). The JARs were independently checked for the required item/block model and blockstate files. Do not repeat the Nov 30 "missing from main" audit as if it were current. The user's in-game acceptance of this trio remains a separate gate. Cotylorhynchus and Henodus were then source-integrated on 2026-12-03; this later source state has not yet passed exact-HEAD CI or runtime acceptance.
 
-## Recount — UP2 2.0.0 new-species set (2026-12-02)
+## Recount — UP2 2.0.0 new-species set (2026-12-03)
 
 The original migration denominator is **34 species** (36 new active entity IDs, excluding `arthropleura_part` and `austroraptor_egg` support entities).
 
-- **22/34 directly integrated (64.7%)**: Ammonite, Ampyx, Aquilolamna, Arthropleura, Brontoscorpio, Cameroceras, Concavenator, Cryptoclidus, Giant Campanile, Hesperornis, Hynerpeton, Ichthyosaurus, Leedsichthys, Lorrainosaurus, Nihohae, Pachyrhinosaurus, Rhizodus, Saltopus, Setapedites, Therizinosaurus, Thylacine, Woolly Mammoth.
-- **8 not yet ported**: Cotylorhynchus, Gastric Brooding Frog, Henodus, King Lingcod, Lingcod, Shringasaurus, Spike-Toothed Salmon, Tusoteuthis.
+- **24/34 directly integrated (70.6%)**: Ammonite, Ampyx, Aquilolamna, Arthropleura, Brontoscorpio, Cameroceras, Concavenator, Cotylorhynchus, Cryptoclidus, Giant Campanile, Henodus, Hesperornis, Hynerpeton, Ichthyosaurus, Leedsichthys, Lorrainosaurus, Nihohae, Pachyrhinosaurus, Rhizodus, Saltopus, Setapedites, Therizinosaurus, Thylacine, Woolly Mammoth.
+- **6 not yet ported**: Gastric Brooding Frog, King Lingcod, Lingcod, Shringasaurus, Spike-Toothed Salmon, Tusoteuthis.
 - **3 removed/paused**: Antarctopelta, Dire Wolf and Austroraptor.
-- **Prognathodon** is explicitly excluded; **Mosasaurus** is its already-integrated AP replacement. This does not increase the direct 22/34 count, but it means 23/34 intended content slots are represented.
-- **25 total UP3 port integrations** when adding the three outside-denominator species: Anurognathus, Coelophysis and Mosasaurus.
+- **Prognathodon** is explicitly excluded; **Mosasaurus** is its already-integrated AP replacement. This does not increase the direct 24/34 count, but it means 25/34 intended content slots are represented.
+- **27 total UP3 port integrations** when adding the three outside-denominator species: Anurognathus, Coelophysis and Mosasaurus.
 
 Build #360 (run `46478942945`, tested source `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`) passed CI for the Therizinosaurus, Leedsichthys and Concavenator ports. Their in-game acceptance remains a separate gate.
 
@@ -61,7 +61,7 @@ This is the sole authorized source for all future creature ports:
 - Before choosing a candidate, inspect its complete entity, AI/behavior, model, renderer, animation definitions, texture atlas, sounds, registrations and original acquisition content in the pinned archive.
 - Only schedule a species when its old-future-stuff implementation is sufficiently complete to port faithfully. Do not invent missing mechanics, models, animations, textures, sounds, fossils, eggs, recipes or spawn rules.
 
-The Therizinosaurus, Leedsichthys and Concavenator sequence is now source/resource integrated and passed Build #360. Keep their in-game acceptance as a separate gate. For any next port, choose from the eight remaining candidates only after auditing the complete pinned `old-future-stuff` implementation and resources. Candidate selection is not permission to revive excluded or paused species.
+The Therizinosaurus, Leedsichthys and Concavenator sequence is now source/resource integrated and passed Build #360. Cotylorhynchus and Henodus are now source-integrated separately, pending exact-HEAD CI, client model bake and in-game tests. Keep all in-game acceptance as a separate gate. For any next UP2 2.0.0 port, choose from the six remaining candidates only after auditing the complete pinned `old-future-stuff` implementation and resources. Candidate selection is not permission to revive excluded or paused species.
 
 ## Explicit scope decisions
 

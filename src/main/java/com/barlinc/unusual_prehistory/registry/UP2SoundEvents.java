@@ -251,6 +251,11 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> GIANT_CAMPANILE_STEP = registerSoundEvent("giant_campanile_step");
 
     public static final RegistryObject<SoundEvent> GASTRIC_BROODING_FROG_STEP = registerSoundEvent("gastric_brooding_frog_step");
+    public static final RegistryObject<SoundEvent> COTYLORHYNCHUS_BURP = registerSoundEvent("cotylorhynchus_burp");
+    public static final RegistryObject<SoundEvent> COTYLORHYNCHUS_DEATH = registerSoundEvent("cotylorhynchus_death");
+    public static final RegistryObject<SoundEvent> COTYLORHYNCHUS_HURT = registerSoundEvent("cotylorhynchus_hurt");
+    public static final RegistryObject<SoundEvent> COTYLORHYNCHUS_IDLE = registerSoundEvent("cotylorhynchus_idle");
+    public static final RegistryObject<SoundEvent> COTYLORHYNCHUS_STEP = registerSoundEvent("cotylorhynchus_step");
     public static final RegistryObject<SoundEvent> HESPERORNIS_HURT = registerSoundEvent("hesperornis_hurt");
     public static final RegistryObject<SoundEvent> HESPERORNIS_DEATH = registerSoundEvent("hesperornis_death");
     public static final RegistryObject<SoundEvent> HESPERORNIS_IDLE = registerSoundEvent("hesperornis_idle");

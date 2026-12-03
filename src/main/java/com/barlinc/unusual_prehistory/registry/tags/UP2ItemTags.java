@@ -175,6 +175,7 @@ public class UP2ItemTags {
     public static final TagKey<Item> PACHYRHINOSAURUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/pachyrhinosaurus");
 
     public static final TagKey<Item> DIET_DETRITIVORE = modItemTag("diet/detritivore");
+    public static final TagKey<Item> DIET_FRUGIVORE = modItemTag("diet/frugivore");
     public static final TagKey<Item> TEMPTS_ARTHROPLEURA = modItemTag("tempts_arthropleura");
     public static final TagKey<Item> ARTHROPLEURA_RECIPE_MAPPINGS = modItemTag("recipe_mappings/arthropleura");
 
@@ -196,6 +197,10 @@ public class UP2ItemTags {
     public static final TagKey<Item> CONCAVENATOR_RECIPE_MAPPINGS = modItemTag("recipe_mappings/concavenator");
     public static final TagKey<Item> LEEDSICHTHYS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/leedsichthys");
     public static final TagKey<Item> THERIZINOSAURUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/therizinosaurus");
+    public static final TagKey<Item> COTYLORHYNCHUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/cotylorhynchus");
+    public static final TagKey<Item> HENODUS_RECIPE_MAPPINGS = modItemTag("recipe_mappings/henodus");
+    public static final TagKey<Item> SWEET_COTYLORHYNCHUS_FOOD = modItemTag("sweet_cotylorhynchus_food");
+    public static final TagKey<Item> FOUL_COTYLORHYNCHUS_FOOD = modItemTag("foul_cotylorhynchus_food");
 
     private static TagKey<Item> modItemTag(String name) {
         return itemTag(UnusualPrehistory2.MOD_ID, name);

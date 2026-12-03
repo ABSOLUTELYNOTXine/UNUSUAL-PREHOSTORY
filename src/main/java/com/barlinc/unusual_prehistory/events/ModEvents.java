@@ -4,6 +4,8 @@ import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Therizinosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Leedsichthys;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Concavenator;
+import com.barlinc.unusual_prehistory.entity.mob.paleozoic.Cotylorhynchus;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Henodus;
 import com.barlinc.unusual_prehistory.entity.mob.update_1.*;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Anurognathus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Aquilolamna;
@@ -175,6 +177,8 @@ public class ModEvents {
         event.put(UP2Entities.THERIZINOSAURUS.get(), Therizinosaurus.createAttributes().build());
         event.put(UP2Entities.LEEDSICHTHYS.get(), Leedsichthys.createAttributes().build());
         event.put(UP2Entities.CONCAVENATOR.get(), Concavenator.createAttributes().build());
+        event.put(UP2Entities.COTYLORHYNCHUS.get(), Cotylorhynchus.createAttributes().build());
+        event.put(UP2Entities.HENODUS.get(), Henodus.createAttributes().build());
 
         // Future
 //        event.put(UP2Entities.BARINASUCHUS.get(), Barinasuchus.createAttributes().build());

@@ -1316,5 +1316,17 @@
   "subtitles.unicorn_death": "独角兽：死亡",
   "subtitles.unicorn_hurt": "独角兽：受伤",
   "subtitles.unicorn_idle": "独角兽：咕哝",
-  "unusual_prehistory.jei.transmogrification": "形变"
+  "unusual_prehistory.jei.transmogrification": "形变",
+  "entity.unusual_prehistory.cotylorhynchus": "科蒂龙",
+  "entity.unusual_prehistory.henodus": "海诺龙",
+  "item.unusual_prehistory.cotylorhynchus_spawn_egg": "科蒂龙刷怪蛋",
+  "item.unusual_prehistory.henodus_spawn_egg": "海诺龙刷怪蛋",
+  "item.unusual_prehistory.rotund_fossil": "圆形化石",
+  "item.unusual_prehistory.sweet_grog_bottle": "甜酒瓶",
+  "item.unusual_prehistory.foul_grog_bottle": "苦酒瓶",
+  "subtitles.cotylorhynchus_burp": "科蒂龙：打嗝",
+  "subtitles.cotylorhynchus_death": "科蒂龙：死亡",
+  "subtitles.cotylorhynchus_hurt": "科蒂龙：受伤",
+  "subtitles.cotylorhynchus_idle": "科蒂龙：叫声",
+  "subtitles.cotylorhynchus_step": "科蒂龙：脚步声"
 }

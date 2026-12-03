@@ -28,6 +28,8 @@ public class UP2ItemModelProvider extends ItemModelProvider {
 
         this.item(MACHINE_PARTS);
         this.item(GINKGO_FRUIT);
+        this.item(SWEET_GROG_BOTTLE);
+        this.item(FOUL_GROG_BOTTLE);
 
         this.item(KIMMERIDGEBRACHYPTERAESCHNIDIUM_BOTTLE);
         this.item(KIMMERIDGEBRACHYPTERAESCHNIDIUM_NYMPH_BUCKET);
@@ -197,6 +199,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         // Future creature ports
         this.item(CONCAVE_FOSSIL);
         this.item(GARGANTUAN_FOSSIL);
+        this.item(ROTUND_FOSSIL);
         this.item(SCYTHE_FOSSIL);
         this.item(UP2Blocks.CONCAVENATOR_EGG);
         this.item(UP2Blocks.LEEDSICHTHYS_ROE);

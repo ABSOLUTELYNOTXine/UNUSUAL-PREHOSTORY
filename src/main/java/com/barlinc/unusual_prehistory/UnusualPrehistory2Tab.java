@@ -64,6 +64,8 @@ public class UnusualPrehistory2Tab {
                         output.accept(THERIZINOSAURUS_SPAWN_EGG.get());
                         output.accept(LEEDSICHTHYS_SPAWN_EGG.get());
                         output.accept(CONCAVENATOR_SPAWN_EGG.get());
+                        output.accept(COTYLORHYNCHUS_SPAWN_EGG.get());
+                        output.accept(HENODUS_SPAWN_EGG.get());
                         output.accept(ONCHOPRISTIS_SPAWN_EGG.get());
                         output.accept(PACHYCEPHALOSAURUS_SPAWN_EGG.get());
                         output.accept(PACHYRHINOSAURUS_SPAWN_EGG.get());
@@ -93,6 +95,8 @@ public class UnusualPrehistory2Tab {
                         output.accept(ORGANIC_OOZE.get());
                         output.accept(LIVING_OOZE_BUCKET.get());
                         output.accept(MACHINE_PARTS.get());
+                        output.accept(SWEET_GROG_BOTTLE.get());
+                        output.accept(FOUL_GROG_BOTTLE.get());
                         output.accept(UP2Blocks.TRANSMOGRIFIER.get());
 
                         output.accept(UP2Blocks.PALEOSTONE.get());
@@ -219,6 +223,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(LEEDSICHTHYS_SLICE.get());
                         output.accept(SUCTION_FOSSIL.get());
                         output.accept(STRIPED_PELT.get());
+                        output.accept(ROTUND_FOSSIL.get());
                         output.accept(SHORT_WING_FOSSIL.get());
                         output.accept(FOOTPRINT_FOSSIL.get());
                         output.accept(FORCIPULE_FOSSIL.get()); // arthropleura

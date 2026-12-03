@@ -17,6 +17,8 @@ public class UP2Particles {
 
     public static final RegistryObject<SimpleParticleType> GINKGO_LEAVES = registerParticle("ginkgo_leaves", ()-> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> GOLDEN_GINKGO_LEAVES = registerParticle("golden_ginkgo_leaves", ()-> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> SWEET_GROG = registerParticle("sweet_grog", () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> FOUL_GROG = registerParticle("foul_grog", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> EEPY = registerParticle("eepy", ()-> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> OOZE_BUBBLE = registerParticle("ooze_bubble", ()-> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> TAR_BUBBLE = registerParticle("tar_bubble", ()-> new SimpleParticleType(false));

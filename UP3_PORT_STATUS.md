@@ -1,19 +1,19 @@
 # UP3 port status
 
-Last reconciled: 2026-12-02  
+Last reconciled: 2026-12-03  
 Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`  
 Branch: `main`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
 ## Current source-integration count
 
-The UP2 2.0.0 migration set contains **34 actual new mob species** (36 new active entity IDs minus the multipart helper and supporting egg projectile). Live `main` contains **22/34 direct integrations (64.7%)** with active entity registrations and connected entity/model/renderer implementation.
+The UP2 2.0.0 migration set contains **34 actual new mob species** (36 new active entity IDs minus the multipart helper and supporting egg projectile). Live `main` contains **24/34 direct integrations (70.6%)** with active entity registrations and connected entity/model/renderer implementation.
 
 **Directly integrated from the 34:**
-Ammonite, Ampyx, Aquilolamna, Arthropleura, Brontoscorpio, Cameroceras, Concavenator, Cryptoclidus, Giant Campanile, Hesperornis, Hynerpeton, Ichthyosaurus, Leedsichthys, Lorrainosaurus, Nihohae, Pachyrhinosaurus, Rhizodus, Saltopus, Setapedites, Therizinosaurus, Thylacine, Woolly Mammoth.
+Ammonite, Ampyx, Aquilolamna, Arthropleura, Brontoscorpio, Cameroceras, Concavenator, Cotylorhynchus, Cryptoclidus, Giant Campanile, Henodus, Hesperornis, Hynerpeton, Ichthyosaurus, Leedsichthys, Lorrainosaurus, Nihohae, Pachyrhinosaurus, Rhizodus, Saltopus, Setapedites, Therizinosaurus, Thylacine, Woolly Mammoth.
 
-**Not yet ported (8):**
-Cotylorhynchus, Gastric Brooding Frog, Henodus, King Lingcod, Lingcod, Shringasaurus, Spike-Toothed Salmon, Tusoteuthis.
+**Not yet ported (6):**
+Gastric Brooding Frog, King Lingcod, Lingcod, Shringasaurus, Spike-Toothed Salmon, Tusoteuthis.
 
 **No longer in the direct-port queue (4 original entries):**
 - Antarctopelta — removed.
@@ -21,11 +21,13 @@ Cotylorhynchus, Gastric Brooding Frog, Henodus, King Lingcod, Lingcod, Shringasa
 - Austroraptor — paused.
 - Prognathodon — explicitly excluded and replaced in the content roster by Mosasaurus.
 
-Mosasaurus is the approved AP-sourced replacement for Prognathodon. It is not a direct UP2 2.0.0 port, so it does not increase the 22/34 figure. When counting the replacement slot, **23 of the 34 content positions are represented**. The three remaining unoccupied/paused positions are Antarctopelta, Dire Wolf and Austroraptor.
+Mosasaurus is the approved AP-sourced replacement for Prognathodon. It is not a direct UP2 2.0.0 port, so it does not increase the 24/34 figure. When counting the replacement slot, **25 of the 34 content positions are represented**. The three remaining unoccupied/paused positions are Antarctopelta, Dire Wolf and Austroraptor.
 
-Three other integrations are outside the 34-species denominator: Coelophysis, Anurognathus and Mosasaurus. Therefore the overall UP3 port-integration roster is **25 species** (22 + 3), excluding all mobs already present in the UP2 1.4.3 base.
+Three other integrations are outside the 34-species denominator: Coelophysis, Anurognathus and Mosasaurus. Therefore the overall UP3 port-integration roster is **27 species** (24 + 3), excluding all mobs already present in the UP2 1.4.3 base.
 
 ## Latest exact-source validation — Build #360
+
+Cotylorhynchus and Henodus were subsequently source-integrated on 2026-12-03. They are **not covered by Build #360**; exact-HEAD CI, packaged-JAR checks, client model bake and in-game behavior remain pending. Their donor-boundary decisions are recorded in `UP3_COTYLORHYNCHUS_HENODUS_PORT_AUDIT.md`.
 
 Build #360 (Actions run `46478942945`) completed successfully on GitHub-hosted `windows-2022` / Java 17 using tested source commit `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`. It validated the Therizinosaurus, Leedsichthys and Concavenator corrections, animation parity, DataGen/generated resources, strict JSON/model/sound/texture checks, UV audit, Forge compilation, packaged JARs and checksums, artifact upload and Release publication.
 
@@ -36,7 +38,7 @@ Build #360 (Actions run `46478942945`) completed successfully on GitHub-hosted `
 
 The new trio is source/build/resource integrated; user in-game acceptance remains pending. The Build #311 runtime-accepted baseline for Ichthyosaurus, Mosasaurus and Woolly Mammoth remains valid for those earlier source integrations.
 
-## Direct 34-species roster — source integrated (22)
+## Direct 34-species roster — source integrated (24)
 
 | Species | Current state |
 |---|---|
@@ -47,9 +49,11 @@ The new trio is source/build/resource integrated; user in-game acceptance remain
 | Brontoscorpio | Registered and source-integrated |
 | Cameroceras | Registered and source-integrated |
 | Concavenator | Registered and source-integrated |
+| Cotylorhynchus | Registered and source-integrated; exact-HEAD validation pending |
 | Cryptoclidus | Registered and source-integrated |
 | Giant Campanile | Registered and source-integrated |
 | Hesperornis | Registered and source-integrated |
+| Henodus | Registered and source-integrated; exact-HEAD validation pending |
 | Hynerpeton | Registered and source-integrated |
 | Ichthyosaurus | Registered and source-integrated |
 | Leedsichthys | Registered and source-integrated |
@@ -71,13 +75,11 @@ The new trio is source/build/resource integrated; user in-game acceptance remain
 | Coelophysis | Historical port; development paused |
 | Mosasaurus | AP exception; replaces Prognathodon; user confirmed in-game behavior |
 
-These are not counted in the direct 22/34 species figure.
+These are not counted in the direct 24/34 species figure.
 
-## Remaining donor-inventory candidates (8)
+## Remaining donor-inventory candidates (6)
 
-- Cotylorhynchus
 - Gastric Brooding Frog
-- Henodus
 - King Lingcod
 - Lingcod
 - Shringasaurus
