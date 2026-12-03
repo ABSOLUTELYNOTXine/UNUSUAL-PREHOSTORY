@@ -12,7 +12,7 @@ The migration denominator is **34 actual mob species**: the 36 new active entity
 | Measure | Count | Meaning |
 |---|---:|---|
 | Directly integrated from the 34-species set | **24 / 34 (70.6%)** | Active entity registration plus connected entity/model/renderer implementation |
-| Content slots represented including Mosasaurus replacement | **23 / 34 (67.6%)** | Mosasaurus replaces excluded Prognathodon but is sourced from AP, not the 34-species donor set |
+| Content slots represented including Mosasaurus replacement | **25 / 34 (73.5%)** | Mosasaurus replaces excluded Prognathodon but is sourced from AP, not the 34-species donor set |
 | Not yet ported | **6** | Remaining candidates not currently integrated |
 | Removed/paused/excluded from original set | **3** | Antarctopelta, Dire Wolf and Austroraptor |
 | Prognathodon | **1 replacement** | Explicitly excluded; Mosasaurus fills its former content slot |
@@ -76,11 +76,11 @@ Therefore, the overall UP3 port-integration roster currently contains **27 speci
 
 The developer has confirmed the following in-game: Ichthyosaurus, Mosasaurus, Woolly Mammoth, Brontoscorpio, Rhizodus, Thylacine and Anurognathus. The rest of the existing UP3 content is considered operational based on the developer's reports, with the known Hesperornis sideways-walking body snap retained as a minor accepted limitation.
 
-Cotylorhynchus and Henodus are now source-integrated, bringing the direct migration count to 24/34. Their exact-HEAD validation is running in GitHub Actions run `47101993039` (Build #376) at source commit `7ec29b98f6cc4e755df6cfad747528c1a917c5e8`; do not treat the run as passed until its complete pipeline finishes. The earlier Therizinosaurus, Leedsichthys and Concavenator changes remain covered by Build #360. Client model bake and in-game acceptance for Cotylorhynchus and Henodus remain separate gates.
+Cotylorhynchus and Henodus are source-integrated, bringing the direct migration count to 24/34. Their core ports passed exact-HEAD Build #377 (run `47103181979`, tested source `7f094ede852bfdd101a17589ab2aa4f31d894aa7`). The Cotylorhynchus Plushie/Kit subsystem was added afterward. Build #380 (run `47107372732`, source `51763889af4090e3d6b93c7abb180e6c7a7c89b3`) exposed one Forge 1.20.1 compile error: base `Entity#getRandom()` is unavailable. Commit `e9dedb9bbfecdfd33b5fab79f6606f26cedd57f8` fixes it using `entity.level().getRandom()`. Build #381 (run `47108746024`) is validating the corrected combined state. Client model bake and in-game acceptance remain separate gates.
 
 ## Latest validated build
 
-**Build #360** (GitHub Actions run `46478942945`) completed successfully on GitHub-hosted `windows-2022` / Java 17 at tested source commit `588ea0a8f257ee28e19593eccc4b25b9d89fdf21`.
+**Build #377** (GitHub Actions run `47103181979`) completed successfully on GitHub-hosted `windows-2022` / Java 17 at tested source commit `7f094ede852bfdd101a17589ab2aa4f31d894aa7`, validating Cotylorhynchus and Henodus core ports. It predates the Plushie/Kit follow-up. Build #380 (run `47107372732`) failed at compileJava due to the `Entity#getRandom()` API mismatch; this was fixed in source commit `e9dedb9bbfecdfd33b5fab79f6606f26cedd57f8`. Build #381 (run `47108746024`, current tested source `4df22ea6cd5dfbe618b8c2d20c8dc27fdaba53b6`) is now validating the combined state.
 
 - Actions: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46478942945
 - Test Release: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/tag/up3-test-46478942945-attempt-1
@@ -88,7 +88,7 @@ Cotylorhynchus and Henodus are now source-integrated, bringing the direct migrat
 - Standard JAR: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46478942945-attempt-1/Unusual-Prehistory-2-1.20.1-1.4.3.jar
 - SHA-256 manifest: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/releases/download/up3-test-46478942945-attempt-1/DISTRIBUTABLE_SHA256SUMS.txt
 
-Build #311 remains the earlier verified baseline for the accepted Ichthyosaurus, Mosasaurus and Woolly Mammoth integrations. Build #360 is the latest exact-source build for the three subsequent ports and their resource/animation corrections.
+Build #311 remains the earlier verified baseline for the accepted Ichthyosaurus, Mosasaurus and Woolly Mammoth integrations. Build #360 validates the earlier Therizinosaurus, Leedsichthys and Concavenator corrections. Build #377 validates Cotylorhynchus and Henodus core; Build #381 is the current test for their combined state including the Plushie/Kit.
 
 ## Other paused, excluded and deferred projects
 

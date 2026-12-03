@@ -10,7 +10,7 @@ Donor: read-only `original-mods/Unusual-Prehistory-2-old-future-stuff` at `dee4e
 
 Both species now have source-level entity, model, animation, renderer, registration, attributes, required data tags, Spawn Egg and donor-backed assets connected in UP3. Cotylorhynchus additionally has its Rotund Fossil and Sweet/Foul Grog items, sounds, and particle resources.
 
-This is a source integration with an exact-HEAD GitHub Actions validation in progress: Build #376, run `47101993039`, source commit `7ec29b98f6cc4e755df6cfad747528c1a917c5e8`. Build #360 predates these changes and does not validate them. Do not treat Build #376 as passed until its full DataGen, strict-resource, UV, Forge compile, JAR and Release pipeline completes. Dedicated-server startup, client model bake and in-world tests remain separate gates.
+Core Cotylorhynchus and Henodus integration passed the full GitHub Actions pipeline in Build #377 (run `47103181979`, tested source `7f094ede852bfdd101a17589ab2aa4f31d894aa7`), including DataGen, strict resources, UV checks, Forge compilation, distributable JAR validation, artifact upload and private test Release. The Cotylorhynchus Plushie/Kit subsystem was integrated after that build. Build #380 (run `47107372732`, source `51763889af4090e3d6b93c7abb180e6c7a7c89b3`) reached `compileJava` and failed on one Forge 1.20.1 API mismatch: `Entity#getRandom()` does not exist on the base `Entity`. This was corrected in commit `e9dedb9bbfecdfd33b5fab79f6606f26cedd57f8` by using `entity.level().getRandom()`. Exact-HEAD CI for the corrected Plushie/Kit implementation is pending. Dedicated-server startup, client model bake and in-world tests remain separate gates.
 
 ## Cotylorhynchus
 
@@ -28,7 +28,7 @@ Behavior carried into the target:
 
 Donor-backed acquisition content: Cotylorhynchus Spawn Egg, Rotund Fossil, Sweet Grog Bottle and Foul Grog Bottle. The donor does **not** register an active Cotylorhynchus egg item or egg block; the orphan egg artwork is not turned into game content here.
 
-The donor also supplies a Cotylorhynchus Plushie and `PlushableMob` hook. The current UP3 target has no plushie block/entity/renderer subsystem, so this ancillary feature is explicitly deferred rather than represented by a fake item or stub. The entity's core behavior does not depend on the plushie.
+The Cotylorhynchus Plushie and donor `PlushableMob` hook are now integrated in UP3. The port includes the 14×8 block shape, 16-step rotation, waterlogging, neighbor-power interaction, bounce behavior, heart/squish interaction, client Block Entity renderer, and the donor's plushie block model/texture. `PlushieKitItem` has 16 durability uses and creates the plushie item from Cotylorhynchus; the item texture, translation, creative-tab entry, tags and block loot are connected. The donor does not provide a Kit recipe, so none was invented. These additions are source-integrated but still need exact-HEAD CI and in-game verification.
 
 ## Henodus
 
@@ -52,6 +52,7 @@ The donor class implements `Bucketable`, but its `getBucketItemStack()` returns 
 - STEP_HEIGHT is represented with `ForgeMod.STEP_HEIGHT_ADDITION` using the donor-equivalent additional height.
 - Henodus uses UP3's `BlockPathTypes.WATER` and existing amphibious navigation/goals.
 - Grog particles use the donor's `SpellParticle.Provider` registrations and donor particle JSON/frame textures.
+- The Plushie hook uses `entity.level().getRandom()` because Forge 1.20.1's base `Entity` does not expose the newer `Entity#getRandom()` API; the mismatch caught by Build #380 is fixed in commit `e9dedb9bbfecdfd33b5fab79f6606f26cedd57f8`.
 - No donor natural-spawn rule was found/added. No extra eggs, fossils, sounds, loot or spawn rules were invented.
 
 ## Source integration checklist
@@ -66,8 +67,8 @@ The donor class implements `Bucketable`, but its `getBucketItemStack()` returns 
 - [x] Cotylorhynchus Rotund Fossil and Grog items
 - [x] Cotylorhynchus food/block tags and recipe-mapping tags
 - [x] Donor body textures, Cotylorhynchus sounds, Grog particle definitions/textures and item models
-- [ ] Cotylorhynchus Plushie subsystem
-- [ ] Exact-HEAD GitHub Actions validation
+- [x] Cotylorhynchus Plushie block, Block Entity, renderer, Kit, donor model/texture and entity hook source integration
+- [ ] Exact-HEAD GitHub Actions validation of Plushie/Kit follow-up
 - [ ] JAR/resource verification
 - [ ] Dedicated-server startup
 - [ ] Client model bake/rendering
