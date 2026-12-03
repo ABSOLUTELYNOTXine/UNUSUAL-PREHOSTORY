@@ -3,6 +3,7 @@ package com.barlinc.unusual_prehistory.events;
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.mixins.client.PostChainAccessor;
 import com.barlinc.unusual_prehistory.registry.UP2MobEffects;
+import com.barlinc.unusual_prehistory.registry.UP2Entities;
 import com.mojang.blaze3d.shaders.Uniform;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -30,9 +31,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.ClipContext;
@@ -78,21 +81,7 @@ public class GroogedClientEvents {
             DyeColor.PURPLE, DyeColor.PINK, DyeColor.BLUE
     };
 
-    private static final List<EntityType<? extends Mob>> APPARITION_TYPES = List.of(
-            EntityType.COW,
-            EntityType.PIG,
-            EntityType.CHICKEN,
-            EntityType.WOLF,
-            EntityType.RABBIT,
-            EntityType.GOAT,
-            EntityType.FOX,
-            EntityType.POLAR_BEAR,
-            EntityType.ZOMBIE,
-            EntityType.SKELETON,
-            EntityType.CREEPER,
-            EntityType.ENDERMAN,
-            EntityType.SHEEP
-    );
+    private static List<EntityType<?>> apparitionTypes = List.of();
 
     private static final float[][] APPARITION_TINTS = {
             {0.62F, 0.88F, 1.00F},
@@ -181,6 +170,7 @@ public class GroogedClientEvents {
         nextEchoTick = PHANTOM_START_TICK + 45;
         nextRealityGlitchTick = FOG_START_TICK + 80;
         lastApparitionType = -1;
+        apparitionTypes = collectApparitionTypes();
         fogStrength = 0.0F;
         soundStrength = 0.0F;
         lensStrength = 0.0F;
@@ -200,6 +190,7 @@ public class GroogedClientEvents {
         lastFlockTick = -1;
         PHANTOMS.clear();
         PHANTOM_LOOKUP.clear();
+        apparitionTypes = List.of();
         shaderRetryCooldown = 0;
 
         if (minecraft.gameRenderer != null) {
@@ -233,17 +224,42 @@ public class GroogedClientEvents {
                 .filter(phantom -> phantom.spectral && !phantom.isFading())
                 .count();
 
-        if (visible < 5) {
-            int typeIndex = RANDOM.nextInt(APPARITION_TYPES.size());
-            if (APPARITION_TYPES.size() > 1 && typeIndex == lastApparitionType) {
-                typeIndex = (typeIndex + 1 + RANDOM.nextInt(APPARITION_TYPES.size() - 1))
-                        % APPARITION_TYPES.size();
+        if (visible < 5 && !apparitionTypes.isEmpty()) {
+            int typeIndex = RANDOM.nextInt(apparitionTypes.size());
+            if (apparitionTypes.size() > 1 && typeIndex == lastApparitionType) {
+                typeIndex = (typeIndex + 1 + RANDOM.nextInt(apparitionTypes.size() - 1))
+                        % apparitionTypes.size();
             }
             lastApparitionType = typeIndex;
-            spawnApparition(player, level, APPARITION_TYPES.get(typeIndex), flockCount + age, true);
+            spawnApparition(player, level, apparitionTypes.get(typeIndex), flockCount + age, true);
         }
 
         nextApparitionTick = age + 78 + RANDOM.nextInt(90);
+    }
+
+    private static List<EntityType<?>> collectApparitionTypes() {
+        List<EntityType<?>> types = new ArrayList<>();
+
+        for (EntityType<?> type : ForgeRegistries.ENTITY_TYPES.getValues()) {
+            ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(type);
+            if (id != null && "minecraft".equals(id.getNamespace())
+                    && type.getCategory() != MobCategory.MISC) {
+                types.add(type);
+            }
+        }
+
+        for (var entry : UP2Entities.ENTITY_TYPE.getEntries()) {
+            if (!entry.isPresent()) {
+                continue;
+            }
+
+            EntityType<?> type = entry.get();
+            if (type.getCategory() != MobCategory.MISC && !types.contains(type)) {
+                types.add(type);
+            }
+        }
+
+        return List.copyOf(types);
     }
 
     private static void updateEchoes(LocalPlayer player, ClientLevel level) {
@@ -311,9 +327,9 @@ public class GroogedClientEvents {
     }
 
     private static boolean spawnApparition(LocalPlayer player, ClientLevel level,
-                                           EntityType<? extends Mob> type, int index, boolean spectral) {
-        Mob mob = type.create(level);
-        if (mob == null) {
+                                           EntityType<?> type, int index, boolean spectral) {
+        var created = type.create(level);
+        if (!(created instanceof Mob mob)) {
             return false;
         }
 
