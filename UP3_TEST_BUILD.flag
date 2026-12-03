@@ -17,4 +17,4 @@ Run the complete UP3 workflow on the exact main HEAD:
 Do not resume or alter Coelophysis, Austroraptor, Bananogmius, Eryon or Dimorphodon. Do not change gameplay/source beyond the Cotylorhynchus/Henodus implementation already committed; this run validates that exact implementation.
 
 CI success verifies source/resource/build/package gates only; it is not in-game acceptance. After completion, verify the exact tested source commit and all Release assets before sharing the main JAR link.
-Build request: validate the Cotylorhynchus and Henodus port plus Cotylorhynchus Plushie/Kit on the exact current main HEAD; include all Forge 1.20.1 visibility/API adapters, generated resources, UV checks, distributable JAR integrity and private test Release.
+Build request: validate Cotylorhynchus and Henodus plus Cotylorhynchus Plushie/Kit on exact current main HEAD; include Forge 1.20.1 API adapters, DataGen, strict generated resources, UV checks, full Forge compilation, distributable JAR integrity and private test Release.
