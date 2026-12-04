@@ -173,3 +173,172 @@ The viewer must not assign gameplay triggers to clips based only on their names.
 ## Provisioning limitation
 
 The available connected GitHub actions can read and write to existing repositories but do not expose repository creation. The project must remain separate from UP3 main; do not substitute a folder in the UP3 runtime source tree for the standalone mod.
+
+
+## Visual design and navigation — 2026-12-04
+
+### Design direction
+
+The interface should feel like a small focused 3D workbench, not a giant professional editor and not a Minecraft inventory screen filled with dozens of buttons.
+
+- Dark neutral graphite surfaces; one quiet teal/cyan accent for the selected item and active playback.
+- Off-white primary text, muted secondary labels, amber warnings and red errors.
+- Minecraft's default font for consistency with the game.
+- Consistent compact spacing, clear panel headings and restrained borders.
+- No ornamental gradients, excessive icons, animated menu flourishes or large decorative cards.
+- Keep the model preview as the visual focus. Controls should never cover the model.
+
+Suggested palette tokens (implementation may tune exact shades):
+- Main background: `#171B21`
+- Panel: `#20262E`
+- Raised panel: `#29313B`
+- Primary text: `#E7EDF3`
+- Secondary text: `#A2ADB9`
+- Accent: `#55C7B2`
+- Warning: `#E0B35A`
+- Error: `#E06C75`
+
+### Main screen layout
+
+Use one main screen with three columns and a shallow playback dock at the bottom:
+
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MODEL LAB   /   Velociraptor                     3 models · 2 textures  [↻] │
+├─────────────────┬──────────────────────────────────────┬─────────────────────┤
+│ PACK / ASSETS   │                                      │ ANIMATIONS          │
+│                 │                                      │                     │
+│ Packs           │                                      │ Search clips...     │
+│  Velociraptor   │            3D PREVIEW                │                     │
+│  Triceratops    │                                      │ IDLE                │
+│                 │       model on a floor grid          │ WALK                │
+│ Models          │       orbit / zoom / reset           │ RUN                 │
+│  velociraptor   │                                      │ CHATTER_BLEND       │
+│                 │                                      │                     │
+│ Textures        │                                      │ Source: raptor.json │
+│  normal         │                                      │ Length: 2.40 sec    │
+├─────────────────┴──────────────────────────────────────┴─────────────────────┤
+│ [⏮] [▶ / II] [⏹] [↺]  Loop   Speed 1.0x   ─────●────────  1.20 / 2.40 sec   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+Panel responsibilities:
+
+- **Top bar:** product name, current pack, discovered asset counts and one Reload button. Keep diagnostics behind a small status indicator instead of always showing a wall of text.
+- **Left panel:** pack list, model selector and texture/skin selector. The currently selected pack is visibly highlighted.
+- **Center viewport:** largest area of the screen. Render the model over a subtle floor grid with soft neutral lighting and a small XYZ axis indicator. The model should be framed automatically after selection.
+- **Right panel:** searchable animation list. Group clips by source JSON filename when a pack has multiple animation files. The selected clip shows its source file, duration and loop metadata.
+- **Bottom dock:** playback transport, loop mode, speed and timeline. Keep it compact and always in the same place.
+
+The default screen must show the model at a useful size, not force the user to open another dialog before seeing anything.
+
+### Viewport controls
+
+- Left mouse drag: orbit camera.
+- Mouse wheel: zoom.
+- Middle mouse drag: pan camera.
+- A small Reset Camera control restores the automatic framing.
+- Optional toggles: floor grid, XYZ axes, bone names, pivots and wireframe.
+- Clicking a bone in the hierarchy or viewport selects it and highlights that bone.
+- Camera input must not accidentally trigger animation-list selection or other UI actions.
+
+Use automatic model bounds to set the initial camera distance and target point. Large and tiny models should both be framed sensibly.
+
+### Playback behavior
+
+- Play/Pause, Stop, Restart and Loop/Once are separate, clearly labelled controls.
+- The speed selector offers a short practical range, with `1.0x` as default.
+- The timeline shows current time and total clip length, with visible keyframe markers where the format provides them.
+- Scrubbing pauses playback while dragging and resumes only when the user presses Play again. Do not unexpectedly jump back to time zero.
+- Step controls move by one preview frame; the preview frame rate is displayed or fixed and documented.
+- A new clip starts from a clean base pose. Switching clips must clear transforms from the previous clip before applying the new one.
+- The default mode plays one selected clip. Layering multiple clips is a later advanced mode, not an automatic guess.
+
+### First-run and error states
+
+When no packs exist, show a calm empty state:
+- "No model packs found"
+- The exact `config/model_animation_lab/packs` path
+- One short example of the required `model/`, `texture/`, and `animations/` subfolders
+- Buttons for Reload and Copy Folder Path
+
+When a pack contains partial or invalid files:
+- Keep valid models and textures available.
+- Show a small warning count and a diagnostics panel with filename, line/field where available, and a plain-language reason.
+- Do not hide the entire pack because one animation file is broken.
+- Unknown animation bones are reported per clip. The clip may still be previewed for its valid channels, but the warning must remain visible.
+- Duplicate clip identifiers must never silently overwrite one another; show both source filenames and require the user to select one or resolve the duplicate.
+
+### Resolution and interaction priorities
+
+- Design around the normal Minecraft GUI scale first, with a usable minimum window size.
+- At narrow GUI widths, collapse the left and right panels into switchable tabs while keeping the preview visible.
+- At very small heights, let the playback dock compact into a single row; do not shrink labels until they become unreadable.
+- Important controls must have text labels or tooltips. Do not rely on icon-only buttons for core playback actions.
+- Every screen must have a clear Back/Close action and must pause no unrelated world simulation beyond normal Minecraft screen behavior.
+
+## Functional scope and implementation boundaries
+
+### MVP — first usable build
+
+1. Scan `config/model_animation_lab/packs/<PackName>/` and list each pack.
+2. Discover all geometry JSON files, PNG textures and animation JSON files within the three agreed subfolders.
+3. Render Bedrock geometry with correct bones, pivots, cubes, UV mapping and the selected texture.
+4. Parse animation clips and play one clip accurately, including supported rotation, position and scale channels.
+5. Provide play/pause/stop/restart, loop/once, speed and timeline scrubbing.
+6. Allow switching models, textures and animations without restarting the game.
+7. Provide Reload and actionable diagnostics.
+8. Keep the code client-side; this is a visualisation tool, not a content/gameplay mod.
+
+### Immediately after MVP
+
+- Local world preview mode: place a client-only preview instance at a chosen position and remove it from the same UI. It must not register as a real mob, receive AI, collide with gameplay entities, save to the world or appear to other players.
+- Bone hierarchy and selected-bone inspector.
+- Keyframe markers and a basic per-bone channel view.
+- Optional screenshot export for sharing a pose/clip.
+
+The world preview should be built as a rendering-only client preview object. Avoid inserting fake entities into the authoritative world entity list or allocating network entity IDs just to display a model.
+
+### Later / advanced features
+
+- Play multiple clips as explicitly controlled layers with blend weights and clear override/additive semantics.
+- Curve/channel inspection for position, rotation and scale.
+- Bone visibility, freeze selected bone and compare two poses.
+- Optional file watcher with debounced reload; manual Reload remains available as a reliable fallback.
+- Additional adapters for GeckoLib assets, Java-defined AP models/animations or other formats.
+- Pack metadata file (optional) for friendly display name, notes and default selections. The three required folders must remain sufficient; users must not be forced to author a manifest.
+
+### Bedrock animation compatibility contract
+
+- Start with numeric Bedrock channels and supported interpolation modes from the source JSON.
+- Preserve keyframe timing, pre/post values, animation length, loop setting and bone hierarchy.
+- Explicitly report unsupported Molang expressions, unsupported locator/effect tracks and unsupported interpolation rather than silently converting them to zero or dropping them.
+- Support standard rotation, position and scale tracks first. Sound/particle/timeline effect tracks may be shown as markers before they are executed.
+- Keep coordinate-system conversion and angle units centralised in the Bedrock adapter; do not scatter one-off axis fixes across the renderer.
+- Model files and animation files may have different filenames. Pack membership, not matching filenames, is the default association rule.
+
+### Technical structure
+
+Keep responsibilities separated so format support does not infect the UI:
+
+- **PackScanner:** file discovery, stable sorting and reload.
+- **PackValidator:** JSON structure checks, missing resources, duplicate IDs and bone-reference diagnostics.
+- **AssetCatalog:** immutable snapshot of discovered models, textures and clips for the selected pack.
+- **BedrockGeometryAdapter:** Bedrock geometry JSON to a renderer-neutral bone/cube representation.
+- **BedrockAnimationAdapter:** Bedrock animation JSON to renderer-neutral timed channels.
+- **AnimationPlayer:** time, speed, loop, interpolation and clean pose reset.
+- **PreviewRenderer:** lighting, camera, model drawing, grid and bone overlays.
+- **PackScreen:** selection, viewport, clip list, transport and diagnostics.
+- **WorldPreviewController:** optional client-only world preview, implemented after the screen preview is stable.
+
+The UI must not parse JSON directly. Adapters must not depend on widgets or screen classes. Reloading a pack should build a new validated asset snapshot and swap it into the viewer atomically, so the screen never observes half-loaded assets.
+
+### Performance and robustness
+
+- Parse files off the render path; never read JSON or decode PNGs every frame.
+- Cache decoded textures and parsed geometry; invalidate the relevant cache on Reload.
+- Put sensible size limits on JSON and image assets and report an oversized file.
+- Validate before allocating large GPU buffers or textures.
+- Do not load arbitrary Java classes, scripts, JARs or executable code from a pack folder.
+- A failed file must not crash Minecraft or invalidate unrelated assets.
+- Keep the viewer usable without internet access or a remote asset service.
