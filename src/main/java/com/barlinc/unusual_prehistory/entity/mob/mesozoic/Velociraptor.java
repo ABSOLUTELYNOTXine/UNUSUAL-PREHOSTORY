@@ -88,7 +88,6 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     }
 
     @Override
-    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new VelociraptorAttackGoal(this));
@@ -115,7 +114,6 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     
 
     @Override
-    @Override
     public void setupAnimationStates() {
         boolean inWater = this.isInWater();
         boolean moving = this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D;
@@ -140,7 +138,6 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         this.kickAnimationState.animateWhen(this.getAttackState() == 22, this.tickCount);
     }
 
-    @Override
     @Override
     public void tick() {
         super.tick();
@@ -200,7 +197,6 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         super.travel(travelVector);
     }
 
-    @Override
     @Override
     public boolean refuseToMove() {
         int idle = this.getIdleState();
