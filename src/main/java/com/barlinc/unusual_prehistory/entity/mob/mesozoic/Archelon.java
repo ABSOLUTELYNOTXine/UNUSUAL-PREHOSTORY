@@ -40,6 +40,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraft.server.level.ServerLevel;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -84,21 +85,22 @@ public class Archelon extends PrehistoricAmphibiousMob implements GeoEntity {
                 .add(Attributes.MOVEMENT_SPEED, 0.25D)
                 .add(Attributes.ATTACK_DAMAGE, 1.0D)
                 .add(Attributes.ARMOR, 10.0D)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D);
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D)
+                .add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.6D);
     }
 
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new AmphibiousPanicGoal(this, 1.5D, 14, 7, true));
         this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
+        this.goalSelector.addGoal(1, new ArchelonTemptGoal(this));
         this.goalSelector.addGoal(2, new ArchelonFollowOwnerGoal(this, 1.2D, 5.0F, 2.0F, false));
-        this.goalSelector.addGoal(2, new ArchelonTemptGoal(this));
-        this.goalSelector.addGoal(3, new LeaveWaterGoal(this, 1.0D));
-        this.goalSelector.addGoal(3, new EnterWaterGoal(this, 1.0D));
-        this.goalSelector.addGoal(4, new PrehistoricSwimGoal(this, 1.0D, 120));
-        this.goalSelector.addGoal(4, new ArchelonWanderGoal(this, 1.0D));
-        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
-        this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(2, new LeaveWaterGoal(this, 1.0D));
+        this.goalSelector.addGoal(2, new EnterWaterGoal(this, 1.0D));
+        this.goalSelector.addGoal(3, new PrehistoricSwimGoal(this, 1.0D, 120));
+        this.goalSelector.addGoal(3, new ArchelonWanderGoal(this, 1.0D));
+        this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 6.0F));
+        this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
@@ -200,6 +202,13 @@ public class Archelon extends PrehistoricAmphibiousMob implements GeoEntity {
 
     @Override
     public void travel(Vec3 travelVector) {
+        if (this.refuseToMove() && this.onGround()) {
+            if (this.getNavigation().getPath() != null) {
+                this.getNavigation().stop();
+            }
+            travelVector = travelVector.multiply(0.0D, 1.0D, 0.0D);
+        }
+
         if (this.isEffectiveAi() && this.isInWater()) {
             UP2MobUtils.travelInWater(this, travelVector);
         } else {
