@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "unusual_prehistory:tyrant_blade"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tyrant_crown": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "unusual_prehistory:tyrant_crown"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_tyrant_crown",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "unusual_prehistory:tyrant_blade"
+    ]
+  },
+  "sends_telemetry_event": false
+}

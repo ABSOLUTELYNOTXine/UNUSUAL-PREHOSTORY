@@ -1,0 +1,15 @@
+{
+  "values": [
+    "unusual_prehistory:triceratops",
+    "unusual_prehistory:tyrannosaurus",
+    "minecraft:ender_dragon",
+    {
+      "id": "species:quake",
+      "required": false
+    },
+    {
+      "id": "species:cruncher",
+      "required": false
+    }
+  ]
+}
