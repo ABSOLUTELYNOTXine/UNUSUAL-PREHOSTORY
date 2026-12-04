@@ -60,7 +60,7 @@ Pinned source inventory: **41 bones, 26 cuboids and 21 animation definitions**. 
 - Combat: hurt-by target selection, chase, pounce cooldown, bite and kick animation states. The source uses a pivoted polygon hit check; the UP3 adaptation must be checked against the client/server implementation rather than assumed equivalent from the animation state alone.
 - Flee: below 25% health after being hurt, the adult seeks distance and runs.
 - Idle actions: two lookouts, chatter, two scratches and two preening clips; the source cooldowns and stop conditions are kept in the species goal.
-- Variants: normal, spotted and striped atlases. Spawn selection uses the original 30% / 30% / 40% split.
+- Variants: normal, spotted and striped atlases. The pinned UP1 RNG boundaries are 0..30 spotted, 31..60 striped, 61..99 normal (nextInt(0, 100), therefore 31% / 30% / 39%); UP3 preserves those exact boundaries.
 - Sounds: idle, hurt, death, attack and search events; bite and kick sound_effects keyframes are dispatched from the imported animation JSON, with the original Velociraptor and shared tail-swipe OGG recordings.
 
 ## Acquisition and requested items
@@ -106,3 +106,22 @@ The Windows build invokes `tools/verify_velociraptor_bedrock.py` before Gradle c
 ### Animation duration and sound timing correction
 
 The Bedrock attack clips are not cut off by the old short UP1 AI timers in the UP3 port: bite runs for 15 ticks (0.75 s) and kick runs for 40 ticks (2.0 s), matching their declared clip lengths. This is necessary for the pinned bite sound keyframe at 0.4375 s and kick/tail-swipe keyframe at 0.8542 s to be reached and for the recovery motion to play. Damage frames remain bite tick 9 and kick tick 15.
+
+
+## Static donor-parity review — 2026-12-04
+
+The pinned UP1 resource files were compared with the corresponding UP3 files using Git blob SHA values. The geometry JSON, animation JSON, all three 128×128 body skins, feather icon and throwable-egg icon are byte-identical to the pinned UP1 files. All nine Velociraptor OGG recordings and the three shared tail-swipe OGG files are present in UP3 and have the same blob SHA values as UP1.
+
+The geometry contains 41 bones and 26 cuboids. The source hierarchy has one root and every parent precedes its child. The animation document contains all 21 expected clips. The UP3 model binds the locomotion, water, airborne, idle-action, sit transition, poke, bite and kick clips. The idle-action selection weights and the 60-tick play / 150-tick cooldown values match the donor. Baby head scale (1.75) and variant-to-skin mapping also match.
+
+Movement attributes are unchanged: 0.22 base speed and 0.4 while isRunning; health 16, attack damage 5 and follow range 32. UP3 customServerAiStep() retains the donor sprint threshold of MoveControl speed modifier >= 1.25. The low-health flee and pounce values were compared against the pinned UP1 goals.
+
+The UP3 bite and kick animation states deliberately run for 15 and 40 ticks respectively, rather than the old UP1 AI state cutoffs of 10 and 16 ticks. The hit/damage frames remain at ticks 9 and 15, respectively. The longer state windows allow the original 0.75-second bite and 2-second kick clips, including their sound keyframes, to finish.
+
+A non-donor TemptGoal was removed from the UP3 Velociraptor goals. The existing food-tag override remains for UP3 shared PrehistoricMob feeding/pacification interaction path; it is not an additional temptation goal.
+
+### CI validator correction
+
+Workflow #461 reached and passed DataGen, target JSON/resource checks and the exact UV/atlas audit. Its native Bedrock audit then failed before Gradle compilation because the validator identifier allowlist rejected math.sin, even though math.sin is in the supported-function set and is implemented by the native expression parser. The validator now allows the declared supported math.* functions while continuing to reject unknown functions/identifiers. Workflow #461 did not produce a JAR; the next Windows CI run must pass this corrected gate before compile can be considered verified.
+
+These checks establish static source/resource parity only. Client startup, model baking and in-world playback of all 21 clips, combat hitbox behavior, item acquisition and spawn behavior remain runtime verification gates.
