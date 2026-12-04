@@ -20,6 +20,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.player.Player;
@@ -38,6 +39,7 @@ import java.util.EnumSet;
 public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     private int buttonCooldown;
     private int pounceCooldown;
+    private boolean hasRunningAttributes;
 
     public final SmoothAnimationState attackAnimationState = new SmoothAnimationState();
     public final SmoothAnimationState fallAnimationState = new SmoothAnimationState();
