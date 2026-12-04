@@ -119,7 +119,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         boolean moving = this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D;
         boolean running = this.isSprinting() || this.isRunning();
 
-        this.idleAnimationState.animateWhen(this.isFromBook() || (!inWater && !moving), this.tickCount);
+        this.idleAnimationState.animateWhen(!inWater && !moving, this.tickCount);
         this.walkAnimationState.animateWhen(!inWater && moving && !running, this.tickCount);
         this.runAnimationState.animateWhen(!inWater && moving && running, this.tickCount);
         this.swimAnimationState.animateWhen(inWater, this.tickCount);
