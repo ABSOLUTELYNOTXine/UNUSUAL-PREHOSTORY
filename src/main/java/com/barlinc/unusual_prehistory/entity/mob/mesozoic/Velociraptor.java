@@ -178,8 +178,9 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, G
                     };
                     if (sound != null) {
                         Velociraptor entity = event.getAnimatable();
+                        float volume = "velociraptor_kick".equals(soundName) ? 0.3F : 0.4F;
                         entity.level().playLocalSound(entity.getX(), entity.getY(), entity.getZ(),
-                                sound, entity.getSoundSource(), 0.4F, entity.getVoicePitch(), false);
+                                sound, entity.getSoundSource(), volume, entity.getVoicePitch(), false);
                     }
                 });
         controllers.add(actions);

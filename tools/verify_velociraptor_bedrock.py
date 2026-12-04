@@ -225,6 +225,9 @@ def main() -> int:
     recipes = read(JAVA / "datagen/UP2RecipeProvider.java")
     sounds = read(JAVA / "registry/UP2SoundEvents.java")
     sound_definitions = read(JAVA / "datagen/UP2SoundDefinitionsProvider.java")
+    language = read(JAVA / "datagen/UP2LanguageProvider.java")
+    generated_sounds = json.loads(read(ROOT / "src/generated/resources/assets/unusual_prehistory/sounds.json"))
+    generated_language = json.loads(read(ROOT / "src/generated/resources/assets/unusual_prehistory/lang/en_us.json"))
     spawns = json.loads(read(ROOT / "src/main/resources/data/unusual_prehistory/forge/biome_modifier/velociraptor_spawns.json"))
     spawn_biomes = json.loads(read(ROOT / "src/main/resources/data/unusual_prehistory/tags/worldgen/biome/velociraptor_spawn_biomes.json"))
 
@@ -241,6 +244,50 @@ def main() -> int:
             "Velociraptor sound event registrations are incomplete")
     require(all(f"VELOCIRAPTOR_{event}" in sound_definitions for event in ("ATTACK", "KICK", "DEATH", "HURT", "IDLE", "SEARCH")),
             "Velociraptor sound definitions are incomplete")
+    raptor_sound_events = ("attack", "kick", "death", "hurt", "idle", "search")
+    require(all(f"velociraptor_{name}" in generated_sounds for name in raptor_sound_events),
+            "Generated sounds.json is missing one or more Velociraptor sound events")
+    expected_sound_paths = {
+        "attack": (
+            "unusual_prehistory:entity/velociraptor/velociraptor_attack_0",
+            "unusual_prehistory:entity/velociraptor/velociraptor_attack_1",
+        ),
+        "kick": (
+            "unusual_prehistory:entity/tail_swipe_0",
+            "unusual_prehistory:entity/tail_swipe_1",
+            "unusual_prehistory:entity/tail_swipe_2",
+        ),
+        "death": ("unusual_prehistory:entity/velociraptor/velociraptor_death_0",),
+        "hurt": (
+            "unusual_prehistory:entity/velociraptor/velociraptor_hurt_0",
+            "unusual_prehistory:entity/velociraptor/velociraptor_hurt_1",
+        ),
+        "idle": (
+            "unusual_prehistory:entity/velociraptor/velociraptor_idle_0",
+            "unusual_prehistory:entity/velociraptor/velociraptor_idle_1",
+            "unusual_prehistory:entity/velociraptor/velociraptor_idle_2",
+        ),
+        "search": ("unusual_prehistory:entity/velociraptor/velociraptor_search",),
+    }
+    for event_name, expected_paths in expected_sound_paths.items():
+        event = generated_sounds[f"velociraptor_{event_name}"]
+        actual_paths = tuple(
+            sound["name"] if isinstance(sound, dict) else sound
+            for sound in event["sounds"]
+        )
+        require(actual_paths == expected_paths,
+                f"Generated velociraptor_{event_name} sound paths differ from the pinned assets")
+        subtitle_key = f"sound.subtitle.velociraptor_{event_name}"
+        require(event.get("subtitle") == subtitle_key,
+                f"velociraptor_{event_name} subtitle key is incorrect")
+        require(subtitle_key in generated_language and f'this.add("{subtitle_key}",' in language,
+                f"Missing generated/source English subtitle translation: {subtitle_key}")
+    require('float volume = "velociraptor_kick".equals(soundName) ? 0.3F : 0.4F;' in entity,
+            "Bite/kick keyframe volumes do not match the pinned donor (0.4 / 0.3)")
+    require("SoundEvents.CHICKEN_STEP, 0.15F, 1.0F" in entity,
+            "Velociraptor step sound differs from the pinned donor")
+    require("this.mob.playSound(UP2SoundEvents.VELOCIRAPTOR_SEARCH.get(), 0.15F, 1.0F)" in entity,
+            "Velociraptor search sound call differs from the pinned donor")
     require(all(f"{sound}" in sound_definitions for sound in SOUNDS + TAIL_SWIPE_SOUNDS),
             "One or more pinned original sound recordings are not mapped by the sound definitions")
     require(all(f"entity/tail_swipe_{index}" in sound_definitions for index in range(3)),

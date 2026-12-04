@@ -716,6 +716,7 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.add("sound.subtitle.velociraptor_hurt", "Velociraptor hurt");
         this.add("sound.subtitle.velociraptor_idle", "Velociraptor idle");
         this.add("sound.subtitle.velociraptor_search", "Velociraptor search");
+        this.add("sound.subtitle.velociraptor_kick", "Velociraptor tail swipe");
     }
 
     private void forBlock(Supplier<? extends Block> block) {

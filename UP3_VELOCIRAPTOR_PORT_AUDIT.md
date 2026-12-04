@@ -27,7 +27,7 @@ Pinned donor files:
 | Renderer/model and variant atlas selection | `client/model/entity/prehistoric/VelociraptorModel.java` |
 | Body atlases | `textures/entity/velociraptor/{velociraptor,velociraptor_spotted,velociraptor_striped}.png` |
 | Feather and egg icons | `textures/item/velociraptor_feather.png`, `textures/item/eggs/veloci_egg.png` |
-| Sounds | `sounds.json` entries `velociraptor_attack`, `velociraptor_death`, `velociraptor_hurt`, `velociraptor_idle`, `velociraptor_search`, plus the original shared `tail_swipe_0..2.ogg` referenced by the kick keyframe |
+| Sounds | `sounds.json` entries `velociraptor_attack`, `velociraptor_kick`, `velociraptor_death`, `velociraptor_hurt`, `velociraptor_idle` and `velociraptor_search`; the kick event maps to the original shared `tail_swipe_0..2.ogg` |
 
 **Petrified Egg Fossil visual source**
 
@@ -63,7 +63,7 @@ Pinned source inventory: **41 bones, 26 cuboids and 21 animation definitions**. 
 - Flee: below 25% health after being hurt, the adult seeks distance and runs.
 - Idle actions: two lookouts, chatter, two scratches and two preening clips; the source cooldowns and stop conditions are kept in the species goal.
 - Variants: normal, spotted and striped atlases. The pinned UP1 RNG boundaries are 0..30 spotted, 31..60 striped, 61..99 normal (nextInt(0, 100), therefore 31% / 30% / 39%); UP3 preserves those exact boundaries.
-- Sounds: idle, hurt, death, attack and search events; bite and kick sound_effects keyframes are dispatched from the imported animation JSON, with the original Velociraptor and shared tail-swipe OGG recordings.
+- Sounds: idle, hurt, death, attack, kick and search events; bite and kick sound_effects keyframes are dispatched from the imported animation JSON, with the original Velociraptor and shared tail-swipe OGG recordings.
 
 ## Acquisition and requested items
 
@@ -127,3 +127,16 @@ A non-donor TemptGoal was removed from the UP3 Velociraptor goals. The existing 
 Workflow #461 reached and passed DataGen, target JSON/resource checks and the exact UV/atlas audit. Its GeckoLib asset audit then failed before Gradle compilation because the validator identifier allowlist rejected math.sin, even though math.sin is in the supported-function set and is implemented by the native expression parser. The validator now allows the declared supported math.* functions while continuing to reject unknown functions/identifiers. Workflow #461 did not produce a JAR; the next Windows CI run must pass this corrected gate before compile can be considered verified.
 
 These checks establish static source/resource parity only. Client startup, model baking and in-world playback of all 21 clips, combat hitbox behavior, item acquisition and spawn behavior remain runtime verification gates.
+
+### Sound routing verification — 2026-12-04
+
+The nine Velociraptor OGG recordings and the three shared tail-swipe OGG recordings were compared against the pinned UP1 commit by Git blob SHA; all twelve are byte-identical. Their resource paths are checked against the generated sounds.json entries as well as the Java sound-definition provider.
+
+- Ambient idle, hurt and death use the corresponding Velociraptor sound events and original recordings.
+- Footsteps intentionally remain the donor's vanilla chicken step at volume 0.15; no invented Velociraptor footstep recordings exist in this donor.
+- The button-search behavior uses the original search recording at volume 0.15.
+- The bite keyframe at 0.4375 s dispatches the original attack event at volume 0.4.
+- The kick keyframe at 0.8542 s dispatches the original shared tail-swipe recordings at volume 0.3. The previous UP3 handler used 0.4 for both keyframes; this was corrected to donor parity.
+- The generated kick subtitle now has an English translation, “Velociraptor tail swipe”.
+
+The static validator now checks all six generated event definitions, their exact recording paths, subtitle keys/translations, donor keyframe volumes, footsteps and search call. This is source/resource verification; actual in-world audibility and multiplayer playback remain runtime checks.
