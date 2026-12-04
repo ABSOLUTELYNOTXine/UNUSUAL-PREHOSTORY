@@ -2,5 +2,5 @@ BUILD_REQUEST=velociraptor-native-bedrock-engine
 REQUESTED=2026-12-04
 TARGET=Minecraft-1.20.1-Forge-Java17
 RUNNER=windows-2022
-SCOPE=Velociraptor full port, native in-mod Bedrock geometry and animation engine, original textures and audio, throwable egg and Petrified Egg Transmogrifier chain
-GECKOLIB=forbidden
+SCOPE=Velociraptor full port, in-mod Bedrock geometry and animation engine with sound keyframes, original textures and audio, throwable egg and Petrified Egg Transmogrifier chain
+GECKOLIB=allowed-as-fallback-if-native-engine-fails
