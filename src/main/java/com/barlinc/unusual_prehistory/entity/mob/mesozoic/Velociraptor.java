@@ -315,6 +315,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         private final Velociraptor mob;
         private final int selectedState;
         private int playTicks;
+        private int cooldownTicks;
 
         private VelociraptorIdleGoal(Velociraptor mob) {
             this.mob = mob;
@@ -330,9 +331,9 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
 
         @Override
         public boolean canUse() {
-            return this.playTicks < 60 && this.mob.getIdleAnimationCooldown() == 0
-                    && !this.mob.isRunning() && !this.mob.isSprinting()
+            boolean canStart = !this.mob.isRunning() && !this.mob.isSprinting()
                     && !this.mob.isInWater() && this.mob.onGround();
+            return this.playTicks < 60 && this.cooldownTicks-- < 0 && canStart;
         }
 
         @Override
@@ -353,7 +354,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         @Override
         public void stop() {
             this.mob.setIdleState(0);
-            this.mob.setIdleAnimationCooldown(150);
+            this.cooldownTicks = 150;
             this.playTicks = 0;
         }
 
