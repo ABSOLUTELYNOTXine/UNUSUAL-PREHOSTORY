@@ -43,6 +43,8 @@ SKINS = (
     "textures/entity/mob/velociraptor/velociraptor_striped.png",
 )
 
+TAIL_SWIPE_SOUNDS = ("entity/tail_swipe_0", "entity/tail_swipe_1", "entity/tail_swipe_2")
+
 SOUNDS = (
     "entity/velociraptor/velociraptor_attack_0",
     "entity/velociraptor/velociraptor_attack_1",
@@ -184,7 +186,7 @@ def main() -> int:
         require(path.is_file(), f"Missing Velociraptor item icon: {item_texture}")
         png_size(path)
 
-    for sound in SOUNDS:
+    for sound in SOUNDS + TAIL_SWIPE_SOUNDS:
         path = RES / "sounds" / f"{sound}.ogg"
         require(path.is_file() and path.stat().st_size > 128, f"Missing or empty Velociraptor sound: {sound}.ogg")
 
@@ -198,20 +200,27 @@ def main() -> int:
     recipes = read(JAVA / "datagen/UP2RecipeProvider.java")
     sounds = read(JAVA / "registry/UP2SoundEvents.java")
     sound_definitions = read(JAVA / "datagen/UP2SoundDefinitionsProvider.java")
-    spawns = json.loads(read(RES / "../forge/biome_modifier/velociraptor_spawns.json")) if False else json.loads(read(ROOT / "src/main/resources/data/unusual_prehistory/forge/biome_modifier/velociraptor_spawns.json"))
+    spawns = json.loads(read(ROOT / "src/main/resources/data/unusual_prehistory/forge/biome_modifier/velociraptor_spawns.json"))
     spawn_biomes = json.loads(read(ROOT / "src/main/resources/data/unusual_prehistory/tags/worldgen/biome/velociraptor_spawn_biomes.json"))
 
     for item in ("PETRIFIED_EGG", "VELOCIRAPTOR_EGG", "VELOCIRAPTOR_FEATHER", "VELOCIRAPTOR_SPAWN_EGG"):
         require(item in items, f"Missing item registration {item}")
         require(item in creative_tab, f"Missing Creative Tab placement for {item}")
+    for item in ("PETRIFIED_EGG", "VELOCIRAPTOR_EGG", "VELOCIRAPTOR_FEATHER"):
         require(item in item_models, f"Missing item model DataGen for {item}")
     require("VELOCIRAPTOR" in entities and "VELOCIRAPTOR_EGG" in entities, "Missing Velociraptor or throwable egg entity registration")
     require("VELOCIRAPTOR_EGG.get(), ThrownItemRenderer::new" in client_events, "Throwable Velociraptor egg renderer is missing")
     require("PETRIFIED_EGG.get(), UP2Items.VELOCIRAPTOR_EGG.get()" in recipes, "Missing Petrified Egg -> throwable Velociraptor Egg Transmogrifier recipe")
     require("PETRIFIED_EGG.get()" in item_tags and "VELOCIRAPTOR_EGG.get()" in item_tags, "Fossil/egg item tags are incomplete")
-    require("VELOCIRAPTOR_ATTACK" in sounds and "VELOCIRAPTOR_SEARCH" in sounds, "Velociraptor sound event registrations are incomplete")
-    require(all(f"VELOCIRAPTOR_{event}" in sound_definitions for event in ("ATTACK", "DEATH", "HURT", "IDLE", "SEARCH")),
+    require(all(f"VELOCIRAPTOR_{event}" in sounds for event in ("ATTACK", "KICK", "DEATH", "HURT", "IDLE", "SEARCH")),
+            "Velociraptor sound event registrations are incomplete")
+    require(all(f"VELOCIRAPTOR_{event}" in sound_definitions for event in ("ATTACK", "KICK", "DEATH", "HURT", "IDLE", "SEARCH")),
             "Velociraptor sound definitions are incomplete")
+    require(all(f"entity/tail_swipe_{index}" in sound_definitions for index in range(3)),
+            "Velociraptor kick does not reference all original shared tail-swipe recordings")
+    require("soundEvents(animation)" in animation_engine and "sound_effects" in animation_engine
+            and "markAnimationSoundPlayed" in model and "velociraptor_kick" in model,
+            "Bedrock sound_effects keyframes are not dispatched by the native animation player")
     require("SpawnPlacementRegisterEvent.Operation.OR" in mod_events and "UP2Entities.VELOCIRAPTOR.get()" in mod_events,
             "Velociraptor spawn placement is missing")
     require(spawns["spawners"]["weight"] == 6 and spawns["spawners"]["minCount"] == 3 and spawns["spawners"]["maxCount"] == 4,

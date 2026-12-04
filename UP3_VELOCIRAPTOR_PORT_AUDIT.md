@@ -96,3 +96,8 @@ Keep these separate:
 6. In-world checks: all 21 animations; head/neck/arm/tail hierarchy; all three skin variants; attack timing/hitboxes; pounce and flee speed; button press and feather drop; egg projectile and baby spawn; Transmogrifier output; Creative Tab grouping.
 
 A successful compile or resource audit is not proof of correct animation playback or in-world combat. Record the exact tested commit and keep remaining runtime gates open until verified.
+
+
+## Dedicated Bedrock CI validation
+
+The Windows build invokes `tools/verify_velociraptor_bedrock.py` before Gradle compile. It validates the 41-bone / 26-cuboid geometry, parent ordering, 128×128 atlas and UV bounds, all 21 animation names/channels/Molang operations, 3 skins, item icons, all nine Velociraptor OGGs and the three shared tail-swipe OGGs, sound_effects dispatch, item/recipe/tab registration, and the desert/badlands spawn modifier. This is deliberately separate from the ordinary ModelPart source-pair manifest: this model is assembled from a pinned Bedrock `.geo.json` at runtime, not from hand-authored `CubeListBuilder.addBox` calls.

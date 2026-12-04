@@ -65,6 +65,19 @@ on:
       - UP3_NEXT_PRIORITY.md
       - UP3_PORT_STATUS.md
       - tools/tests/**
+      - 'src/main/java/com/barlinc/unusual_prehistory/client/animation/bedrock/**'
+      - 'src/main/java/com/barlinc/unusual_prehistory/client/models/entity/bedrock/**'
+      - 'src/main/java/com/barlinc/unusual_prehistory/client/renderer/entity/mob/mesozoic/VelociraptorRenderer.java'
+      - 'src/main/resources/assets/unusual_prehistory/geo/velociraptor.geo.json'
+      - 'src/main/resources/assets/unusual_prehistory/animations/velociraptor.animation.json'
+      - 'src/main/resources/assets/unusual_prehistory/textures/entity/mob/velociraptor/**'
+      - 'src/main/resources/assets/unusual_prehistory/textures/item/petrified_egg.png'
+      - 'src/main/resources/assets/unusual_prehistory/textures/item/velociraptor_egg.png'
+      - 'src/main/resources/assets/unusual_prehistory/textures/item/velociraptor_feather.png'
+      - 'src/main/resources/assets/unusual_prehistory/sounds/entity/velociraptor/**'
+      - 'src/main/resources/assets/unusual_prehistory/sounds/entity/tail_swipe_*.ogg'
+      - 'tools/verify_velociraptor_bedrock.py'
+      - 'UP3_VELOCIRAPTOR_PORT_AUDIT.md'
       - UP3_UV_MAPPING_RULES.md
       - UP3_CRYPTOCLIDUS_PORT_AUDIT.md
       - UP3_PORT_STATUS.md
@@ -426,6 +439,10 @@ jobs:
             --assets src/main/resources/assets/unusual_prehistory \
             --csv build/up3-verification/UV_AUDIT.csv \
             --json build/up3-verification/UV_AUDIT.json
+
+      - name: Validate native Velociraptor Bedrock assets
+        shell: bash
+        run: python tools/verify_velociraptor_bedrock.py
 
       - name: Build Forge mod
         shell: bash
