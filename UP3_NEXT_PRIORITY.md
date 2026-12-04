@@ -19,6 +19,10 @@ Build #393 passed on GitHub-hosted windows-2022 / Java 17 at exact source commit
 
 Build #393 validates source/resources/package at its tested commit. Client model bake, dedicated-server startup and in-game acceptance remain separate.
 
+## Scoped immediate port exception
+
+**Velociraptor** is the developer-authorized one-species exception from UP1 `main-final` commit `c49f49a5075fa66bb58668344c2c46e25ec68238`. It takes priority for the current requested port only. Its source provenance, no-GeckoLib conversion, acquisition path and runtime checks are tracked in `UP3_VELOCIRAPTOR_PORT_AUDIT.md`. After this scoped port is built and checked, return to the existing AP Animation Lab → Triceratops → Tyrannosaurus order. This does not authorize additional UP1 content.
+
 ## Current work order
 
 1. **Standalone animation preview project.** Prepare a separate Forge 1.20.1 debug repository for the Triceratops and Tyrannosaurus donor models. Requirements: docs/UP3_ANIMATION_LAB_SPEC.md. Preview every authored clip and let the developer decide its intended use. Do not put debug viewer code in UP3 main.
