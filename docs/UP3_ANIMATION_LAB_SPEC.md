@@ -1,169 +1,175 @@
-# UP3 Animation Lab — standalone debug project specification
+# Model Animation Lab — standalone viewer specification
 
-Status: specification ready; separate GitHub repository not yet provisioned.  
-Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
-Read-only source: Average Prehistory commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda  
-Species: Triceratops first, Tyrannosaurus second
+Status: requirements updated; standalone Forge project not yet provisioned.
+Target: Minecraft 1.20.1 / Forge 47.x / Java 17.
+Purpose: a reusable in-game laboratory for importing, spawning and previewing models, textures and animations without writing a dedicated Java entity for every asset set.
 
-## Purpose
+## Project boundary
 
-Create a separate development-only Forge project where the developer can manually preview every authored Triceratops and Tyrannosaurus animation without adding experimental behavior to UP3. It is an inspection tool, not a gameplay port. It makes every clip visible and controllable so the developer can decide its intended use.
+- The viewer is a separate Forge mod and a separate project/repository.
+- Do not add viewer entities, debug commands, keybinds, renderers or experimental UI code to UNUSUAL-PREHOSTORY main.
+- The viewer can be installed alongside UP3 and other Forge 1.20.1 mods.
+- Imported files remain external to the JAR so they can be replaced without rebuilding the viewer.
+- The viewer is an inspection tool. Imported preview entities have no gameplay AI, combat, health logic or natural spawning.
 
-## Hard boundaries
+## User-facing import folder
 
-- The lab must live in its own GitHub repository, separate from UNUSUAL-PREHOSTORY.
-- Do not put temporary viewer code, debug commands, keybinds or debug entities into UP3 main.
-- Use only the pinned AP source commit above for models, animation definitions and texture assets.
-- Preserve all 40 definitions and every keyframe. No pruning based on current model-call counts.
-- No survival spawning, natural spawn rules, items, recipes, fossils, eggs or gameplay AI are needed.
-- Do not edit original-mods. The donor is read-only.
-- Keep the project on Minecraft 1.20.1 / Forge 47.x / Java 17.
+The mod creates this directory automatically on first launch:
 
-## Viewer requirements
+```text
+.minecraft/
+└── config/
+    └── ModelAnimationLab/
+        └── packs/
+            ├── Velociraptor/
+            │   ├── model/
+            │   │   └── velociraptor.geo.json
+            │   ├── texture/
+            │   │   ├── normal.png
+            │   │   └── spotted.png
+            │   └── animations/
+            │       └── velociraptor.animation.json
+            └── Triceratops/
+                ├── model/
+                ├── texture/
+                └── animations/
+```
 
-### Models and camera
+Each immediate child directory under `packs/` is one import pack. The user only needs to create the three subfolders and copy the source files into them.
 
-- Switch between Triceratops and Tyrannosaurus.
-- Render original donor model geometry and matching body atlas.
-- For Tyrannosaurus, support source renderer body/enraged texture variants and eye layer where applicable.
-- Neutral background, floor/grid and useful lighting.
-- Camera orbit, zoom and reset.
-- Optional bone/part labels and hierarchy inspector so animation tracks can be mapped to model parts.
+### Automatic discovery and combination
 
-### Animation controls
+- `model/`: discover model geometry JSON files.
+- `texture/`: discover PNG textures and expose them as selectable skins/atlases.
+- `animations/`: read every supported animation JSON file and merge its named clips into one animation list.
+- The pack directory name becomes the pack name shown in the UI.
+- The loader links animations to the selected model by bone names. Texture dimensions and UV data come from the model file.
+- Files do not need identical filenames. The pack folder is the grouping boundary.
+- Duplicate animation identifiers, missing textures, malformed JSON and references to unknown bones must be reported in the UI rather than silently ignored.
+- A Reload button rescans the folder and replaces the selected pack data without restarting Minecraft. The first implementation may reload on demand; automatic filesystem watching is optional.
 
-- List every definition, grouped by source animation class.
-- Show exact constant name, source class and authored duration.
-- Play, pause, stop and reset to time zero.
-- Adjust playback speed and loop mode.
-- Scrub a timeline and step through time in small increments.
-- Replay without restarting Minecraft.
-- Mark static transforms such as BABY_TRANSFORM separately from timed clips.
-- Show target model parts/bones from animation channels where practical.
-- Preview clips directly even if the donor entity/model never invokes them.
+## Initial supported format
 
-### Decision notes
+MVP input:
+- Blockbench Bedrock geometry JSON (`*.geo.json`, Bedrock `minecraft:geometry` structure).
+- Blockbench Bedrock animation JSON (`*.animation.json`, Bedrock `animations` structure).
+- PNG textures.
 
-For every clip, maintain a decision record:
-- intended role/state (developer decides);
-- candidate trigger/context;
-- conflicts or overlap with other clips;
-- whether it layers with locomotion or plays exclusively;
-- visual issues or odd bone movement;
-- final decision: use, combine, reserve or reject with an explicit reason.
+The first implementation must parse geometry, bones, pivots, cube dimensions, UVs, animation channels, keyframes, animation length and loop settings. The parser must preserve authored data and must not invent missing animations.
 
-Do not convert a hypothesis into AI/gameplay code until the developer approves the meaning and trigger.
+GeckoLib-specific JSON variants, Java model classes and other formats are separate format adapters, not assumed to work automatically. In particular, arbitrary `.java` source cannot be dynamically loaded and executed as a model. AP Triceratops/Tyrannosaurus Java model and animation classes therefore need a dedicated adapter or an explicit conversion path.
 
-## Complete preview inventory
+## Main interface
 
-There are 40 authored definitions: 16 Triceratops and 24 Tyrannosaurus. "Model-connected" means the active model's setupAnim references a definition. "Not model-connected yet" is only a wiring fact, not a judgement about usefulness.
+The main screen contains:
+- imported pack selector;
+- model selector when a pack contains multiple geometry files;
+- texture/skin selector;
+- animation selector populated from every discovered animation file;
+- preview viewport;
+- Play, Pause, Stop and Reset;
+- Loop / Once mode;
+- playback speed;
+- timeline scrubber and small time-step controls;
+- Reload Files;
+- Spawn Preview and Remove Preview;
+- camera orbit, zoom and reset;
+- optional bone hierarchy and pivot display.
+
+The UI should show which model, texture and animation file supplied the currently selected content. Parse errors should identify the pack and filename.
+
+## Preview behavior
+
+- A selected pack can be previewed in the lab screen and spawned as a local test entity in the world.
+- Preview entities are client-side inspection objects; they do not have AI, health, combat, drops, breeding, persistence or natural spawn rules.
+- Selecting a new pack or animation resets the previous pose cleanly.
+- One animation must not leave bone transforms behind when the next animation starts.
+- Multiple animation clips may be layered only when the user explicitly enables that behavior; default playback is one selected clip at a time.
+- Camera controls must allow orbiting and zooming around the whole model.
+
+## Animation Lab content validation
+
+The AP Triceratops/Tyrannosaurus inspection remains a required use case, but not a reason to hard-code those two species into the generic importer.
+
+Retain all 40 authored AP definitions from pinned commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`: 16 Triceratops and 24 Tyrannosaurus. No animation may be deleted because it is not currently wired by the donor model. Since these assets are Java-defined, they must be supplied through a dedicated Java adapter or a verified conversion; Bedrock JSON support alone does not satisfy this AP-specific acceptance case.
 
 ### Triceratops — 16 definitions
 
-Source classes:
-- TriceratopsAnimations.java — 11 definitions.
-- TriceratopsAttackAnimations.java — 5 definitions.
-
 Currently referenced by the active model:
-- BABY_TRANSFORM
-- IDLE
-- WALK
-- SWIM
+- `BABY_TRANSFORM`
+- `IDLE`
+- `WALK`
+- `SWIM`
 
-Present in source but not currently referenced by TriceratopsModel.setupAnim:
-- SHAKE_BLEND
-- GRAZE_BLEND
-- CHATTER_BLEND
-- SIT_START
-- SIT
-- SIT_END
-- RUN
-- ATTACK_STOMP
-- WARN_BLEND
-- CHARGE
-- SWIPE_LEFT_BLEND
-- SWIPE_RIGHT_BLEND
-
-Triceratops.registerGoals does not register a melee/attack goal. Do not infer that attack-named clips already have a matching combat state machine. The lab exists so the developer can inspect the poses and decide their application.
+Present in source but not currently referenced by `TriceratopsModel.setupAnim`:
+- `SHAKE_BLEND`
+- `GRAZE_BLEND`
+- `CHATTER_BLEND`
+- `SIT_START`
+- `SIT`
+- `SIT_END`
+- `RUN`
+- `ATTACK_STOMP`
+- `WARN_BLEND`
+- `CHARGE`
+- `SWIPE_LEFT_BLEND`
+- `SWIPE_RIGHT_BLEND`
 
 ### Tyrannosaurus — 24 definitions
 
-Source classes:
-- TyrannosaurusAnimations.java — 7 definitions.
-- TyrannosaurusAttackAnimations.java — 12 definitions.
-- TyrannosaurusIdleAnimations.java — 5 definitions.
-
 Currently referenced by the active model:
-- BABY_TRANSFORM
-- IDLE
-- WALK
-- SWIM
-- KNOCKOUT_START
-- KNOCKOUT
-- KNOCKOUT_END
-- BITE_BLEND1
-- BITE_BLEND2
-- MAUL_START
-- STOMP_RIGHT
-- STOMP_LEFT
-- CHARGE_MAUL
-- MAUL_END
-- TACKLE_STANDALONE
-- MAUL_FAIL
-- SIT_START
-- SIT
-- SIT_END
-- ROAR_BLEND
+- `BABY_TRANSFORM`
+- `IDLE`
+- `WALK`
+- `SWIM`
+- `KNOCKOUT_START`
+- `KNOCKOUT`
+- `KNOCKOUT_END`
+- `BITE_BLEND1`
+- `BITE_BLEND2`
+- `MAUL_START`
+- `STOMP_RIGHT`
+- `STOMP_LEFT`
+- `CHARGE_MAUL`
+- `MAUL_END`
+- `TACKLE_STANDALONE`
+- `MAUL_FAIL`
+- `SIT_START`
+- `SIT`
+- `SIT_END`
+- `ROAR_BLEND`
 
-Present in source but not currently referenced by TyrannosaurusModel.setupAnim:
-- HOLD_START_BLEND
-- HOLD_BLEND
-- HOLD_END_BLEND
-- SHAKE_BLEND
+Present in source but not currently referenced by `TyrannosaurusModel.setupAnim`:
+- `HOLD_START_BLEND`
+- `HOLD_BLEND`
+- `HOLD_END_BLEND`
+- `SHAKE_BLEND`
 
-Tyrannosaurus has active attack/maul goals and a held-target lifecycle. The HOLD definitions are important candidates for preview against that lifecycle, but exact playback timing/transitions still need proof. SHAKE_BLEND is retained for independent inspection.
+The viewer must not assign gameplay triggers to clips based only on their names. The developer decides their intended use after visual inspection.
 
-## Source files to inspect/copy
+## Development order
 
-- client/animations/triceratops/TriceratopsAnimations.java
-- client/animations/triceratops/TriceratopsAttackAnimations.java
-- client/models/entity/TriceratopsModel.java
-- client/renderer/TriceratopsRenderer.java
-- client/animations/tyrannosaurus/TyrannosaurusAnimations.java
-- client/animations/tyrannosaurus/TyrannosaurusAttackAnimations.java
-- client/animations/tyrannosaurus/TyrannosaurusIdleAnimations.java
-- client/models/entity/TyrannosaurusModel.java
-- client/renderer/TyrannosaurusRenderer.java
-- client/renderer/layer/TyrannosaurusEyesLayer.java
-- client/renderer/layer/TyrannosaurusHeldMobLayer.java
-- client/renderer/layer/TyrannosaurusRiderLayer.java
-
-Copy only exact source assets and minimal model/renderer dependencies. Track copied files in a source-lock manifest.
-
-## Suggested controls
-
-A compact in-game screen is preferred over many hardcoded keybinds:
-- creature selector;
-- animation selector;
-- play/pause/stop/reset;
-- loop toggle and speed selector;
-- timeline scrubber and time-step controls;
-- camera orbit/zoom/reset;
-- bone hierarchy toggle;
-- body/eye/emissive layer toggles where applicable.
-
-Optional export: screenshot sequence or short preview clip with animation name and playback speed.
+1. Create the standalone Forge 1.20.1 / Java 17 project and its config/packs directory.
+2. Implement folder scanning, pack grouping and detailed validation.
+3. Implement Bedrock geometry + PNG loading and a static 3D preview.
+4. Implement Bedrock animation parsing and accurate playback controls.
+5. Add local world preview spawn/remove.
+6. Add bone hierarchy, pivot/keyframe inspection and live reload improvements.
+7. Add format adapters as needed, including the AP Java animation adapter.
 
 ## Acceptance criteria
 
-1. All 40 definitions appear in the selector.
-2. Every clip can be played directly without normal AI.
-3. Both models and exact atlases render correctly.
-4. Speed, pause, reset, timeline and camera controls work.
-5. One clip does not permanently alter the next clip's starting pose.
-6. Switching model/clip resets the relevant state cleanly.
-7. Source lock identifies exact AP commit and asset hashes.
+1. A user can create a pack by making `model/`, `texture/` and `animations/` folders and copying files into them.
+2. The pack appears in the UI without manual registration or editing a Java class.
+3. All compatible texture and animation files are discovered automatically.
+4. The selected model renders with correct geometry, bone hierarchy and UV mapping.
+5. Every supported animation can be played, paused, reset, looped, speed-adjusted and scrubbed.
+6. A test entity can be spawned locally and removed without gameplay side effects.
+7. Reloading changed files does not require restarting Minecraft.
+8. Invalid files produce actionable errors and do not crash the game.
+9. All 40 AP clips remain preserved and can be reviewed once the Java adapter/conversion path is implemented.
+10. CI compiles the exact source commit on a GitHub-hosted Windows runner with Java 17.
 
-## Repository provisioning note
+## Provisioning limitation
 
-The connected GitHub toolset in this session can inspect repositories and write files/commits to existing repositories, but it does not expose a create-repository operation. No authenticated GitHub CLI is available locally. Therefore this specification is committed to UP3 documentation, but the separate remote repository itself has not been created or populated. Do not pretend otherwise and do not place the lab inside UP3 as a substitute. Once an empty repository exists, populate it from this specification and the pinned AP source.
+The available connected GitHub actions can read and write to existing repositories but do not expose repository creation. The project must remain separate from UP3 main; do not substitute a folder in the UP3 runtime source tree for the standalone mod.
