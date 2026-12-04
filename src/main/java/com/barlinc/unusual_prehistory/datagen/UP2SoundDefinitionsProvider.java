@@ -1127,6 +1127,22 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
         );
 
         // Update 5
+    
+        this.add(UP2SoundEvents.VELOCIRAPTOR_ATTACK.get(), net.minecraft.data.sounds.SoundDefinition.definition()
+                .with(sound("entity/velociraptor/velociraptor_attack_0"), sound("entity/velociraptor/velociraptor_attack_1"))
+                .subtitle("sound.subtitle.velociraptor_attack"));
+        this.add(UP2SoundEvents.VELOCIRAPTOR_DEATH.get(), net.minecraft.data.sounds.SoundDefinition.definition()
+                .with(sound("entity/velociraptor/velociraptor_death_0"))
+                .subtitle("sound.subtitle.velociraptor_death"));
+        this.add(UP2SoundEvents.VELOCIRAPTOR_HURT.get(), net.minecraft.data.sounds.SoundDefinition.definition()
+                .with(sound("entity/velociraptor/velociraptor_hurt_0"), sound("entity/velociraptor/velociraptor_hurt_1"))
+                .subtitle("sound.subtitle.velociraptor_hurt"));
+        this.add(UP2SoundEvents.VELOCIRAPTOR_IDLE.get(), net.minecraft.data.sounds.SoundDefinition.definition()
+                .with(sound("entity/velociraptor/velociraptor_idle_0"), sound("entity/velociraptor/velociraptor_idle_1"), sound("entity/velociraptor/velociraptor_idle_2"))
+                .subtitle("sound.subtitle.velociraptor_idle"));
+        this.add(UP2SoundEvents.VELOCIRAPTOR_SEARCH.get(), net.minecraft.data.sounds.SoundDefinition.definition()
+                .with(sound("entity/velociraptor/velociraptor_search"))
+                .subtitle("sound.subtitle.velociraptor_search"));
     }
 
     private void soundDefinition(Supplier<SoundEvent> soundEvent, String subtitle, SoundDefinition.Sound... sounds) {
