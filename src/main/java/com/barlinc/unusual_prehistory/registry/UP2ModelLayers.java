@@ -15,6 +15,7 @@ public class UP2ModelLayers {
     public static final ModelLayerLocation DIPLOCAULUS_MUDDY = mainLayer("diplocaulus_muddy");
     public static final ModelLayerLocation DIPLOCAULUS_DWARF = mainLayer("diplocaulus_dwarf");
     public static final ModelLayerLocation DROMAEOSAURUS = mainLayer("dromaeosaurus");
+    public static final ModelLayerLocation VELOCIRAPTOR = mainLayer("velociraptor");
     public static final ModelLayerLocation DUNKLEOSTEUS_LARGE = mainLayer("dunkleosteus_large");
     public static final ModelLayerLocation DUNKLEOSTEUS_MEDIUM = mainLayer("dunkleosteus_medium");
     public static final ModelLayerLocation DUNKLEOSTEUS_SMALL = mainLayer("dunkleosteus_small");
