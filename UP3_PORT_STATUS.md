@@ -1,8 +1,5 @@
 # UP3 port status
 
-
-# UP3 port status
-
 ## Scoped Velociraptor integration
 
 - Source: UP1 `main-final` commit `c49f49a5075fa66bb58668344c2c46e25ec68238` (one-species user-authorized exception).
@@ -12,7 +9,7 @@
 - Feather: retained button-interaction drop behavior; see audit for the UP3 button adaptation.
 - Verification: source integration and exact-HEAD Windows CI are tracked separately from client bake, dedicated-server startup and in-world acceptance.
 
-Last reconciled: 2026-12-03  
+Last reconciled: 2026-12-04  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
