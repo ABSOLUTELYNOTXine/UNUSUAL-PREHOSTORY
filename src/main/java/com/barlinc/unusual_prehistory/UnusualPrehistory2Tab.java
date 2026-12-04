@@ -72,6 +72,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(PRAEPUSA_SPAWN_EGG.get());
                         output.accept(SALTOPUS_SPAWN_EGG.get());
                         output.accept(PSILOPTERUS_SPAWN_EGG.get());
+            output.accept(UP2Items.VELOCIRAPTOR_SPAWN_EGG.get());
                         output.accept(PTERODACTYLUS_SPAWN_EGG.get());
                         output.accept(STETHACANTHUS_SPAWN_EGG.get());
                         output.accept(TALPANAS_SPAWN_EGG.get());
@@ -207,6 +208,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(NOSE_BUMP_FOSSIL.get()); // pachyrhinosaurus
                         output.accept(FLIPPER_FOSSIL.get()); // praepusa
                         output.accept(CROOKED_BEAK_FOSSIL.get()); // desmatosuchus
+            output.accept(UP2Items.PETRIFIED_EGG.get());
                         output.accept(CLAMP_JAW_FOSSIL.get()); // lorrainosaurus
                         output.accept(CRYPTIC_FOSSIL.get()); // cryptoclidus
                         output.accept(DOLPHIN_FOSSIL.get()); // nihohae
@@ -229,6 +231,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(FORCIPULE_FOSSIL.get()); // arthropleura
                         output.accept(ANVIL_FOSSIL.get()); // stethacanthus
                         output.accept(AGED_FEATHER.get()); // talpanas
+            output.accept(UP2Items.VELOCIRAPTOR_FEATHER.get());
                         output.accept(MOSSY_FOSSIL.get()); // tartuosteus
                         output.accept(PLUMAGE_FOSSIL.get()); // telecrex
                         output.accept(DUBIOUS_FOSSIL.get()); // ulughbegsaurus
@@ -280,6 +283,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(UP2Blocks.PACHYCEPHALOSAURUS_EGG.get());
                          output.accept(UP2Blocks.PACHYRHINOSAURUS_EGG.get());
                         output.accept(PSILOPTERUS_EGG.get());
+            output.accept(UP2Items.VELOCIRAPTOR_EGG.get());
                         output.accept(PTERODACTYLUS_EGG.get());
                         output.accept(TALPANAS_EGG.get());
                         output.accept(TELECREX_EGG.get());
