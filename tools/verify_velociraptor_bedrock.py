@@ -180,9 +180,12 @@ def main() -> int:
     for animation_name in ANIMATIONS:
         require(animation_name in entity, f"Velociraptor controllers do not bind animation {animation_name}")
     for required in ("triggerableAnim(\"bite\"", "triggerableAnim(\"kick\"",
-                     "triggerableAnim(\"sit_start\"", "triggerableAnim(\"sit_end\"",
                      "setSoundKeyframeHandler", "velociraptor_bite", "velociraptor_kick"):
         require(required in entity, f"GeckoLib action/sound routing is missing {required}")
+    require("this.getSitTransition() == 1" in entity and "this.getSitTransition() == 2" in entity,
+            "Sitting start/end clips are not sequenced by the movement controller")
+    require('triggerableAnim("sit_start"' not in entity and 'triggerableAnim("sit_end"' not in entity,
+            "Sitting transitions must not compete with the main movement controller")
     require("GeckoLib.initialize()" in main_mod, "GeckoLib is not initialized by the mod")
     require("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.6" in build_gradle,
             "GeckoLib 4.8.6 Forge dependency is missing")

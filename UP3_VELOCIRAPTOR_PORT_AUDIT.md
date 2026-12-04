@@ -46,7 +46,7 @@ The existing UP3 Forge 1.20.1 `PrehistoricMob`, `UP2Model`, `SmoothAnimationStat
 The native ModelPart Bedrock reader was abandoned after in-world testing showed unstable and incorrectly oriented animation playback. Velociraptor now uses **GeckoLib 4.8.6 for Forge 1.20.1**. This is a runtime dependency and is declared mandatory in `mods.toml`.
 
 - The original `geo/velociraptor.geo.json` and `animations/velociraptor.animation.json` remain unchanged donor assets; GeckoLib loads them directly.
-- The three controllers are separated into locomotion, idle-action selection and triggered actions. The triggered controller handles bite, kick, all three poke variants and both sitting transitions.
+- Three controllers separate locomotion, idle-action selection and triggered actions. The triggered controller handles bite, kick and all three poke variants; sitting start/end are sequenced by the movement controller so they do not compete with the sit loop.
 - GeckoLib sound keyframes dispatch the original bite and tail-swipe sound events.
 - Baby rendering scales the **entire model** to 0.5. No isolated 1.75 head scale remains.
 - The custom Bedrock ModelPart loader/player was removed from the Velociraptor path rather than left as a competing animation system.

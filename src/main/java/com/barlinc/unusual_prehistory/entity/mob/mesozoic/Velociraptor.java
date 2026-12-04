@@ -121,6 +121,12 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, G
             if (this.isEepy()) {
                 return state.setAndContinue(SLEEP);
             }
+            if (this.getSitTransition() == 1) {
+                return state.setAndContinue(SIT_START);
+            }
+            if (this.getSitTransition() == 2) {
+                return state.setAndContinue(SIT_END);
+            }
             if (this.isSitting()) {
                 return state.setAndContinue(SIT);
             }
@@ -139,15 +145,20 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, G
             return state.setAndContinue(IDLE);
         }));
 
-        controllers.add(new AnimationController<>(this, "idle_actions", 3, state -> switch (this.getIdleState()) {
-            case 1 -> state.setAndContinue(LOOKOUT_1);
-            case 2 -> state.setAndContinue(LOOKOUT_2);
-            case 3 -> state.setAndContinue(CHATTER);
-            case 4 -> state.setAndContinue(SCRATCH_1);
-            case 5 -> state.setAndContinue(SCRATCH_2);
-            case 6 -> state.setAndContinue(PREEN_1);
-            case 7 -> state.setAndContinue(PREEN_2);
-            default -> PlayState.STOP;
+        controllers.add(new AnimationController<>(this, "idle_actions", 3, state -> {
+            if (this.isRunning() && this.onGround()) {
+                return PlayState.STOP;
+            }
+            return switch (this.getIdleState()) {
+                case 1 -> state.setAndContinue(LOOKOUT_1);
+                case 2 -> state.setAndContinue(LOOKOUT_2);
+                case 3 -> state.setAndContinue(CHATTER);
+                case 4 -> state.setAndContinue(SCRATCH_1);
+                case 5 -> state.setAndContinue(SCRATCH_2);
+                case 6 -> state.setAndContinue(PREEN_1);
+                case 7 -> state.setAndContinue(PREEN_2);
+                default -> PlayState.STOP;
+            };
         }));
 
         AnimationController<Velociraptor> actions = new AnimationController<>(this, "actions", 0,
@@ -157,8 +168,6 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, G
                 .triggerableAnim("poke_3", POKE_3)
                 .triggerableAnim("bite", BITE)
                 .triggerableAnim("kick", KICK)
-                .triggerableAnim("sit_start", SIT_START)
-                .triggerableAnim("sit_end", SIT_END)
                 .receiveTriggeredAnimations()
                 .setSoundKeyframeHandler(event -> {
                     String soundName = event.getKeyframeData().getSound();
@@ -351,7 +360,6 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, G
         if (changed && !this.level().isClientSide) {
             this.entityData.set(SIT_TRANSITION, sitting ? 1 : 2);
             this.entityData.set(SIT_TRANSITION_START, this.tickCount);
-            this.triggerAnim("actions", sitting ? "sit_start" : "sit_end");
         }
     }
 
