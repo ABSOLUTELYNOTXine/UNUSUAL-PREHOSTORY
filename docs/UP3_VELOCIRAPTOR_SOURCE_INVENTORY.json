@@ -1,0 +1,61 @@
+{
+  "source_repository": "Peeko32213/Unusual-Prehistory",
+  "source_ref": "c49f49a5075fa66bb58668344c2c46e25ec68238",
+  "entity_id": "unusualprehistory:veloci",
+  "animation_count": 21,
+  "animations": [
+    "lookout_blend1",
+    "lookout_blend2",
+    "chatter_blend",
+    "scratch_blend1",
+    "scratch_blend2",
+    "preen1",
+    "preen2",
+    "idle",
+    "sit_start",
+    "sit",
+    "sit_end",
+    "sleep",
+    "walk",
+    "run",
+    "swim",
+    "jump",
+    "poke_blend1",
+    "poke_blend2",
+    "poke_blend3",
+    "bite_blend",
+    "kick"
+  ],
+  "sound_events": {
+    "attack": [
+      "attack_0.ogg",
+      "attack_1.ogg"
+    ],
+    "death": [
+      "death_0.ogg"
+    ],
+    "hurt": [
+      "hurt_0.ogg",
+      "hurt_1.ogg"
+    ],
+    "idle": [
+      "idle_0.ogg",
+      "idle_1.ogg",
+      "idle_2.ogg"
+    ],
+    "search": [
+      "search.ogg"
+    ]
+  },
+  "skins": [
+    "velociraptor.png",
+    "velociraptor_spotted.png",
+    "velociraptor_striped.png"
+  ],
+  "items": [
+    "textures/item/velociraptor_feather.png",
+    "textures/item/eggs/veloci_egg.png"
+  ],
+  "license": "UP1 assets/geo/animation/audio directories are All Rights Reserved; not copied.",
+  "feather_behavior": "5% drop after button interaction, not a death drop."
+}
