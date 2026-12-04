@@ -34,11 +34,13 @@ import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -111,6 +113,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 1.0D, 30));
         this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.1D));
         this.goalSelector.addGoal(6, new VelociraptorFleeGoal(this));
+        this.goalSelector.addGoal(7, new TemptGoal(this, 1.0D, Ingredient.of(UP2ItemTags.DROMAEOSAURUS_FOOD), false));
 
         this.targetSelector.addGoal(4, new HurtByTargetGoal(this, Velociraptor.class).setAlertOthers());
         this.targetSelector.addGoal(8, new HurtByTargetGoal(this));
@@ -136,12 +139,13 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         boolean inWater = this.isInWater();
         boolean moving = this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D;
         boolean running = this.isSprinting() || this.isRunning();
+        boolean resting = this.isEepy() || this.isSitting();
 
-        this.idleAnimationState.animateWhen(!inWater && !moving, this.tickCount);
-        this.walkAnimationState.animateWhen(!inWater && moving && !running, this.tickCount);
-        this.runAnimationState.animateWhen(!inWater && moving && running, this.tickCount);
-        this.swimAnimationState.animateWhen(inWater, this.tickCount);
-        this.jumpAnimationState.animateWhen(!this.onGround() && !inWater, this.tickCount);
+        this.idleAnimationState.animateWhen(!inWater && !moving && !resting, this.tickCount);
+        this.walkAnimationState.animateWhen(!inWater && moving && !running && !resting, this.tickCount);
+        this.runAnimationState.animateWhen(!inWater && moving && running && !resting, this.tickCount);
+        this.swimAnimationState.animateWhen(inWater && !resting, this.tickCount);
+        this.jumpAnimationState.animateWhen(!this.onGround() && !inWater && !resting, this.tickCount);
         this.eepyAnimationState.animateWhen(this.isEepy(), this.tickCount);
         this.sitAnimationState.animateWhen(this.isSitting() && this.getSitTransition() == 0, this.tickCount);
 
@@ -392,7 +396,11 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         public boolean canUse() {
             boolean canStart = !this.mob.isRunning() && !this.mob.isSprinting()
                     && !this.mob.isInWater() && this.mob.onGround();
-            if (!canStart || this.cooldownTicks-- > 0) {
+            if (this.playTicks >= 60) {
+                return false;
+            }
+            boolean cooldownReady = this.cooldownTicks-- < 0;
+            if (!cooldownReady || !canStart) {
                 return false;
             }
             int roll = this.mob.getRandom().nextInt(72);
