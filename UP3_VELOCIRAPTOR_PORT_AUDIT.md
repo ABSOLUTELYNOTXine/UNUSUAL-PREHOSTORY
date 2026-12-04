@@ -27,7 +27,7 @@ Pinned donor files:
 | Renderer/model and variant atlas selection | `client/model/entity/prehistoric/VelociraptorModel.java` |
 | Body atlases | `textures/entity/velociraptor/{velociraptor,velociraptor_spotted,velociraptor_striped}.png` |
 | Feather and egg icons | `textures/item/velociraptor_feather.png`, `textures/item/eggs/veloci_egg.png` |
-| Sounds | `sounds.json` entries `velociraptor_attack`, `velociraptor_death`, `velociraptor_hurt`, `velociraptor_idle`, `velociraptor_search` and their referenced OGG files |
+| Sounds | `sounds.json` entries `velociraptor_attack`, `velociraptor_death`, `velociraptor_hurt`, `velociraptor_idle`, `velociraptor_search`, plus the original shared `tail_swipe_0..2.ogg` referenced by the kick keyframe |
 
 **Petrified Egg visual source**
 
@@ -41,12 +41,12 @@ Pinned donor files:
 
 The existing UP3 Forge 1.20.1 `PrehistoricMob`, `UP2Model`, `SmoothAnimationState`, `SmoothGroundNavigation` and current Psilopterus implementation are used as target-side API examples. Psilopterus is not substituted for Velociraptor and none of its model, animation or texture assets are reused.
 
-## No GeckoLib
+## Native animation runtime and approved fallback
 
-The original UP1 implementation uses GeckoLib. UP3 does not import GeckoLib, its controller classes, its runtime dependency or GeoModel renderer. Instead this port uses an in-mod reader/player:
+The original UP1 implementation uses GeckoLib. The primary UP3 implementation is an in-mod Bedrock reader/player using native ModelPart and no external animation dependency. The developer has explicitly authorized GeckoLib as a fallback if this native engine cannot pass compile or client playback validation; the repository is private. Do not add GeckoLib unless switching is required:
 
 - `client/animation/bedrock/BedrockGeoLoader.java` reads the pinned Bedrock geometry JSON and converts the bone hierarchy, pivots, cuboids, rotations, mirrors and UV origins into vanilla `ModelPart`/`LayerDefinition`.
-- `client/animation/bedrock/BedrockAnimationLibrary.java` parses all animation definitions and evaluates keyframes on the client. It supports rotation, position and scale channels, linear/Catmull–Rom interpolation, looping/hold behavior and the Molang expressions used by the pinned Velociraptor clips.
+- `client/animation/bedrock/BedrockAnimationLibrary.java` parses all animation definitions and evaluates keyframes on the client. It supports rotation, position and scale channels, linear/Catmull–Rom interpolation, looping/hold behavior, the Molang expressions and sound_effects keyframes used by the pinned Velociraptor clips.
 - `VelociraptorModel` maps the imported bone names to native `ModelPart` instances and drives them with UP3 `SmoothAnimationState` values.
 
 Pinned source inventory: **41 bones, 26 cuboids and 21 animation definitions**. The 21 definitions are retained, including idle variants, walk/run/swim/jump, sitting transitions, poke variants, bite and kick. No clip is discarded because it is not a locomotion or attack state.
@@ -61,7 +61,7 @@ Pinned source inventory: **41 bones, 26 cuboids and 21 animation definitions**. 
 - Flee: below 25% health after being hurt, the adult seeks distance and runs.
 - Idle actions: two lookouts, chatter, two scratches and two preening clips; the source cooldowns and stop conditions are kept in the species goal.
 - Variants: normal, spotted and striped atlases. Spawn selection uses the original 30% / 30% / 40% split.
-- Sounds: idle, hurt, death, attack and search events; the original OGG recordings are used.
+- Sounds: idle, hurt, death, attack and search events; bite and kick sound_effects keyframes are dispatched from the imported animation JSON, with the original Velociraptor and shared tail-swipe OGG recordings.
 
 ## Acquisition and requested items
 
