@@ -1,3 +1,15 @@
+## Confirmed UP1 repository reference — 2026-12-04
+
+The developer explicitly highlighted and reconfirmed this upstream repository:
+
+- Repository: https://github.com/Peeko32213/Unusual-Prehistory
+- Default branch: `main-final`
+- Verified pinned branch head: `c49f49a5075fa66bb58668344c2c46e25ec68238`
+- Purpose: source archaeology, historical asset discovery and scoped UP1 port references.
+- Velociraptor is already the specifically approved UP1 exception from this exact pin.
+
+Keep the repository in the UP3 donor-reference list. Pin exact commits before extracting source or assets. This confirmation is not a bulk-import instruction and does not automatically reopen excluded, paused or deferred species; use the existing per-species scope decisions until the developer chooses the next import.
+
 # UP3 port status
 
 ## Scoped Velociraptor integration
