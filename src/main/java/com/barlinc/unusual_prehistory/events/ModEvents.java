@@ -1,6 +1,5 @@
 package com.barlinc.unusual_prehistory.events;
 
-import com.barlinc.unusual_prehistory.entity.mob.average_prehistory.Tyrannosaurus;
 
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Velociraptor;
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
@@ -178,7 +177,6 @@ public class ModEvents {
         event.put(UP2Entities.WOOLLY_MAMMOTH.get(), WoollyMammoth.createAttributes().build());
         event.put(UP2Entities.ICHTHYOSAURUS.get(), Ichthyosaurus.createAttributes().build());
         event.put(UP2Entities.MOSASAURUS.get(), Mosasaurus.createAttributes().build());
-        event.put(UP2Entities.TYRANNOSAURUS.get(), Tyrannosaurus.createAttributes().build());
         event.put(UP2Entities.THERIZINOSAURUS.get(), Therizinosaurus.createAttributes().build());
         event.put(UP2Entities.LEEDSICHTHYS.get(), Leedsichthys.createAttributes().build());
         event.put(UP2Entities.CONCAVENATOR.get(), Concavenator.createAttributes().build());

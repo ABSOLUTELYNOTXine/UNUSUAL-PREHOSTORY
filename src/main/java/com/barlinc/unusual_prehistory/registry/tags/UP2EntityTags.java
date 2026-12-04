@@ -90,8 +90,6 @@ public class UP2EntityTags {
     public static final TagKey<EntityType<?>> MEDIUM_CONCAVENATOR_PACK_TARGETS = modEntityTag("medium_concavenator_pack_targets");
     public static final TagKey<EntityType<?>> LARGE_CONCAVENATOR_PACK_TARGETS = modEntityTag("large_concavenator_pack_targets");
     public static final TagKey<EntityType<?>> CONCAVENATOR_AVOIDS = modEntityTag("concavenator_avoids");
-    public static final TagKey<EntityType<?>> TYRANNOSAURUS_CAN_PICK_UP = modEntityTag("tyrannosaurus_can_pick_up");
-    public static final TagKey<EntityType<?>> TYRANNOSAURUS_CANT_PICK_UP = modEntityTag("tyrannosaurus_cant_pick_up");
 
     private static TagKey<EntityType<?>> modEntityTag(String name) {
         return entityTag(UnusualPrehistory2.MOD_ID, name);

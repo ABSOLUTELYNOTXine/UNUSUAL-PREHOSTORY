@@ -316,10 +316,6 @@ public class UP2Items {
     public static final RegistryObject<Item> WOOLLY_MAMMOTH_EMBRYO = registerEmbryoItem("woolly_mammoth", UP2Entities.WOOLLY_MAMMOTH);
     public static final RegistryObject<Item> ICHTHYOSAURUS_EMBRYO = registerEmbryoItem("ichthyosaurus", UP2Entities.ICHTHYOSAURUS);
     public static final RegistryObject<Item> MOSASAURUS_SPAWN_EGG = registerSpawnEggItem("mosasaurus", UP2Entities.MOSASAURUS, 0x0a100d, 0x808584);
-    public static final RegistryObject<Item> TYRANNOSAURUS_SPAWN_EGG = registerSpawnEggItem("tyrannosaurus", UP2Entities.TYRANNOSAURUS, 0x421f2a, 0xd94e00);
-    public static final RegistryObject<Item> TYRANT_FOSSIL = registerFossilItem("tyrant");
-    public static final RegistryObject<Item> TYRANT_CROWN = registerItem("tyrant_crown", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> TYRANT_BLADE = registerItem("tyrant_blade", () -> new TyrantBladeItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> MOSASAURUS_EMBRYO = registerEmbryoItem("mosasaurus", UP2Entities.MOSASAURUS);
     public static final RegistryObject<Item> CONCAVENATOR_SPAWN_EGG = registerSpawnEggItem("concavenator", UP2Entities.CONCAVENATOR, 0x6e3f34, 0xcdbc91);
     public static final RegistryObject<Item> COTYLORHYNCHUS_SPAWN_EGG = registerSpawnEggItem("cotylorhynchus", UP2Entities.COTYLORHYNCHUS, 0x944e32, 0xebe0c5);
