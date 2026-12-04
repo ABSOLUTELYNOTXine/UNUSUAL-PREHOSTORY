@@ -61,6 +61,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(MEGALANIA_SPAWN_EGG.get());
                         output.accept(METRIORHYNCHUS_SPAWN_EGG.get());
                         output.accept(MOSASAURUS_SPAWN_EGG.get());
+                        output.accept(TYRANNOSAURUS_SPAWN_EGG.get());
                         output.accept(THERIZINOSAURUS_SPAWN_EGG.get());
                         output.accept(LEEDSICHTHYS_SPAWN_EGG.get());
                         output.accept(CONCAVENATOR_SPAWN_EGG.get());
@@ -170,6 +171,8 @@ public class UnusualPrehistory2Tab {
                         output.accept(PTERODACTYLUS_POT.get());
                         output.accept(STETHACANTHUS_BUCKET.get());
                         output.accept(DIRT_ON_A_STICK.get());
+                        output.accept(TYRANT_BLADE.get());
+                        output.accept(TYRANT_CROWN.get());
                         output.accept(BROWN_MUSHROOM_ON_A_STICK.get());
 
                         output.accept(DOOMSURF_DISC.get());
@@ -183,6 +186,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(CENOZOIC_BANNER_PATTERN.get());
 
                         output.accept(BRISTLE_FOSSIL.get()); // brachiosaurus
+                        output.accept(TYRANT_FOSSIL.get()); // tyrannosaurus
                         output.accept(ARM_FOSSIL.get()); // brachiosaurus
                         output.accept(FURY_FOSSIL.get()); // carnotaurus
                         output.accept(GLUTTONOUS_FOSSIL.get()); // coelacanthus
@@ -263,6 +267,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(UP2Blocks.ARTHROPLEURA_EGGS.get());
                         output.accept(UP2Blocks.CONCAVENATOR_EGG.get());
                         output.accept(UP2Blocks.THERIZINOSAURUS_EGG.get());
+                        output.accept(UP2Blocks.TYRANNOSAURUS_EGG.get());
                         output.accept(UP2Blocks.COTYLORHYNCHUS_EGG.get());
                         output.accept(UP2Blocks.LEEDSICHTHYS_ROE.get());
                         output.accept(HESPERORNIS_EGG.get());

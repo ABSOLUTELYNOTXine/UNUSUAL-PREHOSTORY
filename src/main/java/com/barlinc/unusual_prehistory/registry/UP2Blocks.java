@@ -303,6 +303,7 @@ public class UP2Blocks {
 
     public static final RegistryObject<Block> COTYLORHYNCHUS_EGG = registerEggBlock("cotylorhynchus_egg", () -> new CotylorhynchusEggBlock(UP2BlockProperties.EGG, UP2Entities.COTYLORHYNCHUS::get));
     public static final RegistryObject<Block> CONCAVENATOR_EGG = registerEggBlock("concavenator_egg", () -> new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(UP2BlockProperties.EGG, UP2Entities.CONCAVENATOR::get, 11, 15, false));
+    public static final RegistryObject<Block> TYRANNOSAURUS_EGG = registerEggBlock("tyrannosaurus_egg", () -> new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(UP2BlockProperties.EGG, UP2Entities.TYRANNOSAURUS::get, 14, 16, false));
     public static final RegistryObject<Block> LEEDSICHTHYS_ROE = registerEggBlock("leedsichthys_roe", () -> new UnderwaterEggBlock(UP2BlockProperties.WATER_EGG, UP2Entities.LEEDSICHTHYS::get, 1));
     public static final RegistryObject<Block> THERIZINOSAURUS_EGG = registerEggBlock("therizinosaurus_egg", () -> new com.barlinc.unusual_prehistory.blocks.egg.EggBlock(UP2BlockProperties.EGG, UP2Entities.THERIZINOSAURUS::get, 16, 16, false));
 
