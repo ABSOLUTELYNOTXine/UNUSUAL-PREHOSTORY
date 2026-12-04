@@ -1,5 +1,17 @@
 # UP3 port status
 
+
+# UP3 port status
+
+## Scoped Velociraptor integration
+
+- Source: UP1 `main-final` commit `c49f49a5075fa66bb58668344c2c46e25ec68238` (one-species user-authorized exception).
+- Target: Forge 1.20.1 / Java 17 / native `ModelPart`; no GeckoLib dependency or runtime.
+- Assets: original Bedrock geometry, 21 animation clips, three skin atlases and original sound set; source inventory is in `UP3_VELOCIRAPTOR_PORT_AUDIT.md`.
+- Revival: `Petrified Egg` item → Transmogrifier → throwable `Velociraptor Egg`; no fossil block or placeable egg block/entity.
+- Feather: retained button-interaction drop behavior; see audit for the UP3 button adaptation.
+- Verification: source integration and exact-HEAD Windows CI are tracked separately from client bake, dedicated-server startup and in-world acceptance.
+
 Last reconciled: 2026-12-03  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
 Branch: main  
