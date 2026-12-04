@@ -70,6 +70,8 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
             SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SIT_TRANSITION_START =
             SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> APPEARANCE_VARIANT =
+            SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.INT);
 
     public final SmoothAnimationState walkAnimationState = new SmoothAnimationState(0.45F);
     public final SmoothAnimationState runAnimationState = new SmoothAnimationState(0.45F);
@@ -309,6 +311,14 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         return this.entityData.get(SIT_TRANSITION_START);
     }
 
+    public int getAppearanceVariant() {
+        return this.entityData.get(APPEARANCE_VARIANT);
+    }
+
+    public void setAppearanceVariant(int variant) {
+        this.entityData.set(APPEARANCE_VARIANT, Math.floorMod(variant, 3));
+    }
+
     @Override
     public void setSitting(boolean sitting) {
         boolean changed = this.isSitting() != sitting;
@@ -337,12 +347,14 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     public void addAdditionalSaveData(@NotNull CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("VelociraptorButtonCooldown", this.pushButtonCooldown);
+        tag.putInt("VelociraptorVariant", this.getAppearanceVariant());
     }
 
     @Override
     public void readAdditionalSaveData(@NotNull CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         this.pushButtonCooldown = tag.getInt("VelociraptorButtonCooldown");
+        this.setAppearanceVariant(tag.getInt("VelociraptorVariant"));
     }
 
     @Override
@@ -352,6 +364,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         this.entityData.define(POKE_TICKS, 0);
         this.entityData.define(SIT_TRANSITION, 0);
         this.entityData.define(SIT_TRANSITION_START, 0);
+        this.entityData.define(APPEARANCE_VARIANT, 0);
     }
 
     @Override
@@ -359,11 +372,12 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
                                         @NotNull MobSpawnType spawnType, @Nullable SpawnGroupData spawnData,
                                         @Nullable CompoundTag compoundTag) {
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnData, compoundTag);
-        boolean hasExplicitVariant = compoundTag != null
-                && (compoundTag.contains("Variant", Tag.TAG_INT) || compoundTag.contains("LegacyVariant", Tag.TAG_INT));
-        if (!hasExplicitVariant) {
+        boolean hasExplicitVariant = compoundTag != null && compoundTag.contains("VelociraptorVariant", Tag.TAG_INT);
+        if (hasExplicitVariant) {
+            this.setAppearanceVariant(compoundTag.getInt("VelociraptorVariant"));
+        } else {
             int roll = this.getRandom().nextInt(100) + 1;
-            this.setVariant(roll <= 30 ? 1 : roll <= 60 ? 2 : 0);
+            this.setAppearanceVariant(roll <= 30 ? 1 : roll <= 60 ? 2 : 0);
         }
         return data;
     }
@@ -373,8 +387,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     public AgeableMob getBreedOffspring(@NotNull ServerLevel level, @NotNull AgeableMob partner) {
         Velociraptor child = UP2Entities.VELOCIRAPTOR.get().create(level);
         if (child != null) {
-            child.setVariant(this.getVariant());
-            child.setVariantRawId(this.getVariantRawId());
+            child.setAppearanceVariant(this.getAppearanceVariant());
         }
         return child;
     }
