@@ -21,7 +21,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
@@ -347,7 +346,6 @@ public class Archelon extends PrehistoricAmphibiousMob implements GeoEntity {
                     && this.owner != null
                     && this.owner.isAlive()
                     && !this.owner.isSpectator()
-                    && !this.archelon.getNavigation().isDone()
                     && this.archelon.distanceToSqr(this.owner) > this.stopDistance * this.stopDistance;
         }
 
