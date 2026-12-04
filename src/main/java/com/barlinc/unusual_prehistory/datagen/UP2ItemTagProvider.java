@@ -334,7 +334,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 FISH_REPTILE_FOSSIL.get(),
                 UP2Items.CONCAVE_FOSSIL.get(),
                 UP2Items.GARGANTUAN_FOSSIL.get(),
-                UP2Items.SCYTHE_FOSSIL.get()
+                UP2Items.SCYTHE_FOSSIL.get(),
                 UP2Items.PETRIFIED_EGG.get(),
         );
         this.tag(UP2ItemTags.CENOZOIC_FOSSILS).add(
@@ -422,7 +422,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 CRYPTOCLIDUS_EMBRYO.get(),
                 UP2Blocks.CONCAVENATOR_EGG.get().asItem(),
                 UP2Blocks.LEEDSICHTHYS_ROE.get().asItem(),
-                UP2Blocks.THERIZINOSAURUS_EGG.get().asItem()
+                UP2Blocks.THERIZINOSAURUS_EGG.get().asItem(),
                 UP2Items.VELOCIRAPTOR_EGG.get(),
         );
         this.tag(UP2ItemTags.CENOZOIC_EGGS).add(
