@@ -127,6 +127,7 @@ public class UP2ItemTags {
     public static final TagKey<Item> AEGIROCASSIS_FOOD = modItemTag("aegirocassis_food");
     public static final TagKey<Item> DESMATOSUCHUS_FOOD = modItemTag("desmatosuchus_food");
     public static final TagKey<Item> PSILOPTERUS_FOOD = modItemTag("psilopterus_food");
+    public static final TagKey<Item> VELOCIRAPTOR_RECIPE_MAPPINGS = modItemTag("recipe_mappings/velociraptor");
 
 
     public static final TagKey<Item> SNOW = modItemTag("snow");
