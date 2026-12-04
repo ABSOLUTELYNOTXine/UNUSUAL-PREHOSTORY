@@ -521,9 +521,10 @@ public final class BedrockAnimationLibrary {
     }
 
     private static JsonObject readJson(ResourceLocation location) {
-        try (var resource = Minecraft.getInstance().getResourceManager().getResource(location).orElseThrow(
+        var resource = Minecraft.getInstance().getResourceManager().getResource(location).orElseThrow(
                 () -> new IllegalStateException("Missing Bedrock animation resource " + location));
-             var reader = new BufferedReader(new InputStreamReader(resource.open(), StandardCharsets.UTF_8))) {
+        try (var stream = resource.open();
+             var reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
             return JsonParser.parseReader(reader).getAsJsonObject();
         } catch (IOException exception) {
             throw new IllegalStateException("Could not read Bedrock animation resource " + location, exception);

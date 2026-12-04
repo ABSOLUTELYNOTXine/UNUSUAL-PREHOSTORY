@@ -160,8 +160,15 @@ def main() -> int:
         require(animation_name in model, f"VelociraptorModel does not bind animation {animation_name}")
     for required in ('case "rotation"', 'case "position"', 'case "scale"', 'catmullRom(', "math.sin", "math.clamp"):
         require(required in animation_engine, f"Bedrock animation engine is missing support for {required}")
-    for required in ("addBox(", "CubeDeformation", "PartPose.offsetAndRotation", "mirror"):
+    for required in ("addBox(", "CubeDeformation", "PartPose.offsetAndRotation", "mirror",
+                     "public static Map<String, ModelPart> collectBones", "parent.getChild(name)"):
         require(required in geo_loader, f"Bedrock geometry loader is missing support for {required}")
+    require("InputStreamReader(stream, StandardCharsets.UTF_8)" in geo_loader
+            and "InputStreamReader(stream, StandardCharsets.UTF_8)" in animation_engine,
+            "Bedrock resources must be read from closeable streams")
+    require("UP2SoundEvents.VELOCIRAPTOR_ATTACK.get()" in model
+            and "UP2SoundEvents.VELOCIRAPTOR_KICK.get()" in model,
+            "Bedrock attack and kick sound event routing is incomplete")
     for source_path, source in (
         ("Velociraptor.java", entity),
         ("VelociraptorModel.java", model),

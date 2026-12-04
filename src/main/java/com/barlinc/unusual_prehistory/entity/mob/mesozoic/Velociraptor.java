@@ -95,7 +95,6 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     public Velociraptor(EntityType<? extends PrehistoricMob> entityType, Level level) {
         super(entityType, level);
         this.setMaxUpStep(1.25F);
-        this.getNavigation().setCanOpenDoors(true);
         this.refreshDimensions();
     }
 
@@ -677,7 +676,6 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
             return x * x + y * y + z * z < 1.5D;
         }
 
-        @Override
         protected void onReachedTarget() {
             if (ForgeEventFactory.getMobGriefingEvent(this.mob.level(), this.mob)) {
                 BlockState state = this.mob.level().getBlockState(this.blockPos);

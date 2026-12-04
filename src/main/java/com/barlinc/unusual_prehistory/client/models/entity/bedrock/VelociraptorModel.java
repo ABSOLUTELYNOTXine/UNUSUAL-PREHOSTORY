@@ -4,6 +4,7 @@ import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.client.animation.bedrock.BedrockAnimationLibrary;
 import com.barlinc.unusual_prehistory.client.animation.bedrock.BedrockGeoLoader;
 import com.barlinc.unusual_prehistory.client.models.entity.UP2Model;
+import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Velociraptor;
 import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
 import net.minecraft.client.model.geom.ModelPart;
@@ -11,7 +12,6 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-import java.util.HashMap;
 import java.util.Map;
 
 public class VelociraptorModel extends UP2Model<Velociraptor> {
@@ -20,7 +20,7 @@ public class VelociraptorModel extends UP2Model<Velociraptor> {
 
     private final ModelPart root;
     private final ModelPart head;
-    private final Map<String, ModelPart> bones = new HashMap<>();
+    private final Map<String, ModelPart> bones;
     private final BedrockAnimationLibrary animationLibrary;
 
     public VelociraptorModel(ModelPart bakedRoot) {
@@ -30,7 +30,7 @@ public class VelociraptorModel extends UP2Model<Velociraptor> {
                 .getChild("neck1_overlay").getChild("neck1")
                 .getChild("neck2_overlay").getChild("neck2")
                 .getChild("head_overlay").getChild("head");
-        collectBones("root", this.root);
+        this.bones = BedrockGeoLoader.collectBones(bakedRoot, GEOMETRY);
         this.animationLibrary = BedrockAnimationLibrary.load(ANIMATIONS);
         if (!this.animationLibrary.contains("animation.velociraptor.walk")
                 || this.animationLibrary.size() != 21) {
@@ -120,10 +120,4 @@ public class VelociraptorModel extends UP2Model<Velociraptor> {
         }
     }
 
-    private void collectBones(String name, ModelPart part) {
-        this.bones.put(name, part);
-        for (Map.Entry<String, ModelPart> child : part.children.entrySet()) {
-            this.collectBones(child.getKey(), child.getValue());
-        }
-    }
 }

@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -109,6 +110,34 @@ public final class BedrockGeoLoader {
         return LayerDefinition.create(mesh, textureWidth, textureHeight);
     }
 
+    public static Map<String, ModelPart> collectBones(ModelPart bakedRoot, ResourceLocation resourceLocation) {
+        JsonObject document = readJson(resourceLocation);
+        JsonArray geometries = document.getAsJsonArray("minecraft:geometry");
+        if (geometries == null || geometries.size() == 0) {
+            throw new IllegalStateException("No minecraft:geometry array in " + resourceLocation);
+        }
+
+        JsonArray bones = geometries.get(0).getAsJsonObject().getAsJsonArray("bones");
+        Map<String, ModelPart> parts = new HashMap<>();
+        for (JsonElement element : bones) {
+            JsonObject bone = element.getAsJsonObject();
+            String name = bone.get("name").getAsString();
+            if ("root".equals(name)) {
+                parts.put(name, bakedRoot.getChild(name));
+                continue;
+            }
+
+            String parentName = bone.has("parent") ? bone.get("parent").getAsString() : null;
+            ModelPart parent = parentName == null ? bakedRoot : parts.get(parentName);
+            if (parent == null) {
+                throw new IllegalStateException("Missing baked Bedrock parent '" + parentName
+                        + "' for bone '" + name + "' in " + resourceLocation);
+            }
+            parts.put(name, parent.getChild(name));
+        }
+        return Map.copyOf(parts);
+    }
+
     private static CubeListBuilder addCube(CubeListBuilder builder, JsonObject cube, float[] pivot) {
         float[] origin = vector(cube.getAsJsonArray("origin"), new float[]{0.0F, 0.0F, 0.0F});
         float[] size = vector(cube.getAsJsonArray("size"), new float[]{0.0F, 0.0F, 0.0F});
@@ -161,9 +190,10 @@ public final class BedrockGeoLoader {
     }
 
     private static JsonObject readJson(ResourceLocation location) {
-        try (var resource = Minecraft.getInstance().getResourceManager().getResource(location).orElseThrow(
+        var resource = Minecraft.getInstance().getResourceManager().getResource(location).orElseThrow(
                 () -> new IllegalStateException("Missing Bedrock geometry resource " + location));
-             var reader = new BufferedReader(new InputStreamReader(resource.open(), StandardCharsets.UTF_8))) {
+        try (var stream = resource.open();
+             var reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
             return JsonParser.parseReader(reader).getAsJsonObject();
         } catch (IOException exception) {
             throw new IllegalStateException("Could not read Bedrock geometry resource " + location, exception);
