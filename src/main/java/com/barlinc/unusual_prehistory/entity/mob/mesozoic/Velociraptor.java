@@ -320,6 +320,10 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     }
 
     @Override
+    public boolean canPushButton() {
+        return this.pushButtonCooldown <= 0;
+    }
+
     public int getPushButtonCooldown() {
         return this.pushButtonCooldown;
     }
