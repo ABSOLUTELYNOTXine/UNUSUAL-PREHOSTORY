@@ -431,9 +431,6 @@ public class UP2LanguageProvider extends LanguageProvider {
 
         this.addItem(UP2Items.UNKNOWN_FOSSIL, "??? Fossil");
         this.addItem(UP2Items.UNKNOWN_EGG, "??? Egg");
-        this.addItem(UP2Items.VELOCIRAPTOR_FOSSIL, "Velociraptor Fossil");
-        this.addItem(UP2Items.VELOCIRAPTOR_EGG, "Velociraptor Egg");
-        this.addItem(UP2Items.VELOCIRAPTOR_FEATHER, "Velociraptor Feather");
 
         this.translateBannerPatternItem(UP2Items.PALEOZOIC_BANNER_PATTERN, "Paleozoic Creatures");
         this.translateBannerPatternItem(UP2Items.MESOZOIC_BANNER_PATTERN, "Mesozoic Creatures");
