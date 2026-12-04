@@ -101,9 +101,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(THERMAL_FOSSIL);
         this.item(ANVIL_FOSSIL);
         this.item(AGED_FEATHER);
-        this.item(UP2Items.PETRIFIED_EGG);
-        this.item(UP2Items.VELOCIRAPTOR_EGG);
-        this.item(UP2Items.VELOCIRAPTOR_FEATHER);
+        this.item(VELOCIRAPTOR_FEATHER);
         this.item(PLUMAGE_FOSSIL);
 
         this.item(UP2Blocks.CARNOTAURUS_EGG);
@@ -169,6 +167,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(FLAT_BACK_FOSSIL);
         this.item(SURGE_FOSSIL);
         this.item(CROOKED_BEAK_FOSSIL);
+        this.item(PETRIFIED_EGG);
         this.item(DOLPHIN_FOSSIL);
         this.item(CLAMP_JAW_FOSSIL);
         this.item(CRYPTIC_FOSSIL);
@@ -182,6 +181,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(UP2Blocks.ARTHROPLEURA_EGGS);
         this.item(UP2Blocks.DESMATOSUCHUS_EGG);
         this.item(PSILOPTERUS_EGG);
+        this.item(VELOCIRAPTOR_EGG);
         this.item(BRONTOSCORPIO_EMBRYO);
         this.item(THYLACINE_EMBRYO);
         this.item(WOOLLY_MAMMOTH_EMBRYO);
