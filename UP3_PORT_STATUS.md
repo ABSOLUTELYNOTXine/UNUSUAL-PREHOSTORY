@@ -8,6 +8,7 @@
 - Revival: `Petrified Egg` item → Transmogrifier → throwable `Velociraptor Egg`; no fossil block or placeable egg block/entity.
 - Feather: retained button-interaction drop behavior; see audit for the UP3 button adaptation.
 - Verification: source integration and exact-HEAD Windows CI are tracked separately from client bake, dedicated-server startup and in-world acceptance.
+- Animation runtime: the in-mod Bedrock reader is the primary route. GeckoLib is explicitly authorized as a fallback if the native engine fails compile or client playback checks; no GeckoLib dependency is currently added.
 
 Last reconciled: 2026-12-04  
 Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
