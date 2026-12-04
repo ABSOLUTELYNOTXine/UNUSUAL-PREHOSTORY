@@ -16,6 +16,11 @@ public class VelociraptorRenderer extends GeoEntityRenderer<Velociraptor> {
     }
 
     @Override
+    public float getMotionAnimThreshold(Velociraptor animatable) {
+        return 0.008F;
+    }
+
+    @Override
     public void preRender(PoseStack poseStack, Velociraptor animatable, BakedGeoModel model,
                           MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender,
                           float partialTick, int packedLight, int packedOverlay,

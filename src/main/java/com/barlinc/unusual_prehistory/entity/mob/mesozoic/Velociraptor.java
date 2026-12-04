@@ -196,7 +196,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, G
         this.goalSelector.addGoal(1, new VelociraptorAttackGoal(this));
         this.goalSelector.addGoal(2, new VelociraptorIdleGoal(this));
         this.goalSelector.addGoal(3, new LargeBabyPanicGoal(this, 2.0D, 10, 4));
-        this.goalSelector.addGoal(3, new VelociraptorOpenDoorGoal(this));
+        this.goalSelector.addGoal(3, new OpenDoorGoal(this, true));
         this.goalSelector.addGoal(4, new VelociraptorButtonGoal(this, 0.5D, 5, 2));
         this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 1.0D, 30));
         this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.1D));
@@ -666,21 +666,6 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, G
         public void stop() {
             this.mob.setRunning(false);
             this.destination = null;
-        }
-    }
-
-    private static final class VelociraptorOpenDoorGoal extends OpenDoorGoal {
-        private final Velociraptor mob;
-
-        private VelociraptorOpenDoorGoal(Velociraptor mob) {
-            super(mob, true);
-            this.mob = mob;
-        }
-
-        @Override
-        public void start() {
-            super.start();
-            this.mob.playPawSwipe();
         }
     }
 
