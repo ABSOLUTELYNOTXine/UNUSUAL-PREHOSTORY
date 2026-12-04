@@ -1131,6 +1131,11 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
         this.add(UP2SoundEvents.VELOCIRAPTOR_ATTACK.get(), net.minecraft.data.sounds.SoundDefinition.definition()
                 .with(sound(UnusualPrehistory2.modPrefix("entity/velociraptor/velociraptor_attack_0")), sound(UnusualPrehistory2.modPrefix("entity/velociraptor/velociraptor_attack_1")))
                 .subtitle("sound.subtitle.velociraptor_attack"));
+        this.add(UP2SoundEvents.VELOCIRAPTOR_KICK.get(), net.minecraft.data.sounds.SoundDefinition.definition()
+                .with(sound(UnusualPrehistory2.modPrefix("entity/tail_swipe_0")),
+                      sound(UnusualPrehistory2.modPrefix("entity/tail_swipe_1")),
+                      sound(UnusualPrehistory2.modPrefix("entity/tail_swipe_2")))
+                .subtitle("sound.subtitle.velociraptor_kick"));
         this.add(UP2SoundEvents.VELOCIRAPTOR_DEATH.get(), net.minecraft.data.sounds.SoundDefinition.definition()
                 .with(sound(UnusualPrehistory2.modPrefix("entity/velociraptor/velociraptor_death_0")))
                 .subtitle("sound.subtitle.velociraptor_death"));
