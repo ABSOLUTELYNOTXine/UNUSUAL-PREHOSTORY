@@ -136,10 +136,10 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, G
             if (!this.onGround()) {
                 return state.setAndContinue(JUMP);
             }
-            if (this.isRunning() || this.isSprinting()) {
-                return state.setAndContinue(RUN);
-            }
             if (state.isMoving()) {
+                if (this.isRunning() || this.isSprinting()) {
+                    return state.setAndContinue(RUN);
+                }
                 return state.setAndContinue(WALK);
             }
             return state.setAndContinue(IDLE);
@@ -196,7 +196,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, G
         this.goalSelector.addGoal(1, new VelociraptorAttackGoal(this));
         this.goalSelector.addGoal(2, new VelociraptorIdleGoal(this));
         this.goalSelector.addGoal(3, new LargeBabyPanicGoal(this, 2.0D, 10, 4));
-        this.goalSelector.addGoal(3, new OpenDoorGoal(this, true));
+        this.goalSelector.addGoal(3, new VelociraptorOpenDoorGoal(this));
         this.goalSelector.addGoal(4, new VelociraptorButtonGoal(this, 0.5D, 5, 2));
         this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 1.0D, 30));
         this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.1D));
@@ -343,14 +343,19 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, G
         return this.entityData.get(SIT_TRANSITION_START);
     }
 
+    private void playPawSwipe() {
+        if (this.level().isClientSide) {
+            return;
+        }
+        int variant = this.getRandom().nextInt(2) + 1;
+        this.entityData.set(POKE_VARIANT, variant);
+        this.entityData.set(POKE_TICKS, 10);
+        this.triggerAnim("actions", "poke_" + variant);
+    }
+
     @Override
     public void pressButton() {
-        if (!this.level().isClientSide) {
-            int variant = this.getRandom().nextInt(3) + 1;
-            this.entityData.set(POKE_VARIANT, variant);
-            this.entityData.set(POKE_TICKS, 10);
-            this.triggerAnim("actions", "poke_" + variant);
-        }
+        this.playPawSwipe();
     }
 
     @Override
@@ -661,6 +666,21 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, G
         public void stop() {
             this.mob.setRunning(false);
             this.destination = null;
+        }
+    }
+
+    private static final class VelociraptorOpenDoorGoal extends OpenDoorGoal {
+        private final Velociraptor mob;
+
+        private VelociraptorOpenDoorGoal(Velociraptor mob) {
+            super(mob, true);
+            this.mob = mob;
+        }
+
+        @Override
+        public void start() {
+            super.start();
+            this.mob.playPawSwipe();
         }
     }
 
