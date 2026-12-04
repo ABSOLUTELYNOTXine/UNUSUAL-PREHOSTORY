@@ -19,7 +19,7 @@ public class VelociraptorRenderer extends MobRenderer<Velociraptor, Velociraptor
 
     @Override
     public ResourceLocation getTextureLocation(Velociraptor entity) {
-        return switch (entity.getVariant()) {
+        return switch (entity.getAppearanceVariant()) {
             case 1 -> SPOTTED;
             case 2 -> STRIPED;
             default -> NORMAL;
