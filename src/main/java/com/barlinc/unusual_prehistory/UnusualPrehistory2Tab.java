@@ -208,7 +208,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(NOSE_BUMP_FOSSIL.get()); // pachyrhinosaurus
                         output.accept(FLIPPER_FOSSIL.get()); // praepusa
                         output.accept(CROOKED_BEAK_FOSSIL.get()); // desmatosuchus
-                        output.accept(PETRIFIED_EGG.get()); // desmatosuchus
+                        output.accept(PETRIFIED_EGG.get()); // velociraptor
                         output.accept(CLAMP_JAW_FOSSIL.get()); // lorrainosaurus
                         output.accept(CRYPTIC_FOSSIL.get()); // cryptoclidus
                         output.accept(DOLPHIN_FOSSIL.get()); // nihohae
@@ -231,7 +231,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(FORCIPULE_FOSSIL.get()); // arthropleura
                         output.accept(ANVIL_FOSSIL.get()); // stethacanthus
                         output.accept(AGED_FEATHER.get()); // talpanas
-                        output.accept(VELOCIRAPTOR_FEATHER.get()); // talpanas
+                        output.accept(VELOCIRAPTOR_FEATHER.get()); // velociraptor
                         output.accept(MOSSY_FOSSIL.get()); // tartuosteus
                         output.accept(PLUMAGE_FOSSIL.get()); // telecrex
                         output.accept(DUBIOUS_FOSSIL.get()); // ulughbegsaurus
