@@ -48,6 +48,14 @@ public final class BedrockAnimationLibrary {
         return this.animations.size();
     }
 
+    public List<SoundEventKeyframe> soundEvents(String animationName) {
+        Animation animation = this.animations.get(animationName);
+        return animation == null ? List.of() : animation.soundEvents;
+    }
+
+    public record SoundEventKeyframe(float time, String effect) {
+    }
+
     public void apply(Map<String, ModelPart> bones, String animationName, float timeSeconds, float weight) {
         if (weight <= 0.0001F) {
             return;
@@ -112,11 +120,14 @@ public final class BedrockAnimationLibrary {
         private final float length;
         private final LoopMode loopMode;
         private final Map<String, Map<ChannelType, VectorChannel>> bones;
+        private final List<SoundEventKeyframe> soundEvents;
 
-        private Animation(float length, LoopMode loopMode, Map<String, Map<ChannelType, VectorChannel>> bones) {
+        private Animation(float length, LoopMode loopMode, Map<String, Map<ChannelType, VectorChannel>> bones,
+                          List<SoundEventKeyframe> soundEvents) {
             this.length = Math.max(0.001F, length);
             this.loopMode = loopMode;
             this.bones = Map.copyOf(bones);
+            this.soundEvents = List.copyOf(soundEvents);
         }
 
         static Animation parse(JsonObject object) {
@@ -124,6 +135,17 @@ public final class BedrockAnimationLibrary {
             LoopMode loopMode = parseLoopMode(object.get("loop"));
             JsonObject boneObject = object.has("bones") ? object.getAsJsonObject("bones") : new JsonObject();
             Map<String, Map<ChannelType, VectorChannel>> bones = new HashMap<>();
+            List<SoundEventKeyframe> soundEvents = new ArrayList<>();
+            if (object.has("sound_effects")) {
+                JsonObject soundObject = object.getAsJsonObject("sound_effects");
+                for (Map.Entry<String, JsonElement> soundEntry : soundObject.entrySet()) {
+                    JsonObject sound = soundEntry.getValue().getAsJsonObject();
+                    if (sound.has("effect")) {
+                        soundEvents.add(new SoundEventKeyframe(
+                                Float.parseFloat(soundEntry.getKey()), sound.get("effect").getAsString()));
+                    }
+                }
+            }
 
             for (Map.Entry<String, JsonElement> boneEntry : boneObject.entrySet()) {
                 JsonObject channelsObject = boneEntry.getValue().getAsJsonObject();
@@ -135,7 +157,7 @@ public final class BedrockAnimationLibrary {
                 bones.put(boneEntry.getKey(), Map.copyOf(channels));
             }
 
-            return new Animation(length, loopMode, bones);
+            return new Animation(length, loopMode, bones, soundEvents);
         }
 
         private static LoopMode parseLoopMode(JsonElement element) {
