@@ -14,8 +14,5 @@ public class TyrantBladeItem extends SwordItem {
         @Override public int getEnchantmentValue() { return 15; }
         @Override public Ingredient getRepairIngredient() { return Ingredient.of(Tags.Items.GEMS_DIAMOND); }
     };
-
-    public TyrantBladeItem(Properties properties) {
-        super(TYRANT_TIER, 4, -3.0F, properties);
-    }
+    public TyrantBladeItem(Properties properties) { super(TYRANT_TIER, 4, -3.0F, properties); }
 }
