@@ -1,20 +1,6 @@
-Fresh exact-HEAD test build for current UP3 main.
-
-Target: Minecraft 1.20.1 / Forge 47.x / Java 17.
-Runner: GitHub-hosted windows-2022 only. Use Bash (shell: bash). No Ubuntu, Linux, WSL2, self-hosted or local runners.
-
-Run the complete UP3 workflow on the exact main HEAD:
-- Verify the pinned UP2 donor subtree identity and locked donor resources.
-- Run strict historical model/renderer/atlas/source-pair gates.
-- Run Coelophysis combat, user-reported regression and current acquisition-scope tests. Coelophysis remains paused; its Spawn Egg stays registered, while the rejected Long Fossil -> throwable Egg acquisition chain stays removed.
-- Verify Hesperornis land wandering/body-rotation source regression, throwable egg item/projectile/renderer wiring and the Ammonite/Hesperornis data-driven variant resources.
-- Verify the Footprint Fossil registry/display/tooltip behavior.
-- Run donor asset restoration tests and verify generated resources.
-- Validate JSON, model/sound/resource references.
-- Run exact ModelPart UV audits and Forge compilation.
-- Inspect distributable JARs, compute SHA-256 checksums and publish a test Release only after all required gates pass.
-
-Do not resume or alter Coelophysis, Austroraptor, Bananogmius, Eryon or Dimorphodon. Do not change gameplay/source beyond the Cotylorhynchus/Henodus implementation already committed; this run validates that exact implementation.
-
-CI success verifies source/resource/build/package gates only; it is not in-game acceptance. After completion, verify the exact tested source commit and all Release assets before sharing the main JAR link.
-Build request: validate Cotylorhynchus and Henodus plus Cotylorhynchus Plushie/Kit on exact current main HEAD; include Forge 1.20.1 API adapters, DataGen, strict generated resources, UV checks, full Forge compilation, distributable JAR integrity and private test Release.
+BUILD_REQUEST=velociraptor-native-bedrock-engine
+REQUESTED=2026-12-04
+TARGET=Minecraft-1.20.1-Forge-Java17
+RUNNER=windows-2022
+SCOPE=Velociraptor full port, native in-mod Bedrock geometry and animation engine, original textures and audio, throwable egg and Petrified Egg Transmogrifier chain
+GECKOLIB=forbidden
