@@ -78,6 +78,12 @@ The acquisition chain is **Petrified Egg → Transmogrifier → Velociraptor Egg
 
 The UP1 `VelociraptorPushButtonsGoal` waits at a valid button and has a 5% feather drop chance after the target wait, with a 5,000-tick cooldown. Its source block tag points at an UP1-specific button. UP3 has no corresponding amber-button block, so the interaction is adapted to vanilla `ButtonBlock` instances rather than introducing an unrequested custom button block.
 
+## Current source integration state
+
+- Original geometry JSON, 21-clip animation JSON, all three original body atlas PNGs, original feather/egg icons, Petrified Egg item icon, and all 9 original OGG recordings are now present in the UP3 asset tree.
+- Native loader/player, species entity/model/renderer, registration, tags, recipe and biome modifier are committed. Compilation and client runtime are not yet verified.
+- The first implementation pass exposed a malformed item-tag insertion; this was corrected before CI. The Forge spawn modifier was also corrected to use the required `spawners` array.
+
 ## Verification gates
 
 Keep these separate:
