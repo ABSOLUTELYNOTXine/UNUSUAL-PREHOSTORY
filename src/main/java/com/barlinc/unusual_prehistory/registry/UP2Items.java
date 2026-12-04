@@ -78,6 +78,8 @@ public class UP2Items {
     public static final RegistryObject<Item> FURY_FOSSIL = registerFossilItem("fury"); // carnotaurus
     public static final RegistryObject<Item> BOOMERANG_FOSSIL = registerFossilItem("boomerang"); // diplocaulus
     public static final RegistryObject<Item> RUNNER_FOSSIL = registerFossilItem("runner"); // dromaeosaurus
+    public static final RegistryObject<Item> VELOCIRAPTOR_FOSSIL = registerFossilItem("velociraptor");
+    public static final RegistryObject<Item> VELOCIRAPTOR_FEATHER = registerItem("velociraptor_feather", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> GUILLOTINE_FOSSIL = registerFossilItem("guillotine"); // dunkleosteus
     public static final RegistryObject<Item> JAWLESS_FOSSIL = registerFossilItem("jawless"); // jawless fish
     public static final RegistryObject<Item> PRICKLY_FOSSIL = registerFossilItem("prickly"); // kentrosaurus
@@ -94,6 +96,7 @@ public class UP2Items {
     public static final RegistryObject<Item> HESPERORNIS_EGG = registerEggItem("hesperornis", UP2Entities.HESPERORNIS_EGG);
     public static final RegistryObject<Item> ANUROGNATHUS_EGG = registerEggItem("anurognathus", UP2Entities.ANUROGNATHUS_EGG);
     public static final RegistryObject<Item> DROMAEOSAURUS_EGG = registerEggItem("dromaeosaurus", UP2Entities.DROMAEOSAURUS_EGG);
+    public static final RegistryObject<Item> VELOCIRAPTOR_EGG = registerEggItem("velociraptor", UP2Entities.VELOCIRAPTOR_EGG);
     public static final RegistryObject<Item> TALPANAS_EGG = registerEggItem("talpanas", UP2Entities.TALPANAS_EGG);
     public static final RegistryObject<Item> TELECREX_EGG = registerEggItem("telecrex", UP2Entities.TELECREX_EGG);
 
