@@ -147,7 +147,11 @@ def main() -> int:
                             functions = set(re.findall(r"math\.([A-Za-z_][A-Za-z0-9_]*)", component))
                             require(functions.issubset(supported_math), f"{animation_name}: unsupported Molang math functions {functions-supported_math}")
                             identifiers = re.findall(r"\b(?:query|math)\.[A-Za-z_][A-Za-z0-9_]*", component)
-                            require(set(identifiers).issubset({"query.anim_time", "math.pi"}), f"{animation_name}: unsupported Molang identifiers {identifiers}")
+                            allowed_identifiers = {"query.anim_time", "math.pi"} | {
+                                f"math.{name}" for name in supported_math if name != "pi"
+                            }
+                            require(set(identifiers).issubset(allowed_identifiers),
+                                    f"{animation_name}: unsupported Molang identifiers {identifiers}")
 
     model = read(JAVA / "client/models/entity/bedrock/VelociraptorModel.java")
     renderer = read(JAVA / "client/renderer/entity/mob/mesozoic/VelociraptorRenderer.java")
