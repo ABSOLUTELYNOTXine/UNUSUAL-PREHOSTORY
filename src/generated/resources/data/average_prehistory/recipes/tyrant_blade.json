@@ -12,7 +12,7 @@
       "tag": "forge:rods/wooden"
     },
     "T": {
-      "item": "unusual_prehistory:tyrant_crown"
+      "item": "average_prehistory:tyrant_crown"
     }
   },
   "pattern": [
@@ -21,7 +21,7 @@
     "RT "
   ],
   "result": {
-    "item": "unusual_prehistory:tyrant_blade"
+    "item": "average_prehistory:tyrant_blade"
   },
   "show_notification": true
 }

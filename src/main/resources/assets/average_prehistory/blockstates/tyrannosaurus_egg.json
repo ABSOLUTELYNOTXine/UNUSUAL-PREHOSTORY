@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "hatch=0": [
+      {
+        "model": "average_prehistory:block/tyrannosaurus_egg"
+      }
+    ],
+    "hatch=1": [
+      {
+        "model": "average_prehistory:block/tyrannosaurus_egg_cracked"
+      }
+    ],
+    "hatch=2": [
+      {
+        "model": "average_prehistory:block/tyrannosaurus_egg_very_cracked"
+      }
+    ]
+  }
+}

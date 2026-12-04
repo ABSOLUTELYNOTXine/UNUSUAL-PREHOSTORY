@@ -2118,39 +2118,5 @@
       "unusual_prehistory:entity/velociraptor/velociraptor_search"
     ],
     "subtitle": "sound.subtitle.velociraptor_search"
-  },
-  "tyrannosaurus_bite": {
-    "sounds": [
-      "unusual_prehistory:entity/tyrannosaurus/bite1",
-      "unusual_prehistory:entity/tyrannosaurus/bite2"
-    ],
-    "subtitle": "subtitles.tyrannosaurus_bite"
-  },
-  "tyrannosaurus_death": {
-    "sounds": [
-      "unusual_prehistory:entity/tyrannosaurus/death1"
-    ],
-    "subtitle": "subtitles.tyrannosaurus_death"
-  },
-  "tyrannosaurus_hurt": {
-    "sounds": [
-      "unusual_prehistory:entity/tyrannosaurus/hurt1",
-      "unusual_prehistory:entity/tyrannosaurus/hurt2"
-    ],
-    "subtitle": "subtitles.tyrannosaurus_hurt"
-  },
-  "tyrannosaurus_idle": {
-    "sounds": [
-      "unusual_prehistory:entity/tyrannosaurus/idle1",
-      "unusual_prehistory:entity/tyrannosaurus/idle2"
-    ],
-    "subtitle": "subtitles.tyrannosaurus_idle"
-  },
-  "tyrannosaurus_step": {
-    "sounds": [
-      "unusual_prehistory:entity/tyrannosaurus/step1",
-      "unusual_prehistory:entity/tyrannosaurus/step2"
-    ],
-    "subtitle": "subtitles.tyrannosaurus_step"
   }
 }

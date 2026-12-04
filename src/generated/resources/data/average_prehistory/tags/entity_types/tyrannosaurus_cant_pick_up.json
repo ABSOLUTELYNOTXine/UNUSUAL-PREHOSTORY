@@ -1,7 +1,7 @@
 {
   "values": [
-    "unusual_prehistory:triceratops",
-    "unusual_prehistory:tyrannosaurus",
+    "average_prehistory:triceratops",
+    "average_prehistory:tyrannosaurus",
     "minecraft:ender_dragon",
     {
       "id": "species:quake",
