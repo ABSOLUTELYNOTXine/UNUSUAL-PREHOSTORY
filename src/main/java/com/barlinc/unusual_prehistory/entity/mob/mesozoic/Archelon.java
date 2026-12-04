@@ -1,42 +1,42 @@
 package com.barlinc.unusual_prehistory.entity.mob.mesozoic;
 
-import com.barlinc.unusual_prehistory.entity.ai.navigation.SmoothAmphibiousNavigation;
+import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricLookControl;
+import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricMoveControl;
+import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricSwimmingLookControl;
+import com.barlinc.unusual_prehistory.entity.ai.control.PrehistoricSwimmingMoveControl;
+import com.barlinc.unusual_prehistory.entity.ai.goals.AmphibiousPanicGoal;
+import com.barlinc.unusual_prehistory.entity.ai.goals.AmphibiousWanderGoal;
+import com.barlinc.unusual_prehistory.entity.ai.goals.EnterWaterGoal;
+import com.barlinc.unusual_prehistory.entity.ai.goals.LeaveWaterGoal;
+import com.barlinc.unusual_prehistory.entity.ai.goals.PrehistoricSwimGoal;
+import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
+import com.barlinc.unusual_prehistory.utils.UP2MobUtils;
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricAmphibiousMob;
-import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
+import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
@@ -54,10 +54,6 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.EnumSet;
 
 public class Archelon extends PrehistoricAmphibiousMob implements GeoEntity {
-    private static final EntityDataAccessor<Boolean> TRAVELLING =
-            SynchedEntityData.defineId(Archelon.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<BlockPos> TRAVEL_POS =
-            SynchedEntityData.defineId(Archelon.class, EntityDataSerializers.BLOCK_POS);
     private static final EntityDataAccessor<Integer> ANIMATION_ACTION =
             SynchedEntityData.defineId(Archelon.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ANIMATION_ACTION_TICKS =
@@ -79,7 +75,7 @@ public class Archelon extends PrehistoricAmphibiousMob implements GeoEntity {
         super(entityType, level);
         this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
         this.setPathfindingMalus(BlockPathTypes.WATER_BORDER, 0.0F);
-        this.moveControl = new ArchelonMoveControl(this);
+        this.switchNavigator(false);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -92,20 +88,17 @@ public class Archelon extends PrehistoricAmphibiousMob implements GeoEntity {
     }
 
     @Override
-    protected PathNavigation createNavigation(Level level) {
-        return new ArchelonPathNavigation(this, level);
-    }
-
-    @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(0, new AmphibiousPanicGoal(this, 1.5D, 14, 7, true));
         this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
         this.goalSelector.addGoal(2, new ArchelonFollowOwnerGoal(this, 1.2D, 5.0F, 2.0F, false));
-        this.goalSelector.addGoal(3, new ArchelonGoToWaterGoal(this, 1.0D));
+        this.goalSelector.addGoal(2, new ArchelonTemptGoal(this));
+        this.goalSelector.addGoal(3, new LeaveWaterGoal(this, 1.0D));
+        this.goalSelector.addGoal(3, new EnterWaterGoal(this, 1.0D));
+        this.goalSelector.addGoal(4, new PrehistoricSwimGoal(this, 1.0D, 120));
+        this.goalSelector.addGoal(4, new ArchelonWanderGoal(this, 1.0D));
+        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
-        this.goalSelector.addGoal(7, new ArchelonTravelGoal(this, 1.0D));
-        this.goalSelector.addGoal(8, new ArchelonLandStrollGoal(this, 1.0D, 100));
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
@@ -166,35 +159,20 @@ public class Archelon extends PrehistoricAmphibiousMob implements GeoEntity {
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
-        this.entityData.define(TRAVELLING, false);
-        this.entityData.define(TRAVEL_POS, BlockPos.ZERO);
         this.entityData.define(ANIMATION_ACTION, 0);
         this.entityData.define(ANIMATION_ACTION_TICKS, 0);
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putBoolean("ArchelonTravelling", this.isTravelling());
-        tag.putInt("ArchelonTravelX", this.getTravelPos().getX());
-        tag.putInt("ArchelonTravelY", this.getTravelPos().getY());
-        tag.putInt("ArchelonTravelZ", this.getTravelPos().getZ());
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        this.setTravelling(tag.getBoolean("ArchelonTravelling"));
-        this.setTravelPos(new BlockPos(
-                tag.getInt("ArchelonTravelX"),
-                tag.getInt("ArchelonTravelY"),
-                tag.getInt("ArchelonTravelZ")
-        ));
-    }
-
-    @Override
     public void tick() {
         super.tick();
+
+        boolean onLand = !this.isInWaterOrBubble();
+        if (onLand && !this.isLandNavigator) {
+            this.switchNavigator(true);
+        } else if (!onLand && this.isLandNavigator) {
+            this.switchNavigator(false);
+        }
 
         if (this.isOrderedToSit() && this.sitProgress < 5.0F) {
             this.sitProgress++;
@@ -222,36 +200,42 @@ public class Archelon extends PrehistoricAmphibiousMob implements GeoEntity {
 
     @Override
     public void travel(Vec3 travelVector) {
-        if (this.isAlive() && this.isEffectiveAi() && this.isInWater()) {
-            this.moveRelative(this.getSpeed(), travelVector);
-            this.move(MoverType.SELF, this.getDeltaMovement());
-            this.setDeltaMovement(this.getDeltaMovement().scale(0.9D));
-            if (this.getTarget() == null) {
-                this.setDeltaMovement(this.getDeltaMovement().add(0.0D, -0.005D, 0.0D));
-            }
+        if (this.isEffectiveAi() && this.isInWater()) {
+            UP2MobUtils.travelInWater(this, travelVector);
         } else {
             super.travel(travelVector);
         }
     }
 
+    protected void switchNavigator(boolean onLand) {
+        if (onLand) {
+            this.moveControl = new PrehistoricMoveControl(this);
+            this.lookControl = new PrehistoricLookControl(this);
+            this.isLandNavigator = true;
+        } else {
+            this.moveControl = new PrehistoricSwimmingMoveControl(this, 85, 10, 0.25F);
+            this.lookControl = new PrehistoricSwimmingLookControl(this, 10);
+            this.isLandNavigator = false;
+        }
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    public boolean canCollideWith(@NotNull Entity entity) {
+        return super.canCollideWith(entity) && !(entity instanceof Archelon);
+    }
+
+    @Override
+    public boolean canBeCollidedWith() {
+        return this.isAlive() && !this.isInWaterOrBubble();
+    }
+
     private boolean isStillEnough() {
         return this.getDeltaMovement().horizontalDistance() < 0.05D;
-    }
-
-    public boolean isTravelling() {
-        return this.entityData.get(TRAVELLING);
-    }
-
-    public void setTravelling(boolean travelling) {
-        this.entityData.set(TRAVELLING, travelling);
-    }
-
-    private BlockPos getTravelPos() {
-        return this.entityData.get(TRAVEL_POS);
-    }
-
-    private void setTravelPos(BlockPos pos) {
-        this.entityData.set(TRAVEL_POS, pos);
     }
 
     private int getAnimationAction() {
@@ -374,148 +358,42 @@ public class Archelon extends PrehistoricAmphibiousMob implements GeoEntity {
         }
     }
 
-    private static class ArchelonGoToWaterGoal extends MoveToBlockGoal {
+    private static class ArchelonTemptGoal extends TemptGoal {
         private final Archelon archelon;
 
-        ArchelonGoToWaterGoal(Archelon archelon, double speed) {
-            super(archelon, archelon.isBaby() ? 2.0D : speed, 24);
-            this.archelon = archelon;
-            this.verticalSearchStart = -1;
-        }
-
-        @Override
-        public boolean canUse() {
-            return !this.archelon.isInWaterOrBubble() && this.archelon.getCommand() != 2 && super.canUse();
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return !this.archelon.isInWaterOrBubble() && this.tryTicks <= 1200
-                    && this.isValidTarget(this.archelon.level(), this.blockPos);
-        }
-
-        @Override
-        protected boolean isValidTarget(LevelReader level, BlockPos pos) {
-            return level.getBlockState(pos).is(Blocks.WATER);
-        }
-    }
-
-    private static class ArchelonLandStrollGoal extends RandomStrollGoal {
-        private final Archelon archelon;
-
-        ArchelonLandStrollGoal(Archelon archelon, double speed, int interval) {
-            super(archelon, speed, interval);
+        ArchelonTemptGoal(Archelon archelon) {
+            super(archelon, 1.2D, Ingredient.of(UP2ItemTags.DIET_CARNIVORE), false);
             this.archelon = archelon;
         }
 
         @Override
         public boolean canUse() {
-            return !this.archelon.isInWaterOrBubble() && this.archelon.getCommand() != 2 && super.canUse();
+            return !this.archelon.isTame() && super.canUse();
         }
 
         @Override
         public boolean canContinueToUse() {
-            return !this.archelon.isInWaterOrBubble() && this.archelon.getCommand() != 2 && super.canContinueToUse();
+            return !this.archelon.isTame() && super.canContinueToUse();
         }
     }
 
-    private static class ArchelonTravelGoal extends Goal {
+    private static class ArchelonWanderGoal extends AmphibiousWanderGoal {
         private final Archelon archelon;
-        private final double speed;
-        private boolean stuck;
 
-        ArchelonTravelGoal(Archelon archelon, double speed) {
+        ArchelonWanderGoal(Archelon archelon, double speed) {
+            super(archelon, speed);
             this.archelon = archelon;
-            this.speed = speed;
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE));
         }
 
         @Override
         public boolean canUse() {
-            return this.archelon.isInWaterOrBubble() && this.archelon.getCommand() != 2;
+            return this.archelon.getCommand() != 2 && super.canUse();
         }
 
         @Override
         public boolean canContinueToUse() {
-            return this.archelon.isInWaterOrBubble() && this.archelon.getCommand() != 2 && !this.stuck;
-        }
-
-        @Override
-        public void start() {
-            int x = this.archelon.random.nextInt(1025) - 512;
-            int y = this.archelon.random.nextInt(9) - 4;
-            int z = this.archelon.random.nextInt(1025) - 512;
-            if (this.archelon.getY() + y > this.archelon.level().getSeaLevel() - 1) {
-                y = 0;
-            }
-            this.archelon.setTravelPos(BlockPos.containing(
-                    this.archelon.getX() + x, this.archelon.getY() + y, this.archelon.getZ() + z
-            ));
-            this.archelon.setTravelling(true);
-            this.stuck = false;
-        }
-
-        @Override
-        public void tick() {
-            if (this.archelon.getNavigation().isDone()) {
-                Vec3 target = Vec3.atBottomCenterOf(this.archelon.getTravelPos());
-                Vec3 next = DefaultRandomPos.getPosTowards(this.archelon, 16, 3, target, Math.PI / 10.0D);
-                if (next == null) {
-                    next = DefaultRandomPos.getPosTowards(this.archelon, 8, 7, target, Math.PI / 2.0D);
-                }
-                if (next == null) {
-                    this.stuck = true;
-                    return;
-                }
-
-                int x = Mth.floor(next.x);
-                int z = Mth.floor(next.z);
-                if (!this.archelon.level().hasChunksAt(x - 34, z - 34, x + 34, z + 34)) {
-                    this.stuck = true;
-                    return;
-                }
-                this.archelon.getNavigation().moveTo(next.x, next.y, next.z, this.speed);
-            }
-        }
-
-        @Override
-        public void stop() {
-            this.archelon.setTravelling(false);
-            this.archelon.getNavigation().stop();
+            return this.archelon.getCommand() != 2 && super.canContinueToUse();
         }
     }
 
-    private static class ArchelonPathNavigation extends SmoothAmphibiousNavigation {
-        private final Archelon archelon;
-
-        ArchelonPathNavigation(Archelon archelon, Level level) {
-            super(archelon, level);
-            this.archelon = archelon;
-        }
-
-        @Override
-        public boolean isStableDestination(BlockPos pos) {
-            if (this.archelon.isTravelling() || this.archelon.isInWaterOrBubble()) {
-                return this.level.getFluidState(pos).is(FluidTags.WATER);
-            }
-            return !this.level.getBlockState(pos.below()).isAir();
-        }
-    }
-
-    private static class ArchelonMoveControl extends MoveControl {
-        private final Archelon archelon;
-
-        ArchelonMoveControl(Archelon archelon) {
-            super(archelon);
-            this.archelon = archelon;
-        }
-
-        @Override
-        public void tick() {
-            if (this.operation == MoveControl.Operation.MOVE_TO && this.archelon.isInWater()) {
-                this.archelon.setDeltaMovement(this.archelon.getDeltaMovement().add(0.0D, 0.005D, 0.0D));
-            }
-            super.tick();
-        }
-    }
 }
