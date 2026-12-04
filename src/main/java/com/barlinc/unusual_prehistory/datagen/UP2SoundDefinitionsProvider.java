@@ -708,6 +708,32 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
                 sound(UnusualPrehistory2.modPrefix("entity/mob/praepusa/bounce1"))
         );
 
+        // Velociraptor
+        this.sound(UP2SoundEvents.VELOCIRAPTOR_ATTACK,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/velociraptor/attack_0")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/velociraptor/attack_1"))
+        );
+        this.sound(UP2SoundEvents.VELOCIRAPTOR_DEATH,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/velociraptor/death_0"))
+        );
+        this.sound(UP2SoundEvents.VELOCIRAPTOR_HURT,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/velociraptor/hurt_0")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/velociraptor/hurt_1"))
+        );
+        this.sound(UP2SoundEvents.VELOCIRAPTOR_IDLE,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/velociraptor/idle_0")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/velociraptor/idle_1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/velociraptor/idle_2"))
+        );
+        this.sound(UP2SoundEvents.VELOCIRAPTOR_SEARCH,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/velociraptor/search"))
+        );
+        this.sound(UP2SoundEvents.TAIL_SWIPE,
+                sound(UnusualPrehistory2.modPrefix("entity/tail_swipe_0")),
+                sound(UnusualPrehistory2.modPrefix("entity/tail_swipe_1")),
+                sound(UnusualPrehistory2.modPrefix("entity/tail_swipe_2"))
+        );
+
         // Psilopterus
         this.sound(UP2SoundEvents.PSILOPTERUS_DEATH,
                 sound(UnusualPrehistory2.modPrefix("entity/mob/psilopterus/death1"))

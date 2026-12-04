@@ -2,13 +2,16 @@ name: UP3 Forge 1.20.1 build
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/velociraptor-up1-port
 
 permissions:
   contents: write
 
 jobs:
   build:
-    if: github.repository == 'ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY' && github.ref == 'refs/heads/main'
+    if: github.repository == 'ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/velociraptor-up1-port')
     runs-on: windows-2022
     defaults:
       run:

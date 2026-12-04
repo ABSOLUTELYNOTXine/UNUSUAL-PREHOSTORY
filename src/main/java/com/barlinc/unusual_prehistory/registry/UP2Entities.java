@@ -67,6 +67,8 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<Carnotaurus>> CARNOTAURUS = registerLivingEntity("carnotaurus", Carnotaurus::new, MobCategory.CREATURE, 1.6F, 2.9F);
     public static final RegistryObject<EntityType<Diplocaulus>> DIPLOCAULUS = registerLivingEntity("diplocaulus", Diplocaulus::new, MobCategory.CREATURE, 0.6F, 0.4F);
     public static final RegistryObject<EntityType<Dromaeosaurus>> DROMAEOSAURUS = registerLivingEntity("dromaeosaurus", Dromaeosaurus::new, MobCategory.CREATURE, 0.7F, 1.2F);
+    public static final RegistryObject<EntityType<Velociraptor>> VELOCIRAPTOR = registerLivingEntity("velociraptor", Velociraptor::new, MobCategory.CREATURE, 0.9F, 1.4F);
+    public static final RegistryObject<EntityType<ThrowableEgg>> VELOCIRAPTOR_EGG = registerEntity("velociraptor_egg", (type, level) -> new ThrowableEgg(type, level, UP2Items.VELOCIRAPTOR_EGG, UP2Entities.VELOCIRAPTOR::get), MobCategory.MISC, 0.25F, 0.25F);
     public static final RegistryObject<EntityType<Dunkleosteus>> DUNKLEOSTEUS = registerLivingEntity("dunkleosteus", Dunkleosteus::new, MobCategory.WATER_CREATURE, 0.75F, 0.6F);
     public static final RegistryObject<EntityType<JawlessFish>> JAWLESS_FISH = registerLivingEntity("jawless_fish", JawlessFish::new, MobCategory.WATER_AMBIENT, 0.36F, 0.36F);
     public static final RegistryObject<EntityType<Kentrosaurus>> KENTROSAURUS = registerLivingEntity("kentrosaurus", Kentrosaurus::new, MobCategory.CREATURE, 1.6F, 2.2F);

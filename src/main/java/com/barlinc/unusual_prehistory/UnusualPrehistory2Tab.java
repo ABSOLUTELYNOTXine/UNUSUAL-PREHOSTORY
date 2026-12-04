@@ -2,6 +2,7 @@ package com.barlinc.unusual_prehistory;
 
 
 import com.barlinc.unusual_prehistory.registry.UP2Blocks;
+import com.barlinc.unusual_prehistory.registry.UP2Items;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -188,6 +189,9 @@ public class UnusualPrehistory2Tab {
                         output.accept(FLAT_BACK_FOSSIL.get()); // desmatosuchus
                         output.accept(BOOMERANG_FOSSIL.get()); // diplocaulus
                         output.accept(RUNNER_FOSSIL.get()); // dromaeosaurus
+                        output.accept(UP2Items.VELOCIRAPTOR_FOSSIL.get());
+                        output.accept(UP2Items.VELOCIRAPTOR_FEATHER.get());
+                        output.accept(UP2Items.VELOCIRAPTOR_EGG.get());
                         output.accept(GUILLOTINE_FOSSIL.get()); // dunkleosteus
                         output.accept(PLOW_FOSSIL.get()); // hibbertopterus
                         output.accept(COMBUSTIBLE_FOSSIL.get()); // hynerpeton

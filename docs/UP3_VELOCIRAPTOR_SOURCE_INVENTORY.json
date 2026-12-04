@@ -1,0 +1,142 @@
+{
+  "source_repository": "Peeko32213/Unusual-Prehistory",
+  "source_branch": "main-final",
+  "source_commit": "c49f49a5075fa66bb58668344c2c46e25ec68238",
+  "original_entity_id": "unusualprehistory:veloci",
+  "target_entity_id": "unusual_prehistory:velociraptor",
+  "developer_authorization": {
+    "authorized": true,
+    "date": "2026-12-04",
+    "scope": "Original UP1 Velociraptor code and assets for integration into UP3"
+  },
+  "geckolib": false,
+  "model": {
+    "source": "geo/velociraptor.geo.json",
+    "target": "VelociraptorModel.java",
+    "format": "native Minecraft ModelPart / LayerDefinition",
+    "texture_width": 128,
+    "texture_height": 128,
+    "bones": 41,
+    "cuboids": 26,
+    "uv_audit": {
+      "atlas": [
+        128,
+        128
+      ],
+      "cuboids": 26,
+      "visible_face_rectangles": 116,
+      "out_of_bounds": 0,
+      "method": "Vanilla 1.20.1 ModelPart.Cube face-rectangle mapping from UP3_UV_MAPPING_RULES.md",
+      "semantic_visual_parity": "Requires client render inspection"
+    }
+  },
+  "animation_count": 21,
+  "animation_channels": 386,
+  "generated_native_keyframes": 3387,
+  "dynamic_expression_sample_step_seconds": 0.1,
+  "animations": [
+    "lookout_blend1",
+    "lookout_blend2",
+    "chatter_blend",
+    "scratch_blend1",
+    "scratch_blend2",
+    "preen1",
+    "preen2",
+    "idle",
+    "sit_start",
+    "sit",
+    "sit_end",
+    "sleep",
+    "walk",
+    "run",
+    "swim",
+    "jump",
+    "poke_blend1",
+    "poke_blend2",
+    "poke_blend3",
+    "bite_blend",
+    "kick"
+  ],
+  "sound_events": {
+    "attack": [
+      "attack_0.ogg",
+      "attack_1.ogg"
+    ],
+    "death": [
+      "death_0.ogg"
+    ],
+    "hurt": [
+      "hurt_0.ogg",
+      "hurt_1.ogg"
+    ],
+    "idle": [
+      "idle_0.ogg",
+      "idle_1.ogg",
+      "idle_2.ogg"
+    ],
+    "search": [
+      "search.ogg"
+    ],
+    "tail_swipe": [
+      "tail_swipe_0.ogg",
+      "tail_swipe_1.ogg",
+      "tail_swipe_2.ogg"
+    ]
+  },
+  "skins": [
+    "velociraptor.png",
+    "velociraptor_spotted.png",
+    "velociraptor_striped.png"
+  ],
+  "copied_assets": {
+    "skins": "textures/entity/mob/velociraptor/",
+    "egg": "textures/item/velociraptor_egg.png",
+    "feather": "textures/item/velociraptor_feather.png",
+    "sounds": "sounds/entity/mob/velociraptor/ and sounds/entity/"
+  },
+  "fossil_icon": {
+    "source_repository": "ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY",
+    "source_ref": "dee4e3a02a5ef460f213090be8ae4e10f58b3f1e",
+    "source_path": "Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/item/petrified_egg.png",
+    "target": "textures/item/petrified_egg.png",
+    "type": "standalone item icon"
+  },
+  "egg_behavior": "Throwable item using UP3 ThrowableEgg projectile; no placeable egg block",
+  "feather_behavior": "5% drop after successful button interaction; not a death drop. No verified working recipe/use confirmed in pinned snapshot.",
+  "button_ai": {
+    "search_range": 5,
+    "vertical_range": 2,
+    "search_sound_chance": 0.05,
+    "source_tag": "unusualprehistory:amber_button",
+    "target_tag": "unusual_prehistory:velociraptor_buttons",
+    "target_tag_mapping": "Vanilla wooden/stone buttons and existing UP3 buttons; UP3 has no amber_button block",
+    "arrival_wait": "Approximately 30-31 game ticks; UP1 increments the wait counter twice per reached-target tick",
+    "cooldown_ticks": 5000
+  },
+  "spawn": {
+    "biomes": [
+      "minecraft:desert",
+      "#minecraft:is_badlands"
+    ],
+    "weight": 6,
+    "min_count": 3,
+    "max_count": 4
+  },
+  "validation": {
+    "source_integrated": true,
+    "exact_head_ci": false,
+    "client_model_bake": false,
+    "dedicated_server": false,
+    "in_game_acceptance": false,
+    "native_attack_hitbox_translated": true,
+    "interpolation_preserved_per_keyframe": true,
+    "molang_sine_degrees": true
+  },
+  "behavior": {
+    "attack_hitbox": "Native target-only AABB translated from source pivotedPolyHitCheck: bite 0.25/-0.15/0.2 at tick 9; kick 0.3/-0.15/0.2 at tick 15; damage multipliers 1.0 and 1.25; knockback 0.1 and 0.15",
+    "pounce_cooldown": "50-74 ticks, decremented while the attack goal is approaching",
+    "fall_velocity_multiplier": 0.75,
+    "low_health_target_release": "Clears a Mob target's target and last-hurt references when Velociraptor health falls below 25%"
+  },
+  "feather_reference_mismatch": "A legacy recipe references unusualprehistory:raptor_feathers, but UPItems.java registers unusualprehistory:velociraptor_feather; no raptor_feathers item or tag was found in the pinned source tree. No speculative recipe added."
+}

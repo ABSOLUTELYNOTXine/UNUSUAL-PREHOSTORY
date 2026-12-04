@@ -1351,5 +1351,14 @@
   "subtitles.unicorn_death": "Unicorn dies",
   "subtitles.unicorn_hurt": "Unicorn hurts",
   "subtitles.unicorn_idle": "Unicorn grunts",
-  "unusual_prehistory.jei.transmogrification": "Transmogrification"
+  "unusual_prehistory.jei.transmogrification": "Transmogrification",
+  "item.unusual_prehistory.velociraptor_fossil": "Velociraptor Fossil",
+  "item.unusual_prehistory.velociraptor_egg": "Velociraptor Egg",
+  "item.unusual_prehistory.velociraptor_feather": "Velociraptor Feather",
+  "subtitles.velociraptor_attack": "Velociraptor attacks",
+  "subtitles.velociraptor_death": "Velociraptor dies",
+  "subtitles.velociraptor_hurt": "Velociraptor hurts",
+  "subtitles.velociraptor_idle": "Velociraptor chatters",
+  "subtitles.velociraptor_search": "Velociraptor searches",
+  "subtitles.tail_swipe": "Tail swipes"
 }

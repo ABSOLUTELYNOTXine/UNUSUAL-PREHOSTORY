@@ -12,6 +12,7 @@ public class UP2BlockTags {
     public static final TagKey<Block> CARNOTAURUS_SPAWNABLE_ON = spawnableBlockTag("carnotaurus");
     public static final TagKey<Block> DIPLOCAULUS_SPAWNABLE_ON = spawnableBlockTag("diplocaulus");
     public static final TagKey<Block> DROMAEOSAURUS_SPAWNABLE_ON = spawnableBlockTag("dromaeosaurus");
+    public static final TagKey<Block> VELOCIRAPTOR_BUTTONS = modBlockTag("velociraptor_buttons");
     public static final TagKey<Block> KENTROSAURUS_SPAWNABLE_ON = spawnableBlockTag("kentrosaurus");
     public static final TagKey<Block> KIMMERIDGEBRACHYPTERAESCHNIDIUM_SPAWNABLE_ON = spawnableBlockTag("kimmeridgebrachypteraeschnidium");
     public static final TagKey<Block> MAJUNGASAURUS_SPAWNABLE_ON = spawnableBlockTag("majungasaurus");
