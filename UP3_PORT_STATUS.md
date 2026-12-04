@@ -27,6 +27,10 @@ Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
 Branch: main  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17
 
+## Removed species
+
+- **Archelon — removed 2026-12-04 at the developer's request.** Its entity, spawn egg, attribute and renderer registrations, model, geometry, animations and textures were deleted. The port audit is historical only; do not restore unless explicitly reauthorized.
+
 ## Latest exact-source build
 
 Build #393 passed on GitHub-hosted windows-2022 / Java 17 at exact source commit `feddaafe3403f49c70841e8a5adc15108723164c`. It validated the Cotylorhynchus/Henodus donor-acquisition correction: DataGen, strict JSON/model/sound validation, UV audit, Forge compilation, JAR checksums, artifact upload and private Release publication all passed. Runtime/client/server acceptance remains separate.

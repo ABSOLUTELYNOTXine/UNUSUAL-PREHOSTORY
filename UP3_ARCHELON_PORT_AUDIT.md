@@ -1,6 +1,8 @@
-# Archelon UP3 port audit
+# Archelon UP3 port audit (historical; integration removed)
 
 Date: 2026-12-04
+
+**STATUS — REMOVED 2026-12-04:** This integration was removed at the developer's request because the donor texture was too outdated and the required behavior work was not worth continuing. All active Archelon registrations, Java classes, generated spawn-egg model and donor model/animation/texture assets have been deleted. The remainder of this file records historical port findings only; it does not authorize restoring the mob.
 
 ## Donor source
 
@@ -10,7 +12,7 @@ Date: 2026-12-04
 - Donor target: Minecraft 1.20.1, Forge, Java 17, GeckoLib 4.4.4
 - UP3 target: Minecraft 1.20.1, Forge, Java 17, GeckoLib 4.8.6
 
-This is a developer-authorized, species-specific source exception. It does not change the source rules for other planned UP3 ports.
+Historical context: this had been a developer-authorized, species-specific source exception. That authorization was later withdrawn when the port was removed.
 
 ## Original resources
 

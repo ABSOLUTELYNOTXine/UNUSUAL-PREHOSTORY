@@ -16,7 +16,6 @@ import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.Leedsi
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.ConcavenatorRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.paleozoic.CotylorhynchusRenderer;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.HenodusRenderer;
-import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.ArchelonRenderer;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteCrioceratitesModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteHoplitesModel;
 import com.barlinc.unusual_prehistory.client.models.entity.mob.multi_era.AmmoniteNostocerasModel;
@@ -204,7 +203,6 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.PRAEPUSA.get(), PraepusaRenderer::new);
         event.registerEntityRenderer(UP2Entities.PSILOPTERUS.get(), PsilopterusRenderer::new);
         event.registerEntityRenderer(UP2Entities.VELOCIRAPTOR.get(), VelociraptorRenderer::new);
-        event.registerEntityRenderer(UP2Entities.ARCHELON.get(), ArchelonRenderer::new);
         event.registerEntityRenderer(UP2Entities.PTERODACTYLUS.get(), PterodactylusRenderer::new);
         event.registerEntityRenderer(UP2Entities.ULUGHBEGSAURUS.get(), UlughbegsaurusRenderer::new);
 
