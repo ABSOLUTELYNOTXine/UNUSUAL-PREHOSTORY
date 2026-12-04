@@ -101,6 +101,9 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(THERMAL_FOSSIL);
         this.item(ANVIL_FOSSIL);
         this.item(AGED_FEATHER);
+        this.item(UP2Items.PETRIFIED_EGG);
+        this.item(UP2Items.VELOCIRAPTOR_EGG);
+        this.item(UP2Items.VELOCIRAPTOR_FEATHER);
         this.item(PLUMAGE_FOSSIL);
 
         this.item(UP2Blocks.CARNOTAURUS_EGG);
