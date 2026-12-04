@@ -99,5 +99,37 @@
       "Coelophysis historical source provenance"
     ],
     "future_port_policy": "Use only this pinned archive for new creature source, behavior, models, animations and resources. Do not use old-main, AP, external forks or unpinned revisions for new ports."
+  },
+  "velociraptor_reference": {
+    "repository": "Peeko32213/Unusual-Prehistory",
+    "branch": "main-final",
+    "commit": "c49f49a5075fa66bb58668344c2c46e25ec68238",
+    "minecraft": "1.20.1",
+    "loader": "Forge",
+    "role": "scoped_user_authorized_source_for_Velociraptor_only",
+    "scope": [
+      "VelociraptorEntity.java and its species AI goals",
+      "VelociraptorModel.java and original Bedrock geometry/animation assets",
+      "three body texture variants and original Velociraptor sound files",
+      "Velociraptor feather drop behavior and throwable egg reference"
+    ],
+    "compatibility": "Port behavior into UP3 Forge 1.20.1 using native ModelPart and the in-mod Bedrock JSON animation engine. Do not import GeckoLib or its runtime.",
+    "source_files": {
+      "entity": "src/main/java/com/peeko32213/unusualprehistory/common/entity/custom/prehistoric/VelociraptorEntity.java",
+      "attack_goal": "src/main/java/com/peeko32213/unusualprehistory/common/entity/custom/ai/goal/velociraptor/VelociraptorAttackGoal.java",
+      "flee_goal": "src/main/java/com/peeko32213/unusualprehistory/common/entity/custom/ai/goal/velociraptor/VelociraptorFleeGoal.java",
+      "button_goal": "src/main/java/com/peeko32213/unusualprehistory/common/entity/custom/ai/goal/velociraptor/VelociraptorPushButtonsGoal.java",
+      "model": "src/main/java/com/peeko32213/unusualprehistory/client/model/entity/prehistoric/VelociraptorModel.java",
+      "geometry": "src/main/resources/assets/unusualprehistory/geo/velociraptor.geo.json",
+      "animations": "src/main/resources/assets/unusualprehistory/animations/velociraptor.animation.json"
+    },
+    "policy": "This is a one-species exception only. It does not authorize other UP1/UP2 branch content or change the pinned old-future-stuff source rule for other new ports."
+  },
+  "petrified_egg_asset_reference": {
+    "repository": "ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY",
+    "branch": "original-mods",
+    "commit": "dee4e3a02a5ef460f213090be8ae4e10f58b3f1e",
+    "source_path": "Unusual-Prehistory-2-old-future-stuff/src/main/resources/assets/unusual_prehistory/textures/item/petrified_egg.png",
+    "role": "requested 2D item icon for the Velociraptor revival fossil; no block model or blockstate is imported"
   }
 }
