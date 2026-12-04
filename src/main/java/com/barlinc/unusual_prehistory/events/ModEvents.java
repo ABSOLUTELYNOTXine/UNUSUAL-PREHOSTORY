@@ -1,5 +1,6 @@
 package com.barlinc.unusual_prehistory.events;
 
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Velociraptor;
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Therizinosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Leedsichthys;
@@ -191,4 +192,14 @@ public class ModEvents {
 //        event.put(UP2Entities.THERIZINOSAURUS.get(), Therizinosaurus.createAttributes().build());
 //        event.put(UP2Entities.WONAMBI.get(), Wonambi.createAttributes().build());
     }
+
+        event.put(UP2Entities.VELOCIRAPTOR.get(), Velociraptor.createAttributes().build());
+    
+    @SubscribeEvent
+    public static void registerVelociraptorSpawnPlacement(SpawnPlacementRegisterEvent event) {
+        event.register(UP2Entities.VELOCIRAPTOR.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Velociraptor::canSpawn,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+    }
+
 }
