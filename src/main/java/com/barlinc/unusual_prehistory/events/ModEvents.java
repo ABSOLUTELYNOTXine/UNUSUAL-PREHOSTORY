@@ -191,10 +191,14 @@ public class ModEvents {
 //        event.put(UP2Entities.PALAEOPHIS.get(), Palaeophis.createAttributes().build());
 //        event.put(UP2Entities.THERIZINOSAURUS.get(), Therizinosaurus.createAttributes().build());
 //        event.put(UP2Entities.WONAMBI.get(), Wonambi.createAttributes().build());
+    
+        event.put(UP2Entities.VELOCIRAPTOR.get(), Velociraptor.createAttributes().build());
     }
 
-        event.put(UP2Entities.VELOCIRAPTOR.get(), Velociraptor.createAttributes().build());
     
+    
+
+
     @SubscribeEvent
     public static void registerVelociraptorSpawnPlacement(SpawnPlacementRegisterEvent event) {
         event.register(UP2Entities.VELOCIRAPTOR.get(), SpawnPlacements.Type.ON_GROUND,
