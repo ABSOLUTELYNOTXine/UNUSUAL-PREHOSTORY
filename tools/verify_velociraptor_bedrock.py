@@ -216,10 +216,13 @@ def main() -> int:
             "Velociraptor sound event registrations are incomplete")
     require(all(f"VELOCIRAPTOR_{event}" in sound_definitions for event in ("ATTACK", "KICK", "DEATH", "HURT", "IDLE", "SEARCH")),
             "Velociraptor sound definitions are incomplete")
+    require(all(f"{sound}" in sound_definitions for sound in SOUNDS + TAIL_SWIPE_SOUNDS),
+            "One or more pinned original sound recordings are not mapped by the sound definitions")
     require(all(f"entity/tail_swipe_{index}" in sound_definitions for index in range(3)),
             "Velociraptor kick does not reference all original shared tail-swipe recordings")
-    require("soundEvents(animation)" in animation_engine and "sound_effects" in animation_engine
-            and "markAnimationSoundPlayed" in model and "velociraptor_kick" in model,
+    require("soundEvents(String animationName)" in animation_engine and "sound_effects" in animation_engine
+            and "markAnimationSoundPlayed" in model and "velociraptor_kick" in model
+            and "UP2SoundEvents.VELOCIRAPTOR_KICK.get()" in model,
             "Bedrock sound_effects keyframes are not dispatched by the native animation player")
     require("SpawnPlacementRegisterEvent.Operation.OR" in mod_events and "UP2Entities.VELOCIRAPTOR.get()" in mod_events,
             "Velociraptor spawn placement is missing")
