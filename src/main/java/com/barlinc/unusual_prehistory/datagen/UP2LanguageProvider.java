@@ -709,6 +709,12 @@ public class UP2LanguageProvider extends LanguageProvider {
 
         this.add("death.attack.unusual_prehistory.execute", "%s was executed by %s");
 
+    
+        this.add("sound.subtitle.velociraptor_attack", "Velociraptor attack");
+        this.add("sound.subtitle.velociraptor_death", "Velociraptor death");
+        this.add("sound.subtitle.velociraptor_hurt", "Velociraptor hurt");
+        this.add("sound.subtitle.velociraptor_idle", "Velociraptor idle");
+        this.add("sound.subtitle.velociraptor_search", "Velociraptor search");
     }
 
     private void forBlock(Supplier<? extends Block> block) {
