@@ -304,22 +304,75 @@ public class Archelon extends PrehistoricAmphibiousMob implements GeoEntity {
         return null;
     }
 
-    private static class ArchelonFollowOwnerGoal extends FollowOwnerGoal {
+    private static class ArchelonFollowOwnerGoal extends Goal {
         private final Archelon archelon;
+        private final double speed;
+        private final float startDistance;
+        private final float stopDistance;
+        @Nullable
+        private net.minecraft.world.entity.LivingEntity owner;
+        private int timeToRecalcPath;
 
         ArchelonFollowOwnerGoal(Archelon archelon, double speed, float startDistance, float stopDistance, boolean leavesAllowed) {
-            super(archelon, speed, startDistance, stopDistance, leavesAllowed);
             this.archelon = archelon;
+            this.speed = speed;
+            this.startDistance = startDistance;
+            this.stopDistance = stopDistance;
+            this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
         }
 
         @Override
         public boolean canUse() {
-            return this.archelon.isTame() && this.archelon.getCommand() == 1 && super.canUse();
+            if (!this.archelon.isTame() || this.archelon.getCommand() != 1) {
+                return false;
+            }
+
+            net.minecraft.world.entity.LivingEntity owner = this.archelon.getOwner();
+            if (owner == null || owner.isSpectator()) {
+                return false;
+            }
+
+            if (this.archelon.distanceToSqr(owner) < this.startDistance * this.startDistance) {
+                return false;
+            }
+
+            this.owner = owner;
+            return true;
         }
 
         @Override
         public boolean canContinueToUse() {
-            return this.archelon.isTame() && this.archelon.getCommand() == 1 && super.canContinueToUse();
+            return this.archelon.isTame()
+                    && this.archelon.getCommand() == 1
+                    && this.owner != null
+                    && this.owner.isAlive()
+                    && !this.owner.isSpectator()
+                    && !this.archelon.getNavigation().isDone()
+                    && this.archelon.distanceToSqr(this.owner) > this.stopDistance * this.stopDistance;
+        }
+
+        @Override
+        public void start() {
+            this.timeToRecalcPath = 0;
+        }
+
+        @Override
+        public void stop() {
+            this.owner = null;
+            this.archelon.getNavigation().stop();
+        }
+
+        @Override
+        public void tick() {
+            if (this.owner == null) {
+                return;
+            }
+
+            this.archelon.getLookControl().setLookAt(this.owner, 10.0F, this.archelon.getMaxHeadYRot());
+            if (--this.timeToRecalcPath <= 0) {
+                this.timeToRecalcPath = 10;
+                this.archelon.getNavigation().moveTo(this.owner, this.speed);
+            }
         }
     }
 
