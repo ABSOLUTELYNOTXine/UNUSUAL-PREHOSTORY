@@ -234,7 +234,7 @@ public class UP2Items {
     public static final RegistryObject<Item> FLAT_BACK_FOSSIL = registerFossilItem("flat_back"); // desmatosuchus
     public static final RegistryObject<Item> SURGE_FOSSIL = registerFossilItem("surge"); // prognathodon
     public static final RegistryObject<Item> CROOKED_BEAK_FOSSIL = registerFossilItem("crooked_beak"); // psilopterus
-    public static final RegistryObject<Item> PETRIFIED_EGG = registerItem("petrified_egg", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PETRIFIED_EGG = registerItemNoLang("petrified_egg", () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> DELITZSCHALA_FOSSIL = registerFossilItem("delitzschala");
     public static final RegistryObject<Item> ZHANGSOLVA_FOSSIL = registerFossilItem("zhangsolva");

@@ -67,7 +67,6 @@ public class UP2ModelLayers {
     public static final ModelLayerLocation DESMATOSUCHUS = mainLayer("desmatosuchus");
     public static final ModelLayerLocation DELITZSCHALA = mainLayer("delitzschala");
     public static final ModelLayerLocation PSILOPTERUS = mainLayer("psilopterus");
-    public static final ModelLayerLocation VELOCIRAPTOR = mainLayer("velociraptor");
     public static final ModelLayerLocation ZHANGSOLVA = mainLayer("zhangsolva");
 
 

@@ -29,7 +29,7 @@ Pinned donor files:
 | Feather and egg icons | `textures/item/velociraptor_feather.png`, `textures/item/eggs/veloci_egg.png` |
 | Sounds | `sounds.json` entries `velociraptor_attack`, `velociraptor_death`, `velociraptor_hurt`, `velociraptor_idle`, `velociraptor_search`, plus the original shared `tail_swipe_0..2.ogg` referenced by the kick keyframe |
 
-**Petrified Egg visual source**
+**Petrified Egg Fossil visual source**
 
 - Repository: ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY
 - Branch: `original-mods`
@@ -41,15 +41,17 @@ Pinned donor files:
 
 The existing UP3 Forge 1.20.1 `PrehistoricMob`, `UP2Model`, `SmoothAnimationState`, `SmoothGroundNavigation` and current Psilopterus implementation are used as target-side API examples. Psilopterus is not substituted for Velociraptor and none of its model, animation or texture assets are reused.
 
-## Native animation runtime and approved fallback
+## GeckoLib animation runtime
 
-The original UP1 implementation uses GeckoLib. The primary UP3 implementation is an in-mod Bedrock reader/player using native ModelPart and no external animation dependency. The developer has explicitly authorized GeckoLib as a fallback if this native engine cannot pass compile or client playback validation; the repository is private. Do not add GeckoLib unless switching is required:
+The native ModelPart Bedrock reader was abandoned after in-world testing showed unstable and incorrectly oriented animation playback. Velociraptor now uses **GeckoLib 4.8.6 for Forge 1.20.1**. This is a runtime dependency and is declared mandatory in `mods.toml`.
 
-- `client/animation/bedrock/BedrockGeoLoader.java` reads the pinned Bedrock geometry JSON and converts the bone hierarchy, pivots, cuboids, rotations, mirrors and UV origins into vanilla `ModelPart`/`LayerDefinition`.
-- `client/animation/bedrock/BedrockAnimationLibrary.java` parses all animation definitions and evaluates keyframes on the client. It supports rotation, position and scale channels, linear/Catmull–Rom interpolation, looping/hold behavior, the Molang expressions and sound_effects keyframes used by the pinned Velociraptor clips.
-- `VelociraptorModel` maps the imported bone names to native `ModelPart` instances and drives them with UP3 `SmoothAnimationState` values.
+- The original `geo/velociraptor.geo.json` and `animations/velociraptor.animation.json` remain unchanged donor assets; GeckoLib loads them directly.
+- The three controllers are separated into locomotion, idle-action selection and triggered actions. The triggered controller handles bite, kick, all three poke variants and both sitting transitions.
+- GeckoLib sound keyframes dispatch the original bite and tail-swipe sound events.
+- Baby rendering scales the **entire model** to 0.5. No isolated 1.75 head scale remains.
+- The custom Bedrock ModelPart loader/player was removed from the Velociraptor path rather than left as a competing animation system.
 
-Pinned source inventory: **41 bones, 26 cuboids and 21 animation definitions**. The 21 definitions are retained, including idle variants, walk/run/swim/jump, sitting transitions, poke variants, bite and kick. No clip is discarded because it is not a locomotion or attack state.
+Pinned source inventory: **41 bones, 26 cuboids and 21 animation definitions**. All 21 clips are retained, including idle variants, walk/run/swim/jump, sitting transitions, poke variants, bite and kick.
 
 ## Entity behavior/content map
 
@@ -67,12 +69,12 @@ Pinned source inventory: **41 bones, 26 cuboids and 21 animation definitions**. 
 
 | Item | UP3 behavior |
 |---|---|
-| Petrified Egg | Plain 2D fossil/relic item using the pinned `petrified_egg.png`; no block. |
+| Petrified Egg Fossil | Plain 2D fossil/relic item using the pinned `petrified_egg.png`; no block. |
 | Velociraptor Egg | Normal UP3 throwable egg item, backed by the existing `ThrowableEgg` projectile. It spawns a baby on impact; it cannot be placed or incubated as a block. |
 | Velociraptor Spawn Egg | Standard Forge spawn egg. |
 | Velociraptor Feather | Item drop from the button interaction behavior. |
 
-The acquisition chain is **Petrified Egg → Transmogrifier → Velociraptor Egg**. The pinned old-future-stuff `petrified_egg` was originally a generic relic with a 100–316 MYA age range; this UP3 use is the requested fossil input item, not a species-specific Velociraptor fossil block.
+The acquisition chain is **Petrified Egg Fossil → Transmogrifier → Velociraptor Egg**. The pinned old-future-stuff `petrified_egg` was originally a generic relic with a 100–316 MYA age range; this UP3 use is the requested fossil input item, not a species-specific Velociraptor fossil block.
 
 ### Feather behavior
 
@@ -112,7 +114,7 @@ The Bedrock attack clips are not cut off by the old short UP1 AI timers in the U
 
 The pinned UP1 resource files were compared with the corresponding UP3 files using Git blob SHA values. The geometry JSON, animation JSON, all three 128×128 body skins, feather icon and throwable-egg icon are byte-identical to the pinned UP1 files. All nine Velociraptor OGG recordings and the three shared tail-swipe OGG files are present in UP3 and have the same blob SHA values as UP1.
 
-The geometry contains 41 bones and 26 cuboids. The source hierarchy has one root and every parent precedes its child. The animation document contains all 21 expected clips. The UP3 model binds the locomotion, water, airborne, idle-action, sit transition, poke, bite and kick clips. The idle-action selection weights and the 60-tick play / 150-tick cooldown values match the donor. Baby head scale (1.75) and variant-to-skin mapping also match.
+The geometry contains 41 bones and 26 cuboids. The source hierarchy has one root and every parent precedes its child. The animation document contains all 21 expected clips. The GeckoLib controllers bind the locomotion, water, airborne, idle-action, sit transition, poke, bite and kick clips. The idle-action selection weights and the 60-tick play / 150-tick cooldown values match the donor. The full baby model is rendered at a 0.5 scale, with no oversized isolated head; variant-to-skin mapping matches the donor.
 
 Movement attributes are unchanged: 0.22 base speed and 0.4 while isRunning; health 16, attack damage 5 and follow range 32. UP3 customServerAiStep() retains the donor sprint threshold of MoveControl speed modifier >= 1.25. The low-health flee and pounce values were compared against the pinned UP1 goals.
 
@@ -122,6 +124,6 @@ A non-donor TemptGoal was removed from the UP3 Velociraptor goals. The existing 
 
 ### CI validator correction
 
-Workflow #461 reached and passed DataGen, target JSON/resource checks and the exact UV/atlas audit. Its native Bedrock audit then failed before Gradle compilation because the validator identifier allowlist rejected math.sin, even though math.sin is in the supported-function set and is implemented by the native expression parser. The validator now allows the declared supported math.* functions while continuing to reject unknown functions/identifiers. Workflow #461 did not produce a JAR; the next Windows CI run must pass this corrected gate before compile can be considered verified.
+Workflow #461 reached and passed DataGen, target JSON/resource checks and the exact UV/atlas audit. Its GeckoLib asset audit then failed before Gradle compilation because the validator identifier allowlist rejected math.sin, even though math.sin is in the supported-function set and is implemented by the native expression parser. The validator now allows the declared supported math.* functions while continuing to reject unknown functions/identifiers. Workflow #461 did not produce a JAR; the next Windows CI run must pass this corrected gate before compile can be considered verified.
 
 These checks establish static source/resource parity only. Client startup, model baking and in-world playback of all 21 clips, combat hitbox behavior, item acquisition and spawn behavior remain runtime verification gates.

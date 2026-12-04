@@ -8,7 +8,13 @@ import com.barlinc.unusual_prehistory.registry.UP2Entities;
 import com.barlinc.unusual_prehistory.registry.UP2Items;
 import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
 import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
-import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -54,10 +60,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
-import java.util.HashSet;
-import java.util.Set;
 
-public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
+public class Velociraptor extends PrehistoricMob implements ButtonPressingMob, GeoEntity {
     private static final EntityDataAccessor<Integer> APPEARANCE_VARIANT =
             SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> POKE_VARIANT =
@@ -69,26 +73,8 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     private static final EntityDataAccessor<Integer> SIT_TRANSITION_START =
             SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.INT);
 
-    public final SmoothAnimationState walkAnimationState = new SmoothAnimationState(0.45F);
-    public final SmoothAnimationState runAnimationState = new SmoothAnimationState(0.45F);
-    public final SmoothAnimationState jumpAnimationState = new SmoothAnimationState(0.5F);
-    public final SmoothAnimationState biteAnimationState = new SmoothAnimationState(0.2F);
-    public final SmoothAnimationState kickAnimationState = new SmoothAnimationState(0.2F);
-
-    public final SmoothAnimationState lookout1AnimationState = new SmoothAnimationState();
-    public final SmoothAnimationState lookout2AnimationState = new SmoothAnimationState();
-    public final SmoothAnimationState chatterAnimationState = new SmoothAnimationState();
-    public final SmoothAnimationState scratch1AnimationState = new SmoothAnimationState();
-    public final SmoothAnimationState scratch2AnimationState = new SmoothAnimationState();
-    public final SmoothAnimationState preen1AnimationState = new SmoothAnimationState();
-    public final SmoothAnimationState preen2AnimationState = new SmoothAnimationState();
-    public final SmoothAnimationState sitStartAnimationState = new SmoothAnimationState(1.0F);
-    public final SmoothAnimationState sitEndAnimationState = new SmoothAnimationState(1.0F);
-    public final SmoothAnimationState pokeAnimationState = new SmoothAnimationState(1.0F);
-
     private int pushButtonCooldown;
-    private int previousAnimationAttackState = -1;
-    private final Set<String> playedAnimationSoundEvents = new HashSet<>();
+    private final AnimatableInstanceCache animatableCache = GeckoLibUtil.createInstanceCache(this);
 
     public Velociraptor(EntityType<? extends PrehistoricMob> entityType, Level level) {
         super(entityType, level);
@@ -102,6 +88,97 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
                 .add(Attributes.ATTACK_DAMAGE, 5.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.22D)
                 .add(Attributes.FOLLOW_RANGE, 32.0D);
+    }
+
+
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.velociraptor.idle");
+    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.velociraptor.walk");
+    private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.velociraptor.run");
+    private static final RawAnimation SWIM = RawAnimation.begin().thenLoop("animation.velociraptor.swim");
+    private static final RawAnimation JUMP = RawAnimation.begin().thenLoop("animation.velociraptor.jump");
+    private static final RawAnimation SLEEP = RawAnimation.begin().thenLoop("animation.velociraptor.sleep");
+    private static final RawAnimation SIT = RawAnimation.begin().thenLoop("animation.velociraptor.sit");
+
+    private static final RawAnimation LOOKOUT_1 = RawAnimation.begin().thenPlay("animation.velociraptor.lookout_blend1");
+    private static final RawAnimation LOOKOUT_2 = RawAnimation.begin().thenPlay("animation.velociraptor.lookout_blend2");
+    private static final RawAnimation CHATTER = RawAnimation.begin().thenPlay("animation.velociraptor.chatter_blend");
+    private static final RawAnimation SCRATCH_1 = RawAnimation.begin().thenPlay("animation.velociraptor.scratch_blend1");
+    private static final RawAnimation SCRATCH_2 = RawAnimation.begin().thenPlay("animation.velociraptor.scratch_blend2");
+    private static final RawAnimation PREEN_1 = RawAnimation.begin().thenPlay("animation.velociraptor.preen1");
+    private static final RawAnimation PREEN_2 = RawAnimation.begin().thenPlay("animation.velociraptor.preen2");
+
+    private static final RawAnimation POKE_1 = RawAnimation.begin().thenPlay("animation.velociraptor.poke_blend1");
+    private static final RawAnimation POKE_2 = RawAnimation.begin().thenPlay("animation.velociraptor.poke_blend2");
+    private static final RawAnimation POKE_3 = RawAnimation.begin().thenPlay("animation.velociraptor.poke_blend3");
+    private static final RawAnimation BITE = RawAnimation.begin().thenPlay("animation.velociraptor.bite_blend");
+    private static final RawAnimation KICK = RawAnimation.begin().thenPlay("animation.velociraptor.kick");
+    private static final RawAnimation SIT_START = RawAnimation.begin().thenPlayAndHold("animation.velociraptor.sit_start");
+    private static final RawAnimation SIT_END = RawAnimation.begin().thenPlayAndHold("animation.velociraptor.sit_end");
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "movement", 4, state -> {
+            if (this.isEepy()) {
+                return state.setAndContinue(SLEEP);
+            }
+            if (this.isSitting()) {
+                return state.setAndContinue(SIT);
+            }
+            if (this.isInWater()) {
+                return state.setAndContinue(SWIM);
+            }
+            if (!this.onGround()) {
+                return state.setAndContinue(JUMP);
+            }
+            if (this.isRunning() || this.isSprinting()) {
+                return state.setAndContinue(RUN);
+            }
+            if (state.isMoving()) {
+                return state.setAndContinue(WALK);
+            }
+            return state.setAndContinue(IDLE);
+        }));
+
+        controllers.add(new AnimationController<>(this, "idle_actions", 3, state -> switch (this.getIdleState()) {
+            case 1 -> state.setAndContinue(LOOKOUT_1);
+            case 2 -> state.setAndContinue(LOOKOUT_2);
+            case 3 -> state.setAndContinue(CHATTER);
+            case 4 -> state.setAndContinue(SCRATCH_1);
+            case 5 -> state.setAndContinue(SCRATCH_2);
+            case 6 -> state.setAndContinue(PREEN_1);
+            case 7 -> state.setAndContinue(PREEN_2);
+            default -> PlayState.STOP;
+        }));
+
+        AnimationController<Velociraptor> actions = new AnimationController<>(this, "actions", 0,
+                state -> state.getController().isPlayingTriggeredAnimation() ? PlayState.CONTINUE : PlayState.STOP)
+                .triggerableAnim("poke_1", POKE_1)
+                .triggerableAnim("poke_2", POKE_2)
+                .triggerableAnim("poke_3", POKE_3)
+                .triggerableAnim("bite", BITE)
+                .triggerableAnim("kick", KICK)
+                .triggerableAnim("sit_start", SIT_START)
+                .triggerableAnim("sit_end", SIT_END)
+                .receiveTriggeredAnimations()
+                .setSoundKeyframeHandler(event -> {
+                    String soundName = event.getKeyframeData().getSound();
+                    SoundEvent sound = switch (soundName) {
+                        case "velociraptor_bite" -> UP2SoundEvents.VELOCIRAPTOR_ATTACK.get();
+                        case "velociraptor_kick" -> UP2SoundEvents.VELOCIRAPTOR_KICK.get();
+                        default -> null;
+                    };
+                    if (sound != null) {
+                        Velociraptor entity = event.getAnimatable();
+                        entity.level().playLocalSound(entity.getX(), entity.getY(), entity.getZ(),
+                                sound, entity.getSoundSource(), 0.4F, entity.getVoicePitch(), false);
+                    }
+                });
+        controllers.add(actions);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.animatableCache;
     }
 
     @Override
@@ -133,45 +210,6 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     }
 
     
-
-    @Override
-    public void setupAnimationStates() {
-        boolean inWater = this.isInWater();
-        boolean moving = this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D;
-        boolean running = this.isSprinting() || this.isRunning();
-        boolean resting = this.isEepy() || this.isSitting();
-
-        this.idleAnimationState.animateWhen(!inWater && !moving && !resting, this.tickCount);
-        this.walkAnimationState.animateWhen(!inWater && moving && !running && !resting, this.tickCount);
-        this.runAnimationState.animateWhen(!inWater && moving && running && !resting, this.tickCount);
-        this.swimAnimationState.animateWhen(inWater && !resting, this.tickCount);
-        this.jumpAnimationState.animateWhen(!this.onGround() && !inWater && !resting, this.tickCount);
-        this.eepyAnimationState.animateWhen(this.isEepy(), this.tickCount);
-        this.sitAnimationState.animateWhen(this.isSitting() && this.getSitTransition() == 0, this.tickCount);
-
-        boolean allowIdleStateAnimations = !this.isRunning() || !this.onGround();
-        int idleState = this.getIdleState();
-        this.lookout1AnimationState.animateWhen(allowIdleStateAnimations && idleState == 1, this.tickCount);
-        this.lookout2AnimationState.animateWhen(allowIdleStateAnimations && idleState == 2, this.tickCount);
-        this.chatterAnimationState.animateWhen(allowIdleStateAnimations && idleState == 3, this.tickCount);
-        this.scratch1AnimationState.animateWhen(allowIdleStateAnimations && idleState == 4, this.tickCount);
-        this.scratch2AnimationState.animateWhen(allowIdleStateAnimations && idleState == 5, this.tickCount);
-        this.preen1AnimationState.animateWhen(allowIdleStateAnimations && idleState == 6, this.tickCount);
-        this.preen2AnimationState.animateWhen(allowIdleStateAnimations && idleState == 7, this.tickCount);
-
-        int attackState = this.getAttackState();
-        if (attackState != this.previousAnimationAttackState && attackState != 0) {
-            this.biteAnimationState.stop();
-            this.kickAnimationState.stop();
-            this.playedAnimationSoundEvents.clear();
-        }
-        this.previousAnimationAttackState = attackState;
-        this.biteAnimationState.animateWhen(attackState == 21, this.tickCount);
-        this.kickAnimationState.animateWhen(attackState == 22, this.tickCount);
-        this.sitStartAnimationState.animateWhen(this.getSitTransition() == 1, this.tickCount);
-        this.sitEndAnimationState.animateWhen(this.getSitTransition() == 2, this.tickCount);
-        this.pokeAnimationState.animateWhen(this.getPokeTicks() > 0, this.tickCount);
-    }
 
     @Override
     public void tick() {
@@ -299,8 +337,10 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     @Override
     public void pressButton() {
         if (!this.level().isClientSide) {
-            this.entityData.set(POKE_VARIANT, this.getRandom().nextInt(3) + 1);
+            int variant = this.getRandom().nextInt(3) + 1;
+            this.entityData.set(POKE_VARIANT, variant);
             this.entityData.set(POKE_TICKS, 10);
+            this.triggerAnim("actions", "poke_" + variant);
         }
     }
 
@@ -311,11 +351,8 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         if (changed && !this.level().isClientSide) {
             this.entityData.set(SIT_TRANSITION, sitting ? 1 : 2);
             this.entityData.set(SIT_TRANSITION_START, this.tickCount);
+            this.triggerAnim("actions", sitting ? "sit_start" : "sit_end");
         }
-    }
-
-    public boolean markAnimationSoundPlayed(String eventKey) {
-        return this.playedAnimationSoundEvents.add(eventKey);
     }
 
     public int getAppearanceVariant() {
@@ -514,7 +551,9 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
                 this.mob.getNavigation().moveTo(target, 1.0D);
 
                 if (distance <= 10.0D) {
-                    this.mob.setAttackState(this.mob.getRandom().nextInt(100) + 1 <= 75 ? 21 : 22);
+                    boolean bite = this.mob.getRandom().nextInt(100) + 1 <= 75;
+                    this.mob.setAttackState(bite ? 21 : 22);
+                    this.mob.triggerAnim("actions", bite ? "bite" : "kick");
                     this.animationTicks = 0;
                 } else if (this.pounceCooldown <= 0) {
                     this.pounce(target);

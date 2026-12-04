@@ -30,3 +30,9 @@ mandatory = true
 versionRange = "[1.20.1-84,)"
 ordering = "AFTER"
 side = "BOTH"
+[[dependencies.unusual_prehistory]]
+modId = "geckolib"
+mandatory = true
+versionRange = "[4.8.6,)"
+ordering = "AFTER"
+side = "BOTH"

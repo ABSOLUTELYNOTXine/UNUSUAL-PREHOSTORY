@@ -440,7 +440,7 @@ jobs:
             --csv build/up3-verification/UV_AUDIT.csv \
             --json build/up3-verification/UV_AUDIT.json
 
-      - name: Validate native Velociraptor Bedrock assets
+      - name: Validate GeckoLib Velociraptor assets
         shell: bash
         run: python tools/verify_velociraptor_bedrock.py
 

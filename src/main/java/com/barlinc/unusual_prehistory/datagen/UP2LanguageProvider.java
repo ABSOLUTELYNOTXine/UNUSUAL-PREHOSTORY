@@ -41,6 +41,7 @@ public class UP2LanguageProvider extends LanguageProvider {
 
         // items
         UP2Items.ITEM_TRANSLATIONS.forEach(this::forItem);
+        this.addItem(UP2Items.PETRIFIED_EGG, "Petrified Egg Fossil");
 
         // Entities
         UP2Entities.ENTITY_TRANSLATIONS.forEach(this::forEntity);

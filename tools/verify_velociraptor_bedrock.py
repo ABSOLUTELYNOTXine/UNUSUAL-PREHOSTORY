@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the UP3-native Bedrock geometry/animation port for Velociraptor."""
+"""Validate the GeckoLib geometry/animation port for Velociraptor."""
 
 from __future__ import annotations
 
@@ -157,35 +157,42 @@ def main() -> int:
                             require(set(identifiers).issubset(allowed_identifiers),
                                     f"{animation_name}: unsupported Molang identifiers {identifiers}")
 
-    model = read(JAVA / "client/models/entity/bedrock/VelociraptorModel.java")
+    model = read(JAVA / "client/models/entity/geckolib/VelociraptorGeoModel.java")
     renderer = read(JAVA / "client/renderer/entity/mob/mesozoic/VelociraptorRenderer.java")
-    geo_loader = read(JAVA / "client/animation/bedrock/BedrockGeoLoader.java")
-    animation_engine = read(JAVA / "client/animation/bedrock/BedrockAnimationLibrary.java")
     entity = read(JAVA / "entity/mob/mesozoic/Velociraptor.java")
-    for required in ("BedrockGeoLoader.createLayer(GEOMETRY)", "BedrockAnimationLibrary.load(ANIMATIONS)", "this.animationLibrary.size() != 21", "collectBones("):
-        require(required in model, f"VelociraptorModel is missing Bedrock engine binding: {required}")
+    main_mod = read(JAVA / "UnusualPrehistory2.java")
+    build_gradle = read(ROOT / "build.gradle")
+    mods_toml = read(ROOT / "src/main/resources/META-INF/mods.toml")
+
+    require("GeoModel<Velociraptor>" in model, "Velociraptor model is not a GeckoLib GeoModel")
+    require("geo/velociraptor.geo.json" in model and "animations/velociraptor.animation.json" in model,
+            "GeckoLib model/animation resource binding is incomplete")
+    require("getTextureResource" in model and "VELOCIRAPTOR" not in model,
+            "GeckoLib texture selection is missing")
+    require("GeoEntityRenderer<Velociraptor>" in renderer and "super.preRender(" in renderer,
+            "Velociraptor renderer is not using GeckoLib")
+    require("animatable.isBaby() ? 0.5F : 1.0F" in renderer,
+            "The entire baby Velociraptor model must use the 0.5 age scale")
+    require("implements ButtonPressingMob, GeoEntity" in entity
+            and "registerControllers(AnimatableManager.ControllerRegistrar" in entity
+            and "GeckoLibUtil.createInstanceCache(this)" in entity,
+            "Velociraptor entity is missing its GeckoLib animation controller/cache")
     for animation_name in ANIMATIONS:
-        require(animation_name in model, f"VelociraptorModel does not bind animation {animation_name}")
-    for required in ('case "rotation"', 'case "position"', 'case "scale"', 'catmullRom(', "math.sin", "math.clamp"):
-        require(required in animation_engine, f"Bedrock animation engine is missing support for {required}")
-    for required in ("addBox(", "CubeDeformation", "PartPose.offsetAndRotation", "mirror",
-                     "public static Map<String, ModelPart> collectBones", "parent.getChild(name)"):
-        require(required in geo_loader, f"Bedrock geometry loader is missing support for {required}")
-    require("InputStreamReader(stream, StandardCharsets.UTF_8)" in geo_loader
-            and "InputStreamReader(stream, StandardCharsets.UTF_8)" in animation_engine,
-            "Bedrock resources must be read from closeable streams")
-    require("UP2SoundEvents.VELOCIRAPTOR_ATTACK.get()" in model
-            and "UP2SoundEvents.VELOCIRAPTOR_KICK.get()" in model,
-            "Bedrock attack and kick sound event routing is incomplete")
-    for source_path, source in (
-        ("Velociraptor.java", entity),
-        ("VelociraptorModel.java", model),
-        ("VelociraptorRenderer.java", renderer),
-        ("BedrockGeoLoader.java", geo_loader),
-        ("BedrockAnimationLibrary.java", animation_engine),
+        require(animation_name in entity, f"Velociraptor controllers do not bind animation {animation_name}")
+    for required in ("triggerableAnim(\"bite\"", "triggerableAnim(\"kick\"",
+                     "triggerableAnim(\"sit_start\"", "triggerableAnim(\"sit_end\"",
+                     "setSoundKeyframeHandler", "velociraptor_bite", "velociraptor_kick"):
+        require(required in entity, f"GeckoLib action/sound routing is missing {required}")
+    require("GeckoLib.initialize()" in main_mod, "GeckoLib is not initialized by the mod")
+    require("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.6" in build_gradle,
+            "GeckoLib 4.8.6 Forge dependency is missing")
+    require('modId = "geckolib"' in mods_toml, "GeckoLib is not declared as a required runtime dependency")
+    for path in (
+        JAVA / "client/animation/bedrock/BedrockGeoLoader.java",
+        JAVA / "client/animation/bedrock/BedrockAnimationLibrary.java",
+        JAVA / "client/models/entity/bedrock/VelociraptorModel.java",
     ):
-        require("geckolib" not in source.lower() and "software.bernie" not in source,
-                f"GeckoLib reference found in {source_path}")
+        require(not path.exists(), f"Obsolete Velociraptor Bedrock runtime file remains: {path.relative_to(ROOT)}")
 
     for skin in SKINS:
         path = RES / skin
@@ -235,10 +242,9 @@ def main() -> int:
             "One or more pinned original sound recordings are not mapped by the sound definitions")
     require(all(f"entity/tail_swipe_{index}" in sound_definitions for index in range(3)),
             "Velociraptor kick does not reference all original shared tail-swipe recordings")
-    require("soundEvents(String animationName)" in animation_engine and "sound_effects" in animation_engine
-            and "markAnimationSoundPlayed" in model and "velociraptor_kick" in model
-            and "UP2SoundEvents.VELOCIRAPTOR_KICK.get()" in model,
-            "Bedrock sound_effects keyframes are not dispatched by the native animation player")
+    require("setSoundKeyframeHandler" in entity and "velociraptor_bite" in entity
+            and "velociraptor_kick" in entity and "UP2SoundEvents.VELOCIRAPTOR_KICK.get()" in entity,
+            "Original Bedrock sound_effects keyframes are not dispatched by GeckoLib")
     require("SpawnPlacementRegisterEvent.Operation.OR" in mod_events and "UP2Entities.VELOCIRAPTOR.get()" in mod_events,
             "Velociraptor spawn placement is missing")
     require(spawns["spawners"]["weight"] == 6 and spawns["spawners"]["minCount"] == 3 and spawns["spawners"]["maxCount"] == 4,
@@ -253,7 +259,7 @@ def main() -> int:
             "Kick sound keyframe does not match the pinned animation")
     require("0.22D" in entity and "0.4D" in entity and "16.0D" in entity and "5.0D" in entity,
             "Velociraptor movement/combat attributes are incomplete")
-    print(f"Velociraptor Bedrock audit passed: {len(bones)} bones, {cube_count} cubes, {len(animations)} animations, {len(SOUNDS)} sounds.")
+    print(f"Velociraptor GeckoLib audit passed: {len(bones)} bones, {cube_count} cubes, {len(animations)} animations, {len(SOUNDS)} sounds.")
     return 0
 
 
