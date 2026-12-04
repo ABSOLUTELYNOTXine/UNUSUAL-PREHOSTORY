@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#unusual_prehistory:is_veloci_biome",
+  "spawners": [
+    {
+      "type": "unusual_prehistory:velociraptor",
+      "weight": 6,
+      "minCount": 3,
+      "maxCount": 4
+    }
+  ]
+}

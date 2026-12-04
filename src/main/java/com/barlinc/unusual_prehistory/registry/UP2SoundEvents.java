@@ -197,6 +197,13 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> DESMATOSUCHUS_STEP = registerSoundEvent("desmatosuchus_step");
 
 
+    public static final RegistryObject<SoundEvent> VELOCIRAPTOR_ATTACK = registerSoundEvent("velociraptor_attack");
+    public static final RegistryObject<SoundEvent> VELOCIRAPTOR_DEATH = registerSoundEvent("velociraptor_death");
+    public static final RegistryObject<SoundEvent> VELOCIRAPTOR_HURT = registerSoundEvent("velociraptor_hurt");
+    public static final RegistryObject<SoundEvent> VELOCIRAPTOR_IDLE = registerSoundEvent("velociraptor_idle");
+    public static final RegistryObject<SoundEvent> VELOCIRAPTOR_SEARCH = registerSoundEvent("velociraptor_search");
+    public static final RegistryObject<SoundEvent> TAIL_SWIPE = registerSoundEvent("tail_swipe");
+
     public static final RegistryObject<SoundEvent> PSILOPTERUS_HURT = registerSoundEvent("psilopterus_hurt");
     public static final RegistryObject<SoundEvent> PSILOPTERUS_DEATH = registerSoundEvent("psilopterus_death");
     public static final RegistryObject<SoundEvent> PSILOPTERUS_IDLE = registerSoundEvent("psilopterus_idle");

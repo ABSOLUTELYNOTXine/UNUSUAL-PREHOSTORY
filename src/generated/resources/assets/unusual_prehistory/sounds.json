@@ -2076,5 +2076,47 @@
       }
     ],
     "subtitle": "subtitles.cotylorhynchus_step"
+  },
+  "velociraptor_attack": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/velociraptor/attack_0",
+      "unusual_prehistory:entity/mob/velociraptor/attack_1"
+    ],
+    "subtitle": "subtitles.velociraptor_attack"
+  },
+  "velociraptor_death": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/velociraptor/death_0"
+    ],
+    "subtitle": "subtitles.velociraptor_death"
+  },
+  "velociraptor_hurt": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/velociraptor/hurt_0",
+      "unusual_prehistory:entity/mob/velociraptor/hurt_1"
+    ],
+    "subtitle": "subtitles.velociraptor_hurt"
+  },
+  "velociraptor_idle": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/velociraptor/idle_0",
+      "unusual_prehistory:entity/mob/velociraptor/idle_1",
+      "unusual_prehistory:entity/mob/velociraptor/idle_2"
+    ],
+    "subtitle": "subtitles.velociraptor_idle"
+  },
+  "velociraptor_search": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/velociraptor/search"
+    ],
+    "subtitle": "subtitles.velociraptor_search"
+  },
+  "tail_swipe": {
+    "sounds": [
+      "unusual_prehistory:entity/tail_swipe_0",
+      "unusual_prehistory:entity/tail_swipe_1",
+      "unusual_prehistory:entity/tail_swipe_2"
+    ],
+    "subtitle": "subtitles.tail_swipe"
   }
 }

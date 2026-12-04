@@ -94,8 +94,8 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(BOOMERANG_FOSSIL);
         this.item(RUNNER_FOSSIL);
         this.generated("velociraptor_fossil", modLoc("item/petrified_egg"));
-        this.generated("velociraptor_egg", mcLoc("item/egg"));
-        this.generated("velociraptor_feather", mcLoc("item/feather"));
+        this.generated("velociraptor_egg", modLoc("item/velociraptor_egg"));
+        this.generated("velociraptor_feather", modLoc("item/velociraptor_feather"));
         this.item(GUILLOTINE_FOSSIL);
         this.item(JAWLESS_FOSSIL);
         this.item(PRICKLY_FOSSIL);

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/egg"
+    "layer0": "unusual_prehistory:item/velociraptor_egg"
   }
 }
