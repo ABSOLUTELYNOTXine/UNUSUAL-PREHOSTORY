@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Validate the UP3-native Bedrock geometry/animation port for Velociraptor."""
+
+from __future__ import annotations
+
+import json
+import re
+import struct
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "src/main/resources/assets/unusual_prehistory"
+JAVA = ROOT / "src/main/java/com/barlinc/unusual_prehistory"
+
+ANIMATIONS = {
+    "animation.velociraptor.lookout_blend1",
+    "animation.velociraptor.lookout_blend2",
+    "animation.velociraptor.chatter_blend",
+    "animation.velociraptor.scratch_blend1",
+    "animation.velociraptor.scratch_blend2",
+    "animation.velociraptor.preen1",
+    "animation.velociraptor.preen2",
+    "animation.velociraptor.idle",
+    "animation.velociraptor.sit_start",
+    "animation.velociraptor.sit",
+    "animation.velociraptor.sit_end",
+    "animation.velociraptor.sleep",
+    "animation.velociraptor.walk",
+    "animation.velociraptor.run",
+    "animation.velociraptor.swim",
+    "animation.velociraptor.jump",
+    "animation.velociraptor.poke_blend1",
+    "animation.velociraptor.poke_blend2",
+    "animation.velociraptor.poke_blend3",
+    "animation.velociraptor.bite_blend",
+    "animation.velociraptor.kick",
+}
+
+SKINS = (
+    "textures/entity/mob/velociraptor/velociraptor.png",
+    "textures/entity/mob/velociraptor/velociraptor_spotted.png",
+    "textures/entity/mob/velociraptor/velociraptor_striped.png",
+)
+
+SOUNDS = (
+    "entity/velociraptor/velociraptor_attack_0",
+    "entity/velociraptor/velociraptor_attack_1",
+    "entity/velociraptor/velociraptor_death_0",
+    "entity/velociraptor/velociraptor_hurt_0",
+    "entity/velociraptor/velociraptor_hurt_1",
+    "entity/velociraptor/velociraptor_idle_0",
+    "entity/velociraptor/velociraptor_idle_1",
+    "entity/velociraptor/velociraptor_idle_2",
+    "entity/velociraptor/velociraptor_search",
+)
+
+
+def read(path: Path) -> str:
+    if not path.is_file():
+        raise AssertionError(f"Missing required file: {path.relative_to(ROOT)}")
+    return path.read_text(encoding="utf-8")
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise AssertionError(message)
+
+
+def png_size(path: Path) -> tuple[int, int]:
+    data = path.read_bytes()
+    require(data.startswith(b"\x89PNG\r\n\x1a\n"), f"Invalid PNG header: {path}")
+    require(len(data) >= 24, f"Truncated PNG: {path}")
+    width, height = struct.unpack(">II", data[16:24])
+    return width, height
+
+
+def bedrock_vec(value, label: str) -> list:
+    if isinstance(value, dict):
+        value = value.get("post", value.get("pre"))
+    require(isinstance(value, list) and len(value) == 3, f"{label}: expected a 3-component vector")
+    return value
+
+
+def main() -> int:
+    geo_path = RES / "geo/velociraptor.geo.json"
+    anim_path = RES / "animations/velociraptor.animation.json"
+    geo_doc = json.loads(read(geo_path))
+    anim_doc = json.loads(read(anim_path))
+
+    geometries = geo_doc.get("minecraft:geometry")
+    require(isinstance(geometries, list) and len(geometries) == 1, "Velociraptor .geo must contain exactly one geometry")
+    geo = geometries[0]
+    description = geo["description"]
+    atlas = (description["texture_width"], description["texture_height"])
+    require(atlas == (128, 128), f"Unexpected Velociraptor atlas size: {atlas}")
+
+    bones = geo.get("bones", [])
+    bone_names = [bone["name"] for bone in bones]
+    require(len(bones) == 41, f"Expected 41 geometry bones, found {len(bones)}")
+    require(len(set(bone_names)) == len(bone_names), "Duplicate bone names in Velociraptor geometry")
+    seen = set()
+    cube_count = 0
+    for bone in bones:
+        parent = bone.get("parent")
+        require(parent is None or parent in seen, f"Bone {bone['name']} references a parent that has not been loaded: {parent}")
+        seen.add(bone["name"])
+        for cube_index, cube in enumerate(bone.get("cubes", [])):
+            cube_count += 1
+            uv = cube.get("uv")
+            size = cube.get("size")
+            origin = cube.get("origin")
+            require(isinstance(uv, list) and len(uv) >= 2, f"{bone['name']} cube {cube_index}: missing UV origin")
+            require(isinstance(size, list) and len(size) == 3, f"{bone['name']} cube {cube_index}: invalid size")
+            require(isinstance(origin, list) and len(origin) == 3, f"{bone['name']} cube {cube_index}: invalid origin")
+            u, v = uv[0], uv[1]
+            width = 2 * (size[0] + size[2])
+            height = 2 * size[1] + size[2]
+            require(u >= 0 and v >= 0 and u + width <= atlas[0] and v + height <= atlas[1],
+                    f"{bone['name']} cube {cube_index}: UV rectangle {(u, v, width, height)} exceeds atlas {atlas}")
+            if "rotation" in cube:
+                require(len(cube.get("rotation", [])) == 3 and len(cube.get("pivot", [])) == 3,
+                        f"{bone['name']} cube {cube_index}: rotated cube is missing rotation/pivot data")
+    require(cube_count == 26, f"Expected 26 geometry cuboids, found {cube_count}")
+
+    animations = anim_doc.get("animations", {})
+    require(set(animations) == ANIMATIONS,
+            f"Velociraptor animation inventory mismatch: missing={sorted(ANIMATIONS-set(animations))}, extra={sorted(set(animations)-ANIMATIONS)}")
+    supported_channels = {"rotation", "position", "scale"}
+    supported_interpolation = {"linear", "catmullrom"}
+    supported_math = {"sin", "cos", "abs", "clamp", "min", "max", "pi"}
+    for animation_name, animation in animations.items():
+        for bone_name, channels in animation.get("bones", {}).items():
+            require(bone_name in seen, f"{animation_name} references unknown geometry bone {bone_name}")
+            require(set(channels).issubset(supported_channels), f"{animation_name}/{bone_name}: unsupported channels {set(channels)-supported_channels}")
+            for channel_name, keyframes in channels.items():
+                require(isinstance(keyframes, dict), f"{animation_name}/{bone_name}/{channel_name}: keyframes must be an object")
+                for time, value in keyframes.items():
+                    vector = bedrock_vec(value, f"{animation_name}/{bone_name}/{channel_name}@{time}")
+                    if isinstance(value, dict):
+                        interpolation = value.get("lerp_mode", "linear")
+                        require(interpolation in supported_interpolation, f"{animation_name}: unsupported interpolation {interpolation}")
+                    for component in vector:
+                        if isinstance(component, str):
+                            functions = set(re.findall(r"math\.([A-Za-z_][A-Za-z0-9_]*)", component))
+                            require(functions.issubset(supported_math), f"{animation_name}: unsupported Molang math functions {functions-supported_math}")
+                            identifiers = re.findall(r"\b(?:query|math)\.[A-Za-z_][A-Za-z0-9_]*", component)
+                            require(set(identifiers).issubset({"query.anim_time", "math.pi"}), f"{animation_name}: unsupported Molang identifiers {identifiers}")
+
+    model = read(JAVA / "client/models/entity/bedrock/VelociraptorModel.java")
+    renderer = read(JAVA / "client/renderer/entity/mob/mesozoic/VelociraptorRenderer.java")
+    geo_loader = read(JAVA / "client/animation/bedrock/BedrockGeoLoader.java")
+    animation_engine = read(JAVA / "client/animation/bedrock/BedrockAnimationLibrary.java")
+    entity = read(JAVA / "entity/mob/mesozoic/Velociraptor.java")
+    for required in ("BedrockGeoLoader.createLayer(GEOMETRY)", "BedrockAnimationLibrary.load(ANIMATIONS)", "this.animationLibrary.size() != 21", "collectBones("):
+        require(required in model, f"VelociraptorModel is missing Bedrock engine binding: {required}")
+    for animation_name in ANIMATIONS:
+        require(animation_name in model, f"VelociraptorModel does not bind animation {animation_name}")
+    for required in ('case "rotation"', 'case "position"', 'case "scale"', 'catmullRom(', "math.sin", "math.clamp"):
+        require(required in animation_engine, f"Bedrock animation engine is missing support for {required}")
+    for required in ("addBox(", "CubeDeformation", "PartPose.offsetAndRotation", "mirror"):
+        require(required in geo_loader, f"Bedrock geometry loader is missing support for {required}")
+    for source_path, source in (
+        ("Velociraptor.java", entity),
+        ("VelociraptorModel.java", model),
+        ("VelociraptorRenderer.java", renderer),
+        ("BedrockGeoLoader.java", geo_loader),
+        ("BedrockAnimationLibrary.java", animation_engine),
+    ):
+        require("geckolib" not in source.lower() and "software.bernie" not in source,
+                f"GeckoLib reference found in {source_path}")
+
+    for skin in SKINS:
+        path = RES / skin
+        require(path.is_file(), f"Missing Velociraptor skin: {skin}")
+        require(png_size(path) == atlas, f"Skin {skin} size {png_size(path)} does not match geometry atlas {atlas}")
+    item_textures = (
+        "textures/item/petrified_egg.png",
+        "textures/item/velociraptor_egg.png",
+        "textures/item/velociraptor_feather.png",
+    )
+    for item_texture in item_textures:
+        path = RES / item_texture
+        require(path.is_file(), f"Missing Velociraptor item icon: {item_texture}")
+        png_size(path)
+
+    for sound in SOUNDS:
+        path = RES / "sounds" / f"{sound}.ogg"
+        require(path.is_file() and path.stat().st_size > 128, f"Missing or empty Velociraptor sound: {sound}.ogg")
+
+    items = read(JAVA / "registry/UP2Items.java")
+    entities = read(JAVA / "registry/UP2Entities.java")
+    client_events = read(JAVA / "events/ClientModEvents.java")
+    mod_events = read(JAVA / "events/ModEvents.java")
+    creative_tab = read(JAVA / "UnusualPrehistory2Tab.java")
+    item_models = read(JAVA / "datagen/UP2ItemModelProvider.java")
+    item_tags = read(JAVA / "datagen/UP2ItemTagProvider.java")
+    recipes = read(JAVA / "datagen/UP2RecipeProvider.java")
+    sounds = read(JAVA / "registry/UP2SoundEvents.java")
+    sound_definitions = read(JAVA / "datagen/UP2SoundDefinitionsProvider.java")
+    spawns = json.loads(read(RES / "../forge/biome_modifier/velociraptor_spawns.json")) if False else json.loads(read(ROOT / "src/main/resources/data/unusual_prehistory/forge/biome_modifier/velociraptor_spawns.json"))
+    spawn_biomes = json.loads(read(ROOT / "src/main/resources/data/unusual_prehistory/tags/worldgen/biome/velociraptor_spawn_biomes.json"))
+
+    for item in ("PETRIFIED_EGG", "VELOCIRAPTOR_EGG", "VELOCIRAPTOR_FEATHER", "VELOCIRAPTOR_SPAWN_EGG"):
+        require(item in items, f"Missing item registration {item}")
+        require(item in creative_tab, f"Missing Creative Tab placement for {item}")
+        require(item in item_models, f"Missing item model DataGen for {item}")
+    require("VELOCIRAPTOR" in entities and "VELOCIRAPTOR_EGG" in entities, "Missing Velociraptor or throwable egg entity registration")
+    require("VELOCIRAPTOR_EGG.get(), ThrownItemRenderer::new" in client_events, "Throwable Velociraptor egg renderer is missing")
+    require("PETRIFIED_EGG.get(), UP2Items.VELOCIRAPTOR_EGG.get()" in recipes, "Missing Petrified Egg -> throwable Velociraptor Egg Transmogrifier recipe")
+    require("PETRIFIED_EGG.get()" in item_tags and "VELOCIRAPTOR_EGG.get()" in item_tags, "Fossil/egg item tags are incomplete")
+    require("VELOCIRAPTOR_ATTACK" in sounds and "VELOCIRAPTOR_SEARCH" in sounds, "Velociraptor sound event registrations are incomplete")
+    require(all(f"VELOCIRAPTOR_{event}" in sound_definitions for event in ("ATTACK", "DEATH", "HURT", "IDLE", "SEARCH")),
+            "Velociraptor sound definitions are incomplete")
+    require("SpawnPlacementRegisterEvent.Operation.OR" in mod_events and "UP2Entities.VELOCIRAPTOR.get()" in mod_events,
+            "Velociraptor spawn placement is missing")
+    require(spawns["spawners"]["weight"] == 6 and spawns["spawners"]["minCount"] == 3 and spawns["spawners"]["maxCount"] == 4,
+            "Velociraptor spawn weight/group size differs from donor")
+    require("minecraft:desert" in spawn_biomes["values"] and "#minecraft:is_badlands" in spawn_biomes["values"],
+            "Velociraptor desert/badlands biome tag is incomplete")
+    require("0.22D" in entity and "0.4D" in entity and "16.0D" in entity and "5.0D" in entity,
+            "Velociraptor movement/combat attributes are incomplete")
+    print(f"Velociraptor Bedrock audit passed: {len(bones)} bones, {cube_count} cubes, {len(animations)} animations, {len(SOUNDS)} sounds.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
