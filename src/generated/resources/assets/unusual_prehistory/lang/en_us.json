@@ -1357,5 +1357,17 @@
   "subtitles.unicorn_death": "Unicorn dies",
   "subtitles.unicorn_hurt": "Unicorn hurts",
   "subtitles.unicorn_idle": "Unicorn grunts",
-  "unusual_prehistory.jei.transmogrification": "Transmogrification"
+  "unusual_prehistory.jei.transmogrification": "Transmogrification",
+  "entity.unusual_prehistory.tyrannosaurus": "Tyrannosaurus",
+  "item.unusual_prehistory.tyrannosaurus_spawn_egg": "Tyrannosaurus Spawn Egg",
+  "item.unusual_prehistory.tyrant_fossil": "Tyrant Fossil",
+  "item.unusual_prehistory.tyrant_crown": "Tyrant Crown",
+  "item.unusual_prehistory.tyrant_blade": "Tyrant Blade",
+  "block.unusual_prehistory.tyrannosaurus_egg": "Tyrannosaurus Egg",
+  "effect.unusual_prehistory.tyrant_rampage": "Tyrant's Rampage",
+  "subtitles.tyrannosaurus_bite": "Tyrannosaurus bites",
+  "subtitles.tyrannosaurus_death": "Tyrannosaurus dies",
+  "subtitles.tyrannosaurus_hurt": "Tyrannosaurus hurts",
+  "subtitles.tyrannosaurus_idle": "Tyrannosaurus growls",
+  "subtitles.tyrannosaurus_step": "Tyrannosaurus stomps"
 }
