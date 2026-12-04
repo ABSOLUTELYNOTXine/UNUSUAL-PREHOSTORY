@@ -64,6 +64,10 @@ public class VelociraptorModel extends UP2Model<Velociraptor> {
         this.apply(entity.runAnimationState, "animation.velociraptor.run", ageInTicks, partialTicks);
         this.apply(entity.swimAnimationState, "animation.velociraptor.swim", ageInTicks, partialTicks);
         this.apply(entity.jumpAnimationState, "animation.velociraptor.jump", ageInTicks, partialTicks);
+        this.apply(entity.eepyAnimationState, "animation.velociraptor.sleep", ageInTicks, partialTicks);
+        this.apply(entity.sitAnimationState, "animation.velociraptor.sit", ageInTicks, partialTicks);
+        this.apply(entity.sitStartAnimationState, "animation.velociraptor.sit_start", ageInTicks, partialTicks);
+        this.apply(entity.sitEndAnimationState, "animation.velociraptor.sit_end", ageInTicks, partialTicks);
 
         this.apply(entity.lookout1AnimationState, "animation.velociraptor.lookout_blend1", ageInTicks, partialTicks);
         this.apply(entity.lookout2AnimationState, "animation.velociraptor.lookout_blend2", ageInTicks, partialTicks);
@@ -73,6 +77,11 @@ public class VelociraptorModel extends UP2Model<Velociraptor> {
         this.apply(entity.preen1AnimationState, "animation.velociraptor.preen1", ageInTicks, partialTicks);
         this.apply(entity.preen2AnimationState, "animation.velociraptor.preen2", ageInTicks, partialTicks);
 
+        switch (entity.getPokeVariant()) {
+            case 2 -> this.apply(entity.pokeAnimationState, "animation.velociraptor.poke_blend2", ageInTicks, partialTicks);
+            case 3 -> this.apply(entity.pokeAnimationState, "animation.velociraptor.poke_blend3", ageInTicks, partialTicks);
+            default -> this.apply(entity.pokeAnimationState, "animation.velociraptor.poke_blend1", ageInTicks, partialTicks);
+        }
 
         this.apply(entity.biteAnimationState, "animation.velociraptor.bite_blend", ageInTicks, partialTicks);
         this.apply(entity.kickAnimationState, "animation.velociraptor.kick", ageInTicks, partialTicks);
