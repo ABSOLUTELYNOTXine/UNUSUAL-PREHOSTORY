@@ -19,7 +19,7 @@ The mod creates this directory automatically on first launch:
 ```text
 .minecraft/
 └── config/
-    └── ModelAnimationLab/
+    └── model_animation_lab/
         └── packs/
             ├── Velociraptor/
             │   ├── model/
@@ -342,3 +342,151 @@ The UI must not parse JSON directly. Adapters must not depend on widgets or scre
 - Do not load arbitrary Java classes, scripts, JARs or executable code from a pack folder.
 - A failed file must not crash Minecraft or invalidate unrelated assets.
 - Keep the viewer usable without internet access or a remote asset service.
+
+
+## Visual review and refined interface direction — 2026-12-04
+
+This section supersedes earlier rough layout sketches where panel responsibilities conflict. Reference review included the Blockbench overview/interface, Microsoft Learn's Blockbench guidance, Blender Dope Sheet examples and Cascadeur's rig/viewport layout.
+
+Visual references:
+- Blockbench interface and panel overview: https://blockbench.net/wiki/guides/blockbench-overview-tips/
+- Microsoft Learn, Blockbench concepts and bone/outliner explanation: https://learn.microsoft.com/en-us/minecraft/creator/documents/blockbench
+- Blender Dope Sheet example: https://cgcookie.com/lessons/the-dopesheet
+- Cascadeur interface reference: https://cascadeur.com/blog/general/app2top-interview-eugene-dyabin-talks-about-the-future-of-cascadeur-and-neural-networks
+
+### Final design choice
+
+Use a **viewport-first compact workbench**: Blockbench's clear separation of viewport and panels, Blender's readable keyframe lanes when needed, and Cascadeur's clear bone selection. Do not reproduce the full complexity of any of them.
+
+The user should immediately see the model. The UI must not look like a Minecraft inventory, an admin dashboard full of giant cards, or a shrunken professional DCC application.
+
+### Refined workspace layout
+
+```text
+┌────────────────────────────────────────────────────────────────────────────┐
+│ [cube] MODEL LAB   [Velociraptor ▾]     1 model · 2 textures · 14 clips  ↻ │
+├──────────────────┬───────────────────────────────────┬─────────────────────┤
+│ ASSETS           │                                   │ ANIMATIONS | RIG    │
+│                  │                                   │                     │
+│ MODELS           │                                   │ Search animations   │
+│ > raptor.geo     │                                   │                     │
+│                  │           3D VIEWPORT             │ IDLE                │
+│ TEXTURES         │                                   │ WALK                │
+│ > normal.png     │          soft floor grid          │ RUN                 │
+│   spotted.png    │                                   │ BITE                │
+│                  │                                   │ CHATTER             │
+│ PACKS            │                                   │                     │
+│ > Velociraptor   │                                   │ Source: movement... │
+│   Triceratops    │                                   │ Duration: 2.4 sec   │
+├──────────────────┴───────────────────────────────────┴─────────────────────┤
+│ [Reset] [Play/Pause] [Stop]   [Loop]  [0.5x ▾]     0:01.20 ──────── 0:02.4 │
+│ TIMELINE              ────────────────●───────────────────────   [Expand]   │
+└────────────────────────────────────────────────────────────────────────────┘
+```
+
+Panel roles:
+- **Top bar:** current pack selector, compact asset counts, Reload and a diagnostics indicator. Avoid a large title banner.
+- **Left Assets panel:** packs and discovered model/texture files. Use collapsible groups, not separate large cards. Selecting a geometry selects the model; selecting a PNG changes the texture.
+- **Center viewport:** always the largest region. Target roughly 55–65% of workspace width when both side panels are visible.
+- **Right inspector:** tabs `Animations`, `Rig`, and `Info`. Do not show the bone tree and complete animation list simultaneously by default. This prevents the right panel from becoming cluttered.
+- **Bottom playback dock:** transport controls, loop, speed, current time and timeline. It can collapse to a slim transport row when the user wants a larger viewport.
+
+### Viewport appearance
+
+- Background: deep blue-charcoal, slightly lighter than the surrounding panels.
+- Ground: subtle fading grid, not bright graph paper. The grid can be hidden.
+- Lighting: soft neutral key/fill lighting so textures remain readable and colors are not tinted.
+- Model: automatic centering and framing using geometry bounds; preserve model proportions and do not stretch to fit.
+- Selection: mint/teal outline or subtle highlight; warning colors are reserved for diagnostics.
+- Axes: small optional XYZ gizmo in one corner.
+- Default view shows the textured model, not the bone overlay. Bone names, pivots, axes and wireframe are opt-in overlays.
+- Include `Frame Model` and `Reset Camera` as distinct actions: one fits bounds, the other returns to the default angle/distance.
+- Avoid a large watermark, decorative background image, unnecessary particles or animated UI transitions.
+
+### Right inspector tabs
+
+**Animations**
+- Search field at the top.
+- Simple vertically scrolling rows, with selected row highlighted and currently playing clip marked by a small play indicator.
+- If more than one animation JSON exists, group clips by source filename; groups can collapse.
+- Show clip duration and loop metadata in a compact detail area beneath the list.
+- Keep unsupported-channel warnings attached to the specific clip.
+
+**Rig**
+- Expandable bone hierarchy with indentation and clear parent/child structure.
+- Selecting a bone highlights it in the viewport and displays its name, parent, pivot and bind/default transform.
+- Initially read-only. Do not turn the viewer into a rig editor in the first release.
+- Controls for showing bone names and pivots live here or in a compact viewport overlay menu.
+
+**Info**
+- Selected pack, geometry file, texture file, animation source file, detected format and texture resolution.
+- Validation warnings and errors grouped by filename, with a readable reason and location when the parser can provide one.
+- A warning about one animation must not make the whole pack unusable.
+
+### Timeline refinement
+
+The bottom timeline has two levels:
+1. **Basic dock (MVP):** one scrubber with current time/total duration, transport, loop and speed.
+2. **Expanded timeline (post-MVP):** collapsible bone/channel lanes with keyframe markers. The playhead stays synchronized with the basic scrubber.
+
+Do not present fake keyframe markers if the source format has no keyframes at those locations. Use the true channel key times and show the selected clip's full authored duration.
+
+Playback controls:
+- Space: play/pause while the Model Lab screen has focus.
+- Left/Right: step one preview frame backward/forward.
+- Home: return to time zero.
+- These shortcuts must be disabled while typing in a text field and must not leak into normal world controls.
+
+Scrubbing pauses playback while the mouse is held. Release leaves the clip at the chosen time; playback restarts only when Play is pressed. `Reset Pose` returns all bones to their clean base transforms and is different from moving the playhead to zero.
+
+### Two viewing modes
+
+- **Workspace mode (default):** asset browser, viewport, inspector and basic playback dock visible.
+- **Focus mode:** collapses both side panels and the expanded timeline, leaving a large viewport and small transport overlay. It changes layout only; it does not change model state, animation time or selected assets.
+
+Do not add multiple separate screens for routine selection. Model, texture and clip switching should happen directly in the workspace.
+
+### Responsive behavior
+
+- Respect Minecraft GUI scale; use relative panel sizing with sensible minimum widths rather than assuming one fixed pixel resolution.
+- When the window is narrow, the asset and inspector panels become openable side drawers/tabs. The viewport remains central and usable.
+- At short window heights, collapse the expanded timeline first; retain visible Play/Pause and time display.
+- Do not reduce font size to solve layout pressure. Hide secondary information before making labels unreadable.
+- Make panel resizing a later convenience, not a blocker for the first usable build.
+
+### Empty, loading and error states
+
+**No packs:** show a small neutral panel with the exact `config/model_animation_lab/packs/` path, the required folder structure and a `Copy Path` action. Include a `Reload` action. Do not show a fake example model.
+
+**Pack found, no model:** list valid textures and animation files, but explain that no supported geometry JSON was found.
+
+**Model found, no texture:** show the model using a clearly labelled neutral fallback material and report the missing texture. Never silently present a blank viewport.
+
+**Model found, no animations:** allow static preview and report that no animation clips were detected.
+
+**Loading:** show a small progress/status line and keep the previous successfully loaded preview visible until the new pack is validated and ready.
+
+**Errors:** use amber for warnings and red only for blocking errors. Do not fill the screen with stack traces; provide a details expander with file and parser location.
+
+### Small interaction details
+
+- Core controls have readable labels. Icons are used for familiar repeated actions, with tooltips.
+- Use row selection, subtle separators and a single accent color. Avoid a card around every item.
+- Double-clicking a pack or model must not trigger an accidental world spawn.
+- Reload must be explicit and show whether files changed or whether parsing failed.
+- Changing the texture must not reset camera or animation time.
+- Changing the model resets incompatible bone/animation selection but should preserve camera orientation if the new model bounds allow it.
+- Changing the pack resets its selected model, texture and clip to that pack's defaults.
+- Add a small `Reset Pose` action to recover from a strange preview state.
+
+### Visual scope guardrails
+
+- No full-screen graph editor in MVP.
+- No editing geometry or painting textures.
+- No general-purpose file manager.
+- No dozens of top-level tabs.
+- No forced manifest/metadata file.
+- No remote asset browser or internet dependency.
+- No decorative mascot/logo animation or oversized splash screen.
+
+The target is a practical in-game viewer that launches quickly, loads a model in a few clicks and stays out of the way while the user inspects animation.
