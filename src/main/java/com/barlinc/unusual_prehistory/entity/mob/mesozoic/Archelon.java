@@ -443,7 +443,7 @@ public class Archelon extends PrehistoricAmphibiousMob implements GeoEntity {
         }
 
         @Override
-        protected boolean isStableDestination(BlockPos pos) {
+        public boolean isStableDestination(BlockPos pos) {
             if (this.archelon.isTravelling() || this.archelon.isInWaterOrBubble()) {
                 return this.level.getFluidState(pos).is(FluidTags.WATER);
             }
