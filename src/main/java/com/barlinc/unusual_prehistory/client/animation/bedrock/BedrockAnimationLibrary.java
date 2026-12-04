@@ -152,7 +152,7 @@ public final class BedrockAnimationLibrary {
                 Map<ChannelType, VectorChannel> channels = new HashMap<>();
                 for (Map.Entry<String, JsonElement> channelEntry : channelsObject.entrySet()) {
                     ChannelType type = ChannelType.parse(channelEntry.getKey());
-                    channels.put(type, VectorChannel.parse(channelEntry.getValue().getAsJsonObject()));
+                    channels.put(type, VectorChannel.parse(channelEntry.getValue()));
                 }
                 bones.put(boneEntry.getKey(), Map.copyOf(channels));
             }
@@ -189,34 +189,49 @@ public final class BedrockAnimationLibrary {
             this.keyframes = keyframes;
         }
 
-        static VectorChannel parse(JsonObject object) {
+        static VectorChannel parse(JsonElement channelElement) {
             List<Keyframe> frames = new ArrayList<>();
-            for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
-                float time = Float.parseFloat(entry.getKey());
-                JsonElement valueElement = entry.getValue();
-                String interpolation = "linear";
-
-                if (valueElement.isJsonObject()) {
-                    JsonObject keyframe = valueElement.getAsJsonObject();
-                    if (keyframe.has("lerp_mode")) {
-                        interpolation = keyframe.get("lerp_mode").getAsString();
-                    }
-                    if (keyframe.has("post")) {
-                        valueElement = keyframe.get("post");
-                    } else if (keyframe.has("pre")) {
-                        valueElement = keyframe.get("pre");
-                    }
-                }
-
-                JsonArray vector = valueElement.getAsJsonArray();
+            if (channelElement.isJsonArray()) {
+                JsonArray vector = channelElement.getAsJsonArray();
                 if (vector.size() != 3) {
-                    throw new IllegalArgumentException("Bedrock animation keyframes must have three components");
+                    throw new IllegalArgumentException("Bedrock animation vectors must have three components");
                 }
-                frames.add(new Keyframe(time,
+                frames.add(new Keyframe(0.0F,
                         Expression.compile(vector.get(0)),
                         Expression.compile(vector.get(1)),
                         Expression.compile(vector.get(2)),
-                        interpolation));
+                        "linear"));
+            } else if (channelElement.isJsonObject()) {
+                JsonObject object = channelElement.getAsJsonObject();
+                for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
+                    float time = Float.parseFloat(entry.getKey());
+                    JsonElement valueElement = entry.getValue();
+                    String interpolation = "linear";
+
+                    if (valueElement.isJsonObject()) {
+                        JsonObject keyframe = valueElement.getAsJsonObject();
+                        if (keyframe.has("lerp_mode")) {
+                            interpolation = keyframe.get("lerp_mode").getAsString();
+                        }
+                        if (keyframe.has("post")) {
+                            valueElement = keyframe.get("post");
+                        } else if (keyframe.has("pre")) {
+                            valueElement = keyframe.get("pre");
+                        }
+                    }
+
+                    JsonArray vector = valueElement.getAsJsonArray();
+                    if (vector.size() != 3) {
+                        throw new IllegalArgumentException("Bedrock animation keyframes must have three components");
+                    }
+                    frames.add(new Keyframe(time,
+                            Expression.compile(vector.get(0)),
+                            Expression.compile(vector.get(1)),
+                            Expression.compile(vector.get(2)),
+                            interpolation));
+                }
+            } else {
+                throw new IllegalArgumentException("Unsupported Bedrock animation channel data: " + channelElement);
             }
 
             frames.sort(Comparator.comparingDouble(frame -> frame.time));

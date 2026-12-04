@@ -135,9 +135,13 @@ def main() -> int:
         for bone_name, channels in animation.get("bones", {}).items():
             require(bone_name in seen, f"{animation_name} references unknown geometry bone {bone_name}")
             require(set(channels).issubset(supported_channels), f"{animation_name}/{bone_name}: unsupported channels {set(channels)-supported_channels}")
-            for channel_name, keyframes in channels.items():
-                require(isinstance(keyframes, dict), f"{animation_name}/{bone_name}/{channel_name}: keyframes must be an object")
-                for time, value in keyframes.items():
+            for channel_name, channel_data in channels.items():
+                require(
+                    isinstance(channel_data, (dict, list)),
+                    f"{animation_name}/{bone_name}/{channel_name}: expected a vector or keyframe object",
+                )
+                values = [("constant", channel_data)] if isinstance(channel_data, list) else channel_data.items()
+                for time, value in values:
                     vector = bedrock_vec(value, f"{animation_name}/{bone_name}/{channel_name}@{time}")
                     if isinstance(value, dict):
                         interpolation = value.get("lerp_mode", "linear")
