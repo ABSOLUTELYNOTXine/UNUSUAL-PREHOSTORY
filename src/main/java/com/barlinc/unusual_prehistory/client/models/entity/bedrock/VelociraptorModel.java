@@ -9,6 +9,7 @@ import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 
 import java.util.HashMap;
@@ -59,44 +60,65 @@ public class VelociraptorModel extends UP2Model<Velociraptor> {
         }
 
         float partialTicks = ageInTicks - entity.tickCount;
-        this.apply(entity.idleAnimationState, "animation.velociraptor.idle", ageInTicks, partialTicks);
-        this.apply(entity.walkAnimationState, "animation.velociraptor.walk", ageInTicks, partialTicks);
-        this.apply(entity.runAnimationState, "animation.velociraptor.run", ageInTicks, partialTicks);
-        this.apply(entity.swimAnimationState, "animation.velociraptor.swim", ageInTicks, partialTicks);
-        this.apply(entity.jumpAnimationState, "animation.velociraptor.jump", ageInTicks, partialTicks);
-        this.apply(entity.eepyAnimationState, "animation.velociraptor.sleep", ageInTicks, partialTicks);
-        this.apply(entity.sitAnimationState, "animation.velociraptor.sit", ageInTicks, partialTicks);
-        this.apply(entity.sitStartAnimationState, "animation.velociraptor.sit_start", ageInTicks, partialTicks);
-        this.apply(entity.sitEndAnimationState, "animation.velociraptor.sit_end", ageInTicks, partialTicks);
+        this.apply(entity, entity.idleAnimationState, "animation.velociraptor.idle", ageInTicks, partialTicks);
+        this.apply(entity, entity.walkAnimationState, "animation.velociraptor.walk", ageInTicks, partialTicks);
+        this.apply(entity, entity.runAnimationState, "animation.velociraptor.run", ageInTicks, partialTicks);
+        this.apply(entity, entity.swimAnimationState, "animation.velociraptor.swim", ageInTicks, partialTicks);
+        this.apply(entity, entity.jumpAnimationState, "animation.velociraptor.jump", ageInTicks, partialTicks);
+        this.apply(entity, entity.eepyAnimationState, "animation.velociraptor.sleep", ageInTicks, partialTicks);
+        this.apply(entity, entity.sitAnimationState, "animation.velociraptor.sit", ageInTicks, partialTicks);
+        this.apply(entity, entity.sitStartAnimationState, "animation.velociraptor.sit_start", ageInTicks, partialTicks);
+        this.apply(entity, entity.sitEndAnimationState, "animation.velociraptor.sit_end", ageInTicks, partialTicks);
 
-        this.apply(entity.lookout1AnimationState, "animation.velociraptor.lookout_blend1", ageInTicks, partialTicks);
-        this.apply(entity.lookout2AnimationState, "animation.velociraptor.lookout_blend2", ageInTicks, partialTicks);
-        this.apply(entity.chatterAnimationState, "animation.velociraptor.chatter_blend", ageInTicks, partialTicks);
-        this.apply(entity.scratch1AnimationState, "animation.velociraptor.scratch_blend1", ageInTicks, partialTicks);
-        this.apply(entity.scratch2AnimationState, "animation.velociraptor.scratch_blend2", ageInTicks, partialTicks);
-        this.apply(entity.preen1AnimationState, "animation.velociraptor.preen1", ageInTicks, partialTicks);
-        this.apply(entity.preen2AnimationState, "animation.velociraptor.preen2", ageInTicks, partialTicks);
+        this.apply(entity, entity.lookout1AnimationState, "animation.velociraptor.lookout_blend1", ageInTicks, partialTicks);
+        this.apply(entity, entity.lookout2AnimationState, "animation.velociraptor.lookout_blend2", ageInTicks, partialTicks);
+        this.apply(entity, entity.chatterAnimationState, "animation.velociraptor.chatter_blend", ageInTicks, partialTicks);
+        this.apply(entity, entity.scratch1AnimationState, "animation.velociraptor.scratch_blend1", ageInTicks, partialTicks);
+        this.apply(entity, entity.scratch2AnimationState, "animation.velociraptor.scratch_blend2", ageInTicks, partialTicks);
+        this.apply(entity, entity.preen1AnimationState, "animation.velociraptor.preen1", ageInTicks, partialTicks);
+        this.apply(entity, entity.preen2AnimationState, "animation.velociraptor.preen2", ageInTicks, partialTicks);
 
         switch (entity.getPokeVariant()) {
-            case 2 -> this.apply(entity.pokeAnimationState, "animation.velociraptor.poke_blend2", ageInTicks, partialTicks);
-            case 3 -> this.apply(entity.pokeAnimationState, "animation.velociraptor.poke_blend3", ageInTicks, partialTicks);
-            default -> this.apply(entity.pokeAnimationState, "animation.velociraptor.poke_blend1", ageInTicks, partialTicks);
+            case 2 -> this.apply(entity, entity.pokeAnimationState, "animation.velociraptor.poke_blend2", ageInTicks, partialTicks);
+            case 3 -> this.apply(entity, entity.pokeAnimationState, "animation.velociraptor.poke_blend3", ageInTicks, partialTicks);
+            default -> this.apply(entity, entity.pokeAnimationState, "animation.velociraptor.poke_blend1", ageInTicks, partialTicks);
         }
 
-        this.apply(entity.biteAnimationState, "animation.velociraptor.bite_blend", ageInTicks, partialTicks);
-        this.apply(entity.kickAnimationState, "animation.velociraptor.kick", ageInTicks, partialTicks);
+        this.apply(entity, entity.biteAnimationState, "animation.velociraptor.bite_blend", ageInTicks, partialTicks);
+        this.apply(entity, entity.kickAnimationState, "animation.velociraptor.kick", ageInTicks, partialTicks);
 
         if (!entity.isSprinting()) {
             this.head.yRot += netHeadYaw * Mth.DEG_TO_RAD;
         }
     }
 
-    private void apply(SmoothAnimationState state, String animation, float ageInTicks, float partialTicks) {
+    private void apply(Velociraptor entity, SmoothAnimationState state, String animation,
+                       float ageInTicks, float partialTicks) {
         if (!state.isActive(partialTicks)) {
             return;
         }
         state.updateTime(ageInTicks, 1.0F);
-        this.animationLibrary.apply(this.bones, animation, state.getAccumulatedTime() / 1000.0F, state.factor(partialTicks));
+        float animationTime = state.getAccumulatedTime() / 1000.0F;
+        this.animationLibrary.apply(this.bones, animation, animationTime, state.factor(partialTicks));
+
+        for (BedrockAnimationLibrary.SoundEventKeyframe soundEvent : this.animationLibrary.soundEvents(animation)) {
+            if (animationTime < soundEvent.time()
+                    || !entity.markAnimationSoundPlayed(animation + "/" + soundEvent.effect())) {
+                continue;
+            }
+            switch (soundEvent.effect()) {
+                case "velociraptor_bite" -> entity.level().playLocalSound(
+                        entity.getX(), entity.getY(), entity.getZ(),
+                        UP2SoundEvents.VELOCIRAPTOR_ATTACK.get(), entity.getSoundSource(),
+                        0.4F, entity.getVoicePitch(), false);
+                case "velociraptor_kick" -> entity.level().playLocalSound(
+                        entity.getX(), entity.getY(), entity.getZ(),
+                        SoundEvents.PLAYER_ATTACK_SWEEP, entity.getSoundSource(),
+                        0.3F, entity.getVoicePitch(), false);
+                default -> {
+                }
+            }
+        }
     }
 
     private void collectBones(String name, ModelPart part) {
