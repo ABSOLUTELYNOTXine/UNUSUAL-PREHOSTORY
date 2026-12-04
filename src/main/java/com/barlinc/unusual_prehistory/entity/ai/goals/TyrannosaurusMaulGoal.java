@@ -4,6 +4,7 @@ import com.barlinc.unusual_prehistory.entity.ai.goals.AttackGoal;
 import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
 import com.barlinc.unusual_prehistory.entity.mob.average_prehistory.Tyrannosaurus;
 import com.barlinc.unusual_prehistory.entity.utils.UP3Poses;
+import com.barlinc.unusual_prehistory.registry.AP2SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -137,7 +138,7 @@ public class TyrannosaurusMaulGoal extends AttackGoal {
         LivingEntity target = this.tyrannosaurus.getTarget();
         this.tyrannosaurus.getNavigation().stop();
         if (timer == 1) this.tyrannosaurus.setPose(UP3Poses.MAULING.get());
-        if (timer == 8) this.tyrannosaurus.playSound(UP2SoundEvents.TYRANNOSAURUS_BITE.get(), 2.0F, tyrannosaurus.getVoicePitch());
+        if (timer == 8) this.tyrannosaurus.playSound(AP2SoundEvents.TYRANNOSAURUS_BITE.get(), 2.0F, tyrannosaurus.getVoicePitch());
         if (timer == 10) {
             if (this.isInAttackRange(target, 2.5D)) {
                 this.tyrannosaurus.setHeldMobId(target.getId());

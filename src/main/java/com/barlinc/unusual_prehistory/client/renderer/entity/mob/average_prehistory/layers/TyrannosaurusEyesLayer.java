@@ -1,6 +1,6 @@
 package com.barlinc.unusual_prehistory.client.renderer.entity.mob.average_prehistory.layers;
 
-import com.barlinc.unusual_prehistory.UnusualPrehistory2;
+import com.barlinc.unusual_prehistory.registry.AP2Resources;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -18,8 +18,8 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class TyrannosaurusEyesLayer extends RenderLayer<Tyrannosaurus, TyrannosaurusModel> {
 
-    private static final RenderType EYES = RenderType.eyes(UnusualPrehistory2.modPrefix("textures/entity/tyrannosaurus/tyrannosaurus_eyes.png"));
-    private static final RenderType ANGRY_EYES = RenderType.eyes(UnusualPrehistory2.modPrefix("textures/entity/tyrannosaurus/tyrannosaurus_eyes_enraged.png"));
+    private static final RenderType EYES = RenderType.eyes(AP2Resources.modPrefix("textures/entity/tyrannosaurus/tyrannosaurus_eyes.png"));
+    private static final RenderType ANGRY_EYES = RenderType.eyes(AP2Resources.modPrefix("textures/entity/tyrannosaurus/tyrannosaurus_eyes_enraged.png"));
 
     public TyrannosaurusEyesLayer(RenderLayerParent<Tyrannosaurus, TyrannosaurusModel> parent) {
         super(parent);

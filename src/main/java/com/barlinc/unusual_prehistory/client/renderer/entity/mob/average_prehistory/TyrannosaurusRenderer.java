@@ -1,14 +1,14 @@
 package com.barlinc.unusual_prehistory.client.renderer.entity.mob.average_prehistory;
 
-import com.barlinc.unusual_prehistory.UnusualPrehistory2;
+import com.barlinc.unusual_prehistory.registry.AP2Resources;
 
 import com.barlinc.unusual_prehistory.client.models.entity.mob.average_prehistory.TyrannosaurusModel;
 import com.barlinc.unusual_prehistory.client.renderer.entity.mob.average_prehistory.layers.TyrannosaurusEyesLayer;
-import com.barlinc.unusual_prehistory.client.renderer.layer.TyrannosaurusHeldMobLayer;
-import com.barlinc.unusual_prehistory.client.renderer.layer.TyrannosaurusRiderLayer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.average_prehistory.layers.TyrannosaurusHeldMobLayer;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.average_prehistory.layers.TyrannosaurusRiderLayer;
 import com.barlinc.unusual_prehistory.entity.mob.average_prehistory.Tyrannosaurus;
 import com.barlinc.unusual_prehistory.entity.utils.UP3Poses;
-import com.barlinc.unusual_prehistory.registry.UP2ModelLayers;
+import com.barlinc.unusual_prehistory.registry.AP2ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -19,12 +19,12 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class TyrannosaurusRenderer extends MobRenderer<Tyrannosaurus, TyrannosaurusModel> {
 
-    private static final ResourceLocation TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/tyrannosaurus/tyrannosaurus.png");
-    private static final ResourceLocation EEPY_TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/tyrannosaurus/eepy_tyrannosaurus.png");
-    private static final ResourceLocation ANGRY_TEXTURE = UnusualPrehistory2.modPrefix("textures/entity/tyrannosaurus/tyrannosaurus_enraged.png");
+    private static final ResourceLocation TEXTURE = AP2Resources.modPrefix("textures/entity/tyrannosaurus/tyrannosaurus.png");
+    private static final ResourceLocation EEPY_TEXTURE = AP2Resources.modPrefix("textures/entity/tyrannosaurus/eepy_tyrannosaurus.png");
+    private static final ResourceLocation ANGRY_TEXTURE = AP2Resources.modPrefix("textures/entity/tyrannosaurus/tyrannosaurus_enraged.png");
 
     public TyrannosaurusRenderer(EntityRendererProvider.Context context) {
-        super(context, new TyrannosaurusModel(context.bakeLayer(UP2ModelLayers.TYRANNOSAURUS)), 1.0F);
+        super(context, new TyrannosaurusModel(context.bakeLayer(AP2ModelLayers.TYRANNOSAURUS)), 1.0F);
         this.addLayer(new TyrannosaurusRiderLayer(this));
         this.addLayer(new TyrannosaurusHeldMobLayer(this));
         this.addLayer(new TyrannosaurusEyesLayer(this));

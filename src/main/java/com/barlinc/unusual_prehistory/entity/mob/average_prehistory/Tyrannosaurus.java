@@ -4,10 +4,11 @@ import com.barlinc.unusual_prehistory.entity.ai.goals.*;
 import com.barlinc.unusual_prehistory.entity.ai.goals.TyrannosaurusAttackGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.TyrannosaurusMaulGoal;
 import com.barlinc.unusual_prehistory.entity.utils.UP3Poses;
-import com.barlinc.unusual_prehistory.registry.UP2Entities;
-import com.barlinc.unusual_prehistory.registry.UP2MobEffects;
-import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
-import com.barlinc.unusual_prehistory.registry.tags.UP2EntityTags;
+import com.barlinc.unusual_prehistory.registry.AP2Entities;
+import com.barlinc.unusual_prehistory.registry.AP2Resources;
+import com.barlinc.unusual_prehistory.registry.AP2MobEffects;
+import com.barlinc.unusual_prehistory.registry.AP2SoundEvents;
+import com.barlinc.unusual_prehistory.registry.tags.AP2EntityTags;
 import com.barlinc.unusual_prehistory.utils.UP2Math;
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.ai.navigation.SmoothGroundPathNavigation;
@@ -109,7 +110,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
     private boolean collectedLoot = false;
     private final List<ItemStack> knockoutItems = new ArrayList<>();
 
-    public static final ResourceLocation KNOCKOUT_LOOT = UnusualPrehistory2.modPrefix("gameplay/tyrannosaurus");
+    public static final ResourceLocation KNOCKOUT_LOOT = AP2Resources.modPrefix("gameplay/tyrannosaurus");
 
     public Tyrannosaurus(EntityType<? extends PrehistoricMob> entityType, Level level) {
         super(entityType, level);
@@ -246,10 +247,10 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
         if (target == null) {
             return false;
         }
-        if (target.getType().is(UP2EntityTags.TYRANNOSAURUS_CANT_PICK_UP)) {
+        if (target.getType().is(AP2EntityTags.TYRANNOSAURUS_CANT_PICK_UP)) {
             return false;
         }
-        return (target.getBbWidth() < 2.6F && target.getBbHeight() < 4.5F) || target.getType().is(UP2EntityTags.TYRANNOSAURUS_CAN_PICK_UP);
+        return (target.getBbWidth() < 2.6F && target.getBbHeight() < 4.5F) || target.getType().is(AP2EntityTags.TYRANNOSAURUS_CAN_PICK_UP);
     }
 
     public double getChaseSpeed() {
@@ -259,7 +260,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
     public void roar() {
         if (this.isAlive()) {
             this.level().broadcastEntityEvent(this, (byte) 39);
-            this.addEffect(new MobEffectInstance(UP2MobEffects.TYRANT_RAMPAGE.get(), 600, 0));
+            this.addEffect(new MobEffectInstance(AP2MobEffects.TYRANT_RAMPAGE.get(), 600, 0));
             this.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 4));
             this.gameEvent(GameEvent.ENTITY_ROAR);
         }
@@ -371,7 +372,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
         float f = (float) Math.cos(this.walkAnimation.position() * 0.46F - 1.5F);
         if (Math.abs(f) < 0.2) {
             if (screenShakeAmount <= 0.3) {
-                this.playSound(UP2SoundEvents.TYRANNOSAURUS_STEP.get(), 1.5F, 0.9F + this.getRandom().nextFloat() * 0.25F);
+                this.playSound(AP2SoundEvents.TYRANNOSAURUS_STEP.get(), 1.5F, 0.9F + this.getRandom().nextFloat() * 0.25F);
                 UnusualPrehistory2.PROXY.screenShake(new ScreenShakeEvent(this.position(), 5, 1.5F, 10, false));
             }
             screenShakeAmount = 1F;
@@ -416,7 +417,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
             if (!level().isClientSide) {
                 if (this.getPose() == UP2Poses.ATTACKING.get() && this.hasControllingPassenger()) {
                     if (biteTicks == 18)
-                        this.level().playSound(null, this, UP2SoundEvents.TYRANNOSAURUS_BITE.get(), SoundSource.PLAYERS, 2.0F, this.getVoicePitch());
+                        this.level().playSound(null, this, AP2SoundEvents.TYRANNOSAURUS_BITE.get(), SoundSource.PLAYERS, 2.0F, this.getVoicePitch());
                     if (biteTicks <= 15 && biteTicks > 13) {
                         this.biteNearbyEntities();
                         this.swing(InteractionHand.MAIN_HAND);
@@ -686,25 +687,25 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
 
     @Override
     public @Nullable AgeableMob getBreedOffspring(@NotNull ServerLevel serverLevel, @NotNull AgeableMob ageableMob) {
-        return UP2Entities.TYRANNOSAURUS.get().create(serverLevel);
+        return AP2Entities.TYRANNOSAURUS.get().create(serverLevel);
     }
 
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return UP2SoundEvents.TYRANNOSAURUS_IDLE.get();
+        return AP2SoundEvents.TYRANNOSAURUS_IDLE.get();
     }
 
     @Nullable
     @Override
     protected SoundEvent getHurtSound(@NotNull DamageSource damageSourceIn) {
-        return UP2SoundEvents.TYRANNOSAURUS_HURT.get();
+        return AP2SoundEvents.TYRANNOSAURUS_HURT.get();
     }
 
     @Nullable
     @Override
     protected SoundEvent getDeathSound() {
-        return UP2SoundEvents.TYRANNOSAURUS_DEATH.get();
+        return AP2SoundEvents.TYRANNOSAURUS_DEATH.get();
     }
 
     @Override

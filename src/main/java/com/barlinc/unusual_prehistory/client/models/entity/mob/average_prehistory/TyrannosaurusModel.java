@@ -3,8 +3,8 @@ package com.barlinc.unusual_prehistory.client.models.entity.mob.average_prehisto
 import com.barlinc.unusual_prehistory.client.models.entity.base.UP2Model;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.barlinc.unusual_prehistory.client.animations.entity.mob.average_prehistory.TyrannosaurusAnimations;
-import com.barlinc.unusual_prehistory.client.animations.tyrannosaurus.TyrannosaurusAttackAnimations;
-import com.barlinc.unusual_prehistory.client.animations.tyrannosaurus.TyrannosaurusIdleAnimations;
+import com.barlinc.unusual_prehistory.client.animations.entity.mob.average_prehistory.TyrannosaurusAttackAnimations;
+import com.barlinc.unusual_prehistory.client.animations.entity.mob.average_prehistory.TyrannosaurusIdleAnimations;
 import com.barlinc.unusual_prehistory.entity.mob.average_prehistory.Tyrannosaurus;
 import com.barlinc.unusual_prehistory.entity.utils.UP3Poses;
 import net.minecraft.client.model.geom.ModelPart;
