@@ -543,7 +543,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         this.tag(ItemTags.LECTERN_BOOKS).add(
                 PALEOPEDIA.get()
         );
-    }
+    
         this.tag(UP2ItemTags.VELOCIRAPTOR_RECIPE_MAPPINGS).add(UP2Items.PETRIFIED_EGG.get(), UP2Items.VELOCIRAPTOR_EGG.get());
+    }
 
 }
