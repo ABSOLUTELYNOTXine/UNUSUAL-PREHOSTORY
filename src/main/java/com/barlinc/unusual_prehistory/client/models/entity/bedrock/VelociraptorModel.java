@@ -9,7 +9,6 @@ import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 
 import java.util.HashMap;
@@ -113,7 +112,7 @@ public class VelociraptorModel extends UP2Model<Velociraptor> {
                         0.4F, entity.getVoicePitch(), false);
                 case "velociraptor_kick" -> entity.level().playLocalSound(
                         entity.getX(), entity.getY(), entity.getZ(),
-                        SoundEvents.PLAYER_ATTACK_SWEEP, entity.getSoundSource(),
+                        UP2SoundEvents.VELOCIRAPTOR_KICK.get(), entity.getSoundSource(),
                         0.3F, entity.getVoicePitch(), false);
                 default -> {
                 }
