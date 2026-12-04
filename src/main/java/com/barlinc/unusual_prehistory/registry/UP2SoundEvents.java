@@ -317,6 +317,7 @@ public class UP2SoundEvents {
     }
     // Velociraptor
     public static final RegistryObject<SoundEvent> VELOCIRAPTOR_ATTACK = registerSoundEvent("velociraptor_attack");
+    public static final RegistryObject<SoundEvent> VELOCIRAPTOR_KICK = registerSoundEvent("velociraptor_kick");
     public static final RegistryObject<SoundEvent> VELOCIRAPTOR_DEATH = registerSoundEvent("velociraptor_death");
     public static final RegistryObject<SoundEvent> VELOCIRAPTOR_HURT = registerSoundEvent("velociraptor_hurt");
     public static final RegistryObject<SoundEvent> VELOCIRAPTOR_IDLE = registerSoundEvent("velociraptor_idle");
