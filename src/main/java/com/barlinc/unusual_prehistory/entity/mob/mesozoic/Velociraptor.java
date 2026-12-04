@@ -56,6 +56,14 @@ import java.util.EnumSet;
 public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     private static final EntityDataAccessor<Integer> APPEARANCE_VARIANT =
             SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> POKE_VARIANT =
+            SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> POKE_TICKS =
+            SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SIT_TRANSITION =
+            SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SIT_TRANSITION_START =
+            SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.INT);
 
     public final SmoothAnimationState walkAnimationState = new SmoothAnimationState(0.45F);
     public final SmoothAnimationState runAnimationState = new SmoothAnimationState(0.45F);
@@ -70,6 +78,9 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     public final SmoothAnimationState scratch2AnimationState = new SmoothAnimationState();
     public final SmoothAnimationState preen1AnimationState = new SmoothAnimationState();
     public final SmoothAnimationState preen2AnimationState = new SmoothAnimationState();
+    public final SmoothAnimationState sitStartAnimationState = new SmoothAnimationState(1.0F);
+    public final SmoothAnimationState sitEndAnimationState = new SmoothAnimationState(1.0F);
+    public final SmoothAnimationState pokeAnimationState = new SmoothAnimationState(1.0F);
 
     private int pushButtonCooldown;
 
@@ -124,6 +135,8 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         this.runAnimationState.animateWhen(!inWater && moving && running, this.tickCount);
         this.swimAnimationState.animateWhen(inWater, this.tickCount);
         this.jumpAnimationState.animateWhen(!this.onGround() && !inWater, this.tickCount);
+        this.eepyAnimationState.animateWhen(this.isEepy(), this.tickCount);
+        this.sitAnimationState.animateWhen(this.isSitting() && this.getSitTransition() == 0, this.tickCount);
 
         int idleState = this.getIdleState();
         this.lookout1AnimationState.animateWhen(idleState == 1, this.tickCount);
@@ -136,6 +149,9 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
 
         this.biteAnimationState.animateWhen(this.getAttackState() == 21, this.tickCount);
         this.kickAnimationState.animateWhen(this.getAttackState() == 22, this.tickCount);
+        this.sitStartAnimationState.animateWhen(this.getSitTransition() == 1, this.tickCount);
+        this.sitEndAnimationState.animateWhen(this.getSitTransition() == 2, this.tickCount);
+        this.pokeAnimationState.animateWhen(this.getPokeTicks() > 0, this.tickCount);
     }
 
     @Override
@@ -144,6 +160,12 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         if (!this.level().isClientSide) {
             if (this.pushButtonCooldown > 0) {
                 this.pushButtonCooldown--;
+            }
+            if (this.getPokeTicks() > 0) {
+                this.entityData.set(POKE_TICKS, this.getPokeTicks() - 1);
+            }
+            if (this.getSitTransition() != 0 && this.tickCount - this.getSitTransitionStart() >= 20) {
+                this.entityData.set(SIT_TRANSITION, 0);
             }
 
             double desiredSpeed = this.isRunning() ? 0.4D : 0.22D;
@@ -239,6 +261,40 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
 
     
 
+    public int getPokeVariant() {
+        return this.entityData.get(POKE_VARIANT);
+    }
+
+    public int getPokeTicks() {
+        return this.entityData.get(POKE_TICKS);
+    }
+
+    public int getSitTransition() {
+        return this.entityData.get(SIT_TRANSITION);
+    }
+
+    public int getSitTransitionStart() {
+        return this.entityData.get(SIT_TRANSITION_START);
+    }
+
+    @Override
+    public void pressButton() {
+        if (!this.level().isClientSide) {
+            this.entityData.set(POKE_VARIANT, this.getRandom().nextInt(3) + 1);
+            this.entityData.set(POKE_TICKS, 10);
+        }
+    }
+
+    @Override
+    public void setSitting(boolean sitting) {
+        boolean changed = this.isSitting() != sitting;
+        super.setSitting(sitting);
+        if (changed && !this.level().isClientSide) {
+            this.entityData.set(SIT_TRANSITION, sitting ? 1 : 2);
+            this.entityData.set(SIT_TRANSITION_START, this.tickCount);
+        }
+    }
+
     public int getAppearanceVariant() {
         return this.entityData.get(APPEARANCE_VARIANT);
     }
@@ -279,6 +335,10 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(APPEARANCE_VARIANT, 0);
+        this.entityData.define(POKE_VARIANT, 1);
+        this.entityData.define(POKE_TICKS, 0);
+        this.entityData.define(SIT_TRANSITION, 0);
+        this.entityData.define(SIT_TRANSITION_START, 0);
     }
 
     @Override
@@ -313,27 +373,28 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
 
     private static final class VelociraptorIdleGoal extends net.minecraft.world.entity.ai.goal.Goal {
         private final Velociraptor mob;
-        private final int selectedState;
+        private int selectedState;
         private int playTicks;
         private int cooldownTicks;
 
         private VelociraptorIdleGoal(Velociraptor mob) {
             this.mob = mob;
-            int roll = mob.getRandom().nextInt(72);
-            this.selectedState = roll < 10 ? 1 : roll < 20 ? 2 : roll < 32 ? 3
-                    : roll < 43 ? 4 : roll < 54 ? 5 : roll < 63 ? 6 : 7;
-            boolean affectsAi = this.selectedState == 1 || this.selectedState == 2
-                    || this.selectedState == 6 || this.selectedState == 7;
-            if (affectsAi) {
-                this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
-            }
         }
 
         @Override
         public boolean canUse() {
             boolean canStart = !this.mob.isRunning() && !this.mob.isSprinting()
                     && !this.mob.isInWater() && this.mob.onGround();
-            return this.playTicks < 60 && this.cooldownTicks-- < 0 && canStart;
+            if (!canStart || this.cooldownTicks-- > 0) {
+                return false;
+            }
+            int roll = this.mob.getRandom().nextInt(72);
+            this.selectedState = roll < 10 ? 1 : roll < 20 ? 2 : roll < 32 ? 3
+                    : roll < 43 ? 4 : roll < 54 ? 5 : roll < 63 ? 6 : 7;
+            boolean affectsAi = this.selectedState == 1 || this.selectedState == 2
+                    || this.selectedState == 6 || this.selectedState == 7;
+            this.setFlags(affectsAi ? EnumSet.of(Flag.MOVE, Flag.LOOK) : EnumSet.noneOf(Flag.class));
+            return this.playTicks == 0;
         }
 
         @Override
@@ -356,6 +417,11 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
             this.mob.setIdleState(0);
             this.cooldownTicks = 150;
             this.playTicks = 0;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
         }
 
         @Override
@@ -386,7 +452,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
 
         private boolean canAttackTarget() {
             LivingEntity target = this.mob.getTarget();
-            return target != null && target.isAlive() && !this.mob.isBaby()
+            return target != null && target.isAlive()
                     && this.mob.getHealth() > this.mob.getMaxHealth() * 0.25F;
         }
 
@@ -449,6 +515,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
         private void tickKick(LivingEntity target) {
             this.animationTicks++;
             if (this.animationTicks == 15) {
+                this.mob.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 0.3F, this.mob.getVoicePitch());
                 this.applyPivotedHitbox(target, 0.3D, -0.15D, 0.2D, 1.25F, 0.15F);
             }
             if (this.animationTicks >= 16) {
@@ -591,6 +658,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
             if (ForgeEventFactory.getMobGriefingEvent(this.mob.level(), this.mob)) {
                 BlockState state = this.mob.level().getBlockState(this.blockPos);
                 if (state.getBlock() instanceof ButtonBlock && !state.getValue(ButtonBlock.POWERED)) {
+                    this.mob.pressButton();
                     ((ButtonBlock) state.getBlock()).use(state, this.mob.level(), this.blockPos, null, null, null);
                     this.stop();
                 }
