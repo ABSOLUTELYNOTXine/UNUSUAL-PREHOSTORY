@@ -66,6 +66,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(CONCAVENATOR_SPAWN_EGG.get());
                         output.accept(COTYLORHYNCHUS_SPAWN_EGG.get());
                         output.accept(HENODUS_SPAWN_EGG.get());
+                        output.accept(ARCHELON_SPAWN_EGG.get());
                         output.accept(ONCHOPRISTIS_SPAWN_EGG.get());
                         output.accept(PACHYCEPHALOSAURUS_SPAWN_EGG.get());
                         output.accept(PACHYRHINOSAURUS_SPAWN_EGG.get());

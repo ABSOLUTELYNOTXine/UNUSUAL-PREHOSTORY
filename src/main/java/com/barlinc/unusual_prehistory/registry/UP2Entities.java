@@ -18,6 +18,7 @@ import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Coelophysis;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Bananogmius;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Hesperornis;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Henodus;
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Archelon;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Velociraptor;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Pachyrhinosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Lorrainosaurus;
@@ -156,6 +157,7 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<Concavenator>> CONCAVENATOR = registerLivingEntity("concavenator", Concavenator::new, MobCategory.CREATURE, builder -> builder.sized(1.5F, 2.3F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Cotylorhynchus>> COTYLORHYNCHUS = registerLivingEntity("cotylorhynchus", Cotylorhynchus::new, MobCategory.CREATURE, builder -> builder.sized(2.1F, 1.7F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Henodus>> HENODUS = registerLivingEntity("henodus", Henodus::new, MobCategory.CREATURE, builder -> builder.sized(2.25F, 0.4F).setTrackingRange(10));
+    public static final RegistryObject<EntityType<Archelon>> ARCHELON = registerLivingEntity("archelon", Archelon::new, MobCategory.WATER_CREATURE, builder -> builder.sized(4.0F, 1.2F).setTrackingRange(64));
 
     // Future
 //    public static final RegistryObject<EntityType<Barinasuchus>> BARINASUCHUS = registerLivingEntity("barinasuchus", Barinasuchus::new, MobCategory.CREATURE, 1.5F, 2.1F);
