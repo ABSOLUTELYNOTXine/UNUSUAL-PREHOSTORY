@@ -113,7 +113,7 @@
       "three body texture variants and original Velociraptor sound files",
       "Velociraptor feather drop behavior and throwable egg reference"
     ],
-    "compatibility": "Port behavior into UP3 Forge 1.20.1 using native ModelPart and the in-mod Bedrock JSON animation engine. Do not import GeckoLib or its runtime.",
+    "compatibility": "Primary: UP3 in-mod Bedrock geometry/animation reader with native ModelPart. GeckoLib is explicitly user-approved as a fallback only if the native implementation cannot pass compile or client-side playback validation; the repository is private. Do not add the dependency unless switching is required.",
     "source_files": {
       "entity": "src/main/java/com/peeko32213/unusualprehistory/common/entity/custom/prehistoric/VelociraptorEntity.java",
       "attack_goal": "src/main/java/com/peeko32213/unusualprehistory/common/entity/custom/ai/goal/velociraptor/VelociraptorAttackGoal.java",
@@ -123,7 +123,9 @@
       "geometry": "src/main/resources/assets/unusualprehistory/geo/velociraptor.geo.json",
       "animations": "src/main/resources/assets/unusualprehistory/animations/velociraptor.animation.json"
     },
-    "policy": "This is a one-species exception only. It does not authorize other UP1/UP2 branch content or change the pinned old-future-stuff source rule for other new ports."
+    "policy": "This is a one-species exception only. It does not authorize other UP1/UP2 branch content or change the pinned old-future-stuff source rule for other new ports.",
+    "geckolib_fallback_authorized": true,
+    "geckolib_fallback_authorization_date": "2026-12-04"
   },
   "petrified_egg_asset_reference": {
     "repository": "ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY",
