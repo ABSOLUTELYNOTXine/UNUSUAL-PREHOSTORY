@@ -230,6 +230,12 @@ def main() -> int:
             "Velociraptor spawn weight/group size differs from donor")
     require("minecraft:desert" in spawn_biomes["values"] and "#minecraft:is_badlands" in spawn_biomes["values"],
             "Velociraptor desert/badlands biome tag is incomplete")
+    require("this.animationTicks >= 15" in entity and "this.animationTicks >= 40" in entity,
+            "Bite/kick state is ended before the source animation clips and sound keyframes complete")
+    require(anim_doc["animations"]["animation.velociraptor.bite_blend"]["sound_effects"]["0.4375"]["effect"] == "velociraptor_bite",
+            "Bite sound keyframe does not match the pinned animation")
+    require(anim_doc["animations"]["animation.velociraptor.kick"]["sound_effects"]["0.8542"]["effect"] == "velociraptor_kick",
+            "Kick sound keyframe does not match the pinned animation")
     require("0.22D" in entity and "0.4D" in entity and "16.0D" in entity and "5.0D" in entity,
             "Velociraptor movement/combat attributes are incomplete")
     print(f"Velociraptor Bedrock audit passed: {len(bones)} bones, {cube_count} cubes, {len(animations)} animations, {len(SOUNDS)} sounds.")

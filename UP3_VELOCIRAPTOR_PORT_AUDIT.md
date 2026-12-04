@@ -101,3 +101,8 @@ A successful compile or resource audit is not proof of correct animation playbac
 ## Dedicated Bedrock CI validation
 
 The Windows build invokes `tools/verify_velociraptor_bedrock.py` before Gradle compile. It validates the 41-bone / 26-cuboid geometry, parent ordering, 128×128 atlas and UV bounds, all 21 animation names/channels/Molang operations, 3 skins, item icons, all nine Velociraptor OGGs and the three shared tail-swipe OGGs, sound_effects dispatch, item/recipe/tab registration, and the desert/badlands spawn modifier. This is deliberately separate from the ordinary ModelPart source-pair manifest: this model is assembled from a pinned Bedrock `.geo.json` at runtime, not from hand-authored `CubeListBuilder.addBox` calls.
+
+
+### Animation duration and sound timing correction
+
+The Bedrock attack clips are not cut off by the old short UP1 AI timers in the UP3 port: bite runs for 15 ticks (0.75 s) and kick runs for 40 ticks (2.0 s), matching their declared clip lengths. This is necessary for the pinned bite sound keyframe at 0.4375 s and kick/tail-swipe keyframe at 0.8542 s to be reached and for the recovery motion to play. Damage frames remain bite tick 9 and kick tick 15.

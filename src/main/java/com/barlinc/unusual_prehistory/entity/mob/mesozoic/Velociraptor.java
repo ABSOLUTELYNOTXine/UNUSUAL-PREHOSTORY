@@ -531,7 +531,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
             if (this.animationTicks == 9) {
                 this.applyPivotedHitbox(target, 0.25D, -0.15D, 0.2D, 1.0F, 0.1F);
             }
-            if (this.animationTicks >= 10) {
+            if (this.animationTicks >= 15) {
                 this.animationTicks = 0;
                 this.mob.setAttackState(0);
             }
@@ -542,7 +542,7 @@ public class Velociraptor extends PrehistoricMob implements ButtonPressingMob {
             if (this.animationTicks == 15) {
                 this.applyPivotedHitbox(target, 0.3D, -0.15D, 0.2D, 1.25F, 0.15F);
             }
-            if (this.animationTicks >= 16) {
+            if (this.animationTicks >= 40) {
                 this.animationTicks = 0;
                 this.mob.setAttackState(0);
             }
