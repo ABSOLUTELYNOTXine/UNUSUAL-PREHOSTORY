@@ -339,6 +339,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
         this.tag(UP2ItemTags.CENOZOIC_FOSSILS).add(
                 TRUNK_MOUSE_FOSSIL.get(),
                 CROOKED_BEAK_FOSSIL.get(),
+        this.tag(UP2ItemTags.MESOZOIC_FOSSILS).add(UP2Items.PETRIFIED_EGG.get());
                 PLUMAGE_FOSSIL.get(),
                 FLIPPER_FOSSIL.get(),
                 THERMAL_FOSSIL.get(),
@@ -429,6 +430,7 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 UP2Blocks.MEGALANIA_EGG.get().asItem(),
                 PRAEPUSA_EMBRYO.get(),
                 PSILOPTERUS_EGG.get(),
+        this.tag(UP2ItemTags.MESOZOIC_EGGS).add(UP2Items.VELOCIRAPTOR_EGG.get());
                 TALPANAS_EGG.get(),
                 TELECREX_EGG.get(),
                 UP2Blocks.GIANT_CAMPANILE_EGGS.get().asItem(),
@@ -542,4 +544,6 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 PALEOPEDIA.get()
         );
     }
+        this.tag(UP2ItemTags.VELOCIRAPTOR_RECIPE_MAPPINGS).add(UP2Items.PETRIFIED_EGG.get(), UP2Items.VELOCIRAPTOR_EGG.get());
+
 }
