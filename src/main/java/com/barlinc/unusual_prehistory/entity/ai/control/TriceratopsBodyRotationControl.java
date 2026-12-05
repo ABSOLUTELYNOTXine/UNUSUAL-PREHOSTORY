@@ -1,5 +1,6 @@
 package com.barlinc.unusual_prehistory.entity.ai.control;
 
+import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Triceratops;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
@@ -23,6 +24,12 @@ public class TriceratopsBodyRotationControl extends BodyRotationControl {
 
     @Override
     public void clientTick() {
+        if (this.entity instanceof Triceratops triceratops
+                && triceratops.getAttackState() >= 21 && triceratops.getAttackState() <= 23) {
+            this.entity.yBodyRot = this.entity.getYRot();
+            this.entity.yHeadRot = this.entity.getYRot();
+            return;
+        }
         for (int i = HISTORY_SIZE - 1; i > 0; i--) {
             this.historyX[i] = this.historyX[i - 1];
             this.historyZ[i] = this.historyZ[i - 1];
