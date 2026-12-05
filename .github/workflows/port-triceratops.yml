@@ -1,4 +1,4 @@
-name: Port Alpha Triceratops
+name: Triceratops Forge 1.20.1 build
 
 on:
   push:
@@ -6,30 +6,16 @@ on:
       - ai/triceratops-alpha-port
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  port:
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+  build:
     runs-on: windows-2022
     steps:
       - name: Checkout UP3 working branch
         uses: actions/checkout@v4
         with:
           ref: ai/triceratops-alpha-port
-          fetch-depth: 0
-
-      - name: Checkout pinned AP visual donor
-        uses: actions/checkout@v4
-        with:
-          ref: 34c67daacb9e93ccbd1aaceec12a53b13e608fda
-          path: ap-reference
-          fetch-depth: 1
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -37,22 +23,7 @@ jobs:
           distribution: microsoft
           java-version: '17'
 
-      - name: Apply the Alpha AI and AP visual port
-        shell: pwsh
-        run: python tools/port_triceratops.py
-
-      - name: Commit ported source and original assets
-        shell: pwsh
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/main src/generated/resources
-          git add .github/workflows
-          git add tools/port_triceratops.py
-          git commit -m "Port Alpha Triceratops AI with AP visuals [skip ci]"
-          git push origin HEAD:ai/triceratops-alpha-port
-
-      - name: Build UP3 on Windows
+      - name: Build Forge mod
         shell: pwsh
         run: .\gradlew.bat build --no-daemon
 
@@ -60,7 +31,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: triceratops-alpha-port-build
+          name: triceratops-forge-1.20.1-build
           path: |
             build/libs/*.jar
             build/reports/**
