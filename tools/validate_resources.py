@@ -182,7 +182,6 @@ def audit_java_renderer_textures(root: Path) -> tuple[list[str], Counter[str]]:
     ] if java_root.is_dir() else []
     counts["renderer_files"] = len(renderer_files)
 
-    asset_root = root / "assets" / "unusual_prehistory"
     for source in renderer_files:
         try:
             source_text = source.read_text(encoding="utf-8")
@@ -191,6 +190,42 @@ def audit_java_renderer_textures(root: Path) -> tuple[list[str], Counter[str]]:
             counts["renderer_read_errors"] += 1
             continue
 
+        # Resolve modPrefix() through the imported *Resources helper instead of
+        # assuming every renderer belongs to unusual_prehistory. AP renderers use
+        # AP2Resources, whose namespace comes from AP2Entities.MOD_ID.
+        namespace = "unusual_prehistory"
+        helper_import = re.search(
+            r"^\\s*import\\s+([\\w.]+Resources)\\s*;",
+            source_text,
+            re.MULTILINE,
+        )
+        if helper_import:
+            helper_path = java_root / (helper_import.group(1).replace(".", "/") + ".java")
+            if helper_path.is_file():
+                try:
+                    helper_text = helper_path.read_text(encoding="utf-8")
+                except OSError:
+                    helper_text = ""
+                namespace_owner = re.search(
+                    r"new\\s+ResourceLocation\\s*\\(\\s*(\\w+)\\.MOD_ID\\b",
+                    helper_text,
+                )
+                if namespace_owner:
+                    owner_name = namespace_owner.group(1)
+                    for owner_path in java_root.rglob(f"{owner_name}.java"):
+                        try:
+                            owner_text = owner_path.read_text(encoding="utf-8")
+                        except OSError:
+                            continue
+                        namespace_match = re.search(
+                            r'\\bMOD_ID\\s*=\\s*"([^"]+)"',
+                            owner_text,
+                        )
+                        if namespace_match:
+                            namespace = namespace_match.group(1)
+                            break
+
+        asset_root = root / "assets" / namespace
         for match in re.finditer(r'\bmodPrefix\s*\(\s*"([^"]+)"', source_text):
             resource = match.group(1).replace(chr(92), "/")
             if not resource.startswith("textures/"):
