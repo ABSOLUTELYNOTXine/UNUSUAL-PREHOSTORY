@@ -61,6 +61,7 @@ The local build attempt could not run because this environment could not resolve
 - Animation parity audit: all 24 animation definitions across the three AP animation classes match the pinned donor after package/import normalization. Attack and maul goal logic also matches the donor; the model's only pose reference adaptation is APPoses to UP3Poses.
 - Asset audit: every Tyrannosaurus item has its item model and translation key, and all textures referenced by the Tyrannosaurus item models are present in the built JAR. No missing Tyrannosaurus texture reference was found in the archive.
 - Runtime verification still required: confirm two wild/tamed Rexes can damage one another in-game, and visually inspect item rendering, model layers and every animation transition. The CI compile gate cannot replace this client test.
+- Renderer resource audit: corrected the validator to resolve `modPrefix()` through its imported resource helper and the helper's `MOD_ID`. `AP2Resources` resolves to `average_prehistory`, so the existing three Rex body textures are checked under their actual namespace instead of being falsely reported under `unusual_prehistory`.
 
 
 ## UP2 test-log findings (5 Dec 2026)
