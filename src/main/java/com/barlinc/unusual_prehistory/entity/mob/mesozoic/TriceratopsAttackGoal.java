@@ -17,8 +17,8 @@ import java.util.EnumSet;
 import java.util.List;
 
 public class TriceratopsAttackGoal extends Goal {
-    private static final int STRIKE_DURATION_TICKS = 11;
-    private static final int STRIKE_HIT_TICK = 6;
+    private static final int STRIKE_DURATION_TICKS = Triceratops.SWIPE_DURATION_TICKS;
+    private static final int STRIKE_HIT_TICK = Triceratops.SWIPE_IMPACT_TICK;
     private static final int WARNING_DURATION_TICKS = 46;
     private static final int CHARGE_DIRECTION_LOCK_TICK = 46;
     private static final int RAM_START_TICK = 46;
