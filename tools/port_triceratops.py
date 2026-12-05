@@ -25,7 +25,11 @@ def insert_before_last(path, marker, addition, label):
     text = p.read_text(encoding="utf-8")
     idx = text.rfind(marker)
     if idx < 0:
-        raise RuntimeError(f"{label}: marker not found in {path}")
+        class_close = text.rfind("}")
+        method_close = text.rfind("}", 0, class_close)
+        if class_close < 0 or method_close < 0:
+            raise RuntimeError(f"{label}: could not locate method closing brace in {path}")
+        idx = text.rfind("\n", 0, method_close) + 1
     p.write_text(text[:idx] + addition + text[idx:], encoding="utf-8")
 
 def append_to_json(path, entries):
