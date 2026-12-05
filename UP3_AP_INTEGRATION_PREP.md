@@ -2,7 +2,7 @@
 
 # UP3: Average Prehistory integration preparation
 
-This document is a technical reference for AP-to-UP3 compatibility, not permission for a general AP merge. Mosasaurus is already integrated as the approved replacement for Prognathodon. The only additional AP species authorized are Triceratops and Tyrannosaurus, from the exact pinned commit in UP3_REFERENCE_LOCK.json. The developer's latest instruction prioritizes Tyrannosaurus first; Triceratops remains authorized as a separate later port. Their model/animation preview is a separate development tool; do not add its debug code to UP3 main. All other AP species, effects and systems remain deferred.
+This document is a technical reference for AP-to-UP3 compatibility, not permission for a general AP merge. Mosasaurus is already integrated as the approved replacement for Prognathodon. The only additional AP species authorized are Triceratops and Tyrannosaurus, from the exact pinned commit in UP3_REFERENCE_LOCK.json. The developer's latest instruction prioritizes Tyrannosaurus first; Triceratops remains authorized as a separate later port. Their model/animation preview is a separate development tool; do not add its debug code to UP3 main. All unrelated AP species, effects and systems remain deferred; the Tyrannosaurus-scoped Tyrant Rampage and Tyrant Blade effects are included only because the authorized Rex implementation calls them.
 
 **UP2 donor source reminder:** all UP2 2.0.0 mob and feature source comparisons for this port use the read-only snapshot [`original-mods/Unusual-Prehistory-2-old-main/`](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main). The official `platypushasnohat/Unusual-Prehistory-2-old` branch `1.20.1` is the Forge target/template, not the source of the new 2.0.0 mobs.
 
@@ -151,9 +151,9 @@ The three entities are not a complete AP port by themselves. Every referenced re
 - Existing worlds keep both namespaces and saved entity data.
 - Build and runtime tests are performed only after the complete UP2 port is stable.
 
-## Explicitly not done
+## Implementation state
 
-No AP classes/resources have been merged into UP3 yet. This file is the checked integration plan, intended to prevent later AIs from blindly copying AP or introducing duplicate mixins/network/registrations.
+The Tyrannosaurus-scoped AP implementation is now present on `port/tyrannosaurus-ap`; see the dated implementation record at the end of this file. It is not yet build-accepted or runtime-accepted. Triceratops and unrelated AP systems remain unported. The AP standalone entrypoint, second mixin, AP-wide datagen bootstrap and unrelated AP species are not copied.
 
 
 ## Additional base-class API drift verified by signature comparison
