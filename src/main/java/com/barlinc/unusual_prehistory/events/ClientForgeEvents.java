@@ -1,5 +1,7 @@
 package com.barlinc.unusual_prehistory.events;
 
+import com.barlinc.unusual_prehistory.entity.mob.average_prehistory.Tyrannosaurus;
+
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.mob.future.Barinasuchus;
 import com.barlinc.unusual_prehistory.entity.mob.future.Manipulator;
@@ -127,6 +129,7 @@ public class ClientForgeEvents {
             if (player.getVehicle() instanceof Ulughbegsaurus) event.getCamera().move(-event.getCamera().getMaxZoom(1.9F), 0, 0);
             if (player.getVehicle() instanceof Megalania) event.getCamera().move(-event.getCamera().getMaxZoom(1.7F), 0, 0);
             if (player.getVehicle() instanceof Barinasuchus) event.getCamera().move(-event.getCamera().getMaxZoom(1.5F), 0, 0);
+            if (player.getVehicle() instanceof Tyrannosaurus) event.getCamera().move(-event.getCamera().getMaxZoom(3.5F), 0, 0);
         }
     }
 
