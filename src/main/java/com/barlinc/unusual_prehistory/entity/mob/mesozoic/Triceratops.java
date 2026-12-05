@@ -10,7 +10,6 @@ import com.barlinc.unusual_prehistory.registry.tags.UP2BlockTags;
 import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -49,7 +48,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class Triceratops extends PrehistoricMob {
-    public static final float SWIPE_ANIMATION_SPEED = 1.8F;
+    public static final float SWIPE_ANIMATION_SPEED = 1.0F;
     public static final float SWIPE_IMPACT_TIME_SECONDS = 0.45F;
     public static final int SWIPE_IMPACT_TICK = Math.round(SWIPE_IMPACT_TIME_SECONDS * 20.0F / SWIPE_ANIMATION_SPEED);
     public static final int SWIPE_DURATION_TICKS = Math.round(20.0F / SWIPE_ANIMATION_SPEED);
@@ -98,8 +97,8 @@ public class Triceratops extends PrehistoricMob {
         this.goalSelector.addGoal(0, new SitWhenOrderedToGoal(this));
         this.goalSelector.addGoal(1, new IdleStateGoal(this));
         this.goalSelector.addGoal(2, new TriceratopsAttackGoal(this));
-        this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(3, new TriceratopsFollowOwnerGoal(this, 1.2D, 5.0F, 2.0F, false));
+        this.goalSelector.addGoal(4, new TriceratopsWanderGoal(this, 1.0D));
         this.goalSelector.addGoal(6, new TemptGoal(this, 1.1D, Ingredient.of(UP2ItemTags.TRICERATOPS_FOOD), false));
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(1, new OwnerHurtTargetGoal(this));
@@ -214,19 +213,7 @@ public class Triceratops extends PrehistoricMob {
 
     @Override
     public boolean isFollowingOwner() {
-        return this.getCommand() == 1;
-    }
-
-    @Override
-    public InteractionResult interactTameCommands(Player player, @NotNull InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (this.isTame() && this.isOwnedBy(player) && !this.isFood(stack)) {
-            this.setCommand((this.getCommand() + 1) % 3);
-            player.displayClientMessage(Component.translatable("entity.unusual_prehistory.all.command_" + this.getCommand(), this.getName()), true);
-            this.setOrderedToSit(this.getCommand() == 2);
-            return InteractionResult.SUCCESS;
-        }
-        return super.interactTameCommands(player, hand);
+        return this.getCommand() == 2;
     }
 
     @Override
@@ -344,11 +331,30 @@ public class Triceratops extends PrehistoricMob {
         }
         @Override
         public boolean canUse() {
-            return this.triceratops.getCommand() == 1 && super.canUse();
+            return this.triceratops.getCommand() == 2 && super.canUse();
         }
         @Override
         public boolean canContinueToUse() {
-            return this.triceratops.getCommand() == 1 && super.canContinueToUse();
+            return this.triceratops.getCommand() == 2 && super.canContinueToUse();
+        }
+    }
+
+    private static final class TriceratopsWanderGoal extends WaterAvoidingRandomStrollGoal {
+        private final Triceratops triceratops;
+
+        private TriceratopsWanderGoal(Triceratops mob, double speed) {
+            super(mob, speed);
+            this.triceratops = mob;
+        }
+
+        @Override
+        public boolean canUse() {
+            return (!this.triceratops.isTame() || this.triceratops.getCommand() == 0) && super.canUse();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return (!this.triceratops.isTame() || this.triceratops.getCommand() == 0) && super.canContinueToUse();
         }
     }
 
