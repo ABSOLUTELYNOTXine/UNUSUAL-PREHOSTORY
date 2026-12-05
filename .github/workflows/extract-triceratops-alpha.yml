@@ -12,6 +12,12 @@ jobs:
   extract:
     runs-on: windows-2022
     steps:
+      - name: Checkout pinned AP visual donor
+        uses: actions/checkout@v4
+        with:
+          ref: 34c67daacb9e93ccbd1aaceec12a53b13e608fda
+          path: ap-reference
+
       - name: Download and verify the exact UP-old Alpha archive
         shell: pwsh
         run: |
@@ -70,6 +76,33 @@ jobs:
           Write-Host "Verified Alpha source extracted. Entity: $($entity.FullName)"
           Write-Host "Entity candidates: $($entities.Count); attack goal candidates: $($goals.Count)"
           Write-Host "Java files copied: $((Get-ChildItem -LiteralPath $javaTarget -Recurse -File).Count)"
+          $apRoot = Join-Path $env:GITHUB_WORKSPACE "ap-reference/Average-Prehistory-main/src/main"
+          $apJavaRoot = Join-Path $apRoot "java/com/platypushasnohat/average_prehistory"
+          $apResources = Join-Path $apRoot "resources/assets/average_prehistory"
+          $apJavaTarget = Join-Path $stage "ap-visual/src/main/java"
+          $apResourceTarget = Join-Path $stage "ap-visual/src/main/resources"
+          New-Item -ItemType Directory -Path $apJavaTarget -Force | Out-Null
+          New-Item -ItemType Directory -Path $apResourceTarget -Force | Out-Null
+          $apFiles = @(
+            "client/animations/triceratops/TriceratopsAnimations.java",
+            "client/animations/triceratops/TriceratopsAttackAnimations.java",
+            "client/models/entity/TriceratopsModel.java",
+            "client/renderer/TriceratopsRenderer.java"
+          )
+          foreach ($relative in $apFiles) {
+            $source = Join-Path $apJavaRoot $relative
+            if (-not (Test-Path -LiteralPath $source)) { throw "Missing pinned AP visual source: $source" }
+            $destination = Join-Path $apJavaTarget $relative
+            New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
+            Copy-Item -LiteralPath $source -Destination $destination -Force
+          }
+          $texture = Join-Path $apResources "textures/entity/triceratops/triceratops.png"
+          if (-not (Test-Path -LiteralPath $texture)) { throw "Missing pinned AP Triceratops texture: $texture" }
+          $textureTarget = Join-Path $apResourceTarget "assets/unusual_prehistory/textures/entity/triceratops/triceratops.png"
+          New-Item -ItemType Directory -Path (Split-Path -Parent $textureTarget) -Force | Out-Null
+          Copy-Item -LiteralPath $texture -Destination $textureTarget -Force
+          Write-Host "AP source files copied: $($apFiles.Count)"
+          Write-Host "AP texture copied."
           Write-Host "Resource files copied: $((Get-ChildItem -LiteralPath $resourceTarget -Recurse -File).Count)"
 
       - name: Upload Alpha source and resources for local inspection
