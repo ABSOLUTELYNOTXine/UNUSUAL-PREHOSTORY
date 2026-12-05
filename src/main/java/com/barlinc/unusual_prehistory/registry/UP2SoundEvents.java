@@ -328,5 +328,6 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> TRICERATOPS_DEATH = registerSoundEvent("triceratops_death");
     public static final RegistryObject<SoundEvent> TRICERATOPS_CHATTER = registerSoundEvent("triceratops_chatter");
     public static final RegistryObject<SoundEvent> TRICERATOPS_WARN = registerSoundEvent("triceratops_warn");
+    public static final RegistryObject<SoundEvent> TAIL_SWIPE = registerSoundEvent("tail_swipe");
 
 }
