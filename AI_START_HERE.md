@@ -1,4 +1,4 @@
-**ACTIVE PORT — TYRANNOSAURUS (2026-12-05):** The developer's latest instruction overrides the older AP order for the current task: port Tyrannosaurus now from `original-mods@34c67daacb9e93ccbd1aaceec12a53b13e608fda`. Work is on `port/tyrannosaurus-ap`, PR #4. All 24 Rex animation definitions and AP-scoped acquisition/combat resources are included. Windows 2022 / Java 17 compile gate is running; do not call it build-accepted until it passes. Triceratops remains separately authorized and is not part of this branch.
+**ACTIVE SHARED PORT — TYRANNOSAURUS + TRICERATOPS (2026-12-05):** Both creatures must remain on the same working branch, `port/tyrannosaurus-ap`, PR #4 targeting `main`. The Tyrannosaurus AP content and all 24 Rex animation definitions are integrated. Triceratops model/animation content and its current Alpha-AI adaptation are also present on this branch. Recent Trike corrections align attack timing to the sped-up clips, align its body with entity yaw during attack states, delay melee until it faces its target, and register the `tail_swipe` event. These are source corrections, not in-game acceptance or proof of complete Alpha parity. The latest exact-HEAD Windows 2022 / Java 17 build is still pending.
 
 **ARCHELON — REMOVED 2026-12-04:** The developer rejected this port because the donor texture is too outdated and the required behavior work is not worth continuing. The Archelon entity, spawn egg, attributes, renderer/model, geometry, animations and textures have been removed from active UP3 source. Do not restore this species unless the developer explicitly reauthorizes it. `UP3_ARCHELON_PORT_AUDIT.md` is retained as historical documentation only.
 
@@ -56,9 +56,9 @@ Build #311 remains the prior validated base for the previously accepted Ichthyos
 **PREVIOUS SUCCESSFUL BUILD BEFORE BASELINE #311 — 2026-11-29:** Build #293 (run `46267840270`, tested source commit `b34e0dfa29b85d4797a64b55b15d0250463da625`) passed CI and published its test JARs. It is historical validation only; Build #311 is the current baseline. Its former artifact/release links and checksums are superseded for current testing. Run: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/46267840270
 
 Build #284 contains the corrected Rhizodus historical atlas/resource path and the partial-tick animation adapter fix in all three species. It passed CI, and the user subsequently confirmed the three species work in-game. Build #283 was the rejected pre-correction test build and must not be used for further acceptance checks. Build #284 has passed exact-HEAD CI; its runtime behavior still needs the user's in-game verification.
-Last reconciled: 2026-12-03  
+Last reconciled: 2026-12-05  
 Repository: https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY  
-Working branch: main
+Working branch: `port/tyrannosaurus-ap` (PR #4 targets `main`)
 
 **Read this file first on every new AI session. It overrides contradictory status, priority, branch, runner and progress statements in older documents.** The detailed migration/resource/runtime journals are historical evidence, not live project instructions.
 
@@ -70,7 +70,8 @@ UP3 is the single-mod Forge 1.20.1 implementation based on UP2 1.4.3, with the g
 - Forge 47.2.x (project baseline 47.2.0)
 - Java 17
 - Mod ID: unusual_prehistory
-- Active branch: main
+- Default/base branch: `main`
+- Current working branch: `port/tyrannosaurus-ap`
 - Repository is public.
 
 Do not work on an old branch name such as up3/forge-1.20.1. Do not use the former Xinees/up2-recap location as the active repository.
@@ -117,7 +118,7 @@ Before selecting a creature, inspect the complete old-future-stuff implementatio
 
 7. **Cotylorhynchus and Henodus — donor acquisition source/build verified:** Cotylorhynchus has the donor Rotund Fossil and a plain item using the donor's orphan egg icon; Henodus has only its donor Spawn Egg, with the target-only Fossil/Egg experiment removed. The complete correction passed exact-HEAD Build #393. Client model bake, dedicated-server startup and in-game acceptance remain pending. The global no-plushie rule remains absolute.
 
-8. **Next authorized AP ports:** the Cotylorhynchus/Henodus donor-acquisition correction passed exact-HEAD Build #393. Continue with the separate Animation Lab, inspect all 40 Triceratops/Tyrannosaurus clips and record the developer's decisions; the latest developer instruction prioritizes Tyrannosaurus first; Triceratops remains a later separately authorized AP port. Use only AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`. Preserve every definition; clips not currently model-connected are not to be deleted or dismissed.
+8. **Current combined AP / Triceratops work:** Tyrannosaurus and Triceratops are both active on `port/tyrannosaurus-ap`; do not create a separate Trike branch. Tyrannosaurus assets/implementation use AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`. Triceratops visuals and retained animation definitions use the AP assets, while its gameplay AI and sound behavior must match the Alpha donor inside `ABSOLUTELYNOTXine/UP-old`. The current Trike combat corrections are provisional and do not establish full Alpha parity. Audit the complete Alpha goal/target-goal set, priorities, controls, movement speeds, state lifecycle and sound triggers before marking the Trike port complete.
 
 ## 4. Current implementation and verification state
 
