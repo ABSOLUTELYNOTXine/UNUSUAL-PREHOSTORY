@@ -1,8 +1,8 @@
-> **Scoped AP authorization — Mosasaurus, then Triceratops, then Tyrannosaurus only.** Mosasaurus was explicitly authorized and is already integrated. On 2026-12-03 the developer separately authorized Triceratops followed by Tyrannosaurus from AP commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda. This is not authorization for a general AP merge, other AP species, AP effects or AP-wide systems. Do not modify original-mods/Average-Prehistory-main/. Current order and animation-preservation rules are in AI_START_HERE.md, UP3_NEXT_PRIORITY.md and docs/UP3_ANIMATION_LAB_SPEC.md. Runner policy is GitHub-hosted windows-2022 only.
+> **Scoped AP authorization — Mosasaurus, then Triceratops, then Tyrannosaurus only.** Mosasaurus was explicitly authorized and is already integrated. On 2026-12-03 the developer separately authorized Triceratops and Tyrannosaurus from AP commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda. This is not authorization for a general AP merge, other AP species, AP effects or AP-wide systems. Do not modify original-mods/Average-Prehistory-main/. Current order and animation-preservation rules are in AI_START_HERE.md, UP3_NEXT_PRIORITY.md and docs/UP3_ANIMATION_LAB_SPEC.md. Runner policy is GitHub-hosted windows-2022 only.
 
 # UP3: Average Prehistory integration preparation
 
-This document is a technical reference for AP-to-UP3 compatibility, not permission for a general AP merge. Mosasaurus is already integrated as the approved replacement for Prognathodon. The only additional AP species authorized are Triceratops then Tyrannosaurus, from the exact pinned commit in UP3_REFERENCE_LOCK.json. Their model/animation preview is a separate development tool; do not add its debug code to UP3 main. All other AP species, effects and systems remain deferred.
+This document is a technical reference for AP-to-UP3 compatibility, not permission for a general AP merge. Mosasaurus is already integrated as the approved replacement for Prognathodon. The only additional AP species authorized are Triceratops and Tyrannosaurus, from the exact pinned commit in UP3_REFERENCE_LOCK.json. The developer's latest instruction prioritizes Tyrannosaurus first; Triceratops remains authorized as a separate later port. Their model/animation preview is a separate development tool; do not add its debug code to UP3 main. All other AP species, effects and systems remain deferred.
 
 **UP2 donor source reminder:** all UP2 2.0.0 mob and feature source comparisons for this port use the read-only snapshot [`original-mods/Unusual-Prehistory-2-old-main/`](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/tree/original-mods/Unusual-Prehistory-2-old-main). The official `platypushasnohat/Unusual-Prehistory-2-old` branch `1.20.1` is the Forge target/template, not the source of the new 2.0.0 mobs.
 
@@ -333,3 +333,22 @@ The remaining three structure-tag errors are explicitly open. The smoke test sti
 ## Explicit Mosasaurus source decision
 
 The legacy UP2 1.4.3 Forge Mosasaurus has been removed from the UP3 target branch, including its registrations and species-specific resources. Do not restore it during UP2 migration or merge it alongside AP. The combined project must integrate the Mosasaurus from `Average-Prehistory-main/` only, preserving its `average_prehistory:mosasaurus` ID and AP behavior/resources. UP2 2.0.0's donor registry has no Mosasaurus entry.
+
+
+## Tyrannosaurus scoped implementation status (2026-12-05)
+
+The active branch `port/tyrannosaurus-ap` now contains the scoped Tyrannosaurus port from the exact `original-mods@34c67daacb9e93ccbd1aaceec12a53b13e608fda` AP snapshot. This is not a general AP merge.
+
+Implemented in the branch:
+- AP Tyrannosaurus entity and both species-specific goals, adapted to UP3 Forge 1.20.1 APIs and the centralized `UP3Poses` registry.
+- Original model, renderer, three renderer layers and all AP Rex animation definitions.
+- Original body/eyes variants, egg textures and all nine Rex OGG files.
+- AP-namespaced entity, item, block, effect, sound, layer and pickup-tag registries, attached to the single UP3 mod event bus.
+- Entity attributes, client renderer/model-layer wiring, existing UP3 mount-key packet/network path and Tyrannosaurus camera zoom.
+- AP Tyrant Blade/Crown/Fossil, spawn egg, placeable EggBlock and their required recipe, language, loot and pickup-tag resources.
+- Tyrant Blade's AP combat/death effects and its Tyrant Rampage effect.
+- Tyrant Blade and Tyrant Crown are adjacent after `DIRT_ON_A_STICK` in the UP3 creative tab.
+
+The old AP standalone `@Mod` entrypoint and AP-wide registry/event bootstrap were not copied. Only the APIs and support specifically required by Tyrannosaurus were adapted into the existing UP3 entrypoint/events. AP IDs remain under `average_prehistory`; the main UP3 mod ID remains `unusual_prehistory`.
+
+The held-mob and rider render layers now use `finally` to restore render-blocking state even if nested passenger rendering throws. Static parsing of all imported Rex JSON files passed. The Windows 2022 / Java 17 compile gate is defined in `.github/workflows/up3-tyrannosaurus-check.yml`; do not call the port build-accepted until that job succeeds. Client model baking, dedicated-server startup, in-world behavior and JAR verification remain separate acceptance checks.

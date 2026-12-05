@@ -76,8 +76,8 @@ Lorrainosaurus is already integrated in main. Its land-pursuit quality changes a
 
 Authorized AP scope:
 - Mosasaurus is already integrated as the replacement for Prognathodon.
-- Next AP ports: Triceratops, then Tyrannosaurus, using only commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda.
-- No other AP species, systems, effects or general AP merge are authorized.
+- Tyrannosaurus is the active AP port from pinned commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda, following the developer's latest instruction. Triceratops remains separately authorized and follows after Rex.
+- The Tyrannosaurus-scoped AP gameplay support (Tyrant Rampage, Tyrant Blade, fossil, egg and their required sound/loot/recipe data) is included; no unrelated AP species or general AP merge is authorized.
 
 All 40 Triceratops/Tyrannosaurus animation definitions are retained. Preview them in the separate Animation Lab before deciding how to connect them. See docs/UP3_ANIMATION_LAB_SPEC.md.
 
@@ -86,3 +86,13 @@ Archaeology remains a later migration task and is limited to loot tables for exi
 ## Build policy
 
 GitHub Actions must run on GitHub-hosted windows-2022 only, using Java 17. A build verifies only steps that actually ran. Dedicated-server smoke, client model bake, visual inspection and in-world behavior are separate acceptance gates. When a fresh build publishes, report the direct JAR asset URL.
+
+
+## Active port — Tyrannosaurus (AP)
+
+- Source pin: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY@original-mods`, tree snapshot `34c67daacb9e93ccbd1aaceec12a53b13e608fda`, path `Average-Prehistory-main/`.
+- Working branch: `port/tyrannosaurus-ap`.
+- Imported scope: Rex entity and its two AI goals, model, renderer and rider/held-mob/eyes layers; all three animation-definition classes; normal/eepy/enraged body and eyes textures; nine original OGG files; AP registry IDs under `average_prehistory`; egg block/item, spawn egg, Tyrant Fossil, Crown and Blade; scoped Rampage/Blade effects, recipes, pickup tags and knockout loot.
+- `tyrant_blade` and `tyrant_crown` are adjacent immediately after `DIRT_ON_A_STICK` in the existing UP3 creative tab.
+- Render recursion guards now restore in `finally`.
+- Static JSON parsing passed for every imported Rex blockstate/model/recipe/tag/loot JSON inspected. Java compilation and client/server runtime acceptance remain pending.
