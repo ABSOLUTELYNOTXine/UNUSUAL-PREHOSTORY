@@ -40,3 +40,11 @@ jobs:
       - name: Build Forge mod
         shell: bash
         run: ./gradlew --no-daemon --max-workers=1 --console=plain --stacktrace build
+
+      - name: Upload Forge JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: UP3-Tyrannosaurus-AP
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
