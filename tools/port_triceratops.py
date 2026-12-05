@@ -49,12 +49,18 @@ alpha_root = Path("alpha-donor")
 with zipfile.ZipFile(archive) as zf:
     zf.extractall(alpha_root)
 
-alpha_java = next(alpha_root.rglob("TriceratopsEntity.java")).parent
-alpha_resources = next(alpha_root.rglob("sounds/entity/triceratops"))
-if not (alpha_java / "TriceratopsEntity.java").exists():
+alpha_java_file = next(alpha_root.rglob("TriceratopsEntity.java"), None)
+alpha_goal_source = next(alpha_root.rglob("TriceratopsAttackGoal.java"), None)
+alpha_idle_sound = next(alpha_root.rglob("triceratops_idle_0.ogg"), None)
+if alpha_java_file is None:
     raise RuntimeError("Alpha TriceratopsEntity.java missing")
-if not (alpha_java / "ai/goal/triceratops/TriceratopsAttackGoal.java").exists():
+if alpha_goal_source is None:
     raise RuntimeError("Alpha TriceratopsAttackGoal.java missing")
+if alpha_idle_sound is None:
+    raise RuntimeError("Alpha Triceratops idle OGG missing")
+alpha_java = alpha_java_file.parent
+alpha_resources = alpha_idle_sound.parent
+
 
 # Copy the AP visual rig and its complete animation definitions from the pinned checkout.
 ap_root = ROOT / "ap-reference" / "Average-Prehistory-main" / "src" / "main"
