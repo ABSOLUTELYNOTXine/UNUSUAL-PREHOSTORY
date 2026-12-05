@@ -28,22 +28,25 @@ public class TyrannosaurusHeldMobLayer extends RiderLayer<Tyrannosaurus, Tyranno
             boolean holdSideways = heldMob.getBbHeight() > heldMob.getBbWidth() + 0.2F;
             UnusualPrehistory2.PROXY.releaseRenderingEntity(heldMob.getUUID());
             poseStack.pushPose();
-            getParentModel().translateToMouth(poseStack);
-            poseStack.translate(0, heldMob.getBbWidth() * 0.35F - 0.38F, -0.2F);
-            if (holdSideways) {
-                poseStack.mulPose(Axis.ZP.rotationDegrees(90F));
+            try {
+                getParentModel().translateToMouth(poseStack);
+                poseStack.translate(0, heldMob.getBbWidth() * 0.35F - 0.38F, -0.2F);
+                if (holdSideways) {
+                    poseStack.mulPose(Axis.ZP.rotationDegrees(90F));
+                }
+                poseStack.mulPose(Axis.ZP.rotationDegrees(180F));
+                poseStack.mulPose(Axis.YP.rotationDegrees(riderRot + 180F));
+                if (!holdSideways) {
+                    poseStack.mulPose(Axis.YP.rotationDegrees(90F));
+                }
+                poseStack.translate(0, -heldMob.getBbHeight() * 0.5F, 0);
+                if (!UnusualPrehistory2.PROXY.isFirstPersonPlayer(heldMob)) {
+                    renderPassenger(heldMob, 0, 0, 0, 0, partialTicks, poseStack, bufferSource, packedLight);
+                }
+            } finally {
+                poseStack.popPose();
+                UnusualPrehistory2.PROXY.blockRenderingEntity(heldMob.getUUID());
             }
-            poseStack.mulPose(Axis.ZP.rotationDegrees(180F));
-            poseStack.mulPose(Axis.YP.rotationDegrees(riderRot + 180F));
-            if (!holdSideways) {
-                poseStack.mulPose(Axis.YP.rotationDegrees(90F));
-            }
-            poseStack.translate(0, -heldMob.getBbHeight() * 0.5F, 0);
-            if (!UnusualPrehistory2.PROXY.isFirstPersonPlayer(heldMob)) {
-                renderPassenger(heldMob, 0, 0, 0, 0, partialTicks, poseStack, bufferSource, packedLight);
-            }
-            poseStack.popPose();
-            UnusualPrehistory2.PROXY.blockRenderingEntity(heldMob.getUUID());
         }
     }
 }

@@ -31,12 +31,15 @@ public class TyrannosaurusRiderLayer extends RiderLayer<Tyrannosaurus, Tyrannosa
                 }
                 UnusualPrehistory2.PROXY.releaseRenderingEntity(passenger.getUUID());
                 poseStack.pushPose();
-                poseStack.translate(ridePos.x, ridePos.y - 1.65F + passenger.getBbHeight(), ridePos.z);
-                poseStack.mulPose(Axis.XN.rotationDegrees(180F));
-                poseStack.mulPose(Axis.YN.rotationDegrees(360 - bodyYaw));
-                renderPassenger(passenger, 0, 0, 0, 0, partialTicks, poseStack, bufferSource, packedLight);
-                poseStack.popPose();
-                UnusualPrehistory2.PROXY.blockRenderingEntity(passenger.getUUID());
+                try {
+                    poseStack.translate(ridePos.x, ridePos.y - 1.65F + passenger.getBbHeight(), ridePos.z);
+                    poseStack.mulPose(Axis.XN.rotationDegrees(180F));
+                    poseStack.mulPose(Axis.YN.rotationDegrees(360 - bodyYaw));
+                    renderPassenger(passenger, 0, 0, 0, 0, partialTicks, poseStack, bufferSource, packedLight);
+                } finally {
+                    poseStack.popPose();
+                    UnusualPrehistory2.PROXY.blockRenderingEntity(passenger.getUUID());
+                }
             }
         }
     }
