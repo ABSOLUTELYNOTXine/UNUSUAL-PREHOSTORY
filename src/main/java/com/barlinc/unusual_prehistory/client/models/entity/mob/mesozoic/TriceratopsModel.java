@@ -126,11 +126,10 @@ public class TriceratopsModel extends UP2Model<Triceratops> {
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
         int attackState = entity.getAttackState();
-        boolean attackInProgress = attackState == 21 || attackState == 22 || attackState == 23 || entity.isCharging();
 
         if (entity.isInWater()) {
             this.animateWalk(TriceratopsAnimations.SWIM, limbSwing, limbSwingAmount, 3, 6);
-        } else if (!attackInProgress && !entity.isOrderedToSit()) {
+        } else if (!entity.isOrderedToSit()) {
             if (entity.isRunning()) {
                 this.animateWalk(TriceratopsAnimations.RUN, limbSwing, limbSwingAmount, 1.5F, 3);
             } else {
@@ -154,7 +153,7 @@ public class TriceratopsModel extends UP2Model<Triceratops> {
         if (attackState == 21) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_LEFT_BLEND, ageInTicks, 1.8F);
         if (attackState == 22) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_RIGHT_BLEND, ageInTicks, 1.8F);
         if (attackState == 23 && entity.isChargeWindup()) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.WARN_BLEND, ageInTicks, 1.75F);
-        if (attackState == 23 && entity.isCharging() && !entity.isChargeWindup()) this.animate(entity.chargeAnimationState, TriceratopsAttackAnimations.CHARGE, ageInTicks);
+        if (attackState == 23 && entity.isCharging() && !entity.isChargeWindup()) this.animate(entity.chargeAnimationState, TriceratopsAttackAnimations.CHARGE, ageInTicks, 1.25F);
 
         this.neck.xRot += headPitch * ((float) Math.PI / 180F) / 2;
         this.neck.yRot += netHeadYaw * ((float) Math.PI / 180F) - (netHeadYaw * ((float) Math.PI / 180F)) / 2;

@@ -121,16 +121,18 @@ public class TriceratopsAttackGoal extends Goal {
 
     private void tickChargeAttack(LivingEntity target) {
         this.animTime++;
-        this.triceratops.getNavigation().stop();
         this.triceratops.setCharging(true);
         this.triceratops.setChargeWindup(this.animTime < WARNING_DURATION_TICKS);
 
         if (this.animTime < CHARGE_DIRECTION_LOCK_TICK) {
+            this.triceratops.getNavigation().moveTo(target, 1.0D);
             this.faceTarget(target, 45.0F);
         } else if (this.animTime == CHARGE_DIRECTION_LOCK_TICK) {
+            this.triceratops.getNavigation().stop();
             this.faceTarget(target, 360.0F);
             this.lockChargeDirection(target);
         } else {
+            this.triceratops.getNavigation().stop();
             this.lockChargeHeading();
         }
 
