@@ -21,9 +21,13 @@ jobs:
           $stage = Join-Path $env:GITHUB_WORKSPACE "alpha-trike-source"
           $url = "https://raw.githubusercontent.com/ABSOLUTELYNOTXine/UP-old/main/Unusual-Prehistory-main-final.zip"
           Invoke-WebRequest -Uri $url -OutFile $archive
-          $sha = (Get-FileHash -LiteralPath $archive -Algorithm SHA1).Hash.ToLowerInvariant()
+          $length = (Get-Item -LiteralPath $archive).Length
+          if ($length -ne 23115837) {
+            throw "Unexpected UP-old archive length: $length"
+          }
+          $sha = (& git hash-object $archive).Trim().ToLowerInvariant()
           if ($sha -ne "4dddf59c7fc47e0984907959db62ac294f884e0b") {
-            throw "Unexpected UP-old archive SHA-1: $sha"
+            throw "Unexpected UP-old Git blob SHA: $sha"
           }
           Expand-Archive -LiteralPath $archive -DestinationPath $extract -Force
           $entities = @(Get-ChildItem -LiteralPath $extract -Filter "TriceratopsEntity.java" -Recurse -File)
@@ -53,7 +57,7 @@ jobs:
           $lines = @(
             "Archive: Unusual-Prehistory-main-final.zip",
             "Repository: ABSOLUTELYNOTXine/UP-old",
-            "Archive SHA-1: $sha",
+            "Archive Git blob SHA: $sha",
             "Entity source: $($entity.FullName)",
             "Entity candidates: $($entities.Count)",
             "Attack goal candidates: $($goals.Count)"
