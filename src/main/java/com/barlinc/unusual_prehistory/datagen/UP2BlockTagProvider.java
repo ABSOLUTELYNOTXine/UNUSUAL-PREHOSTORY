@@ -331,9 +331,9 @@ public class UP2BlockTagProvider extends BlockTagsProvider {
                 Blocks.GRASS_BLOCK,
                 Blocks.FERN,
                 Blocks.LARGE_FERN,
-                Blocks.SHORT_GRASS,
-                UP2Blocks.HORSETAIL.get(),
-                UP2Blocks.LARGE_HORSETAIL.get()
+                Blocks.GRASS,
+                HORSETAIL.get(),
+                LARGE_HORSETAIL.get()
         );
 
         this.tag(UP2BlockTags.PSILOPTERUS_DIGGING_BLOCKS).add(
