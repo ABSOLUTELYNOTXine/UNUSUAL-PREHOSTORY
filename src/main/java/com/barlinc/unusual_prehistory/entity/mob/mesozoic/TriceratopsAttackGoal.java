@@ -18,16 +18,17 @@ import java.util.List;
 
 public class TriceratopsAttackGoal extends Goal {
     private static final int STRIKE_DURATION_TICKS = 11;
-    private static final int STRIKE_HIT_TICK = 10;
+    private static final int STRIKE_HIT_TICK = 8;
     private static final int WARNING_DURATION_TICKS = 46;
-    private static final int RAM_START_TICK = WARNING_DURATION_TICKS;
-    private static final int RAM_DURATION_TICKS = 20;
-    private static final int RAM_END_TICK = RAM_START_TICK + RAM_DURATION_TICKS;
+    private static final int CHARGE_DIRECTION_LOCK_TICK = 46;
+    private static final int RAM_START_TICK = 48;
+    private static final int RAM_END_TICK = 64;
 
     private final Triceratops triceratops;
     private int animTime;
     private int chargeCooldown;
     private Vec3 chargeMotion = Vec3.ZERO;
+    private float chargeYaw;
     private final Vec3 chargeOffset = new Vec3(0.0D, 1.4D, 3.5D);
     private final Vec3 strikeOffset = new Vec3(0.0D, 1.4D, 3.3D);
 
@@ -46,16 +47,19 @@ public class TriceratopsAttackGoal extends Goal {
     public void start() {
         this.triceratops.setRunning(!this.triceratops.isVehicle());
         this.triceratops.setCharging(false);
+        this.triceratops.setChargeWindup(false);
         this.triceratops.setAttackState(0);
         this.animTime = 0;
         this.chargeCooldown = 0;
         this.chargeMotion = Vec3.ZERO;
+        this.chargeYaw = this.triceratops.getYRot();
     }
 
     @Override
     public void stop() {
         this.triceratops.setRunning(false);
         this.triceratops.setCharging(false);
+        this.triceratops.setChargeWindup(false);
         this.triceratops.setAttackState(0);
         this.triceratops.getNavigation().stop();
     }
@@ -71,6 +75,7 @@ public class TriceratopsAttackGoal extends Goal {
             case 23 -> this.tickChargeAttack(target);
             default -> {
                 this.chargeCooldown = Math.max(this.chargeCooldown - 1, 0);
+                this.faceTarget(target, 45.0F);
                 this.triceratops.getLookControl().setLookAt(target, 30.0F, 30.0F);
                 this.triceratops.getNavigation().moveTo(target, 1.0D);
 
@@ -81,9 +86,11 @@ public class TriceratopsAttackGoal extends Goal {
                         this.animTime = 0;
                     }
                 } else if (this.chargeCooldown <= 0 && !this.triceratops.isInWater()) {
-                    this.triceratops.setCharging(false);
+                    this.triceratops.setCharging(true);
+                    this.triceratops.setChargeWindup(true);
                     this.triceratops.setAttackState(23);
                     this.animTime = 0;
+                    this.chargeMotion = Vec3.ZERO;
                 }
             }
         }
@@ -91,7 +98,7 @@ public class TriceratopsAttackGoal extends Goal {
 
     private void tickStrikeAttack(LivingEntity target) {
         this.animTime++;
-        this.triceratops.getNavigation().stop();
+        this.triceratops.getNavigation().moveTo(target, 1.0D);
         this.faceTarget(target, 45.0F);
 
         if (this.animTime == STRIKE_HIT_TICK) {
@@ -111,34 +118,28 @@ public class TriceratopsAttackGoal extends Goal {
     private void tickChargeAttack(LivingEntity target) {
         this.animTime++;
         this.triceratops.getNavigation().stop();
-        this.faceTarget(target, 45.0F);
-        this.triceratops.setCharging(this.animTime >= RAM_START_TICK);
+        this.triceratops.setCharging(true);
+        this.triceratops.setChargeWindup(this.animTime < WARNING_DURATION_TICKS);
 
-        if (this.animTime == 5 || this.animTime == 45) {
+        if (this.animTime < CHARGE_DIRECTION_LOCK_TICK) {
+            this.faceTarget(target, 45.0F);
+        } else if (this.animTime == CHARGE_DIRECTION_LOCK_TICK) {
+            this.faceTarget(target, 360.0F);
+            this.lockChargeDirection(target);
+        } else {
+            this.lockChargeHeading();
+        }
+
+        if (this.animTime == 3 || this.animTime == 26) {
             this.triceratops.playSound(UP2SoundEvents.TRICERATOPS_WARN.get(),
                     1.75F, this.triceratops.getVoicePitch());
         }
-        if (this.animTime == 18 || this.animTime == 58) {
+        if (this.animTime == 10 || this.animTime == 33) {
             this.triceratops.playSound(UP2SoundEvents.MAJUNGASAURUS_STEP.get(), 1.25F, 0.8F);
         }
 
-        if (this.animTime == RAM_START_TICK) {
-            this.faceTarget(target, 360.0F);
-            Vec3 delta = new Vec3(
-                    target.getX() - this.triceratops.getX(),
-                    0.0D,
-                    target.getZ() - this.triceratops.getZ()
-            );
-
-            if (delta.lengthSqr() < 1.0E-6D) {
-                float yaw = this.triceratops.getYRot() * Mth.DEG_TO_RAD;
-                delta = new Vec3(-Mth.sin(yaw), 0.0D, Mth.cos(yaw));
-            }
-
-            this.chargeMotion = delta.normalize();
-        }
-
         if (this.animTime >= RAM_START_TICK && this.animTime < RAM_END_TICK) {
+            this.lockChargeHeading();
             this.triceratops.setDeltaMovement(
                     this.chargeMotion.x * 0.88D,
                     this.triceratops.getDeltaMovement().y,
@@ -152,9 +153,40 @@ public class TriceratopsAttackGoal extends Goal {
         if (this.animTime >= RAM_END_TICK) {
             this.animTime = 0;
             this.triceratops.setCharging(false);
+            this.triceratops.setChargeWindup(false);
             this.triceratops.setAttackState(0);
             this.chargeCooldown = this.triceratops.getRandom().nextInt(100) + 50;
         }
+    }
+
+    private void lockChargeDirection(LivingEntity target) {
+        Vec3 delta = new Vec3(
+                target.getX() - this.triceratops.getX(),
+                0.0D,
+                target.getZ() - this.triceratops.getZ()
+        );
+
+        if (delta.lengthSqr() < 1.0E-6D) {
+            float yaw = this.triceratops.getYRot() * Mth.DEG_TO_RAD;
+            delta = new Vec3(-Mth.sin(yaw), 0.0D, Mth.cos(yaw));
+        }
+
+        this.chargeMotion = delta.normalize();
+        this.chargeYaw = this.triceratops.getYRot();
+        this.lockChargeHeading();
+    }
+
+    private void lockChargeHeading() {
+        this.triceratops.setYRot(this.chargeYaw);
+        this.triceratops.yBodyRot = this.chargeYaw;
+        this.triceratops.yHeadRot = this.chargeYaw;
+        this.triceratops.getLookControl().setLookAt(
+                this.triceratops.getX() + this.chargeMotion.x * 8.0D,
+                this.triceratops.getEyeY(),
+                this.triceratops.getZ() + this.chargeMotion.z * 8.0D,
+                360.0F,
+                30.0F
+        );
     }
 
     private boolean isFacingTarget(LivingEntity target, float tolerance) {
