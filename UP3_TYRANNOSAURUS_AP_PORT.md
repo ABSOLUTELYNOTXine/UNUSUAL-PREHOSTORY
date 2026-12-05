@@ -61,3 +61,15 @@ The local build attempt could not run because this environment could not resolve
 - Animation parity audit: all 24 animation definitions across the three AP animation classes match the pinned donor after package/import normalization. Attack and maul goal logic also matches the donor; the model's only pose reference adaptation is APPoses to UP3Poses.
 - Asset audit: every Tyrannosaurus item has its item model and translation key, and all textures referenced by the Tyrannosaurus item models are present in the built JAR. No missing Tyrannosaurus texture reference was found in the archive.
 - Runtime verification still required: confirm two wild/tamed Rexes can damage one another in-game, and visually inspect item rendering, model layers and every animation transition. The CI compile gate cannot replace this client test.
+
+
+## UP2 test-log findings (5 Dec 2026)
+
+- The supplied UP2 log has no Tyrannosaurus crash or missing Rex texture/model report. The repeated "First entity set..." chat messages are from the external target-test helper; the log itself does not record a Rex-vs-Rex damage exchange.
+- It does report an invalid `average_prehistory:triceratops` reference in `tyrannosaurus_cant_pick_up`. Removed that obsolete species reference; kept the existing Tyrannosaurus self-exclusion and optional external targets.
+- It reports 41 absent `unusual_prehistory` item model JSONs plus stale `tar` and `cotylorhynchus_egg` blockstate variants. Those item models are already declared by the UP3 data providers, but the Rex PR compile workflow only ran `build`, so it packaged the stale committed `src/generated/resources` snapshot. The Rex CI now runs `runData` before packaging and verifies the affected model IDs and their English translation keys in the distributable JAR.
+- The log's unrelated missing references/recipe/advancement errors (for example other species tags and old transmogrification recipes) are recorded separately from the Rex changes and have not been silently rewritten as part of this port.
+
+## Current verification boundary
+
+The three AP animation definition classes (24 definitions total), Tyrannosaurus attack goal, maul goal and entity logic were compared with the pinned AP donor. Animation definitions and both goal classes are byte-for-byte identical after package/import normalization; the model differs only by mapping the donor pose enum to UP3's pose enum. Runtime visual parity and Rex-vs-Rex combat still require an in-game check.
