@@ -1,6 +1,9 @@
 name: UP3 Tyrannosaurus AP resource and build gate
 
 on:
+  push:
+    branches:
+      - port/tyrannosaurus-ap
   pull_request:
     branches:
       - main
