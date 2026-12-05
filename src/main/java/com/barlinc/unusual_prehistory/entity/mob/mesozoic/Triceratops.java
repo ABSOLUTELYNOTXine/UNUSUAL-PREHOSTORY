@@ -1,6 +1,7 @@
 package com.barlinc.unusual_prehistory.entity.mob.mesozoic;
 
 import com.barlinc.unusual_prehistory.entity.ai.control.TriceratopsBodyRotationControl;
+import com.barlinc.unusual_prehistory.entity.ai.control.TriceratopsMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.navigation.SmoothGroundNavigation;
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricMob;
 import com.barlinc.unusual_prehistory.registry.UP2Entities;
@@ -71,6 +72,7 @@ public class Triceratops extends PrehistoricMob {
 
     public Triceratops(EntityType<? extends PrehistoricMob> type, Level level) {
         super(type, level);
+        this.moveControl = new TriceratopsMoveControl(this);
         this.setMaxUpStep(1.25F);
         this.refreshDimensions();
     }
