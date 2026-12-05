@@ -195,7 +195,7 @@ def audit_java_renderer_textures(root: Path) -> tuple[list[str], Counter[str]]:
         # AP2Resources, whose namespace comes from AP2Entities.MOD_ID.
         namespace = "unusual_prehistory"
         helper_import = re.search(
-            r"^\\s*import\\s+([\\w.]+Resources)\\s*;",
+            r"^\s*import\s+([\w.]+Resources)\s*;",
             source_text,
             re.MULTILINE,
         )
@@ -207,7 +207,7 @@ def audit_java_renderer_textures(root: Path) -> tuple[list[str], Counter[str]]:
                 except OSError:
                     helper_text = ""
                 namespace_owner = re.search(
-                    r"new\\s+ResourceLocation\\s*\\(\\s*(\\w+)\\.MOD_ID\\b",
+                    r"new\s+ResourceLocation\s*\(\s*(\w+)\.MOD_ID\b",
                     helper_text,
                 )
                 if namespace_owner:
@@ -218,7 +218,7 @@ def audit_java_renderer_textures(root: Path) -> tuple[list[str], Counter[str]]:
                         except OSError:
                             continue
                         namespace_match = re.search(
-                            r'\\bMOD_ID\\s*=\\s*"([^"]+)"',
+                            r'\bMOD_ID\s*=\s*"([^"]+)"',
                             owner_text,
                         )
                         if namespace_match:
