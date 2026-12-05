@@ -49,6 +49,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class Triceratops extends PrehistoricMob {
     private static final EntityDataAccessor<Boolean> CHARGING = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> CHARGE_WINDUP = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> GRAZING = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> HEAD_SHAKING = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> CHATTERING = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
@@ -112,6 +113,7 @@ public class Triceratops extends PrehistoricMob {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(CHARGING, false);
+        this.entityData.define(CHARGE_WINDUP, false);
         this.entityData.define(GRAZING, false);
         this.entityData.define(HEAD_SHAKING, false);
         this.entityData.define(CHATTERING, false);
@@ -125,8 +127,10 @@ public class Triceratops extends PrehistoricMob {
             updateAnimation(this.grazeAnimationState, this.isGrazing(), this.tickCount);
             updateAnimation(this.headShakeAnimationState, this.isHeadShaking(), this.tickCount);
             updateAnimation(this.chatterAnimationState, this.isChattering(), this.tickCount);
-            updateAnimation(this.attackAnimationState, this.getAttackState() == 21 || this.getAttackState() == 22 || (this.getAttackState() == 23 && !this.isCharging()), this.tickCount);
-            updateAnimation(this.chargeAnimationState, this.isCharging(), this.tickCount);
+            int attackState = this.getAttackState();
+            boolean chargeWarning = attackState == 23 && this.isChargeWindup();
+            updateAnimation(this.attackAnimationState, attackState == 21 || attackState == 22 || chargeWarning, this.tickCount);
+            updateAnimation(this.chargeAnimationState, attackState == 23 && this.isCharging() && !this.isChargeWindup(), this.tickCount);
             boolean idle = this.getDeltaMovement().horizontalDistanceSqr() < 1.0E-6D
                     && !this.isInWater() && !this.isSitting() && !this.isOrderedToSit()
                     && this.getAttackState() == 0;
@@ -174,6 +178,8 @@ public class Triceratops extends PrehistoricMob {
 
     public void setCharging(boolean value) { this.entityData.set(CHARGING, value); }
     public boolean isCharging() { return this.entityData.get(CHARGING); }
+    public void setChargeWindup(boolean value) { this.entityData.set(CHARGE_WINDUP, value); }
+    public boolean isChargeWindup() { return this.entityData.get(CHARGE_WINDUP); }
     public void setGrazing(boolean value) { this.entityData.set(GRAZING, value); }
     public boolean isGrazing() { return this.entityData.get(GRAZING); }
     public void setHeadShaking(boolean value) { this.entityData.set(HEAD_SHAKING, value); }
