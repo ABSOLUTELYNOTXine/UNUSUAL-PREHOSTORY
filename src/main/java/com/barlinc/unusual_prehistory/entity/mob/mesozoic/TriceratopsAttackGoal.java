@@ -180,6 +180,12 @@ public class TriceratopsAttackGoal extends Goal {
         this.triceratops.setYRot(this.chargeYaw);
         this.triceratops.yBodyRot = this.chargeYaw;
         this.triceratops.yHeadRot = this.chargeYaw;
+        this.triceratops.getMoveControl().setWantedPosition(
+                this.triceratops.getX(),
+                this.triceratops.getY(),
+                this.triceratops.getZ(),
+                0.0D
+        );
         this.triceratops.getLookControl().setLookAt(
                 this.triceratops.getX() + this.chargeMotion.x * 8.0D,
                 this.triceratops.getEyeY(),
