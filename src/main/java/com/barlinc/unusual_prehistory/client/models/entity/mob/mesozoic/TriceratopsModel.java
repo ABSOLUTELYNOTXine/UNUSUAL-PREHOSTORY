@@ -153,8 +153,8 @@ public class TriceratopsModel extends UP2Model<Triceratops> {
 
         if (attackState == 21) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_LEFT_BLEND, ageInTicks, 1.8F);
         if (attackState == 22) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_RIGHT_BLEND, ageInTicks, 1.8F);
-        if (attackState == 23 && !entity.isCharging()) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.WARN_BLEND, ageInTicks, 1.75F);
-        if (entity.isCharging()) this.animate(entity.chargeAnimationState, TriceratopsAttackAnimations.CHARGE, ageInTicks);
+        if (attackState == 23 && entity.isChargeWindup()) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.WARN_BLEND, ageInTicks, 1.75F);
+        if (attackState == 23 && entity.isCharging() && !entity.isChargeWindup()) this.animate(entity.chargeAnimationState, TriceratopsAttackAnimations.CHARGE, ageInTicks);
 
         this.neck.xRot += headPitch * ((float) Math.PI / 180F) / 2;
         this.neck.yRot += netHeadYaw * ((float) Math.PI / 180F) - (netHeadYaw * ((float) Math.PI / 180F)) / 2;
