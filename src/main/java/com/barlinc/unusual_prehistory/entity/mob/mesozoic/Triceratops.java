@@ -28,6 +28,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
@@ -72,11 +74,14 @@ public class Triceratops extends PrehistoricMob {
     private boolean lastOrderedToSit;
     private int sitTransitionTicks;
     private boolean hasRunningAttributes;
+    private Vec3 traceLastPosition;
+    private int traceTailTicks;
 
     public Triceratops(EntityType<? extends PrehistoricMob> type, Level level) {
         super(type, level);
         this.moveControl = new TriceratopsMoveControl(this);
         this.setMaxUpStep(1.25F);
+        this.traceLastPosition = this.position();
         this.refreshDimensions();
     }
 
@@ -93,16 +98,20 @@ public class Triceratops extends PrehistoricMob {
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(0, new SitWhenOrderedToGoal(this));
-        this.goalSelector.addGoal(1, new IdleStateGoal(this));
-        this.goalSelector.addGoal(2, new TriceratopsAttackGoal(this));
-        this.goalSelector.addGoal(3, new TriceratopsFollowOwnerGoal(this, 1.2D, 5.0F, 2.0F, false));
-        this.goalSelector.addGoal(4, new TriceratopsWanderGoal(this, 1.0D));
-        this.goalSelector.addGoal(6, new TemptGoal(this, 1.1D, Ingredient.of(UP2ItemTags.TRICERATOPS_FOOD), false));
-        this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
-        this.targetSelector.addGoal(1, new OwnerHurtTargetGoal(this));
-        this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
+        this.addTracedGoal(this.goalSelector, 0, new FloatGoal(this), "FloatGoal");
+        this.addTracedGoal(this.goalSelector, 0, new SitWhenOrderedToGoal(this), "SitWhenOrderedToGoal");
+        this.addTracedGoal(this.goalSelector, 1, new IdleStateGoal(this), "IdleStateGoal");
+        this.addTracedGoal(this.goalSelector, 2, new TriceratopsAttackGoal(this), "TriceratopsAttackGoal");
+        this.addTracedGoal(this.goalSelector, 3, new TriceratopsFollowOwnerGoal(this, 1.2D, 5.0F, 2.0F, false), "TriceratopsFollowOwnerGoal");
+        this.addTracedGoal(this.goalSelector, 4, new TriceratopsWanderGoal(this, 1.0D), "TriceratopsWanderGoal");
+        this.addTracedGoal(this.goalSelector, 6, new TemptGoal(this, 1.1D, Ingredient.of(UP2ItemTags.TRICERATOPS_FOOD), false), "TemptGoal");
+        this.addTracedGoal(this.targetSelector, 1, new OwnerHurtByTargetGoal(this), "OwnerHurtByTargetGoal");
+        this.addTracedGoal(this.targetSelector, 1, new OwnerHurtTargetGoal(this), "OwnerHurtTargetGoal");
+        this.addTracedGoal(this.targetSelector, 2, new HurtByTargetGoal(this), "HurtByTargetGoal");
+    }
+
+    private void addTracedGoal(GoalSelector selector, int priority, Goal goal, String label) {
+        selector.addGoal(priority, new TriceratopsTraceGoal(this, label, priority, goal));
     }
 
     @Override
@@ -129,6 +138,7 @@ public class Triceratops extends PrehistoricMob {
     @Override
     public void tick() {
         super.tick();
+        this.updateTraceState();
 
         boolean running = this.isRunning();
         if (running != this.hasRunningAttributes) {
@@ -151,6 +161,47 @@ public class Triceratops extends PrehistoricMob {
             else this.idleAnimationState.stop();
             this.updateSittingAnimationStates();
         }
+    }
+
+    public boolean isTraceLoggingActive() {
+        LivingEntity target = this.getTarget();
+        return !this.level().isClientSide
+                && (this.traceTailTicks > 0
+                || target != null && target.isAlive()
+                || this.getAttackState() != 0
+                || this.isCharging());
+    }
+
+    public Vec3 getTracePositionDelta() {
+        return this.traceLastPosition == null ? Vec3.ZERO : this.position().subtract(this.traceLastPosition);
+    }
+
+    private void updateTraceState() {
+        if (this.level().isClientSide) {
+            return;
+        }
+
+        LivingEntity target = this.getTarget();
+        boolean combatActive = target != null && target.isAlive()
+                || this.getAttackState() != 0
+                || this.isCharging();
+
+        if (combatActive) {
+            if (this.traceTailTicks == 0) {
+                TriceratopsTrace.log(this, "TRACE_SESSION_START", "targetAcquiredOrAttackStarted=true");
+            }
+            this.traceTailTicks = 200;
+        } else if (this.traceTailTicks > 0) {
+            this.traceTailTicks--;
+        }
+
+        if (this.traceTailTicks > 0) {
+            TriceratopsTrace.log(this, "ENTITY_TICK",
+                    "postSuperTickDisplacement=" + this.getTracePositionDelta()
+                            + " remainingTailTicks=" + this.traceTailTicks);
+        }
+
+        this.traceLastPosition = this.position();
     }
 
     private static void updateAnimation(AnimationState state, boolean active, int tickCount) {

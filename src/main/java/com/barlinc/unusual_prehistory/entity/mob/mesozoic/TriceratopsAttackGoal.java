@@ -44,7 +44,12 @@ public class TriceratopsAttackGoal extends Goal {
     @Override
     public boolean canUse() {
         LivingEntity target = this.triceratops.getTarget();
-        return target != null && target.isAlive();
+        boolean ready = target != null && target.isAlive();
+        if (ready) {
+            TriceratopsTrace.log(this.triceratops, "ATTACK_CAN_USE",
+                    "target=" + target.getType() + "#" + target.getId());
+        }
+        return ready;
     }
 
     @Override
@@ -58,10 +63,14 @@ public class TriceratopsAttackGoal extends Goal {
         this.chargeMotion = Vec3.ZERO;
         this.chargeYaw = this.triceratops.getYRot();
         this.ramImpactSoundPlayed = false;
+        TriceratopsTrace.log(this.triceratops, "ATTACK_GOAL_START",
+                "animTime=" + this.animTime + " chargeCooldown=" + this.chargeCooldown);
     }
 
     @Override
     public void stop() {
+        TriceratopsTrace.log(this.triceratops, "ATTACK_GOAL_STOP",
+                "animTime=" + this.animTime + " chargeCooldown=" + this.chargeCooldown);
         this.triceratops.setRunning(false);
         this.triceratops.setCharging(false);
         this.triceratops.setChargeWindup(false);
@@ -75,6 +84,12 @@ public class TriceratopsAttackGoal extends Goal {
         if (target == null || !target.isAlive()) return;
 
         double distance = this.triceratops.distanceToSqr(target);
+        TriceratopsTrace.log(this.triceratops, "ATTACK_GOAL_TICK",
+                "animTime=" + this.animTime
+                        + " chargeCooldown=" + this.chargeCooldown
+                        + " targetDistanceSqr=" + distance
+                        + " chargeMotion=" + this.chargeMotion
+                        + " chargeYaw=" + this.chargeYaw);
         switch (this.triceratops.getAttackState()) {
             case 21, 22 -> this.tickStrikeAttack(target);
             case 23 -> this.tickChargeAttack(target);
@@ -178,7 +193,17 @@ public class TriceratopsAttackGoal extends Goal {
             }
         }
 
+        TriceratopsTrace.log(this.triceratops, "CHARGE_PHASE",
+                "animTime=" + this.animTime
+                        + " phase=" + (this.animTime < RAM_START_TICK ? "WARN" : this.animTime < RAM_END_TICK ? "RAM" : "RECOVERY")
+                        + " ramWindow=" + RAM_START_TICK + "-" + (RAM_END_TICK - 1)
+                        + " chargeMotion=" + this.chargeMotion
+                        + " chargeYaw=" + this.chargeYaw
+                        + " impactSoundPlayed=" + this.ramImpactSoundPlayed);
+
         if (this.animTime >= RAM_END_TICK) {
+            TriceratopsTrace.log(this.triceratops, "CHARGE_FINISH",
+                    "animTime=" + this.animTime + " cooldownBeforeReset=" + this.chargeCooldown);
             this.animTime = 0;
             this.triceratops.setCharging(false);
             this.triceratops.setChargeWindup(false);
