@@ -134,7 +134,8 @@ The latest source correction addresses the observed timing/facing failures and r
 
 - Alpha's swipe animation sound keyframe is at 0.5 seconds. The current AP swipe clips are played at 1.8x, so that donor impact cue maps to approximately 0.278 seconds / tick 6. Swipe damage and the `tail_swipe` cue are now triggered together at tick 6. The 1.0-second clip at 1.8x takes approximately 11.1 ticks, so the swipe state ends at tick 11.
 - The 4.0-second `WARN_BLEND` is played at 1.75x and takes approximately 45.7 game ticks. A synchronized `CHARGE_WINDUP` flag keeps this clip active through the warning phase, then switches to the looping `CHARGE` clip at tick 46.
-- The horizontal ram vector and yaw are sampled once at tick 46. The ram movement/hitbox window follows Alpha at ticks 48–63 and ends at tick 64. After the vector is locked, the goal no longer faces the target; it reapplies the stored yaw and uses the stored vector for movement and the forward hitbox.
+- The horizontal ram vector and yaw are sampled once at tick 46. The requested timing correction starts ram movement and its hitbox on that same tick, removing the two-tick idle gap after the warning animation. The 16-tick ram window is now ticks 46–61 and ends at tick 62. After the vector is locked, the goal no longer faces the target; it reapplies the stored yaw and uses the stored vector for movement and the forward hitbox.
+- The Triceratops swipe hitbox expands by an additional 0.5 block on each AABB axis. Its damage value and tick-6 impact timing are unchanged.
 - A Triceratops-specific `TriceratopsMoveControl` suppresses navigation-driven body yaw changes for attack states 21–23. This prevents the common `PrehistoricMoveControl` from turning the animal toward a pathfinding waypoint during a swipe or ram while retaining normal movement/jump handling. During the locked ram phase the goal also replaces stale wanted movement coordinates with the current position.
 - `TriceratopsBodyRotationControl` aligns the client body/head yaw to the synced entity yaw during combat states.
 - Alpha's running-speed behavior is restored: the base movement speed is 0.34 while `isRunning()` is true and 0.15 otherwise.
@@ -142,7 +143,7 @@ The latest source correction addresses the observed timing/facing failures and r
 
 The AP timing conversion is specific to the current visual clips and playback multipliers. The no-rotation-after-lock behavior is an explicit developer-requested rule for the active ram phase.
 
-This does not mean full Alpha parity is complete. Goal/target-goal priorities, target filtering, helper dependencies, exact missing stomp/swipe sound assets, synchronized animation start, hitbox placement and the live-world attack sequence still require verification. CI can check code/resource integrity and compilation; it cannot confirm the mob's in-game appearance or combat behavior.
+This does not mean full Alpha parity is complete. Goal/target-goal priorities, target filtering, helper dependencies, exact missing stomp/swipe sound assets, synchronized animation start and the live-world attack sequence still require verification. The requested ram timing and swipe-hitbox adjustments are source-integrated but still need in-game acceptance. CI can check code/resource integrity and compilation; it cannot confirm the mob's in-game appearance or combat behavior.
 
 ## Known source-state note
 

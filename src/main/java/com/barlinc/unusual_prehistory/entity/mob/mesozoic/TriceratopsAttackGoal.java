@@ -21,8 +21,9 @@ public class TriceratopsAttackGoal extends Goal {
     private static final int STRIKE_HIT_TICK = 6;
     private static final int WARNING_DURATION_TICKS = 46;
     private static final int CHARGE_DIRECTION_LOCK_TICK = 46;
-    private static final int RAM_START_TICK = 48;
-    private static final int RAM_END_TICK = 64;
+    private static final int RAM_START_TICK = 46;
+    private static final int RAM_END_TICK = 62;
+    private static final double STRIKE_HITBOX_RADIUS_BONUS = 0.5D;
 
     private final Triceratops triceratops;
     private int animTime;
@@ -102,7 +103,10 @@ public class TriceratopsAttackGoal extends Goal {
         this.faceTarget(target, 45.0F);
 
         if (this.animTime == STRIKE_HIT_TICK) {
-            this.hitbox(this.strikeOffset, 0.6D, 0.75D, 0.6D,
+            this.hitbox(this.strikeOffset,
+                    0.6D + STRIKE_HITBOX_RADIUS_BONUS,
+                    0.75D + STRIKE_HITBOX_RADIUS_BONUS,
+                    0.6D + STRIKE_HITBOX_RADIUS_BONUS,
                     (float) this.triceratops.getAttributeValue(Attributes.ATTACK_DAMAGE),
                     1.5F, false, true);
             this.triceratops.playSound(UP2SoundEvents.TAIL_SWIPE.get(),
