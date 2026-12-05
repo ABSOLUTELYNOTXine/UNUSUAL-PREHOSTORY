@@ -1,6 +1,6 @@
 # UP3 Tyrannosaurus AP Port
 
-Status: source integration assembled on a dedicated branch; **not yet build- or runtime-verified**.
+Status: integrated on a dedicated branch; Windows Forge build verified. In-game behavior still needs a client test.
 
 ## Source and scope
 
@@ -52,3 +52,12 @@ AP generated JSON was moved into `src/main/resources` so the UP3 data-generation
 5. Verify the Tyrant Blade hit/death effects and sound event playback.
 
 The local build attempt could not run because this environment could not resolve `github.com`. No successful build is claimed.
+
+
+## Follow-up audit and fixes
+
+- Same-species combat: Tyrannosaurus instances no longer inherit the same-owner tame-alliance exclusion against each other. Explicit shared scoreboard teams remain allied; all other alliance behavior is unchanged.
+- Localization: added `ru_ru.json` entries for the Tyrannosaurus, its spawn egg, fossil, blade, crown, placeable egg, effect and sound subtitles.
+- Animation parity audit: all 24 animation definitions across the three AP animation classes match the pinned donor after package/import normalization. Attack and maul goal logic also matches the donor; the model's only pose reference adaptation is APPoses to UP3Poses.
+- Asset audit: every Tyrannosaurus item has its item model and translation key, and all textures referenced by the Tyrannosaurus item models are present in the built JAR. No missing Tyrannosaurus texture reference was found in the archive.
+- Runtime verification still required: confirm two wild/tamed Rexes can damage one another in-game, and visually inspect item rendering, model layers and every animation transition. The CI compile gate cannot replace this client test.
