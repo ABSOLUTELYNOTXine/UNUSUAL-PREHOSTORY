@@ -24,18 +24,20 @@ public class TriceratopsBodyRotationControl extends BodyRotationControl {
 
     @Override
     public void clientTick() {
-        if (this.entity instanceof Triceratops triceratops
-                && triceratops.getAttackState() >= 21 && triceratops.getAttackState() <= 23) {
-            this.entity.yBodyRot = this.entity.getYRot();
-            this.entity.yHeadRot = this.entity.getYRot();
-            return;
-        }
         for (int i = HISTORY_SIZE - 1; i > 0; i--) {
             this.historyX[i] = this.historyX[i - 1];
             this.historyZ[i] = this.historyZ[i - 1];
         }
         this.historyX[0] = this.entity.getX();
         this.historyZ[0] = this.entity.getZ();
+
+        if (this.entity instanceof Triceratops triceratops
+                && triceratops.getAttackState() >= 21 && triceratops.getAttackState() <= 23) {
+            this.entity.yBodyRot = this.entity.getYRot();
+            this.entity.yHeadRot = this.entity.getYRot();
+            return;
+        }
+
         double dx = mean(this.historyX, 0) - mean(this.historyX, HISTORY_SIZE / 2);
         double dz = mean(this.historyZ, 0) - mean(this.historyZ, HISTORY_SIZE / 2);
         double distanceSquared = dx * dx + dz * dz;
