@@ -132,15 +132,17 @@ The Triceratops entity, model, renderer and combat adaptation remain on the same
 
 The latest source correction addresses the observed timing/facing failures and restores the donor running-speed switch:
 
-- Swipe clips are 1.0-second AP definitions played at 1.8x. Their visible contact motion peaks at the 0.6667-second keyframe, which maps to roughly tick 7.4; the damage and `tail_swipe` cue are therefore synchronized at tick 8. The swipe state ends at tick 11.
-- The 4.0-second `WARN_BLEND` is played at 1.75x and takes approximately 45.7 game ticks. A synchronized `CHARGE_WINDUP` flag keeps this clip active through the warning phase, then switches to the looping `CHARGE` clip at tick 46. This separates the warning pose from the charge loop rather than using the generic `isCharging` flag for both clips.
-- The horizontal ram vector and yaw are sampled once at tick 46. The ram movement/hitbox window follows the Alpha goal at ticks 48–63 and ends at tick 64. After the vector is locked, the goal no longer faces the target; it reapplies the stored yaw and uses the stored vector for movement and the forward hitbox. The client body-rotation controller also holds body/head yaw to the synced entity yaw during attack states.
-- Alpha's warning timeline cues (0.25, 0.875, 2.25 and 2.875 seconds) are converted to the current 1.75x AP playback rate: warning cues at ticks 3 and 26, stomp cues at ticks 10 and 33. The stomp cue remains mapped to the existing UP3 Majungasaurus-step event because that is the current registered event used by this Trike port.
-- Alpha changes movement speed from 0.15 to 0.34 while `isRunning()` is true. UP3 now applies the same base-speed switch rather than merely setting the synced running flag.
+- Swipe clips are 1.0-second AP definitions played at 1.8x. Their visible contact motion peaks at the 0.6667-second keyframe, which maps to about tick 7.4; damage and the `tail_swipe` cue are triggered at tick 8. The swipe state ends at tick 11.
+- The 4.0-second `WARN_BLEND` is played at 1.75x and takes approximately 45.7 game ticks. A synchronized `CHARGE_WINDUP` flag keeps this clip active through the warning phase, then switches to the looping `CHARGE` clip at tick 46.
+- The horizontal ram vector and yaw are sampled once at tick 46. The ram movement/hitbox window follows Alpha at ticks 48–63 and ends at tick 64. After the vector is locked, the goal no longer faces the target; it reapplies the stored yaw and uses the stored vector for movement and the forward hitbox.
+- A Triceratops-specific `TriceratopsMoveControl` suppresses navigation-driven body yaw changes for attack states 21–23. This prevents the common `PrehistoricMoveControl` from turning the animal toward a pathfinding waypoint during a swipe or ram while retaining its normal movement/jump handling. During the locked ram phase the goal also replaces stale wanted movement coordinates with the current position.
+- `TriceratopsBodyRotationControl` aligns the client body/head yaw to the synced entity yaw during combat states.
+- Alpha's running-speed behavior is restored: the base movement speed is 0.34 while `isRunning()` is true and 0.15 otherwise.
+- Warning timeline cues are mapped through the AP playback multiplier at ticks 3 and 26; stomp cues at ticks 10 and 33. The stomp sound currently uses the UP3 Majungasaurus-step event.
 
-The attack state values and core timing windows follow the Alpha `TriceratopsAttackGoal`; the no-rotation-after-lock requirement is an explicit developer-requested correction to the donor's continued target tracking. The AP animation timing conversion is specific to the current visual clips and playback multipliers.
+The AP timing conversion is specific to the current visual clips and playback multipliers. The no-rotation-after-lock behavior is an explicit developer-requested rule for the active ram phase.
 
-This is not a claim that all Alpha parity work is complete. Goal/target-goal and helper parity, client animation/network timing, sound playback, hitbox placement and all in-game outcomes still require verification. CI only checks source/resource integrity and compilation; it cannot confirm the mob looks or behaves correctly in a live world.
+This does not mean full Alpha parity is complete. Goal/target-goal priorities, target filtering, helper dependencies, synchronized animation start, all sound triggers, hitbox placement and the live-world attack sequence still require verification. CI can check code/resource integrity and compilation; it cannot confirm the mob's in-game appearance or combat behavior.
 
 ## Known source-state note
 
