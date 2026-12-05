@@ -166,7 +166,7 @@ public class TriceratopsAttackGoal extends Goal {
     private float getTargetYaw(LivingEntity target) {
         double dx = target.getX() - this.triceratops.getX();
         double dz = target.getZ() - this.triceratops.getZ();
-        return Mth.atan2(dz, dx) * Mth.RAD_TO_DEG - 90.0F;
+        return (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG - 90.0F);
     }
 
     private void faceTarget(LivingEntity target, float maxTurn) {
