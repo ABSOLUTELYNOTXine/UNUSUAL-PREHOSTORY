@@ -128,18 +128,19 @@ The port is ready to hand over only when:
 
 ## Current implementation note — 2026-12-05
 
-The Triceratops entity, model, renderer and provisional combat adaptation are now present on the same `port/tyrannosaurus-ap` branch as Tyrannosaurus. Do not create a separate Triceratops branch.
+The Triceratops entity, model, renderer and combat adaptation remain on the same `port/tyrannosaurus-ap` branch as Tyrannosaurus. Do not create a separate Triceratops branch.
 
-The current Triceratops combat code has received timing and facing corrections:
-- `SWIPE_LEFT_BLEND` / `SWIPE_RIGHT_BLEND` are 1.0-second clips played at 1.8x, so their effective duration is approximately 11 game ticks; the strike state now ends at that duration, with the hit window at tick 10.
-- `WARN_BLEND` is 4.0 seconds played at 1.75x, so its effective duration is approximately 46 game ticks; the windup ends at that point.
-- `CHARGE` is a 0.5-second looping clip, or 10 ticks per loop; the current ram state lasts 20 ticks (two loops).
-- During attack states 21–23, the client body/head rotation is aligned with the synced entity yaw. The attack goal turns the entity toward its target, only starts a close swipe once the entity yaw is within 22.5 degrees of the target, and uses that same yaw for the front hitbox.
-- The generic `tail_swipe` event is currently played at the swipe hit frame. `triceratops_warn` and the reused `majungasaurus_step` event are currently triggered at fixed windup/charge ticks.
+The latest source correction addresses the observed timing/facing failures and restores the donor running-speed switch:
 
-These timings are an adaptation to the current AP animation clips, not proof that Alpha uses the same attack goal or sound schedule. The donor archive's full Alpha AI dependency set still needs a source-by-source parity audit: goal and target-goal priorities, target filtering/acquisition, movement/body/look controls, speeds, attack states, NBT/synced fields and exact sound triggers. Do not mark Alpha parity complete based only on the current TriceratopsAttackGoal.
+- Swipe clips are 1.0-second AP definitions played at 1.8x. Their visible contact motion peaks at the 0.6667-second keyframe, which maps to roughly tick 7.4; the damage and `tail_swipe` cue are therefore synchronized at tick 8. The swipe state ends at tick 11.
+- The 4.0-second `WARN_BLEND` is played at 1.75x and takes approximately 45.7 game ticks. A synchronized `CHARGE_WINDUP` flag keeps this clip active through the warning phase, then switches to the looping `CHARGE` clip at tick 46. This separates the warning pose from the charge loop rather than using the generic `isCharging` flag for both clips.
+- The horizontal ram vector and yaw are sampled once at tick 46. The ram movement/hitbox window follows the Alpha goal at ticks 48–63 and ends at tick 64. After the vector is locked, the goal no longer faces the target; it reapplies the stored yaw and uses the stored vector for movement and the forward hitbox. The client body-rotation controller also holds body/head yaw to the synced entity yaw during attack states.
+- Alpha's warning timeline cues (0.25, 0.875, 2.25 and 2.875 seconds) are converted to the current 1.75x AP playback rate: warning cues at ticks 3 and 26, stomp cues at ticks 10 and 33. The stomp cue remains mapped to the existing UP3 Majungasaurus-step event because that is the current registered event used by this Trike port.
+- Alpha changes movement speed from 0.15 to 0.34 while `isRunning()` is true. UP3 now applies the same base-speed switch rather than merely setting the synced running flag.
 
-At the time of this note, exact-HEAD CI for the shared branch is queued/running. In-game turning, target tracking, hitbox alignment, attack animation and sound timing remain unverified until the developer tests the resulting JAR.
+The attack state values and core timing windows follow the Alpha `TriceratopsAttackGoal`; the no-rotation-after-lock requirement is an explicit developer-requested correction to the donor's continued target tracking. The AP animation timing conversion is specific to the current visual clips and playback multipliers.
+
+This is not a claim that all Alpha parity work is complete. Goal/target-goal and helper parity, client animation/network timing, sound playback, hitbox placement and all in-game outcomes still require verification. CI only checks source/resource integrity and compilation; it cannot confirm the mob looks or behaves correctly in a live world.
 
 ## Known source-state note
 
