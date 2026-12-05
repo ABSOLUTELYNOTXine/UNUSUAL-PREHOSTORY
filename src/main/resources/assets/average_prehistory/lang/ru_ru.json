@@ -1,0 +1,15 @@
+{
+  "block.average_prehistory.tyrannosaurus_egg": "Яйцо тираннозавра",
+  "effect.average_prehistory.tyrant_rampage": "Ярость тиранна",
+  "effect.average_prehistory.tyrant_rampage.description": "Получает дополнительную броню и урон по мере снижения здоровья",
+  "entity.average_prehistory.tyrannosaurus": "Тираннозавр",
+  "item.average_prehistory.tyrannosaurus_spawn_egg": "Яйцо призыва тираннозавра",
+  "item.average_prehistory.tyrant_blade": "Клинок тиранна",
+  "item.average_prehistory.tyrant_crown": "Корона тиранна",
+  "item.average_prehistory.tyrant_fossil": "Окаменелость тираннозавра",
+  "subtitles.tyrannosaurus_bite": "Тираннозавр кусает",
+  "subtitles.tyrannosaurus_death": "Тираннозавр погибает",
+  "subtitles.tyrannosaurus_hurt": "Тираннозавр получает урон",
+  "subtitles.tyrannosaurus_idle": "Тираннозавр ворчит",
+  "subtitles.tyrannosaurus_step": "Шаги тираннозавра"
+}

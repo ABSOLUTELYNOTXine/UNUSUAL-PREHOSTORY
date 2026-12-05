@@ -546,6 +546,14 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
     
     
         this.tag(UP2ItemTags.VELOCIRAPTOR_RECIPE_MAPPINGS).add(UP2Items.PETRIFIED_EGG.get(), UP2Items.VELOCIRAPTOR_EGG.get());
+
+        this.tag(UP2ItemTags.TRICERATOPS_FOOD).add(
+                UP2Items.GINKGO_FRUIT.get(),
+                UP2Blocks.HORSETAIL.get().asItem(),
+                UP2Blocks.LARGE_HORSETAIL.get().asItem(),
+                Items.SWEET_BERRIES
+        );
+        this.tag(UP2ItemTags.TRICERATOPS_TAMES).add(UP2Items.GINKGO_FRUIT.get());
     }
 
 }

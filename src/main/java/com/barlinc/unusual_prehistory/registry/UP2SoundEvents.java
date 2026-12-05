@@ -323,4 +323,11 @@ public class UP2SoundEvents {
     public static final RegistryObject<SoundEvent> VELOCIRAPTOR_IDLE = registerSoundEvent("velociraptor_idle");
     public static final RegistryObject<SoundEvent> VELOCIRAPTOR_SEARCH = registerSoundEvent("velociraptor_search");
 
+    public static final RegistryObject<SoundEvent> TRICERATOPS_IDLE = registerSoundEvent("triceratops_idle");
+    public static final RegistryObject<SoundEvent> TRICERATOPS_HURT = registerSoundEvent("triceratops_hurt");
+    public static final RegistryObject<SoundEvent> TRICERATOPS_DEATH = registerSoundEvent("triceratops_death");
+    public static final RegistryObject<SoundEvent> TRICERATOPS_CHATTER = registerSoundEvent("triceratops_chatter");
+    public static final RegistryObject<SoundEvent> TRICERATOPS_WARN = registerSoundEvent("triceratops_warn");
+    public static final RegistryObject<SoundEvent> TAIL_SWIPE = registerSoundEvent("tail_swipe");
+
 }

@@ -182,6 +182,7 @@ public class UP2ItemModelProvider extends ItemModelProvider {
         this.item(UP2Blocks.DESMATOSUCHUS_EGG);
         this.item(PSILOPTERUS_EGG);
         this.item(VELOCIRAPTOR_EGG);
+        this.item(TRICERATOPS_EGG);
         this.item(BRONTOSCORPIO_EMBRYO);
         this.item(THYLACINE_EMBRYO);
         this.item(WOOLLY_MAMMOTH_EMBRYO);

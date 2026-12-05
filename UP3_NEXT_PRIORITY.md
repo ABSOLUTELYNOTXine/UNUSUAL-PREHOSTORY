@@ -1,3 +1,5 @@
+**CURRENT DEVELOPER OVERRIDE — 2026-12-05:** The active request is Tyrannosaurus from the pinned AP snapshot, ahead of the older Animation Lab → Triceratops order. The scoped port is on `port/tyrannosaurus-ap`, draft PR #4. This does not authorize any other AP species or systems; Triceratops remains separately authorized after Rex.
+
 # UP3 current work order
 
 Last reconciled: 2026-12-03  
@@ -21,7 +23,7 @@ Build #393 validates source/resources/package at its tested commit. Client model
 
 ## Scoped immediate port exception
 
-**Velociraptor** is the developer-authorized one-species exception from UP1 `main-final` commit `c49f49a5075fa66bb58668344c2c46e25ec68238`. It takes priority for the current requested port only. Its source provenance, no-GeckoLib conversion, acquisition path and runtime checks are tracked in `UP3_VELOCIRAPTOR_PORT_AUDIT.md`. After this scoped port is built and checked, return to the existing AP Animation Lab → Triceratops → Tyrannosaurus order. This does not authorize additional UP1 content.
+**Velociraptor** is the developer-authorized one-species exception from UP1 `main-final` commit `c49f49a5075fa66bb58668344c2c46e25ec68238`. It takes priority for the current requested port only. Its source provenance, no-GeckoLib conversion, acquisition path and runtime checks are tracked in `UP3_VELOCIRAPTOR_PORT_AUDIT.md`. After this scoped port is built and checked, resume the separate AP Animation Lab / Triceratops work. This does not authorize additional UP1 content.
 
 ## Current work order
 

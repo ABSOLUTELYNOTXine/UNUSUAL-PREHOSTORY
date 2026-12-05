@@ -50,12 +50,16 @@ public class UnusualPrehistory2 {
         bus.addListener(UP2MobVariants::registerVariantRegistries);
 
         UP2Entities.ENTITY_TYPE.register(bus);
+        AP2Entities.ENTITY_TYPE.register(bus);
         UP2Blocks.BLOCKS.register(bus);
+        AP2Blocks.BLOCKS.register(bus);
         UP2Items.ITEMS.register(bus);
+        AP2Items.ITEMS.register(bus);
         UP2Fluids.FLUIDS.register(bus);
         UP2Fluids.TYPES.register(bus);
         UP2BlockEntities.BLOCK_ENTITIES.register(bus);
         UP2MobEffects.MOB_EFFECTS.register(bus);
+        AP2MobEffects.MOB_EFFECTS.register(bus);
         UP2MenuTypes.MENUS.register(bus);
         UP2Recipes.RECIPE_TYPES.register(bus);
         UP2Recipes.RECIPE_SERIALIZERS.register(bus);
@@ -67,6 +71,7 @@ public class UnusualPrehistory2 {
         UP2StructureProcessors.PROCESSOR_TYPES.register(bus);
         UP2LootModifiers.LOOT_MODIFIERS.register(bus);
         UP2SoundEvents.SOUND_EVENTS.register(bus);
+        AP2SoundEvents.SOUND_EVENTS.register(bus);
         UP2Particles.PARTICLE_TYPES.register(bus);
         UnusualPrehistory2Tab.CREATIVE_TABS.register(bus);
         UP2BannerPatterns.BANNER_PATTERNS.register(bus);

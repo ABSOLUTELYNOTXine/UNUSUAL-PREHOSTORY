@@ -1,0 +1,189 @@
+name: UP3 Tyrannosaurus AP resource and build gate
+
+on:
+  push:
+    branches:
+      - port/tyrannosaurus-ap
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/up3-tyrannosaurus-check.yml'
+      - 'tools/**'
+      - 'src/main/java/**'
+      - 'src/main/resources/**'
+      - 'src/generated/resources/**'
+      - 'AI_START_HERE.md'
+      - 'UP3_TRICERATOPS_ALPHA_PORT_PLAN.md'
+      - 'build.gradle'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'gradle/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: up3-triceratops-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.repository == 'ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY'
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-disabled: true
+
+      - name: Regenerate current Forge data and client resources
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p build/up3-verification
+          chmod +x gradlew
+          set +e
+          ./gradlew --no-daemon --max-workers=1 --console=plain --info --stacktrace -Dorg.gradle.internal.http.connectionTimeout=30000 -Dorg.gradle.internal.http.socketTimeout=120000 -Dorg.gradle.jvmargs='-Xmx2G -XX:MaxMetaspaceSize=512m' runData 2>&1 | tee build/up3-verification/RUNDATA.log
+          run_status=${PIPESTATUS[0]}
+          set -e
+          if (( run_status != 0 )); then
+            if ! grep -q 'All providers took:' build/up3-verification/RUNDATA.log || ! grep -q 'HashCache]: Caching:' build/up3-verification/RUNDATA.log; then
+              echo 'runData failed before all providers and HashCache completed; refusing to package stale generated resources.' >&2
+              exit "$run_status"
+            fi
+            echo 'Gradle daemon exited after DataGenerator and HashCache completed. Verifying generated output on disk before continuing.'
+          fi
+          python tools/verify_generated_resources.py src/generated/resources
+
+      - name: Strictly validate target JSON and model/sound references
+        shell: bash
+        run: python tools/validate_resources.py --strict src/main/resources
+
+      - name: Build Forge mod
+        shell: bash
+        run: ./gradlew --no-daemon --max-workers=1 --console=plain --stacktrace -Dorg.gradle.jvmargs='-Xmx2G -XX:MaxMetaspaceSize=512m' build
+
+      - name: Verify previously missing item models, names, and texture references
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t jars < <(find build/libs -maxdepth 1 -type f -name 'Unusual-Prehistory-2-*.jar' ! -name '*-sources.jar' ! -name '*-all.jar' ! -name '*-dev.jar' | sort)
+          if [ "${#jars[@]}" -ne 1 ]; then
+            echo "Expected one distributable UP3 JAR, found ${#jars[@]}." >&2
+            printf '%s\n' "${jars[@]}" >&2
+            exit 1
+          fi
+          python - "${jars[0]}" <<'PY'
+          import json
+          import sys
+          import zipfile
+
+          jar_path = sys.argv[1]
+          missing = []
+          expected_item_models = """
+          ammonite_spawn_egg cameroceras_spawn_egg giant_campanile_spawn_egg
+          bananogmius_spawn_egg cryptoclidus_spawn_egg arthropleura_spawn_egg
+          forcipule_fossil brown_mushroom_on_a_stick spiral_fossil rocket_fossil
+          pillar_fossil velociraptor_feather cryptic_fossil pachyrhinosaurus_spawn_egg
+          nose_bump_fossil cryptoclidus_embryo velociraptor_spawn_egg petrified_egg
+          velociraptor_egg brontoscorpio_spawn_egg rhizodus_spawn_egg thylacine_spawn_egg
+          thunderous_fossil suction_fossil striped_pelt brontoscorpio_embryo thylacine_embryo
+          woolly_mammoth_spawn_egg ichthyosaurus_spawn_egg molar_fossil fish_reptile_fossil
+          woolly_mammoth_embryo ichthyosaurus_embryo cotylorhynchus_spawn_egg henodus_spawn_egg
+          triceratops_spawn_egg triceratops_egg
+          pachyrhinosaurus_egg ammonite_eggs cameroceras_eggs giant_campanile_eggs
+          arthropleura_eggs rhizodus_roe
+          """.split()
+
+          with zipfile.ZipFile(jar_path) as archive:
+              names = set(archive.namelist())
+              up_lang = json.loads(archive.read("assets/unusual_prehistory/lang/en_us.json"))
+              ap_lang = json.loads(archive.read("assets/average_prehistory/lang/en_us.json"))
+              ap_ru_lang = json.loads(archive.read("assets/average_prehistory/lang/ru_ru.json"))
+
+              for item_id in expected_item_models:
+                  model = f"assets/unusual_prehistory/models/item/{item_id}.json"
+                  if model not in names:
+                      missing.append(f"missing model: {model}")
+                  if (f"item.unusual_prehistory.{item_id}" not in up_lang
+                          and f"block.unusual_prehistory.{item_id}" not in up_lang):
+                      missing.append(f"missing en_us name: {item_id}")
+
+              for key in (
+                  "entity.average_prehistory.tyrannosaurus",
+                  "item.average_prehistory.tyrannosaurus_spawn_egg",
+                  "item.average_prehistory.tyrant_fossil",
+                  "item.average_prehistory.tyrant_blade",
+                  "item.average_prehistory.tyrant_crown",
+                  "block.average_prehistory.tyrannosaurus_egg",
+              ):
+                  if key not in ap_lang:
+                      missing.append(f"missing AP en_us translation: {key}")
+
+              for key in (
+                  "entity.average_prehistory.tyrannosaurus",
+                  "item.average_prehistory.tyrannosaurus_spawn_egg",
+                  "item.average_prehistory.tyrant_fossil",
+                  "item.average_prehistory.tyrant_blade",
+                  "item.average_prehistory.tyrant_crown",
+                  "block.average_prehistory.tyrannosaurus_egg",
+              ):
+                  if key not in ap_ru_lang:
+                      missing.append(f"missing AP ru_ru translation: {key}")
+
+              for model_path in sorted(n for n in names if n.startswith("assets/") and "/models/" in n and n.endswith(".json")):
+                  try:
+                      model_json = json.loads(archive.read(model_path))
+                  except Exception as exc:
+                      missing.append(f"invalid model JSON: {model_path}: {exc}")
+                      continue
+
+                  stack = [model_json]
+                  while stack:
+                      value = stack.pop()
+                      if isinstance(value, dict):
+                          for key, child in value.items():
+                              if isinstance(child, str) and key in {"layer0", "layer1", "layer2", "layer3", "particle", "texture"} and ":" in child and not child.startswith("#"):
+                                  namespace, resource = child.split(":", 1)
+                                  if namespace in {"unusual_prehistory", "average_prehistory"}:
+                                      texture = f"assets/{namespace}/textures/{resource}.png"
+                                      if texture not in names:
+                                          missing.append(f"missing texture: {texture} referenced by {model_path}")
+                              else:
+                                  stack.append(child)
+                      elif isinstance(value, list):
+                          stack.extend(value)
+
+              tag_path = "data/average_prehistory/tags/entity_types/tyrannosaurus_cant_pick_up.json"
+              tag_data = json.loads(archive.read(tag_path))
+              if "average_prehistory:triceratops" in tag_data.get("values", []):
+                  missing.append("stale unregistered Triceratops entry remains in Tyrannosaurus pickup tag")
+
+          if missing:
+              print("\n".join(missing))
+              raise SystemExit(f"Resource verification failed: {len(missing)} issue(s).")
+          print(f"Verified {len(expected_item_models)} previously missing item models and names, AP translations, and all mod-owned model texture references.")
+          PY
+
+      - name: Upload Forge JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: UP3-Tyrannosaurus-AP
+          path: |
+            build/libs/Unusual-Prehistory-2-*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-all.jar
+            !build/libs/*-dev.jar
+          if-no-files-found: error
+          retention-days: 14
