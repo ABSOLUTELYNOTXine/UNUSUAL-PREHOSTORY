@@ -740,10 +740,10 @@ patch("src/main/java/com/barlinc/unusual_prehistory/events/ModEvents.java",
       "import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Velociraptor;",
       "import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Velociraptor;\nimport com.barlinc.unusual_prehistory.entity.mob.mesozoic.Triceratops;",
       "attribute import")
-insert_before_last("src/main/java/com/barlinc/unusual_prehistory/events/ModEvents.java",
-                   "\n    }\n}",
-                   "\n        event.put(UP2Entities.TRICERATOPS.get(), Triceratops.createAttributes().build());\n",
-                   "attribute registration")
+patch("src/main/java/com/barlinc/unusual_prehistory/events/ModEvents.java",
+      "        event.put(UP2Entities.VELOCIRAPTOR.get(), Velociraptor.createAttributes().build());",
+      "        event.put(UP2Entities.VELOCIRAPTOR.get(), Velociraptor.createAttributes().build());\n        event.put(UP2Entities.TRICERATOPS.get(), Triceratops.createAttributes().build());",
+      "attribute registration")
 patch("src/main/java/com/barlinc/unusual_prehistory/events/ClientModEvents.java",
       "package com.barlinc.unusual_prehistory.events;",
       "package com.barlinc.unusual_prehistory.events;\n\nimport com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.TriceratopsModel;\nimport com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.TriceratopsRenderer;",
