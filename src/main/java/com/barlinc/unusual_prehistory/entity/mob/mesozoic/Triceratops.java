@@ -49,6 +49,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class Triceratops extends PrehistoricMob {
+    public static final float SWIPE_ANIMATION_SPEED = 1.8333333F;
+    public static final float SWIPE_IMPACT_TIME_SECONDS = 0.55F;
+    public static final int SWIPE_IMPACT_TICK = Math.round(SWIPE_IMPACT_TIME_SECONDS * 20.0F / SWIPE_ANIMATION_SPEED);
+    public static final int SWIPE_DURATION_TICKS = Math.round(20.0F / SWIPE_ANIMATION_SPEED);
     private static final EntityDataAccessor<Boolean> CHARGING = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> CHARGE_WINDUP = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> GRAZING = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
