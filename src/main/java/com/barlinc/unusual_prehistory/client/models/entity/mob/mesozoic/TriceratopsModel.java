@@ -127,13 +127,15 @@ public class TriceratopsModel extends UP2Model<Triceratops> {
 
         int attackState = entity.getAttackState();
 
-        if (entity.isInWater()) {
-            this.animateWalk(TriceratopsAnimations.SWIM, limbSwing, limbSwingAmount, 3, 6);
-        } else if (!entity.isOrderedToSit()) {
-            if (entity.isRunning()) {
-                this.animateWalk(TriceratopsAnimations.RUN, limbSwing, limbSwingAmount, 1.5F, 3);
-            } else {
-                this.animateWalk(TriceratopsAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 3);
+        if (attackState != 23) {
+            if (entity.isInWater()) {
+                this.animateWalk(TriceratopsAnimations.SWIM, limbSwing, limbSwingAmount, 3, 6);
+            } else if (!entity.isOrderedToSit()) {
+                if (entity.isRunning()) {
+                    this.animateWalk(TriceratopsAnimations.RUN, limbSwing, limbSwingAmount, 1.5F, 3);
+                } else {
+                    this.animateWalk(TriceratopsAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 3);
+                }
             }
         }
 
