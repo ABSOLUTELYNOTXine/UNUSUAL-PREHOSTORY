@@ -23,6 +23,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: up3-triceratops-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   build:
     if: github.repository == 'ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY'
