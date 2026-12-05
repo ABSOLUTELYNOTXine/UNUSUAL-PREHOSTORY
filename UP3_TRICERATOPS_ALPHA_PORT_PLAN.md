@@ -132,17 +132,17 @@ The Triceratops entity, model, renderer and combat adaptation remain on the same
 
 The latest source correction addresses the observed timing/facing failures and restores the donor running-speed switch:
 
-- Swipe clips are 1.0-second AP definitions played at 1.8x. Their visible contact motion peaks at the 0.6667-second keyframe, which maps to about tick 7.4; damage and the `tail_swipe` cue are triggered at tick 8. The swipe state ends at tick 11.
+- Alpha's swipe animation sound keyframe is at 0.5 seconds. The current AP swipe clips are played at 1.8x, so that donor impact cue maps to approximately 0.278 seconds / tick 6. Swipe damage and the `tail_swipe` cue are now triggered together at tick 6. The 1.0-second clip at 1.8x takes approximately 11.1 ticks, so the swipe state ends at tick 11.
 - The 4.0-second `WARN_BLEND` is played at 1.75x and takes approximately 45.7 game ticks. A synchronized `CHARGE_WINDUP` flag keeps this clip active through the warning phase, then switches to the looping `CHARGE` clip at tick 46.
 - The horizontal ram vector and yaw are sampled once at tick 46. The ram movement/hitbox window follows Alpha at ticks 48–63 and ends at tick 64. After the vector is locked, the goal no longer faces the target; it reapplies the stored yaw and uses the stored vector for movement and the forward hitbox.
-- A Triceratops-specific `TriceratopsMoveControl` suppresses navigation-driven body yaw changes for attack states 21–23. This prevents the common `PrehistoricMoveControl` from turning the animal toward a pathfinding waypoint during a swipe or ram while retaining its normal movement/jump handling. During the locked ram phase the goal also replaces stale wanted movement coordinates with the current position.
+- A Triceratops-specific `TriceratopsMoveControl` suppresses navigation-driven body yaw changes for attack states 21–23. This prevents the common `PrehistoricMoveControl` from turning the animal toward a pathfinding waypoint during a swipe or ram while retaining normal movement/jump handling. During the locked ram phase the goal also replaces stale wanted movement coordinates with the current position.
 - `TriceratopsBodyRotationControl` aligns the client body/head yaw to the synced entity yaw during combat states.
 - Alpha's running-speed behavior is restored: the base movement speed is 0.34 while `isRunning()` is true and 0.15 otherwise.
-- Warning timeline cues are mapped through the AP playback multiplier at ticks 3 and 26; stomp cues at ticks 10 and 33. The stomp sound currently uses the UP3 Majungasaurus-step event.
+- Alpha's warning sound timeline cues at 0.25, 0.875, 2.25 and 2.875 seconds are mapped through the AP warning playback multiplier at ticks 3, 10, 26 and 33. The stomp cue currently uses the existing UP3 Majungasaurus-step sound event because the Alpha animation references `triceratops_warn_stomp`, but the donor `sounds.json` does not define that sound event or a matching OGG.
 
 The AP timing conversion is specific to the current visual clips and playback multipliers. The no-rotation-after-lock behavior is an explicit developer-requested rule for the active ram phase.
 
-This does not mean full Alpha parity is complete. Goal/target-goal priorities, target filtering, helper dependencies, synchronized animation start, all sound triggers, hitbox placement and the live-world attack sequence still require verification. CI can check code/resource integrity and compilation; it cannot confirm the mob's in-game appearance or combat behavior.
+This does not mean full Alpha parity is complete. Goal/target-goal priorities, target filtering, helper dependencies, exact missing stomp/swipe sound assets, synchronized animation start, hitbox placement and the live-world attack sequence still require verification. CI can check code/resource integrity and compilation; it cannot confirm the mob's in-game appearance or combat behavior.
 
 ## Known source-state note
 
