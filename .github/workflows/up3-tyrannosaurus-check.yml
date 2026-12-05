@@ -92,6 +92,7 @@ jobs:
           thunderous_fossil suction_fossil striped_pelt brontoscorpio_embryo thylacine_embryo
           woolly_mammoth_spawn_egg ichthyosaurus_spawn_egg molar_fossil fish_reptile_fossil
           woolly_mammoth_embryo ichthyosaurus_embryo cotylorhynchus_spawn_egg henodus_spawn_egg
+          triceratops_spawn_egg triceratops_egg
           pachyrhinosaurus_egg ammonite_eggs cameroceras_eggs giant_campanile_eggs
           arthropleura_eggs rhizodus_roe
           """.split()

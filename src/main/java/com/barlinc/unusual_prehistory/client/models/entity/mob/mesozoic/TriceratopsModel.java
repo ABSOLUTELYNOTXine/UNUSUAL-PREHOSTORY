@@ -125,10 +125,17 @@ public class TriceratopsModel extends UP2Model<Triceratops> {
 	public void setupAnim(@NotNull Triceratops entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
+        int attackState = entity.getAttackState();
+        boolean attackInProgress = attackState == 21 || attackState == 22 || attackState == 23 || entity.isCharging();
+
         if (entity.isInWater()) {
             this.animateWalk(TriceratopsAnimations.SWIM, limbSwing, limbSwingAmount, 3, 6);
-        } else {
-            this.animateWalk(TriceratopsAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 3);
+        } else if (!attackInProgress && !entity.isOrderedToSit()) {
+            if (entity.isRunning()) {
+                this.animateWalk(TriceratopsAnimations.RUN, limbSwing, limbSwingAmount, 1.5F, 3);
+            } else {
+                this.animateWalk(TriceratopsAnimations.WALK, limbSwing, limbSwingAmount, 1.5F, 3);
+            }
         }
 
         if (this.young) {
@@ -139,9 +146,14 @@ public class TriceratopsModel extends UP2Model<Triceratops> {
         if (entity.isGrazing()) this.animate(entity.grazeAnimationState, TriceratopsAnimations.GRAZE_BLEND, ageInTicks);
         if (entity.isHeadShaking()) this.animate(entity.headShakeAnimationState, TriceratopsAnimations.SHAKE_BLEND, ageInTicks);
         if (entity.isChattering()) this.animate(entity.chatterAnimationState, TriceratopsAnimations.CHATTER_BLEND, ageInTicks);
-        if (entity.getAttackState() == 21) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_LEFT_BLEND, ageInTicks);
-        if (entity.getAttackState() == 22) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_RIGHT_BLEND, ageInTicks);
-        if (entity.getAttackState() == 23 && !entity.isCharging()) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.WARN_BLEND, ageInTicks);
+
+        if (entity.isSitStarting()) this.animate(entity.sitStartAnimationState, TriceratopsAnimations.SIT_START, ageInTicks);
+        if (entity.isSittingAnimation()) this.animate(entity.sitAnimationState, TriceratopsAnimations.SIT, ageInTicks);
+        if (entity.isSitEnding()) this.animate(entity.sitEndAnimationState, TriceratopsAnimations.SIT_END, ageInTicks);
+
+        if (attackState == 21) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_LEFT_BLEND, ageInTicks, 1.8F);
+        if (attackState == 22) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_RIGHT_BLEND, ageInTicks, 1.8F);
+        if (attackState == 23 && !entity.isCharging()) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.WARN_BLEND, ageInTicks, 1.75F);
         if (entity.isCharging()) this.animate(entity.chargeAnimationState, TriceratopsAttackAnimations.CHARGE, ageInTicks);
 
         this.neck.xRot += headPitch * ((float) Math.PI / 180F) / 2;

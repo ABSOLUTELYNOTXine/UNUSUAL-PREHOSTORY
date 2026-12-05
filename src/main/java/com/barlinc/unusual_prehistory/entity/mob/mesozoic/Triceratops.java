@@ -59,6 +59,13 @@ public class Triceratops extends PrehistoricMob {
     public final AnimationState chatterAnimationState = new AnimationState();
     public final AnimationState attackAnimationState = new AnimationState();
     public final AnimationState chargeAnimationState = new AnimationState();
+    public final AnimationState sitStartAnimationState = new AnimationState();
+    public final AnimationState sitAnimationState = new AnimationState();
+    public final AnimationState sitEndAnimationState = new AnimationState();
+
+    private boolean sitStateInitialized;
+    private boolean lastOrderedToSit;
+    private int sitTransitionTicks;
 
     public Triceratops(EntityType<? extends PrehistoricMob> type, Level level) {
         super(type, level);
@@ -115,20 +122,54 @@ public class Triceratops extends PrehistoricMob {
     public void tick() {
         super.tick();
         if (this.level().isClientSide) {
-            updateAnimation(this.grazeAnimationState, this.isGrazing());
-            updateAnimation(this.headShakeAnimationState, this.isHeadShaking());
-            updateAnimation(this.chatterAnimationState, this.isChattering());
-            updateAnimation(this.attackAnimationState, this.getAttackState() == 21 || this.getAttackState() == 22 || (this.getAttackState() == 23 && !this.isCharging()));
-            updateAnimation(this.chargeAnimationState, this.isCharging());
-            boolean idle = this.getDeltaMovement().horizontalDistanceSqr() < 1.0E-6D && !this.isInWater() && !this.isSitting();
+            updateAnimation(this.grazeAnimationState, this.isGrazing(), this.tickCount);
+            updateAnimation(this.headShakeAnimationState, this.isHeadShaking(), this.tickCount);
+            updateAnimation(this.chatterAnimationState, this.isChattering(), this.tickCount);
+            updateAnimation(this.attackAnimationState, this.getAttackState() == 21 || this.getAttackState() == 22 || (this.getAttackState() == 23 && !this.isCharging()), this.tickCount);
+            updateAnimation(this.chargeAnimationState, this.isCharging(), this.tickCount);
+            boolean idle = this.getDeltaMovement().horizontalDistanceSqr() < 1.0E-6D
+                    && !this.isInWater() && !this.isSitting() && !this.isOrderedToSit()
+                    && this.getAttackState() == 0;
             if (idle) this.idleAnimationState.startIfStopped(this.tickCount);
             else this.idleAnimationState.stop();
+            this.updateSittingAnimationStates();
         }
     }
 
-    private static void updateAnimation(AnimationState state, boolean active) {
-        if (active) state.startIfStopped(0);
+    private static void updateAnimation(AnimationState state, boolean active, int tickCount) {
+        if (active) state.startIfStopped(tickCount);
         else state.stop();
+    }
+
+    private void updateSittingAnimationStates() {
+        boolean orderedToSit = this.isOrderedToSit();
+        if (!this.sitStateInitialized) {
+            this.sitStateInitialized = true;
+            this.lastOrderedToSit = orderedToSit;
+            if (orderedToSit) this.sitTransitionTicks = 20;
+        } else if (orderedToSit != this.lastOrderedToSit) {
+            this.lastOrderedToSit = orderedToSit;
+            this.sitTransitionTicks = 20;
+        }
+
+        boolean transitioning = this.sitTransitionTicks > 0;
+        if (transitioning) this.sitTransitionTicks--;
+
+        updateAnimation(this.sitStartAnimationState, transitioning && this.lastOrderedToSit, this.tickCount);
+        updateAnimation(this.sitAnimationState, this.lastOrderedToSit && !transitioning, this.tickCount);
+        updateAnimation(this.sitEndAnimationState, transitioning && !this.lastOrderedToSit, this.tickCount);
+    }
+
+    public boolean isSitStarting() {
+        return this.sitTransitionTicks > 0 && this.lastOrderedToSit;
+    }
+
+    public boolean isSittingAnimation() {
+        return this.lastOrderedToSit && this.sitTransitionTicks == 0;
+    }
+
+    public boolean isSitEnding() {
+        return this.sitTransitionTicks > 0 && !this.lastOrderedToSit;
     }
 
     public void setCharging(boolean value) { this.entityData.set(CHARGING, value); }
@@ -149,6 +190,11 @@ public class Triceratops extends PrehistoricMob {
     @Override
     public boolean canOwnerCommand(Player ownerPlayer) {
         return true;
+    }
+
+    @Override
+    public boolean isFollowingOwner() {
+        return this.getCommand() == 1;
     }
 
     @Override
@@ -290,13 +336,18 @@ public class Triceratops extends PrehistoricMob {
         private final Triceratops trike;
         private int duration;
         private int cooldown;
+        private int elapsed;
         private int state;
         private IdleStateGoal(Triceratops trike) {
             this.trike = trike;
         }
         @Override
         public boolean canUse() {
-            if (this.cooldown > 0 || this.trike.getTarget() != null || this.trike.isInWater() || this.trike.isRunning() || this.trike.isSprinting()
+            if (this.cooldown > 0) {
+                this.cooldown--;
+                return false;
+            }
+            if (this.trike.getTarget() != null || this.trike.isInWater() || this.trike.isRunning() || this.trike.isSprinting()
                     || this.trike.isOrderedToSit() || this.trike.isGrazing() || this.trike.isHeadShaking() || this.trike.isChattering()) return false;
             if (this.trike.getRandom().nextInt(80) != 0) return false;
             boolean canGraze = this.trike.level().getBlockState(this.trike.blockPosition().below()).is(UP2BlockTags.TRICERATOPS_GRAZING_BLOCKS);
@@ -319,16 +370,25 @@ public class Triceratops extends PrehistoricMob {
         @Override
         public void start() {
             this.cooldown = this.state == 1 ? 150 : this.state == 2 ? 120 : 100;
+            this.elapsed = 0;
             if (this.state == 1) this.trike.setGrazing(true);
             else if (this.state == 2) this.trike.setHeadShaking(true);
             else this.trike.setChattering(true);
             if (this.state == 1) this.trike.getNavigation().stop();
-            if (this.state == 3) this.trike.playSound(UP2SoundEvents.TRICERATOPS_CHATTER.get(), 1.5F, this.trike.getVoicePitch());
         }
         @Override
-        public boolean canContinueToUse() { return this.duration > 0; }
+        public boolean canContinueToUse() {
+            return this.duration > 0 && this.trike.getTarget() == null
+                    && !this.trike.isRunning() && !this.trike.isOrderedToSit();
+        }
         @Override
-        public void tick() { this.duration--; }
+        public void tick() {
+            this.duration--;
+            this.elapsed++;
+            if (this.state == 3 && this.elapsed == 5) {
+                this.trike.playSound(UP2SoundEvents.TRICERATOPS_CHATTER.get(), 1.5F, this.trike.getVoicePitch());
+            }
+        }
         @Override
         public void stop() {
             this.trike.setGrazing(false);

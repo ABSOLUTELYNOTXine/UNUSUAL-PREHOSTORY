@@ -10,7 +10,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 
 import java.awt.geom.AffineTransform;
@@ -38,6 +37,7 @@ public class TriceratopsAttackGoal extends Goal {
     @Override
     public void start() {
         this.triceratops.setRunning(!this.triceratops.isVehicle());
+        this.triceratops.setCharging(false);
         this.triceratops.setAttackState(0);
         this.animTime = 0;
         this.chargeCooldown = 0;
@@ -70,6 +70,7 @@ public class TriceratopsAttackGoal extends Goal {
                     this.triceratops.setAttackState(this.triceratops.getRandom().nextInt(100) < 50 ? 21 : 22);
                     this.animTime = 0;
                 } else if (this.chargeCooldown <= 0 && !this.triceratops.isInWater()) {
+                    this.triceratops.setCharging(false);
                     this.triceratops.setAttackState(23);
                     this.animTime = 0;
                 }
@@ -93,7 +94,7 @@ public class TriceratopsAttackGoal extends Goal {
     private void tickChargeAttack(Entity target) {
         this.animTime++;
         this.triceratops.getNavigation().stop();
-        this.triceratops.setCharging(true);
+        this.triceratops.setCharging(this.animTime >= 46);
         this.triceratops.lookAt(target, 360.0F, 30.0F);
         this.triceratops.yBodyRot = this.triceratops.getYRot();
 
@@ -130,18 +131,22 @@ public class TriceratopsAttackGoal extends Goal {
         AABB area = new AABB(center).inflate(width, height, length);
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, area);
         for (LivingEntity target : targets) {
-            if (target == this.triceratops || (targetOnly && target != this.triceratops.getTarget()) || target.invulnerableTime != 0) continue;
+            if (target == this.triceratops || (targetOnly && target != this.triceratops.getTarget())) continue;
             if (disableShield && target instanceof Player player && player.isBlocking()) {
                 if (player.getMainHandItem().is(Items.SHIELD) || player.getOffhandItem().is(Items.SHIELD)) {
                     player.getCooldowns().addCooldown(Items.SHIELD, 100);
                     level.broadcastEntityEvent(player, (byte) 30);
                 }
             }
-            if (target.hurt(this.triceratops.damageSources().mobAttack(this.triceratops), damage)) {
-                target.setLastHurtByMob(this.triceratops);
-                Vec3 away = this.triceratops.position().subtract(target.position()).normalize();
-                target.knockback(knockback, away.x, away.z);
-            }
+
+            Vec3 knockbackDirection = this.triceratops.position().subtract(target.position()).normalize();
+            double horizontalFactor = 1.0D - Math.abs(knockbackDirection.y);
+            double knockbackX = horizontalFactor > 1.0E-6D ? knockbackDirection.x / horizontalFactor : 0.0D;
+            double knockbackZ = horizontalFactor > 1.0E-6D ? knockbackDirection.z / horizontalFactor : 0.0D;
+
+            target.hurt(this.triceratops.damageSources().mobAttack(this.triceratops), damage);
+            target.setLastHurtByMob(this.triceratops);
+            target.knockback(knockback, knockbackX, knockbackZ);
         }
     }
 }
