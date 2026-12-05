@@ -1357,5 +1357,13 @@
   "subtitles.unicorn_death": "Unicorn dies",
   "subtitles.unicorn_hurt": "Unicorn hurts",
   "subtitles.unicorn_idle": "Unicorn grunts",
-  "unusual_prehistory.jei.transmogrification": "Transmogrification"
+  "unusual_prehistory.jei.transmogrification": "Transmogrification",
+  "entity.unusual_prehistory.triceratops": "Triceratops",
+  "item.unusual_prehistory.triceratops_spawn_egg": "Triceratops Spawn Egg",
+  "item.unusual_prehistory.triceratops_egg": "Triceratops Egg",
+  "sound.subtitle.triceratops_idle": "Triceratops calls",
+  "sound.subtitle.triceratops_hurt": "Triceratops hurts",
+  "sound.subtitle.triceratops_death": "Triceratops dies",
+  "sound.subtitle.triceratops_chatter": "Triceratops chatters",
+  "sound.subtitle.triceratops_warn": "Triceratops warns"
 }

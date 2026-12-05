@@ -103,6 +103,7 @@ public class UP2BlockTags {
     }
 
 
+    public static final TagKey<Block> TRICERATOPS_GRAZING_BLOCKS = modBlockTag("triceratops_grazing_blocks");
     public static final TagKey<Block> COTYLORHYNCHUS_FOOD_BLOCKS = modBlockTag("cotylorhynchus_food_blocks");
     public static final TagKey<Block> CONCAVENATOR_SWIMS_ON = modBlockTag("concavenator_swims_on");
     public static final TagKey<Block> CONCAVENATOR_SAND_ARMOR_BLOCKS = modBlockTag("concavenator_sand_armor_blocks");

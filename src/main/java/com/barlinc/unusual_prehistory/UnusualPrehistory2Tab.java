@@ -69,6 +69,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(CONCAVENATOR_SPAWN_EGG.get());
                         output.accept(COTYLORHYNCHUS_SPAWN_EGG.get());
                         output.accept(HENODUS_SPAWN_EGG.get());
+                        output.accept(TRICERATOPS_SPAWN_EGG.get());
                         output.accept(ONCHOPRISTIS_SPAWN_EGG.get());
                         output.accept(PACHYCEPHALOSAURUS_SPAWN_EGG.get());
                         output.accept(PACHYRHINOSAURUS_SPAWN_EGG.get());
@@ -269,6 +270,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(UP2Blocks.ARTHROPLEURA_EGGS.get());
                         output.accept(UP2Blocks.CONCAVENATOR_EGG.get());
                         output.accept(UP2Blocks.THERIZINOSAURUS_EGG.get());
+                        output.accept(TRICERATOPS_EGG.get());
                         output.accept(AP2Blocks.TYRANNOSAURUS_EGG.get());
                         output.accept(UP2Blocks.COTYLORHYNCHUS_EGG.get());
                         output.accept(UP2Blocks.LEEDSICHTHYS_ROE.get());

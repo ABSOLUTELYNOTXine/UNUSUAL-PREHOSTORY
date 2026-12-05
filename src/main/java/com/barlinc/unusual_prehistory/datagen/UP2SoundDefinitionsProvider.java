@@ -1126,6 +1126,26 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
                 sound(UnusualPrehistory2.modPrefix("entity/mob/leedsichthys/swim3")).volume(0.5F)
         );
 
+        // Triceratops Alpha vocalizations
+        this.sound(UP2SoundEvents.TRICERATOPS_IDLE,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_idle_0")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_idle_1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_idle_2")));
+        this.sound(UP2SoundEvents.TRICERATOPS_HURT,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_hurt_0")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_hurt_1")));
+        this.sound(UP2SoundEvents.TRICERATOPS_DEATH,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_death_0")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_death_1")));
+        this.sound(UP2SoundEvents.TRICERATOPS_CHATTER,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_chatter_0")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_chatter_1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_chatter_2")));
+        this.sound(UP2SoundEvents.TRICERATOPS_WARN,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_warn_0")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_warn_1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_warn_2")));
+
         // Update 5
     
         this.add(UP2SoundEvents.VELOCIRAPTOR_ATTACK.get(), SoundDefinition.definition()
