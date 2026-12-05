@@ -1,3 +1,5 @@
+**ACTIVE PORT — TYRANNOSAURUS (2026-12-05):** The developer's latest instruction overrides the older AP order for the current task: port Tyrannosaurus now from `original-mods@34c67daacb9e93ccbd1aaceec12a53b13e608fda`. Work is on `port/tyrannosaurus-ap`, PR #4. All 24 Rex animation definitions and AP-scoped acquisition/combat resources are included. Windows 2022 / Java 17 compile gate is running; do not call it build-accepted until it passes. Triceratops remains separately authorized and is not part of this branch.
+
 **ARCHELON — REMOVED 2026-12-04:** The developer rejected this port because the donor texture is too outdated and the required behavior work is not worth continuing. The Archelon entity, spawn egg, attributes, renderer/model, geometry, animations and textures have been removed from active UP3 source. Do not restore this species unless the developer explicitly reauthorizes it. `UP3_ARCHELON_PORT_AUDIT.md` is retained as historical documentation only.
 
 **CONFIRMED UPSTREAM REPOSITORY — 2026-12-04:** The developer explicitly re-found and highlighted `https://github.com/Peeko32213/Unusual-Prehistory`. Keep this repository visible in UP3 source research. Its default branch is `main-final`; the verified pinned reference is `c49f49a5075fa66bb58668344c2c46e25ec68238` (branch head when checked on 2026-12-04). This is the same UP1 source already used for the scoped Velociraptor exception. Treat the repository as a confirmed source-reference/archive for future archaeology and asset discovery. Always pin the exact branch/commit before extracting anything. This confirmation does not silently select another species or authorize a bulk merge; retain the existing per-species scope decisions until the developer names the next import.
@@ -93,7 +95,7 @@ Before selecting a creature, inspect the complete old-future-stuff implementatio
 
 **PLUSHIES — GLOBALLY PROHIBITED:** Do not add plushie items, blocks, kits, drop hooks, mob interfaces, renderers, recipes, registrations, tags, models, textures or any other plushie content anywhere in UP3. The Cotylorhynchus Plushie/Kit experiment was explicitly rejected and completely removed. Do not restore it from an earlier commit, donor archive or stale document.
 
-**AP:** Mosasaurus remains the existing AP replacement for Prognathodon. The user has separately authorized only Triceratops then Tyrannosaurus from pinned AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; no other AP species or systems are authorized.
+**AP:** Mosasaurus remains the existing AP replacement for Prognathodon. The user has separately authorized Triceratops and Tyrannosaurus from pinned AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`; no other AP species or systems are authorized.
 
 ## 3. Current work order
 
@@ -115,7 +117,7 @@ Before selecting a creature, inspect the complete old-future-stuff implementatio
 
 7. **Cotylorhynchus and Henodus — donor acquisition source/build verified:** Cotylorhynchus has the donor Rotund Fossil and a plain item using the donor's orphan egg icon; Henodus has only its donor Spawn Egg, with the target-only Fossil/Egg experiment removed. The complete correction passed exact-HEAD Build #393. Client model bake, dedicated-server startup and in-game acceptance remain pending. The global no-plushie rule remains absolute.
 
-8. **Next authorized AP ports:** the Cotylorhynchus/Henodus donor-acquisition correction passed exact-HEAD Build #393. Continue with the separate Animation Lab, inspect all 40 Triceratops/Tyrannosaurus clips and record the developer's decisions; then port Triceratops first and Tyrannosaurus second. Use only AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`. Preserve every definition; clips not currently model-connected are not to be deleted or dismissed.
+8. **Next authorized AP ports:** the Cotylorhynchus/Henodus donor-acquisition correction passed exact-HEAD Build #393. Continue with the separate Animation Lab, inspect all 40 Triceratops/Tyrannosaurus clips and record the developer's decisions; the latest developer instruction prioritizes Tyrannosaurus first; Triceratops remains a later separately authorized AP port. Use only AP commit `34c67daacb9e93ccbd1aaceec12a53b13e608fda`. Preserve every definition; clips not currently model-connected are not to be deleted or dismissed.
 
 ## 4. Current implementation and verification state
 
@@ -277,7 +279,7 @@ Read in this order:
 
 UP3_HANDOFF.md is only a pointer to this file. UP3_MIGRATION_LOG.md, UP3_MIGRATION_AUDIT.md, UP3_RESOURCE_AUDIT.md and UP3_RUNTIME_TEST_FINDINGS.md are historical technical records; their old branch names, counts, priority orders, runner notes and pending/successful build statements are not current status unless independently confirmed against live main and Actions.
 
-General AP preparation documents are technical references, not permission for a general AP merge. Current AP content authorization is Mosasaurus (already integrated), followed by Triceratops then Tyrannosaurus from the pinned commit. Every other AP species/system remains deferred.
+General AP preparation documents are technical references, not permission for a general AP merge. Current AP content authorization is Mosasaurus (already integrated), plus the separately authorized Triceratops and Tyrannosaurus from the pinned commit. The latest explicit task selects Tyrannosaurus first. Every other AP species/system remains deferred.
 
 ## 8. Documentation maintenance
 
