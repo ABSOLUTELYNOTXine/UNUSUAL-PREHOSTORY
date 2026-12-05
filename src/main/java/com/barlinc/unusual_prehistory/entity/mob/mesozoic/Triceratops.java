@@ -67,6 +67,7 @@ public class Triceratops extends PrehistoricMob {
     private boolean sitStateInitialized;
     private boolean lastOrderedToSit;
     private int sitTransitionTicks;
+    private boolean hasRunningAttributes;
 
     public Triceratops(EntityType<? extends PrehistoricMob> type, Level level) {
         super(type, level);
@@ -123,6 +124,13 @@ public class Triceratops extends PrehistoricMob {
     @Override
     public void tick() {
         super.tick();
+
+        boolean running = this.isRunning();
+        if (running != this.hasRunningAttributes) {
+            this.hasRunningAttributes = running;
+            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(running ? 0.34D : 0.15D);
+        }
+
         if (this.level().isClientSide) {
             updateAnimation(this.grazeAnimationState, this.isGrazing(), this.tickCount);
             updateAnimation(this.headShakeAnimationState, this.isHeadShaking(), this.tickCount);
