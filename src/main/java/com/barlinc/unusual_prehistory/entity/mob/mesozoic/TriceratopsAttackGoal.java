@@ -24,12 +24,15 @@ public class TriceratopsAttackGoal extends Goal {
     private static final int RAM_START_TICK = 80;
     private static final int RAM_END_TICK = 96;
     private static final double STRIKE_HITBOX_RADIUS_BONUS = 0.5D;
+    private static final double CHARGE_TARGET_DISTANCE = 8.0D;
+    private static final double CHARGE_MOVEMENT_SPEED_MULTIPLIER = 2.6D;
 
     private final Triceratops triceratops;
     private int animTime;
     private int chargeCooldown;
     private Vec3 chargeMotion = Vec3.ZERO;
     private float chargeYaw;
+    private boolean ramImpactSoundPlayed;
     private final Vec3 chargeOffset = new Vec3(0.0D, 1.4D, 3.5D);
     private final Vec3 strikeOffset = new Vec3(0.0D, 1.4D, 3.3D);
 
@@ -54,6 +57,7 @@ public class TriceratopsAttackGoal extends Goal {
         this.chargeCooldown = 0;
         this.chargeMotion = Vec3.ZERO;
         this.chargeYaw = this.triceratops.getYRot();
+        this.ramImpactSoundPlayed = false;
     }
 
     @Override
@@ -93,6 +97,7 @@ public class TriceratopsAttackGoal extends Goal {
                     this.stopForChargeWindup();
                     this.animTime = 0;
                     this.chargeMotion = Vec3.ZERO;
+                    this.ramImpactSoundPlayed = false;
                 }
             }
         }
@@ -104,17 +109,20 @@ public class TriceratopsAttackGoal extends Goal {
         this.faceTarget(target, 45.0F);
 
         if (this.animTime == 1) {
-            this.triceratops.playSound(UP2SoundEvents.TRICERATOPS_ATTACK.get(),
+            this.triceratops.playSound(UP2SoundEvents.PACHYRHINOSAURUS_ATTACK.get(),
                     1.0F, this.triceratops.getVoicePitch());
         }
 
         if (this.animTime == STRIKE_HIT_TICK) {
-            this.hitbox(this.strikeOffset,
+            if (this.hitbox(this.strikeOffset,
                     0.6D + STRIKE_HITBOX_RADIUS_BONUS,
                     0.75D + STRIKE_HITBOX_RADIUS_BONUS,
                     0.6D + STRIKE_HITBOX_RADIUS_BONUS,
                     (float) this.triceratops.getAttributeValue(Attributes.ATTACK_DAMAGE),
-                    1.5F, false, true);
+                    1.5F, false, true)) {
+                this.triceratops.playSound(UP2SoundEvents.PACHYRHINOSAURUS_HEADBUTT.get(),
+                        1.0F, this.triceratops.getVoicePitch());
+            }
         }
 
         if (this.animTime >= STRIKE_DURATION_TICKS) {
@@ -131,15 +139,24 @@ public class TriceratopsAttackGoal extends Goal {
         if (this.animTime < CHARGE_DIRECTION_LOCK_TICK) {
             this.stopForChargeWindup();
             this.faceTarget(target, 45.0F);
-        } else if (this.animTime == CHARGE_DIRECTION_LOCK_TICK) {
+        } else if (this.animTime < RAM_END_TICK) {
             this.triceratops.getNavigation().stop();
             this.triceratops.setRunning(true);
-            this.faceTarget(target, 360.0F);
-            this.lockChargeDirection(target);
+            if (this.animTime == CHARGE_DIRECTION_LOCK_TICK) {
+                this.faceTarget(target, 360.0F);
+                this.lockChargeDirection(target);
+            } else {
+                this.lockChargeHeading();
+            }
         } else {
             this.triceratops.getNavigation().stop();
-            this.triceratops.setRunning(true);
-            this.lockChargeHeading();
+            this.triceratops.setZza(0.0F);
+            this.triceratops.getMoveControl().setWantedPosition(
+                    this.triceratops.getX(),
+                    this.triceratops.getY(),
+                    this.triceratops.getZ(),
+                    0.0D
+            );
         }
 
         if (this.animTime == 3 || this.animTime == 26) {
@@ -152,14 +169,13 @@ public class TriceratopsAttackGoal extends Goal {
 
         if (this.animTime >= RAM_START_TICK && this.animTime < RAM_END_TICK) {
             this.lockChargeHeading();
-            this.triceratops.setDeltaMovement(
-                    this.chargeMotion.x * 0.88D,
-                    this.triceratops.getDeltaMovement().y,
-                    this.chargeMotion.z * 0.88D
-            );
-            this.hitbox(this.chargeOffset, 0.6D, 0.75D, 0.6D,
+            if (!this.ramImpactSoundPlayed && this.hitbox(this.chargeOffset, 0.6D, 0.75D, 0.6D,
                     (float) this.triceratops.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.25F,
-                    2.5F, true, false);
+                    2.5F, true, false)) {
+                this.triceratops.playSound(UP2SoundEvents.PACHYRHINOSAURUS_HEADBUTT.get(),
+                        1.0F, this.triceratops.getVoicePitch());
+                this.ramImpactSoundPlayed = true;
+            }
         }
 
         if (this.animTime >= RAM_END_TICK) {
@@ -209,11 +225,12 @@ public class TriceratopsAttackGoal extends Goal {
         this.triceratops.yBodyRot = this.chargeYaw;
         this.triceratops.yHeadRot = this.chargeYaw;
         this.triceratops.getMoveControl().setWantedPosition(
-                this.triceratops.getX(),
+                this.triceratops.getX() + this.chargeMotion.x * CHARGE_TARGET_DISTANCE,
                 this.triceratops.getY(),
-                this.triceratops.getZ(),
-                0.0D
+                this.triceratops.getZ() + this.chargeMotion.z * CHARGE_TARGET_DISTANCE,
+                CHARGE_MOVEMENT_SPEED_MULTIPLIER
         );
+        this.triceratops.setZza(1.0F);
         this.triceratops.getLookControl().setLookAt(
                 this.triceratops.getX() + this.chargeMotion.x * 8.0D,
                 this.triceratops.getEyeY(),
@@ -246,9 +263,10 @@ public class TriceratopsAttackGoal extends Goal {
         this.triceratops.yHeadRot = nextYaw;
     }
 
-    private void hitbox(Vec3 offset, double width, double height, double length,
-                        float damage, float knockback, boolean disableShield, boolean targetOnly) {
-        if (!(this.triceratops.level() instanceof ServerLevel level)) return;
+    private boolean hitbox(Vec3 offset, double width, double height, double length,
+                           float damage, float knockback, boolean disableShield, boolean targetOnly) {
+        if (!(this.triceratops.level() instanceof ServerLevel level)) return false;
+        boolean damagedTarget = false;
 
         Vec3 sourcePos = this.triceratops.position();
         Vec3 truePos = sourcePos.add(offset);
@@ -278,9 +296,12 @@ public class TriceratopsAttackGoal extends Goal {
             double knockbackX = horizontalFactor > 1.0E-6D ? knockbackDirection.x / horizontalFactor : 0.0D;
             double knockbackZ = horizontalFactor > 1.0E-6D ? knockbackDirection.z / horizontalFactor : 0.0D;
 
-            target.hurt(this.triceratops.damageSources().mobAttack(this.triceratops), damage);
+            if (target.hurt(this.triceratops.damageSources().mobAttack(this.triceratops), damage)) {
+                damagedTarget = true;
+            }
             target.setLastHurtByMob(this.triceratops);
             target.knockback(knockback, knockbackX, knockbackZ);
         }
+        return damagedTarget;
     }
 }
