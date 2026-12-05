@@ -110,8 +110,8 @@ public class TriceratopsAttackGoal extends Goal {
                     0.6D + STRIKE_HITBOX_RADIUS_BONUS,
                     (float) this.triceratops.getAttributeValue(Attributes.ATTACK_DAMAGE),
                     1.5F, false, true);
-            this.triceratops.playSound(UP2SoundEvents.TAIL_SWIPE.get(),
-                    0.75F, this.triceratops.getVoicePitch());
+            this.triceratops.playSound(UP2SoundEvents.PACHYRHINOSAURUS_ATTACK.get(),
+                    1.0F, this.triceratops.getVoicePitch());
         }
 
         if (this.animTime >= STRIKE_DURATION_TICKS) {
