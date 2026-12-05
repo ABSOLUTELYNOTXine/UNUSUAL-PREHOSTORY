@@ -152,8 +152,8 @@ public class TriceratopsModel extends UP2Model<Triceratops> {
         if (entity.isSittingAnimation()) this.animate(entity.sitAnimationState, TriceratopsAnimations.SIT, ageInTicks);
         if (entity.isSitEnding()) this.animate(entity.sitEndAnimationState, TriceratopsAnimations.SIT_END, ageInTicks);
 
-        if (attackState == 21) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_LEFT_BLEND, ageInTicks, 1.8F);
-        if (attackState == 22) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_RIGHT_BLEND, ageInTicks, 1.8F);
+        if (attackState == 21) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_LEFT_BLEND, ageInTicks, Triceratops.SWIPE_ANIMATION_SPEED);
+        if (attackState == 22) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_RIGHT_BLEND, ageInTicks, Triceratops.SWIPE_ANIMATION_SPEED);
         if (attackState == 23 && entity.isChargeWindup()) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.WARN_BLEND, ageInTicks, 1.75F);
         if (attackState == 23 && entity.isCharging() && !entity.isChargeWindup()) this.animate(entity.chargeAnimationState, TriceratopsAttackAnimations.CHARGE, ageInTicks, 1.25F);
 
