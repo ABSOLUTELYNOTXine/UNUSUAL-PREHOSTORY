@@ -10,6 +10,8 @@ on:
       - 'src/main/java/**'
       - 'src/main/resources/**'
       - 'src/generated/resources/**'
+      - 'AI_START_HERE.md'
+      - 'UP3_TRICERATOPS_ALPHA_PORT_PLAN.md'
       - 'build.gradle'
       - 'gradle.properties'
       - 'gradlew'
