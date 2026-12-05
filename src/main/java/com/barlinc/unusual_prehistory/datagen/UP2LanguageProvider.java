@@ -94,6 +94,7 @@ public class UP2LanguageProvider extends LanguageProvider {
         this.sound(UP2SoundEvents.TRICERATOPS_DEATH, "Triceratops dies");
         this.sound(UP2SoundEvents.TRICERATOPS_CHATTER, "Triceratops chatters");
         this.sound(UP2SoundEvents.TRICERATOPS_WARN, "Triceratops warns");
+        this.sound(UP2SoundEvents.TRICERATOPS_ATTACK, "Triceratops attacks");
 
         this.sound(UP2SoundEvents.CARNOTAURUS_STEP, "Carnotaurus steps");
         this.sound(UP2SoundEvents.CARNOTAURUS_HURT, "Carnotaurus hurts");

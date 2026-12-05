@@ -2156,5 +2156,12 @@
       "unusual_prehistory:entity/mob/triceratops/triceratops_warn_2"
     ],
     "subtitle": "sound.subtitle.triceratops_warn"
+  },
+  "triceratops_attack": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/pachyrhinosaurus/attack1",
+      "unusual_prehistory:entity/mob/pachyrhinosaurus/attack2"
+    ],
+    "subtitle": "subtitles.triceratops_attack"
   }
 }

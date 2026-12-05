@@ -19,10 +19,10 @@ import java.util.List;
 public class TriceratopsAttackGoal extends Goal {
     private static final int STRIKE_DURATION_TICKS = Triceratops.SWIPE_DURATION_TICKS;
     private static final int STRIKE_HIT_TICK = Triceratops.SWIPE_IMPACT_TICK;
-    private static final int WARNING_DURATION_TICKS = 46;
-    private static final int CHARGE_DIRECTION_LOCK_TICK = 46;
-    private static final int RAM_START_TICK = 46;
-    private static final int RAM_END_TICK = 62;
+    private static final int WARNING_DURATION_TICKS = 80;
+    private static final int CHARGE_DIRECTION_LOCK_TICK = 80;
+    private static final int RAM_START_TICK = 80;
+    private static final int RAM_END_TICK = 96;
     private static final double STRIKE_HITBOX_RADIUS_BONUS = 0.5D;
 
     private final Triceratops triceratops;
@@ -103,6 +103,11 @@ public class TriceratopsAttackGoal extends Goal {
         this.triceratops.getNavigation().moveTo(target, 1.0D);
         this.faceTarget(target, 45.0F);
 
+        if (this.animTime == 1) {
+            this.triceratops.playSound(UP2SoundEvents.TRICERATOPS_ATTACK.get(),
+                    1.0F, this.triceratops.getVoicePitch());
+        }
+
         if (this.animTime == STRIKE_HIT_TICK) {
             this.hitbox(this.strikeOffset,
                     0.6D + STRIKE_HITBOX_RADIUS_BONUS,
@@ -110,8 +115,6 @@ public class TriceratopsAttackGoal extends Goal {
                     0.6D + STRIKE_HITBOX_RADIUS_BONUS,
                     (float) this.triceratops.getAttributeValue(Attributes.ATTACK_DAMAGE),
                     1.5F, false, true);
-            this.triceratops.playSound(UP2SoundEvents.PACHYRHINOSAURUS_ATTACK.get(),
-                    1.0F, this.triceratops.getVoicePitch());
         }
 
         if (this.animTime >= STRIKE_DURATION_TICKS) {

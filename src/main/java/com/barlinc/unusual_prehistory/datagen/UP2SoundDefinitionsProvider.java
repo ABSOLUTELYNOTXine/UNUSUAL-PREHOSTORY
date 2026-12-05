@@ -1145,6 +1145,9 @@ public class UP2SoundDefinitionsProvider extends SoundDefinitionsProvider {
                 sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_warn_0")),
                 sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_warn_1")),
                 sound(UnusualPrehistory2.modPrefix("entity/mob/triceratops/triceratops_warn_2")));
+        this.sound(UP2SoundEvents.TRICERATOPS_ATTACK,
+                sound(UnusualPrehistory2.modPrefix("entity/mob/pachyrhinosaurus/attack1")),
+                sound(UnusualPrehistory2.modPrefix("entity/mob/pachyrhinosaurus/attack2")));
 
         // Update 5
     
