@@ -17,10 +17,10 @@ import java.util.EnumSet;
 import java.util.List;
 
 public class TriceratopsAttackGoal extends Goal {
-    private static final int STRIKE_DURATION_TICKS = 20;
+    private static final int STRIKE_DURATION_TICKS = 11;
     private static final int STRIKE_HIT_TICK = 10;
-    private static final int WARNING_DURATION_TICKS = 80;
-    private static final int RAM_START_TICK = WARNING_DURATION_TICKS + 1;
+    private static final int WARNING_DURATION_TICKS = 46;
+    private static final int RAM_START_TICK = WARNING_DURATION_TICKS;
     private static final int RAM_DURATION_TICKS = 20;
     private static final int RAM_END_TICK = RAM_START_TICK + RAM_DURATION_TICKS;
 
