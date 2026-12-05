@@ -1,7 +1,7 @@
 # UP3 Triceratops (Trike) — Alpha AI Port Plan
 
 Date: 2026-12-05
-Status: plan only; no Triceratops code has been changed by this document.
+Status: implementation in progress; this document remains the fidelity plan and does not itself implement code. Triceratops source is now present on the shared `port/tyrannosaurus-ap` branch, but full Alpha parity is not yet accepted.
 
 ## Goal
 
@@ -125,6 +125,21 @@ The port is ready to hand over only when:
 - No unrequested gameplay mechanics or unrelated refactors were added.
 - Strict resource validation and the distributable-JAR checks pass on `windows-2022`.
 - The in-game checklist has been run, with any remaining unverified behavior clearly listed.
+
+## Current implementation note — 2026-12-05
+
+The Triceratops entity, model, renderer and provisional combat adaptation are now present on the same `port/tyrannosaurus-ap` branch as Tyrannosaurus. Do not create a separate Triceratops branch.
+
+The current Triceratops combat code has received timing and facing corrections:
+- `SWIPE_LEFT_BLEND` / `SWIPE_RIGHT_BLEND` are 1.0-second clips played at 1.8x, so their effective duration is approximately 11 game ticks; the strike state now ends at that duration, with the hit window at tick 10.
+- `WARN_BLEND` is 4.0 seconds played at 1.75x, so its effective duration is approximately 46 game ticks; the windup ends at that point.
+- `CHARGE` is a 0.5-second looping clip, or 10 ticks per loop; the current ram state lasts 20 ticks (two loops).
+- During attack states 21–23, the client body/head rotation is aligned with the synced entity yaw. The attack goal turns the entity toward its target, only starts a close swipe once the entity yaw is within 22.5 degrees of the target, and uses that same yaw for the front hitbox.
+- The generic `tail_swipe` event is currently played at the swipe hit frame. `triceratops_warn` and the reused `majungasaurus_step` event are currently triggered at fixed windup/charge ticks.
+
+These timings are an adaptation to the current AP animation clips, not proof that Alpha uses the same attack goal or sound schedule. The donor archive's full Alpha AI dependency set still needs a source-by-source parity audit: goal and target-goal priorities, target filtering/acquisition, movement/body/look controls, speeds, attack states, NBT/synced fields and exact sound triggers. Do not mark Alpha parity complete based only on the current TriceratopsAttackGoal.
+
+At the time of this note, exact-HEAD CI for the shared branch is queued/running. In-game turning, target tracking, hitbox alignment, attack animation and sound timing remain unverified until the developer tests the resulting JAR.
 
 ## Known source-state note
 
