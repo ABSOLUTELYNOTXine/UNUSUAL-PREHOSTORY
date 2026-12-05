@@ -1,0 +1,77 @@
+name: Extract Alpha Triceratops donor
+
+on:
+  push:
+    branches:
+      - ai/extract-triceratops-alpha
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: windows-2022
+    steps:
+      - name: Download and verify the exact UP-old Alpha archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $archive = Join-Path $env:RUNNER_TEMP "Unusual-Prehistory-main-final.zip"
+          $extract = Join-Path $env:RUNNER_TEMP "alpha-source"
+          $stage = Join-Path $env:GITHUB_WORKSPACE "alpha-trike-source"
+          $url = "https://raw.githubusercontent.com/ABSOLUTELYNOTXine/UP-old/main/Unusual-Prehistory-main-final.zip"
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          $sha = (Get-FileHash -LiteralPath $archive -Algorithm SHA1).Hash.ToLowerInvariant()
+          if ($sha -ne "4dddf59c7fc47e0984907959db62ac294f884e0b") {
+            throw "Unexpected UP-old archive SHA-1: $sha"
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $extract -Force
+          $entities = @(Get-ChildItem -LiteralPath $extract -Filter "TriceratopsEntity.java" -Recurse -File)
+          if ($entities.Count -eq 0) {
+            throw "TriceratopsEntity.java was not found in the verified Alpha archive."
+          }
+          $goals = @(Get-ChildItem -LiteralPath $extract -Filter "TriceratopsAttackGoal.java" -Recurse -File)
+          $entity = $entities[0]
+          $javaRoot = $entity.Directory
+          while ($null -ne $javaRoot -and $javaRoot.Name -ne "java") {
+            $javaRoot = $javaRoot.Parent
+          }
+          if ($null -eq $javaRoot) {
+            throw "Could not locate src/main/java above $($entity.FullName)"
+          }
+          $srcRoot = $javaRoot.Parent.Parent
+          $resources = Join-Path $srcRoot.FullName "main/resources"
+          if (-not (Test-Path -LiteralPath $resources)) {
+            throw "Could not locate main/resources beside $($javaRoot.FullName)"
+          }
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          $javaTarget = Join-Path $stage "src/main/java"
+          $resourceTarget = Join-Path $stage "src/main/resources"
+          New-Item -ItemType Directory -Path $javaTarget -Force | Out-Null
+          Copy-Item -Path (Join-Path $javaRoot.FullName "*") -Destination $javaTarget -Recurse -Force
+          Copy-Item -Path $resources -Destination $resourceTarget -Recurse -Force
+          $lines = @(
+            "Archive: Unusual-Prehistory-main-final.zip",
+            "Repository: ABSOLUTELYNOTXine/UP-old",
+            "Archive SHA-1: $sha",
+            "Entity source: $($entity.FullName)",
+            "Entity candidates: $($entities.Count)",
+            "Attack goal candidates: $($goals.Count)"
+          )
+          $lines += "Triceratops-related Java files:"
+          $lines += @(Get-ChildItem -LiteralPath $javaRoot.FullName -Recurse -File | Where-Object { $_.Name -match "Triceratops|Trike" } | ForEach-Object { $_.FullName.Substring($javaRoot.FullName.Length + 1) })
+          $lines += "Resources containing Triceratops/Trike in path:"
+          $lines += @(Get-ChildItem -LiteralPath $resources -Recurse -File | Where-Object { $_.FullName -match "Triceratops|Trike" } | ForEach-Object { $_.FullName.Substring($resources.Length + 1) })
+          $lines | Set-Content -LiteralPath (Join-Path $stage "ALPHA_SOURCE_INFO.txt") -Encoding utf8
+          Write-Host "Verified Alpha source extracted. Entity: $($entity.FullName)"
+          Write-Host "Entity candidates: $($entities.Count); attack goal candidates: $($goals.Count)"
+          Write-Host "Java files copied: $((Get-ChildItem -LiteralPath $javaTarget -Recurse -File).Count)"
+          Write-Host "Resource files copied: $((Get-ChildItem -LiteralPath $resourceTarget -Recurse -File).Count)"
+
+      - name: Upload Alpha source and resources for local inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpha-triceratops-source
+          path: alpha-trike-source/
+          if-no-files-found: error
+          retention-days: 2
