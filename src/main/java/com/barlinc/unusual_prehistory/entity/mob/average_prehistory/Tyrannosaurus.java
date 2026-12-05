@@ -447,6 +447,14 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
     }
 
     @Override
+    public boolean isAlliedTo(@NotNull Entity entity) {
+        if (entity instanceof Tyrannosaurus) {
+            return this.getTeam() != null && this.getTeam().equals(entity.getTeam());
+        }
+        return super.isAlliedTo(entity);
+    }
+
+    @Override
     public boolean wantsToAttack(@NotNull LivingEntity living, @NotNull LivingEntity owner) {
         if (this.isKnockedOut() || this.getPose() == UP3Poses.KNOCKOUT.get() || this.getPose() == UP3Poses.REVIVE.get()) return false;
         else return super.wantsToAttack(living, owner);
