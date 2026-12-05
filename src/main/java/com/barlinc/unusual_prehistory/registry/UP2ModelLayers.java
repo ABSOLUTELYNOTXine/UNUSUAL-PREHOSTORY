@@ -120,6 +120,7 @@ public class UP2ModelLayers {
     public static final ModelLayerLocation LEEDSICHTHYS = mainLayer("leedsichthys");
     public static final ModelLayerLocation LEEDSICHTHYS_BABY = mainLayer("leedsichthys_baby");
     public static final ModelLayerLocation CONCAVENATOR = mainLayer("concavenator");
+    public static final ModelLayerLocation TRICERATOPS = mainLayer("triceratops");
 
     private static ModelLayerLocation mainLayer(String id) {
         return registerLayer(id, "main");

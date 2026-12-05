@@ -79,6 +79,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(TARTUOSTEUS_SPAWN_EGG.get());
                         output.accept(TELECREX_SPAWN_EGG.get());
                         output.accept(ULUGHBEGSAURUS_SPAWN_EGG.get());
+                        output.accept(TRICERATOPS_SPAWN_EGG.get());
 
                         // Ambient
 
@@ -284,6 +285,7 @@ public class UnusualPrehistory2Tab {
                          output.accept(UP2Blocks.PACHYRHINOSAURUS_EGG.get());
                         output.accept(PSILOPTERUS_EGG.get());
                         output.accept(VELOCIRAPTOR_EGG.get());
+                        output.accept(TRICERATOPS_EGG.get());
                         output.accept(PTERODACTYLUS_EGG.get());
                         output.accept(TALPANAS_EGG.get());
                         output.accept(TELECREX_EGG.get());

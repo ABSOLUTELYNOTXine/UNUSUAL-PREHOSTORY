@@ -1,5 +1,8 @@
 package com.barlinc.unusual_prehistory.events;
 
+import com.barlinc.unusual_prehistory.client.models.entity.mob.mesozoic.TriceratopsModel;
+import com.barlinc.unusual_prehistory.client.renderer.entity.mob.mesozoic.TriceratopsRenderer;
+
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Therizinosaurus;
 import com.barlinc.unusual_prehistory.entity.mob.mesozoic.Leedsichthys;
@@ -247,6 +250,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(UP2Entities.CONCAVENATOR.get(), ConcavenatorRenderer::new);
         event.registerEntityRenderer(UP2Entities.COTYLORHYNCHUS.get(), CotylorhynchusRenderer::new);
         event.registerEntityRenderer(UP2Entities.HENODUS.get(), HenodusRenderer::new);
+        event.registerEntityRenderer(UP2Entities.TRICERATOPS.get(), TriceratopsRenderer::new);
 
         // Future
 //        event.registerEntityRenderer(UP2Entities.BARINASUCHUS.get(), BarinasuchusRenderer::new);
@@ -375,6 +379,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(UP2ModelLayers.CONCAVENATOR, ConcavenatorModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.COTYLORHYNCHUS, CotylorhynchusModel::createBodyLayer);
         event.registerLayerDefinition(UP2ModelLayers.HENODUS, HenodusModel::createBodyLayer);
+        event.registerLayerDefinition(UP2ModelLayers.TRICERATOPS, TriceratopsModel::createBodyLayer);
     }
 
     @SubscribeEvent
