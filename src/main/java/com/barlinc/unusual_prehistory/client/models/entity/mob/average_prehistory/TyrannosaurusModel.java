@@ -215,6 +215,7 @@ public class TyrannosaurusModel extends UP2Model<Tyrannosaurus> {
         }
 
         this.animateIdle(entity.idleAnimationState, TyrannosaurusAnimations.IDLE, ageInTicks, 0.7F, limbSwingAmount * 4);
+        this.animate(entity.shakeAnimationState, TyrannosaurusIdleAnimations.SHAKE_BLEND, ageInTicks);
         this.animate(entity.bite1AnimationState, TyrannosaurusAttackAnimations.BITE_BLEND1, ageInTicks);
         this.animate(entity.bite2AnimationState, TyrannosaurusAttackAnimations.BITE_BLEND2, ageInTicks);
         this.animate(entity.roarAnimationState, TyrannosaurusIdleAnimations.ROAR_BLEND, ageInTicks);
@@ -236,7 +237,7 @@ public class TyrannosaurusModel extends UP2Model<Tyrannosaurus> {
 
         this.animate(entity.tackleAnimationState, TyrannosaurusAttackAnimations.TACKLE_STANDALONE, ageInTicks);
 
-        if (!entity.isKnockedOut()) {
+        if (!entity.isKnockedOut() && entity.getIdleState() != 1) {
             this.neck.xRot += headPitch * ((float) Math.PI / 180F) / 2;
             this.neck.yRot += netHeadYaw * ((float) Math.PI / 180F) - (netHeadYaw * ((float) Math.PI / 180F)) / 2;
         }

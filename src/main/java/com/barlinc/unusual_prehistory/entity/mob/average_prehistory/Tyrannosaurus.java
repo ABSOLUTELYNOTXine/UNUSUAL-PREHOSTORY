@@ -61,6 +61,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 
 public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
@@ -87,6 +88,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
     public final AnimationState maulFailAnimationState = new AnimationState();
     public final AnimationState tackleAnimationState = new AnimationState();
     public final AnimationState swimAnimationState = new AnimationState();
+    public final AnimationState shakeAnimationState = new AnimationState();
 
     private int biteTicks;
     private int knockoutTicks;
@@ -149,6 +151,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
                 return super.canUse() && !Tyrannosaurus.this.isKnockedOut();
             }
         });
+        this.goalSelector.addGoal(8, new TyrannosaurusIdleShakeGoal(this));
         this.targetSelector.addGoal(0, new HurtByTargetGoal(this) {
             public boolean canUse() {
                 return super.canUse() && !Tyrannosaurus.this.isKnockedOut();
@@ -513,6 +516,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
         if (this.tackleTicks == 0 && this.tackleAnimationState.isStarted()) this.tackleAnimationState.stop();
 
         this.idleAnimationState.animateWhen(this.canPlayIdleAnimation(), this.tickCount);
+        this.shakeAnimationState.animateWhen(this.getIdleState() == 1, this.tickCount);
         this.knockedOutAnimationState.animateWhen(this.isKnockedOut(), this.tickCount);
         this.swimAnimationState.animateWhen(!this.isKnockedOut() && this.getPose() != UP3Poses.STOMPING.get() && this.getPose() != UP3Poses.MAUL_START.get() && this.getPose() != UP3Poses.MAULING.get() && this.getPose() != UP3Poses.MAUL_FAIL.get() && this.getPose() != UP3Poses.TACKLING.get() && this.isInWaterOrBubble(), this.tickCount);
 
@@ -539,7 +543,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
     }
 
     private boolean canPlayIdleAnimation() {
-        return !this.isKnockedOut() && this.getPose() != UP3Poses.STOMPING.get() && this.getPose() != UP3Poses.MAUL_START.get() && this.getPose() != UP3Poses.MAULING.get() && this.getPose() != UP3Poses.MAUL_FAIL.get() && this.getPose() != UP3Poses.TACKLING.get();
+        return this.getIdleState() != 1 && !this.isKnockedOut() && this.getPose() != UP3Poses.STOMPING.get() && this.getPose() != UP3Poses.MAUL_START.get() && this.getPose() != UP3Poses.MAULING.get() && this.getPose() != UP3Poses.MAUL_FAIL.get() && this.getPose() != UP3Poses.TACKLING.get();
     }
 
     @Override
@@ -846,6 +850,70 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
             loottable.getRandomItems(lootparams, this.getLootTableSeed(), knockoutItems::add);
         }
         this.collectedLoot = true;
+    }
+
+    private static final class TyrannosaurusIdleShakeGoal extends Goal {
+
+        private final Tyrannosaurus tyrannosaurus;
+        private int duration;
+        private int nextShakeTick;
+
+        private TyrannosaurusIdleShakeGoal(Tyrannosaurus tyrannosaurus) {
+            this.tyrannosaurus = tyrannosaurus;
+            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+            this.nextShakeTick = tyrannosaurus.tickCount + 200 + tyrannosaurus.getRandom().nextInt(200);
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.tyrannosaurus.tickCount >= this.nextShakeTick
+                    && this.canShake()
+                    && this.tyrannosaurus.getRandom().nextInt(80) == 0;
+        }
+
+        @Override
+        public void start() {
+            this.duration = 90;
+            this.nextShakeTick = this.tyrannosaurus.tickCount + 400 + this.tyrannosaurus.getRandom().nextInt(400);
+            this.tyrannosaurus.setIdleState(1);
+            this.tyrannosaurus.getNavigation().stop();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.duration > 0 && this.canShake() && this.tyrannosaurus.getIdleState() == 1;
+        }
+
+        @Override
+        public void tick() {
+            this.duration--;
+            this.tyrannosaurus.getNavigation().stop();
+        }
+
+        @Override
+        public void stop() {
+            if (this.tyrannosaurus.getIdleState() == 1) {
+                this.tyrannosaurus.setIdleState(0);
+            }
+        }
+
+        private boolean canShake() {
+            return this.tyrannosaurus.isAlive()
+                    && !this.tyrannosaurus.isBaby()
+                    && !this.tyrannosaurus.isKnockedOut()
+                    && this.tyrannosaurus.getPose() == Pose.STANDING
+                    && this.tyrannosaurus.getTarget() == null
+                    && this.tyrannosaurus.getAttackState() == 0
+                    && !this.tyrannosaurus.isMaulCharging()
+                    && !this.tyrannosaurus.isRunning()
+                    && !this.tyrannosaurus.isSitting()
+                    && !this.tyrannosaurus.isOrderedToSit()
+                    && !this.tyrannosaurus.isEepy()
+                    && !this.tyrannosaurus.isInWaterOrBubble()
+                    && !this.tyrannosaurus.isVehicle()
+                    && !this.tyrannosaurus.isPassenger()
+                    && this.tyrannosaurus.getNavigation().isDone();
+        }
     }
 
     private static class TyrannosaurusLookControl extends LookControl {

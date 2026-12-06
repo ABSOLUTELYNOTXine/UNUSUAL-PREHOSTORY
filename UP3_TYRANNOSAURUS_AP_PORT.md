@@ -120,3 +120,11 @@ The three AP animation definition classes (24 definitions total), Tyrannosaurus 
 - The inherited idle state now uses `animateWhen` and the model's `animateIdleSmooth` method, allowing it to fade in/out instead of starting/stopping instantly.
 - Sit animation definitions, 20-tick transition window, attack/charge AnimationState timing, combat logic and sound cues are unchanged. Attack and charge states were intentionally left on their original timing path so the swipe impact frame and charge window are not retimed.
 - Confirm visually in-game: sit to idle, sit to walk/run, sit to attack, and return to sit.
+
+
+## Tyrannosaurus ambient shake wiring (6 Dec 2026)
+
+- `SHAKE_BLEND` is an ambient shake-off animation, not part of prey handling or the HOLD lifecycle.
+- UP3 now selects it through a separate rare idle goal following the structure of Triceratops' `IdleStateGoal`; no Triceratops animation definitions or timing are reused.
+- The 4.5-second clip runs for 90 ticks, only for an adult, stationary Rex in its standing state with no target/attack, riding, sitting, sleep, water or knockout state.
+- The normal IDLE loop and look offsets are suppressed during the shake. The three `HOLD_*` definitions remain disconnected for later inspection against the held-mob lifecycle.
