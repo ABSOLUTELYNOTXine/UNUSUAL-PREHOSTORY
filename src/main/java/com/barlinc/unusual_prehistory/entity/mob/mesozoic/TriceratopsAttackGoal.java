@@ -167,7 +167,7 @@ public class TriceratopsAttackGoal extends Goal {
 
     private void tickChargeAttack(LivingEntity target) {
         this.animTime++;
-        if (this.animTime >= CHARGE_DIRECTION_LOCK_TICK) {
+        if (this.animTime == CHARGE_DIRECTION_LOCK_TICK) {
             double escapeDistance = this.triceratops.getAttributeValue(Attributes.FOLLOW_RANGE);
             double targetDistanceSqr = this.triceratops.distanceToSqr(target);
             if (targetDistanceSqr > escapeDistance * escapeDistance) {
