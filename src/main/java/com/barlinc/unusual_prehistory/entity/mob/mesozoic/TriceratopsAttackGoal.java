@@ -18,6 +18,7 @@ import java.util.List;
 
 public class TriceratopsAttackGoal extends Goal {
     private static final int STRIKE_DURATION_TICKS = Triceratops.SWIPE_DURATION_TICKS;
+    private static final int STRIKE_RECOVERY_TICKS = 12;
     private static final int STRIKE_HIT_TICK = Triceratops.SWIPE_IMPACT_TICK;
     private static final int WARNING_DURATION_TICKS = 80;
     private static final int CHARGE_DIRECTION_LOCK_TICK = 80;
@@ -29,6 +30,7 @@ public class TriceratopsAttackGoal extends Goal {
 
     private final Triceratops triceratops;
     private int animTime;
+    private int strikeCooldown;
     private int chargeCooldown;
     private int chargeStartTick;
     private Vec3 chargeMotion = Vec3.ZERO;
@@ -74,6 +76,7 @@ public class TriceratopsAttackGoal extends Goal {
         this.triceratops.setChargeWindup(false);
         this.triceratops.setAttackState(0);
         this.animTime = 0;
+        this.strikeCooldown = 0;
         this.chargeCooldown = 0;
         this.chargeStartTick = this.triceratops.tickCount;
         this.chargeMotion = Vec3.ZERO;
@@ -92,6 +95,7 @@ public class TriceratopsAttackGoal extends Goal {
         this.triceratops.setCharging(false);
         this.triceratops.setChargeWindup(false);
         this.triceratops.setAttackState(0);
+        this.strikeCooldown = 0;
         this.triceratops.getNavigation().stop();
         this.chargeTarget = null;
         this.chargeStartTick = 0;
@@ -116,6 +120,7 @@ public class TriceratopsAttackGoal extends Goal {
             case 23 -> this.tickChargeAttack(target);
             default -> {
                 this.chargeCooldown = Math.max(this.chargeCooldown - 1, 0);
+                this.strikeCooldown = Math.max(this.strikeCooldown - 1, 0);
                 this.faceTarget(target, 45.0F);
                 this.triceratops.getLookControl().setLookAt(target, 30.0F, 30.0F);
                 this.triceratops.getNavigation().moveTo(target, 1.0D);
@@ -123,8 +128,10 @@ public class TriceratopsAttackGoal extends Goal {
                 if (distance <= 36.0D) {
                     if (this.isFacingTarget(target, 22.5F)) {
                         this.triceratops.getNavigation().stop();
-                        this.triceratops.setAttackState(this.triceratops.getRandom().nextInt(100) < 50 ? 21 : 22);
-                        this.animTime = 0;
+                        if (this.strikeCooldown <= 0) {
+                            this.triceratops.setAttackState(this.triceratops.getRandom().nextInt(100) < 50 ? 21 : 22);
+                            this.animTime = 0;
+                        }
                     }
                 } else if (this.chargeCooldown <= 0 && !this.triceratops.isInWater()) {
                     this.chargeTarget = target;
@@ -166,6 +173,7 @@ public class TriceratopsAttackGoal extends Goal {
         if (this.animTime >= STRIKE_DURATION_TICKS) {
             this.animTime = 0;
             this.triceratops.setAttackState(0);
+            this.strikeCooldown = STRIKE_RECOVERY_TICKS;
         }
     }
 

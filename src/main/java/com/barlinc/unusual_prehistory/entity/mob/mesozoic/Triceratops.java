@@ -51,7 +51,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class Triceratops extends PrehistoricMob {
-    public static final float SWIPE_ANIMATION_SPEED = 1.6F;
+    public static final float SWIPE_ANIMATION_SPEED = 1.0F;
     public static final float SWIPE_IMPACT_TIME_SECONDS = 0.45F;
     public static final int SWIPE_IMPACT_TICK = Math.round(SWIPE_IMPACT_TIME_SECONDS * 20.0F / SWIPE_ANIMATION_SPEED);
     public static final int SWIPE_DURATION_TICKS = Math.round(20.0F / SWIPE_ANIMATION_SPEED);
