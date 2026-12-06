@@ -1,3 +1,13 @@
+**DEVELOPER-CONFIRMED IN-GAME ACCEPTANCE — BUILD #166 (2026-12-06):** The developer installed and tested the exact Forge 1.20.1 JAR from GitHub Actions run [#166](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47679299307), source commit `fea25f47c93043781fbb68aceee8d77712b2627e`, and explicitly confirmed that everything in this change set works in-game. This closes the current test pass for this branch; do not ask to repeat these checks unless a regression is reported.
+
+Accepted scope:
+- **Dromaeosaurus:** one appearance only, using the original 64x64 `yellow.png` from the pinned `old-future-stuff` source. Red/green recolors and registrations are removed. Rendering through movement and sleep works.
+- **Tyrannosaurus:** current port, player control/turning, attacks and death behavior tested and accepted.
+- **Triceratops:** current port, warning-to-charge timing, attacks/hit sounds and saddle/riding removal tested and accepted.
+- **Footprint Fossil:** supplied 16x16 icon is packaged; existing item ID/model, creative-tab entry, fossil tag and Hesperornis Transmogrifier recipe continue working.
+
+Build #166 passed DataGen, strict resource validation, Forge compilation, packaged-item/model/texture checks and artifact upload on GitHub-hosted `windows-2022` / Java 17. This is developer-confirmed in-game acceptance for the items above, not a blanket acceptance of unrelated UP3 species or systems.
+
 **DROMAEOSAURUS SINGLE YELLOW VARIANT — 2026-12-06:** Dromaeosaurus now has only the original `yellow.png` atlas from the pinned `old-future-stuff` donor (`dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`). The red/green hue-shift recolors and their variant definitions are removed; the sole default variant and renderer resolve to `yellow.png`. The existing 64x64 model/UV, animations, AI and sounds are unchanged. This current state supersedes older multi-variant/atlas notes below.
 
 **TYRANNOSAURUS SHAKE-OFF REVISION — 2026-12-06:** The ambient shake no longer reuses the generic `IDLE_STATE`; it has its own synchronized `SHAKING_OFF` flag. The goal claims MOVE and LOOK, starts only while standing and stationary, and does not re-check navigation/running state during the clip. It allows 105 ticks for the 4.5-second client animation plus a synchronization margin; only a real interruption such as combat, knockout, sitting, water or mounting can stop it early. The existing authored `SHAKE_BLEND` timeline and CATMULLROM interpolation are retained, while the overly large jaw/neck/head/body/dewlap movement is reduced to make the shake less exaggerated and less crooked.

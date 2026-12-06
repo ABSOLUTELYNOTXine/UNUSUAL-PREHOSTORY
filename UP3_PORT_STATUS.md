@@ -1,3 +1,22 @@
+# Current feature-branch acceptance — 2026-12-06
+
+Working branch: `port/tyrannosaurus-ap`  
+Accepted build: [#166](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47679299307)  
+Source commit: `fea25f47c93043781fbb68aceee8d77712b2627e`  
+Target: Minecraft 1.20.1 / Forge / Java 17
+
+The developer tested the exact Build #166 JAR in-game and confirmed that the current change set works. This supersedes the older pending client/runtime acceptance notes for Tyrannosaurus and Triceratops further below, on this feature branch only.
+
+- **Dromaeosaurus:** accepted with the sole original yellow donor texture; red/green recolors and variant files removed.
+- **Tyrannosaurus:** accepted in-game, including player control/turning, combat and death behavior.
+- **Triceratops:** accepted in-game, including charge/warning sequence, hit sounds and removal of saddle/riding support.
+- **Footprint Fossil:** accepted with the user-supplied 16x16 icon; item/model, creative-tab placement, fossil tag and Hesperornis Transmogrifier recipe work.
+- CI passed all DataGen, validation, Forge build, packaged resource verification and artifact upload steps.
+
+Do not reopen these checks without a reported regression. Do not treat this feature-branch acceptance as proof that the same changes have been merged into `main`.
+
+---
+
 ## Confirmed UP1 repository reference — 2026-12-04
 
 The developer explicitly highlighted and reconfirmed this upstream repository:

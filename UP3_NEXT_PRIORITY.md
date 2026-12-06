@@ -1,3 +1,5 @@
+**FEATURE-BRANCH STATUS OVERRIDE — 2026-12-06:** On `port/tyrannosaurus-ap`, Build #166 at commit `fea25f47c93043781fbb68aceee8d77712b2627e` passed CI and was tested in-game by the developer, who confirmed the current change set works. Dromaeosaurus (yellow-only), Tyrannosaurus, Triceratops and the supplied Footprint Fossil icon/links are accepted. Do not follow older main-branch queue entries below as pending work for this feature branch, and do not repeat these tests unless a regression is reported. The acceptance record is in `AI_START_HERE.md` and `UP3_RUNTIME_AUDIT_TASKS.md`. No next port is started automatically; follow the developer's next explicit task.
+
 **CURRENT DEVELOPER OVERRIDE — 2026-12-05:** The active request is Tyrannosaurus from the pinned AP snapshot, ahead of the older Animation Lab → Triceratops order. The scoped port is on `port/tyrannosaurus-ap`, draft PR #4. This does not authorize any other AP species or systems; Triceratops remains separately authorized after Rex.
 
 # UP3 current work order
