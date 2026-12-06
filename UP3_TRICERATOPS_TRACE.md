@@ -18,7 +18,7 @@ The trace is server-side. It starts when Triceratops has a living target or a no
 - `ENTITY_TICK`: once per server tick after the entity's normal tick processing; includes actual position displacement.
 - `MOVE_CONTROL_BEFORE` / `MOVE_CONTROL_AFTER`: snapshots the operation, wanted position, speed modifier, and strafe values around the move controller. `refuseToMove` identifies the inherited sleep/sitting movement guard.
 - `GOAL_READY`, `GOAL_START`, `GOAL_TICK`, `GOAL_END_REQUEST`, `GOAL_STOP_BEFORE`, `GOAL_STOP_AFTER`: identifies which Triceratops goal is eligible, active, ticking, or stopping, including its priority and MOVE/LOOK flags.
-- `ATTACK_GOAL_START`, `ATTACK_GOAL_TICK`, `CHARGE_PHASE`, `CHARGE_FINISH`, `ATTACK_GOAL_STOP`: records attack state, target distance, warning/ram timer, cooldown, charge direction, and impact-sound state.
+- `ATTACK_GOAL_START`, `ATTACK_GOAL_TICK`, `CHARGE_PHASE`, `CHARGE_ESCAPE`, `CHARGE_FINISH`, `ATTACK_GOAL_STOP`: records attack state, target distance, warning/ram timer, cooldown, charge direction, escape-range decision, and impact-sound state. `CHARGE_ESCAPE` is emitted at warning tick 80 when the retained target is beyond the Triceratops's current `FOLLOW_RANGE`.
 
 ## Snapshot fields
 
