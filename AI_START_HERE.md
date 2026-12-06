@@ -1,3 +1,5 @@
+**ADDITIONAL DEVELOPER-CONFIRMED IN-GAME ACCEPTANCE — COTYLORHYNCHUS + HENODUS (2026-12-06):** The developer has now confirmed that Cotylorhynchus and Henodus are also ready and working in-game. This supersedes the earlier pending runtime-acceptance notes for these two species. Keep their content scope exactly as documented in `UP3_COTYLORHYNCHUS_HENODUS_PORT_AUDIT.md`: Cotylorhynchus has its approved Rotund Fossil, Grog content and hatchable egg; Henodus remains limited to the donor Spawn Egg, with no invented fossil, egg, archaeology drop or bucket feature. Do not reopen these species unless a regression is reported.
+
 **DEVELOPER-CONFIRMED IN-GAME ACCEPTANCE — BUILD #166 (2026-12-06):** The developer installed and tested the exact Forge 1.20.1 JAR from GitHub Actions run [#166](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47679299307), source commit `fea25f47c93043781fbb68aceee8d77712b2627e`, and explicitly confirmed that everything in this change set works in-game. This closes the current test pass for this branch; do not ask to repeat these checks unless a regression is reported.
 
 Accepted scope:
@@ -5,8 +7,9 @@ Accepted scope:
 - **Tyrannosaurus:** current port, player control/turning, attacks and death behavior tested and accepted.
 - **Triceratops:** current port, warning-to-charge timing, attacks/hit sounds and saddle/riding removal tested and accepted.
 - **Footprint Fossil:** supplied 16x16 icon is packaged; existing item ID/model, creative-tab entry, fossil tag and Hesperornis Transmogrifier recipe continue working.
+- **Cotylorhynchus and Henodus:** additionally confirmed ready and working in-game by the developer on 2026-12-06. Their approved content boundaries remain unchanged; see `UP3_COTYLORHYNCHUS_HENODUS_PORT_AUDIT.md`.
 
-Build #166 passed DataGen, strict resource validation, Forge compilation, packaged-item/model/texture checks and artifact upload on GitHub-hosted `windows-2022` / Java 17. This is developer-confirmed in-game acceptance for the items above, not a blanket acceptance of unrelated UP3 species or systems.
+Build #166 passed DataGen, strict resource validation, Forge compilation, packaged-item/model/texture checks and artifact upload on GitHub-hosted `windows-2022` / Java 17. Cotylorhynchus and Henodus have separate developer-confirmed in-game acceptance; this record does not accept unrelated UP3 species or systems.
 
 **DROMAEOSAURUS SINGLE YELLOW VARIANT — 2026-12-06:** Dromaeosaurus now has only the original `yellow.png` atlas from the pinned `old-future-stuff` donor (`dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`). The red/green hue-shift recolors and their variant definitions are removed; the sole default variant and renderer resolve to `yellow.png`. The existing 64x64 model/UV, animations, AI and sounds are unchanged. This current state supersedes older multi-variant/atlas notes below.
 

@@ -1,3 +1,5 @@
+**ADDITIONAL DEVELOPER-CONFIRMED IN-GAME ACCEPTANCE — COTYLORHYNCHUS + HENODUS (2026-12-06):** The developer has now confirmed that Cotylorhynchus and Henodus are also ready and working in-game. This supersedes the earlier pending runtime-acceptance notes for these two species. Keep their content scope exactly as documented in `UP3_COTYLORHYNCHUS_HENODUS_PORT_AUDIT.md`: Cotylorhynchus has its approved Rotund Fossil, Grog content and hatchable egg; Henodus remains limited to the donor Spawn Egg, with no invented fossil, egg, archaeology drop or bucket feature. Do not reopen these species unless a regression is reported.
+
 # UP3 runtime QA and acceptance gates
 
 Last reconciled: 2026-12-06  
@@ -6,7 +8,7 @@ Branch: `port/tyrannosaurus-ap` (feature-branch runtime acceptance; legacy `main
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Latest accepted feature-branch build: #166, source `fea25f47c93043781fbb68aceee8d77712b2627e`
 
-## Latest developer-confirmed runtime acceptance — Build #166
+## Latest developer-confirmed runtime acceptance — Build #166 plus Cotylorhynchus/Henodus confirmation
 
 The developer tested the exact JAR from [Actions run #166](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47679299307) at commit `fea25f47c93043781fbb68aceee8d77712b2627e` and confirmed that all current changes in this feature branch work in-game.
 
@@ -32,18 +34,11 @@ Build #383 passed source/resource/package checks for its tested commit. It is no
 
 ## Current focus
 
-### Cotylorhynchus and Henodus — source/build accepted, runtime acceptance pending
+### Cotylorhynchus and Henodus — developer-confirmed in-game accepted (2026-12-06)
 
-- [ ] Forge client launch and model-layer bake for both species.
-- [ ] Confirm correct texture/model/animation playback in-world.
-- [ ] Check adult/baby rendering, dimensions, attributes and Spawn Eggs.
-- [ ] Check preserved donor AI, movement, interactions and sounds.
-- [ ] Verify Cotylorhynchus revival/acquisition content and Paleopedia links.
-- [ ] Henodus extension: excavate Henodus Fossil from rare Mesozoic archaeology; verify Transmogrifier output; place Henodus Eggs underwater; confirm the block survives/reloads and hatches one baby Henodus; verify owner advancement and Paleopedia recipe mapping.
-- [ ] Henodus animation: verify land walk/run transition, swimming, idle and swim-idle on the exact current JAR. Confirm corrected partial-tick blending removes visible snapping without changing donor WALK/SWIM motion.
-- [ ] Dedicated-server startup and save/reload smoke for both entities.
+The developer has confirmed both species are ready and working in-game. Their previous in-game/runtime acceptance pending status is closed for the active `port/tyrannosaurus-ap` work. Preserve the scope from `UP3_COTYLORHYNCHUS_HENODUS_PORT_AUDIT.md`: Cotylorhynchus keeps its approved fossil/Grog/hatchable egg content; Henodus remains donor-limited, with no custom fossil, egg, archaeology drop or bucket feature. No plushie content is allowed or expected.
 
-Their core source passed Build #377. Post-removal builds #383 and #384 passed before the latest Henodus correction/acquisition additions. Build #385 exposed a strict model-parity validator gap for the two-call Henodus partial-tick adapter; do not revert the source correction to satisfy the old validator. A targeted normalizer and full acquisition extension are included in the next exact-HEAD build. No plushie content is allowed or expected.
+Do not repeat their in-game acceptance checks unless a regression is reported. Dedicated-server-only startup/save-reload smoke remains a separate check and is not claimed by the developer's current in-game acceptance.
 
 ### Tyrannosaurus and Triceratops — ported and accepted on feature branch
 

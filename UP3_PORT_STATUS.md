@@ -11,6 +11,7 @@ The developer tested the exact Build #166 JAR in-game and confirmed that the cur
 - **Tyrannosaurus:** accepted in-game, including player control/turning, combat and death behavior.
 - **Triceratops:** accepted in-game, including charge/warning sequence, hit sounds and removal of saddle/riding support.
 - **Footprint Fossil:** accepted with the user-supplied 16x16 icon; item/model, creative-tab placement, fossil tag and Hesperornis Transmogrifier recipe work.
+- **Cotylorhynchus and Henodus:** additionally confirmed ready and working in-game by the developer on 2026-12-06; preserve their donor-backed content boundaries in the species audit.
 - CI passed all DataGen, validation, Forge build, packaged resource verification and artifact upload steps.
 
 Do not reopen these checks without a reported regression. Do not treat this feature-branch acceptance as proof that the same changes have been merged into `main`.
@@ -72,7 +73,7 @@ The separately approved Mosasaurus replaces excluded Prognathodon, bringing the 
 
 ## Cotylorhynchus and Henodus
 
-Both are source-integrated. Their donor-acquisition correction passed Build #393. Client model bake, dedicated-server startup and in-game acceptance remain pending. No plushie feature is permitted.
+Both are source-integrated and **developer-confirmed ready and working in-game on 2026-12-06**. This supersedes the earlier pending in-game/runtime acceptance note for these species on the active feature branch. Preserve the audited content boundaries: Cotylorhynchus keeps its approved fossil/Grog/hatchable egg content; Henodus remains donor-limited to its Spawn Egg and has no added fossil/egg/bucket extension. Dedicated-server-only smoke is separate from this in-game acceptance. No plushie feature is permitted.
 
 ## Lorrainosaurus
 

@@ -1,8 +1,8 @@
 # Cotylorhynchus and Henodus port audit
 
-Date: 2026-12-03  
+Last updated: 2026-12-06  
 Repository: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY`  
-Branch: `main`  
+Source integration: `main`; acceptance recorded on `port/tyrannosaurus-ap`  
 Target: Minecraft 1.20.1 / Forge 47.x / Java 17  
 Donor: read-only `original-mods/Unusual-Prehistory-2-old-future-stuff` at `dee4e3a02a5ef460f213090be8ae4e10f58b3f1e`
 
@@ -11,6 +11,12 @@ Donor: read-only `original-mods/Unusual-Prehistory-2-old-future-stuff` at `dee4e
 Both species now have source-level entity, model, animation, renderer, registration, attributes, required data tags, Spawn Egg and donor-backed assets connected in UP3. Cotylorhynchus additionally has its Rotund Fossil and Sweet/Foul Grog items, sounds, and particle resources.
 
 Core Cotylorhynchus and Henodus integration passed Build #377. Build #383 passed after the rejected Plushie/Kit experiment was removed. The donor-alignment correction exposed six stale Henodus item/block references; Build #384 failed at `compileJava`, and commit `feddaafe3403f49c70841e8a5adc15108723164c` removed those references. Build #393 (run `47146488386`) validated that source. Build #395 (run `47155512593`, source `78c6aec6f48afdaa5ba6b60bf43a26317a9281a4`) passed the placeable Cotylorhynchus egg placement correction. The new follow-up connects that block to the existing UP3 `EggBlock` lifecycle, adds repeat scheduling for both crack stages and hatch, and maps the donor normal/cracked/very-cracked textures to `HATCH` states. This is an UP3 integration of the donor's shared egg system: the pinned donor has the resources and generic egg implementation, but no Cotylorhynchus-specific egg registration or hatch hookup. Exact-HEAD CI is pending. Dedicated-server startup, client model bake and in-world acceptance remain separate gates.
+
+## Developer-confirmed in-game acceptance — 2026-12-06
+
+The developer has confirmed that both Cotylorhynchus and Henodus are ready and working in-game. This supersedes all earlier statements in this audit describing their in-game/runtime acceptance as pending. Keep the source/content boundaries below unchanged. In particular, Henodus still has only its donor-backed Spawn Egg; no custom Henodus Fossil, Henodus Eggs, archaeology drop, Transmogrifier mapping or bucket feature is to be added. The Cotylorhynchus Plushie/Kit experiment remains permanently excluded.
+
+The current feature-branch Build #166 passed Windows 2022 / Java 17 DataGen, strict resource validation, Forge compilation, packaged-resource checks and artifact upload. Dedicated-server-only smoke is a separate gate and is not claimed by this in-game acceptance note.
 
 ## Cotylorhynchus
 
@@ -69,8 +75,8 @@ The donor class implements `Bucketable`, but its `getBucketItemStack()` returns 
 - [x] Cotylorhynchus food/block tags and recipe-mapping tags
 - [x] Donor body textures, Cotylorhynchus sounds, Grog particle definitions/textures and item models
 - [x] Exact-HEAD JAR/resource verification for Henodus donor alignment and Cotylorhynchus placement (Build #393 and #395)
-- [ ] Exact-HEAD CI for Cotylorhynchus hatch/stage integration
-- [ ] Dedicated-server startup
-- [ ] Client model bake/rendering
-- [ ] In-world incubation and hatch acceptance
-- [ ] In-world AI, interaction, breeding and visual acceptance
+- [x] Developer-confirmed in-game/runtime acceptance for both species (2026-12-06)
+- [x] Current feature-branch CI/build checkpoint (Build #166; Windows 2022 / Java 17)
+- [x] Client rendering and in-world behavior accepted by the developer
+- [x] Cotylorhynchus hatch/acquisition behavior and Henodus donor-limited content accepted by the developer
+- [ ] Dedicated-server-only startup smoke (not included in the current user confirmation)
