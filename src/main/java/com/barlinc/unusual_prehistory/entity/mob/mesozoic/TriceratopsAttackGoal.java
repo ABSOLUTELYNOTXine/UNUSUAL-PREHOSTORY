@@ -30,6 +30,7 @@ public class TriceratopsAttackGoal extends Goal {
     private final Triceratops triceratops;
     private int animTime;
     private int chargeCooldown;
+    private int chargeStartTick;
     private Vec3 chargeMotion = Vec3.ZERO;
     private LivingEntity chargeTarget;
     private float chargeYaw;
@@ -74,6 +75,7 @@ public class TriceratopsAttackGoal extends Goal {
         this.triceratops.setAttackState(0);
         this.animTime = 0;
         this.chargeCooldown = 0;
+        this.chargeStartTick = this.triceratops.tickCount;
         this.chargeMotion = Vec3.ZERO;
         this.chargeTarget = null;
         this.chargeYaw = this.triceratops.getYRot();
@@ -92,6 +94,7 @@ public class TriceratopsAttackGoal extends Goal {
         this.triceratops.setAttackState(0);
         this.triceratops.getNavigation().stop();
         this.chargeTarget = null;
+        this.chargeStartTick = 0;
     }
 
     @Override
@@ -130,6 +133,7 @@ public class TriceratopsAttackGoal extends Goal {
                     this.triceratops.setAttackState(23);
                     this.stopForChargeWindup();
                     this.animTime = 0;
+                    this.chargeStartTick = this.triceratops.tickCount;
                     this.chargeMotion = Vec3.ZERO;
                     this.ramImpactSoundPlayed = false;
                 }
@@ -166,7 +170,7 @@ public class TriceratopsAttackGoal extends Goal {
     }
 
     private void tickChargeAttack(LivingEntity target) {
-        this.animTime++;
+        this.animTime = this.triceratops.tickCount - this.chargeStartTick;
         if (this.animTime == CHARGE_DIRECTION_LOCK_TICK) {
             double escapeDistance = this.triceratops.getAttributeValue(Attributes.FOLLOW_RANGE);
             double targetDistanceSqr = this.triceratops.distanceToSqr(target);
@@ -233,6 +237,7 @@ public class TriceratopsAttackGoal extends Goal {
             TriceratopsTrace.log(this.triceratops, "CHARGE_FINISH",
                     "animTime=" + this.animTime + " cooldownBeforeReset=" + this.chargeCooldown);
             this.animTime = 0;
+            this.chargeStartTick = 0;
             this.triceratops.setCharging(false);
             this.triceratops.setChargeWindup(false);
             this.triceratops.setAttackState(0);
@@ -268,6 +273,7 @@ public class TriceratopsAttackGoal extends Goal {
                 0.0D
         );
         this.animTime = 0;
+        this.chargeStartTick = 0;
         this.chargeMotion = Vec3.ZERO;
         this.chargeTarget = null;
         this.ramImpactSoundPlayed = false;
