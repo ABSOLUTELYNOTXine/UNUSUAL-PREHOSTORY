@@ -74,3 +74,13 @@ The local build attempt could not run because this environment could not resolve
 ## Current verification boundary
 
 The three AP animation definition classes (24 definitions total), Tyrannosaurus attack goal, maul goal and entity logic were compared with the pinned AP donor. Animation definitions and both goal classes are byte-for-byte identical after package/import normalization; the model differs only by mapping the donor pose enum to UP3's pose enum. Runtime visual parity and Rex-vs-Rex combat still require an in-game check.
+
+
+## UP3 combat and Triceratops egg fixes (6 Dec 2026)
+
+- Tyrannosaurus knockout: `AttackGoal.stop()` preserves the `KNOCKOUT`/`REVIVE` pose and no longer forces `STANDING` while the Rex is knocked out. This lets the full fall animation play before the persistent knocked-out state takes over.
+- Triceratops swipe timing: animation playback is now `1.0x` instead of `1.6x`; the swipe spans 20 entity ticks and has a 12-tick recovery before another swipe can start. The hit remains aligned to the original 0.45-second animation point.
+- Triceratops egg: the throwable egg entity/item has been replaced by the AP-style placeable `average_prehistory:triceratops_egg` incubation block, targeting the UP3 Triceratops entity. Both AP egg blocks are included in `EXTRA_DATA_BLOCK_ENTITY` valid blocks.
+- Triceratops fossil: added `average_prehistory:tri_horned_fossil`, its AP item model/texture and creative-tab entry. The Transmogrifier recipe converts it into the placeable egg in 2400 ticks.
+- Egg blockstate, normal/cracked/very-cracked models, block/item textures and `en_us`/`ru_ru` translations are under `assets/average_prehistory`. The old Triceratops egg/fossil textures under `unusual_prehistory` were removed.
+- The old `unusual_prehistory:triceratops_egg` throwable item and projectile entity registrations were removed; creative inventory now exposes the placeable AP block.
