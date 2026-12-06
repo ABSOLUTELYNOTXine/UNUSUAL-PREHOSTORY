@@ -860,7 +860,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
 
         private TyrannosaurusIdleShakeGoal(Tyrannosaurus tyrannosaurus) {
             this.tyrannosaurus = tyrannosaurus;
-            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+            this.setFlags(EnumSet.of(Flag.MOVE));
             this.nextShakeTick = tyrannosaurus.tickCount + 200 + tyrannosaurus.getRandom().nextInt(200);
         }
 
