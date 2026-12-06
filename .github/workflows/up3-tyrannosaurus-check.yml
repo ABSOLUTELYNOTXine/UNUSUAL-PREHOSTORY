@@ -101,7 +101,7 @@ jobs:
           thunderous_fossil suction_fossil striped_pelt brontoscorpio_embryo thylacine_embryo
           woolly_mammoth_spawn_egg ichthyosaurus_spawn_egg molar_fossil fish_reptile_fossil
           woolly_mammoth_embryo ichthyosaurus_embryo cotylorhynchus_spawn_egg henodus_spawn_egg
-          triceratops_spawn_egg triceratops_egg
+          triceratops_spawn_egg
           pachyrhinosaurus_egg ammonite_eggs cameroceras_eggs giant_campanile_eggs
           arthropleura_eggs rhizodus_roe
           """.split()
@@ -127,9 +127,26 @@ jobs:
                   "item.average_prehistory.tyrant_blade",
                   "item.average_prehistory.tyrant_crown",
                   "block.average_prehistory.tyrannosaurus_egg",
+                  "item.average_prehistory.tri_horned_fossil",
+                  "block.average_prehistory.triceratops_egg",
               ):
                   if key not in ap_lang:
                       missing.append(f"missing AP en_us translation: {key}")
+
+              for model in (
+                  "assets/average_prehistory/models/item/tri_horned_fossil.json",
+                  "assets/average_prehistory/models/item/triceratops_egg.json",
+              ):
+                  if model not in names:
+                      missing.append(f"missing AP item model: {model}")
+
+              triceratops_egg_blockstate = "assets/average_prehistory/blockstates/triceratops_egg.json"
+              if triceratops_egg_blockstate not in names:
+                  missing.append(f"missing AP Triceratops egg blockstate: {triceratops_egg_blockstate}")
+
+              triceratops_egg_block_model = "assets/average_prehistory/models/block/triceratops_egg.json"
+              if triceratops_egg_block_model not in names:
+                  missing.append(f"missing AP Triceratops egg block model: {triceratops_egg_block_model}")
 
               for key in (
                   "entity.average_prehistory.tyrannosaurus",
@@ -138,6 +155,8 @@ jobs:
                   "item.average_prehistory.tyrant_blade",
                   "item.average_prehistory.tyrant_crown",
                   "block.average_prehistory.tyrannosaurus_egg",
+                  "item.average_prehistory.tri_horned_fossil",
+                  "block.average_prehistory.triceratops_egg",
               ):
                   if key not in ap_ru_lang:
                       missing.append(f"missing AP ru_ru translation: {key}")
