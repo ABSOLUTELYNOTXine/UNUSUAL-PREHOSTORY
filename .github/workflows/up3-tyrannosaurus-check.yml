@@ -86,6 +86,7 @@ jobs:
           fi
           python - "${jars[0]}" <<'PY'
           import json
+          import struct
           import sys
           import zipfile
 
@@ -188,6 +189,20 @@ jobs:
               tag_data = json.loads(archive.read(tag_path))
               if "average_prehistory:triceratops" in tag_data.get("values", []):
                   missing.append("stale unregistered Triceratops entry remains in Tyrannosaurus pickup tag")
+
+              for variant in ("red", "green", "yellow"):
+                  texture_path = (
+                      "assets/unusual_prehistory/textures/entity/mob/dromaeosaurus/"
+                      f"dromaeosaurus_{variant}.png"
+                  )
+                  if texture_path not in names:
+                      missing.append(f"missing Dromaeosaurus variant atlas: {texture_path}")
+                      continue
+                  texture_bytes = archive.read(texture_path)
+                  if texture_bytes[:8] != b"\x89PNG\r\n\x1a\n":
+                      missing.append(f"invalid Dromaeosaurus PNG signature: {texture_path}")
+                  elif len(texture_bytes) < 24 or struct.unpack(">II", texture_bytes[16:24]) != (128, 128):
+                      missing.append(f"Dromaeosaurus variant atlas must be 128x128: {texture_path}")
 
           if missing:
               print("\n".join(missing))

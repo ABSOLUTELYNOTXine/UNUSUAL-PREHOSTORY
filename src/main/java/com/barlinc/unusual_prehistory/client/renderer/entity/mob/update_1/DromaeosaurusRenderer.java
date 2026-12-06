@@ -22,7 +22,10 @@ public class DromaeosaurusRenderer extends MobRenderer<Dromaeosaurus, Dromaeosau
 
     @Override
     public @NotNull ResourceLocation getTextureLocation(Dromaeosaurus entity) {
-        if (entity.isEepy()) {
+        ResourceLocation variantId = entity.getVariantId();
+        boolean hasYellowSleepingTexture = variantId.equals(entity.defaultVariant().location())
+                || "yellow".equals(variantId.getPath());
+        if (entity.isEepy() && hasYellowSleepingTexture) {
             return TEXTURE_SLEEPING;
         }
         return entity.isBaby() ? entity.getVariantBabyTexture() : entity.getVariantTexture();

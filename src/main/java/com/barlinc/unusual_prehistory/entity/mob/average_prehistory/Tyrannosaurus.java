@@ -736,7 +736,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
             }
             this.gameEvent(GameEvent.ENTITY_INTERACT);
             this.tame(player);
-            this.level().broadcastEntityEvent(this, (byte) 9);
+            this.level().broadcastEntityEvent(this, (byte) 10);
             this.playSound(SoundEvents.ZOMBIE_VILLAGER_CONVERTED, this.getSoundVolume(), this.getVoicePitch() / (this.getRandom().nextFloat() * 0.4F + 0.8F));
             this.setPose(UP3Poses.REVIVE.get());
             this.setKnockedOut(false);

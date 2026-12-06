@@ -84,3 +84,9 @@ The three AP animation definition classes (24 definitions total), Tyrannosaurus 
 - Triceratops fossil: added `average_prehistory:tri_horned_fossil`, its AP item model/texture and creative-tab entry. The Transmogrifier recipe converts it into the placeable egg in 2400 ticks.
 - Egg blockstate, normal/cracked/very-cracked models, block/item textures and `en_us`/`ru_ru` translations are under `assets/average_prehistory`. The old Triceratops egg/fossil textures under `unusual_prehistory` were removed.
 - The old `unusual_prehistory:triceratops_egg` throwable item and projectile entity registrations were removed; creative inventory now exposes the placeable AP block.
+
+## Feeding particles and Dromaeosaurus atlas correction (6 Dec 2026)
+
+- Tyrannosaurus knockout taming with an Enchanted Golden Apple now broadcasts entity event 10. The inherited PrehistoricMob event handler maps event 10 to UP2Particles.GOLDEN_HEART; event 9 was producing ordinary red hearts.
+- Dromaeosaurus's model layer uses a 128×128 texture atlas, but the red, green and yellow variant PNGs were 64×64. The three variant PNGs were padded to 128×128 without resampling their original pixels, preserving the UV coordinate system used by the model.
+- Dromaeosaurus keeps its dedicated sleeping atlas for the default/yellow appearance. Red and green variant entities retain their selected variant atlas while sleeping, avoiding the red/green-to-yellow switch. Runtime rendering still requires the developer's in-game confirmation.
