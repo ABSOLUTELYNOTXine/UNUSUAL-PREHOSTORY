@@ -195,7 +195,7 @@ jobs:
                   missing.append(f"missing Dromaeosaurus yellow texture: {dromaeosaurus_texture}")
               else:
                   texture_bytes = archive.read(dromaeosaurus_texture)
-                  if texture_bytes[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+                  if texture_bytes[:8] != b"\x89PNG\r\n\x1a\n":
                       missing.append(f"invalid Dromaeosaurus PNG signature: {dromaeosaurus_texture}")
                   elif len(texture_bytes) < 24 or struct.unpack(">II", texture_bytes[16:24]) != (64, 64):
                       missing.append(f"Dromaeosaurus yellow atlas must be 64x64: {dromaeosaurus_texture}")
