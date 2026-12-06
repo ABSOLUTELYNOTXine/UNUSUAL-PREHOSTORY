@@ -170,8 +170,10 @@ public class TriceratopsAttackGoal extends Goal {
     }
 
     private void tickChargeAttack(LivingEntity target) {
+        int previousAnimTime = this.animTime;
         this.animTime = this.triceratops.tickCount - this.chargeStartTick;
-        if (this.animTime == CHARGE_DIRECTION_LOCK_TICK) {
+        if (previousAnimTime < CHARGE_DIRECTION_LOCK_TICK
+                && this.animTime >= CHARGE_DIRECTION_LOCK_TICK) {
             double escapeDistance = this.triceratops.getAttributeValue(Attributes.FOLLOW_RANGE);
             double targetDistanceSqr = this.triceratops.distanceToSqr(target);
             if (targetDistanceSqr > escapeDistance * escapeDistance) {
@@ -189,7 +191,7 @@ public class TriceratopsAttackGoal extends Goal {
         } else if (this.animTime < RAM_END_TICK) {
             this.triceratops.getNavigation().stop();
             this.triceratops.setRunning(true);
-            if (this.animTime == CHARGE_DIRECTION_LOCK_TICK) {
+            if (previousAnimTime < CHARGE_DIRECTION_LOCK_TICK) {
                 this.faceTarget(target, 360.0F);
                 this.lockChargeDirection(target);
             } else {
@@ -206,11 +208,13 @@ public class TriceratopsAttackGoal extends Goal {
             );
         }
 
-        if (this.animTime == 3 || this.animTime == 26) {
+        if (this.crossedTick(previousAnimTime, this.animTime, 3)
+                || this.crossedTick(previousAnimTime, this.animTime, 26)) {
             this.triceratops.playSound(UP2SoundEvents.TRICERATOPS_WARN.get(),
                     1.75F, this.triceratops.getVoicePitch());
         }
-        if (this.animTime == 10 || this.animTime == 33) {
+        if (this.crossedTick(previousAnimTime, this.animTime, 10)
+                || this.crossedTick(previousAnimTime, this.animTime, 33)) {
             this.triceratops.playSound(UP2SoundEvents.MAJUNGASAURUS_STEP.get(), 1.25F, 0.8F);
         }
 
@@ -227,6 +231,7 @@ public class TriceratopsAttackGoal extends Goal {
 
         TriceratopsTrace.log(this.triceratops, "CHARGE_PHASE",
                 "animTime=" + this.animTime
+                        + " previousAnimTime=" + previousAnimTime
                         + " phase=" + (this.animTime < RAM_START_TICK ? "WARN" : this.animTime < RAM_END_TICK ? "RAM" : "RECOVERY")
                         + " ramWindow=" + RAM_START_TICK + "-" + (RAM_END_TICK - 1)
                         + " chargeMotion=" + this.chargeMotion
@@ -244,6 +249,10 @@ public class TriceratopsAttackGoal extends Goal {
             this.chargeTarget = null;
             this.chargeCooldown = this.triceratops.getRandom().nextInt(100) + 50;
         }
+    }
+
+    private boolean crossedTick(int previousAnimTime, int currentAnimTime, int threshold) {
+        return previousAnimTime < threshold && currentAnimTime >= threshold;
     }
 
     private void abortChargeBecauseTargetEscaped(LivingEntity target, double targetDistanceSqr,
