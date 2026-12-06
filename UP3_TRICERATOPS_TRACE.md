@@ -1,6 +1,6 @@
 # Triceratops per-tick diagnostic trace
 
-The temporary UP3 diagnostic instrumentation is limited to Triceratops and does not alter attack timing, movement values, targeting rules, damage, or cooldowns.
+The temporary UP3 diagnostic instrumentation is limited to Triceratops and does not alter attack mechanics, movement values, targeting rules, damage, or cooldowns. The attack timer itself is based on elapsed entity ticks, not the number of Goal.tick callbacks, because the trace showed the goal callback cadence can be every two entity ticks.
 
 ## Where to read it
 
@@ -18,7 +18,7 @@ The trace is server-side. It starts when Triceratops has a living target or a no
 - `ENTITY_TICK`: once per server tick after the entity's normal tick processing; includes actual position displacement.
 - `MOVE_CONTROL_BEFORE` / `MOVE_CONTROL_AFTER`: snapshots the operation, wanted position, speed modifier, and strafe values around the move controller. `refuseToMove` identifies the inherited sleep/sitting movement guard.
 - `GOAL_READY`, `GOAL_START`, `GOAL_TICK`, `GOAL_END_REQUEST`, `GOAL_STOP_BEFORE`, `GOAL_STOP_AFTER`: identifies which Triceratops goal is eligible, active, ticking, or stopping, including its priority and MOVE/LOOK flags.
-- `ATTACK_GOAL_START`, `ATTACK_GOAL_TICK`, `CHARGE_PHASE`, `CHARGE_ESCAPE`, `CHARGE_FINISH`, `ATTACK_GOAL_STOP`: records attack state, target distance, warning/ram timer, cooldown, charge direction, escape-range decision, and impact-sound state. `CHARGE_ESCAPE` is emitted at warning tick 80 when the retained target is beyond the Triceratops's current `FOLLOW_RANGE`.
+- `ATTACK_GOAL_START`, `ATTACK_GOAL_TICK`, `CHARGE_PHASE`, `CHARGE_ESCAPE`, `CHARGE_FINISH`, `ATTACK_GOAL_STOP`: records attack state, target distance, elapsed warning/ram timer, previous timer value, cooldown, charge direction, escape-range decision, and impact-sound state. `CHARGE_ESCAPE` is emitted at warning tick 80 when the retained target is beyond the Triceratops's current `FOLLOW_RANGE`.
 
 ## Snapshot fields
 
@@ -33,3 +33,8 @@ Every record includes attack state, charging/windup/running flags, target identi
 - A nonzero actual displacement confirms that movement occurred; compare the per-tick values across the 80-tick warning boundary.
 
 The trace is intentionally verbose while Triceratops is in combat. It is a debugging build aid, not a permanent gameplay feature. Remove it after the root cause has been identified and corrected.
+
+
+## Timing note
+
+`CHARGE_PHASE` includes both `animTime` and `previousAnimTime`. `animTime` is elapsed Triceratops entity ticks since the warning began, so 80 means four seconds at 20 TPS. The transition uses a crossed-threshold check rather than `animTime == 80`; this is required because the goal callback may skip directly from 79 to 81. The first callback at or beyond 80 performs the escape check, locks the charge direction once, and begins `CHARGE` without a second wait.
