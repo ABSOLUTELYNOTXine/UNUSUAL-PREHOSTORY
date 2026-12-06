@@ -413,24 +413,27 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
     }
 
     private void tickPlayerBite() {
-        if (this.biteCooldown == 0) {
-            if (!level().isClientSide) {
-                if (this.getPose() == UP2Poses.ATTACKING.get() && this.hasControllingPassenger()) {
-                    if (biteTicks == 18)
-                        this.level().playSound(null, this, AP2SoundEvents.TYRANNOSAURUS_BITE.get(), SoundSource.PLAYERS, 2.0F, this.getVoicePitch());
-                    if (biteTicks <= 15 && biteTicks > 13) {
-                        this.biteNearbyEntities();
-                        this.swing(InteractionHand.MAIN_HAND);
-                    }
+        if (!this.level().isClientSide) {
+            if (this.biteCooldown <= 0
+                    && this.getPose() == UP2Poses.ATTACKING.get()
+                    && this.hasControllingPassenger()) {
+                if (biteTicks == 18) {
+                    this.level().playSound(null, this, AP2SoundEvents.TYRANNOSAURUS_BITE.get(), SoundSource.PLAYERS, 2.0F, this.getVoicePitch());
                 }
-            } else {
-                Player player = UnusualPrehistory2.PROXY.getClientSidePlayer();
-                if (player != null && player.isPassengerOfSameVehicle(this)) {
-                    if (UnusualPrehistory2.PROXY.isKeyDown(3) && !(this.getPose() == UP2Poses.ATTACKING.get())) {
-                        UP2Network.sendPacketToServer(new MountedEntityKeyPacket(this.getId(), player.getId(), 3));
-                    }
+                if (biteTicks <= 15 && biteTicks > 13) {
+                    this.biteNearbyEntities();
+                    this.swing(InteractionHand.MAIN_HAND);
                 }
             }
+            return;
+        }
+
+        Player player = UnusualPrehistory2.PROXY.getClientSidePlayer();
+        if (player != null
+                && player.isPassengerOfSameVehicle(this)
+                && UnusualPrehistory2.PROXY.isKeyDown(3)
+                && this.getPose() != UP2Poses.ATTACKING.get()) {
+            UP2Network.sendPacketToServer(new MountedEntityKeyPacket(this.getId(), player.getId(), 3));
         }
     }
 
@@ -822,7 +825,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
     public void onKeyPacket(Entity keyPresser, int type) {
         if (keyPresser.isPassengerOfSameVehicle(this)) {
             if (type == 3) {
-                if (this.getPose() == Pose.STANDING) {
+                if (this.getPose() == Pose.STANDING && this.biteCooldown <= 0) {
                     this.setYHeadRot(keyPresser.getYHeadRot());
                     this.setXRot(keyPresser.getXRot());
                     this.setPose(UP2Poses.ATTACKING.get());
@@ -862,7 +865,16 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
 
     private static class TyrannosaurusBodyRotationControl extends BodyRotationControl {
 
+        private static final int HISTORY_SIZE = 10;
+        private static final double MOVE_THRESHOLD = 2.5E-7D;
+        private final double[] historyX = new double[HISTORY_SIZE];
+        private final double[] historyZ = new double[HISTORY_SIZE];
         private final Tyrannosaurus tyrannosaurus;
+        private final float movingLag = 0.3F;
+        private final float headLag = 0.2F;
+        private final float stillLag = 0.05F;
+        private final float bodyMax = 45.0F;
+        private final float headMax = 22.5F;
 
         public TyrannosaurusBodyRotationControl(Tyrannosaurus tyrannosaurus) {
             super(tyrannosaurus);
@@ -871,7 +883,50 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
 
         @Override
         public void clientTick() {
-            if (!this.tyrannosaurus.isKnockedOut()) super.clientTick();
+            if (this.tyrannosaurus.isKnockedOut()) {
+                return;
+            }
+
+            for (int i = HISTORY_SIZE - 1; i > 0; i--) {
+                this.historyX[i] = this.historyX[i - 1];
+                this.historyZ[i] = this.historyZ[i - 1];
+            }
+            this.historyX[0] = this.tyrannosaurus.getX();
+            this.historyZ[0] = this.tyrannosaurus.getZ();
+
+            double dx = mean(this.historyX, 0) - mean(this.historyX, HISTORY_SIZE / 2);
+            double dz = mean(this.historyZ, 0) - mean(this.historyZ, HISTORY_SIZE / 2);
+            double distanceSquared = dx * dx + dz * dz;
+
+            if (this.tyrannosaurus.getTarget() != null) {
+                double tx = this.tyrannosaurus.getTarget().getX() - this.tyrannosaurus.getX();
+                double tz = this.tyrannosaurus.getTarget().getZ() - this.tyrannosaurus.getZ();
+                float angle = (float) (Mth.atan2(tz, tx) * (180.0F / Math.PI)) - 90.0F;
+                this.tyrannosaurus.yBodyRot = approach(this.tyrannosaurus.yBodyRot, angle, this.movingLag, this.bodyMax);
+                this.tyrannosaurus.yHeadRot = approach(this.tyrannosaurus.yHeadRot, angle, this.headLag, this.headMax);
+            } else if (distanceSquared > MOVE_THRESHOLD) {
+                float angle = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0D);
+                this.tyrannosaurus.yBodyRot = approach(this.tyrannosaurus.yBodyRot, angle, this.movingLag, this.bodyMax);
+                this.tyrannosaurus.yHeadRot = approach(this.tyrannosaurus.yHeadRot, this.tyrannosaurus.yBodyRot, this.headLag, this.headMax);
+            } else {
+                this.tyrannosaurus.yBodyRot = approach(this.tyrannosaurus.yBodyRot, this.tyrannosaurus.yHeadRot, this.stillLag, this.bodyMax);
+            }
+
+            float difference = Mth.wrapDegrees(this.tyrannosaurus.yHeadRot - this.tyrannosaurus.yBodyRot);
+            this.tyrannosaurus.yHeadRot = this.tyrannosaurus.yBodyRot + Mth.clamp(difference, -this.headMax, this.headMax);
+        }
+
+        private static double mean(double[] values, int start) {
+            double total = 0.0D;
+            for (int i = 0; i < HISTORY_SIZE / 2; i++) {
+                total += values[start + i];
+            }
+            return total / (HISTORY_SIZE / 2);
+        }
+
+        private static float approach(float current, float target, float factor, float limit) {
+            float difference = Mth.clamp(Mth.wrapDegrees(target - current), -limit, limit);
+            return current + difference * factor;
         }
     }
 }

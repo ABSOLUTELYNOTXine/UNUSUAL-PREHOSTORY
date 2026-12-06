@@ -41,7 +41,6 @@ import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
@@ -60,7 +59,6 @@ public class Triceratops extends PrehistoricMob {
     private static final EntityDataAccessor<Boolean> GRAZING = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> HEAD_SHAKING = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> CHATTERING = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Boolean> SADDLED = SynchedEntityData.defineId(Triceratops.class, EntityDataSerializers.BOOLEAN);
 
     public final AnimationState grazeAnimationState = new AnimationState();
     public final AnimationState headShakeAnimationState = new AnimationState();
@@ -133,7 +131,6 @@ public class Triceratops extends PrehistoricMob {
         this.entityData.define(GRAZING, false);
         this.entityData.define(HEAD_SHAKING, false);
         this.entityData.define(CHATTERING, false);
-        this.entityData.define(SADDLED, false);
     }
 
     @Override
@@ -251,9 +248,6 @@ public class Triceratops extends PrehistoricMob {
     public boolean isHeadShaking() { return this.entityData.get(HEAD_SHAKING); }
     public void setChattering(boolean value) { this.entityData.set(CHATTERING, value); }
     public boolean isChattering() { return this.entityData.get(CHATTERING); }
-    public void setSaddled(boolean value) { this.entityData.set(SADDLED, value); }
-    public boolean isSaddled() { return this.entityData.get(SADDLED); }
-
     public boolean isFood(ItemStack stack) {
         return stack.is(UP2ItemTags.TRICERATOPS_FOOD);
     }
@@ -286,29 +280,12 @@ public class Triceratops extends PrehistoricMob {
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
-        if (this.isTame() && this.isOwnedBy(player)) {
-            if (hand == InteractionHand.MAIN_HAND && stack.is(Items.SADDLE) && !this.isSaddled()) {
-                this.usePlayerItem(player, hand, stack);
-                this.setSaddled(true);
-                this.playSound(SoundEvents.HORSE_SADDLE);
-                return InteractionResult.sidedSuccess(this.level().isClientSide);
-            }
-            if (hand == InteractionHand.MAIN_HAND && stack.is(Items.SHEARS) && this.isSaddled()) {
-                this.setSaddled(false);
-                this.playSound(SoundEvents.SHEEP_SHEAR, 1.0F, 1.0F);
-                if (!this.level().isClientSide) this.spawnAtLocation(Items.SADDLE);
-                return InteractionResult.sidedSuccess(this.level().isClientSide);
-            }
-            if (hand == InteractionHand.MAIN_HAND && !player.isShiftKeyDown() && !this.isBaby() && this.isSaddled() && !this.isInWater() && !this.isOrderedToSit()) {
-                if (!this.level().isClientSide && player.startRiding(this)) return InteractionResult.CONSUME;
-            }
-        }
         return super.mobInteract(player, hand);
     }
 
     @Override
     public boolean isPushable() {
-        return !this.isOrderedToSit() && !this.isVehicle();
+        return !this.isOrderedToSit();
     }
 
     @Override
@@ -353,26 +330,17 @@ public class Triceratops extends PrehistoricMob {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Charging", this.isCharging());
-        tag.putBoolean("Saddled", this.isSaddled());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         this.setCharging(tag.getBoolean("Charging"));
-        this.setSaddled(tag.getBoolean("Saddled"));
     }
 
     @Override
     protected void playStepSound(BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
         this.playSound(UP2SoundEvents.MAJUNGASAURUS_STEP.get(), this.isCharging() ? 0.5F : 0.25F, 1.25F);
-    }
-
-    @Override
-    protected void dropEquipment() {
-        super.dropEquipment();
-        if (this.isSaddled() && !this.level().isClientSide) this.spawnAtLocation(Items.SADDLE);
-        this.setSaddled(false);
     }
 
     private static final class TriceratopsFollowOwnerGoal extends FollowOwnerGoal {
