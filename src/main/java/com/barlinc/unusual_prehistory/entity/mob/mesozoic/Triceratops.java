@@ -4,6 +4,7 @@ import com.barlinc.unusual_prehistory.entity.ai.control.TriceratopsBodyRotationC
 import com.barlinc.unusual_prehistory.entity.ai.control.TriceratopsMoveControl;
 import com.barlinc.unusual_prehistory.entity.ai.navigation.SmoothGroundNavigation;
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricMob;
+import com.barlinc.unusual_prehistory.utils.SmoothAnimationState;
 import com.barlinc.unusual_prehistory.registry.UP2Entities;
 import com.barlinc.unusual_prehistory.registry.UP2SoundEvents;
 import com.barlinc.unusual_prehistory.registry.tags.UP2BlockTags;
@@ -65,9 +66,9 @@ public class Triceratops extends PrehistoricMob {
     public final AnimationState chatterAnimationState = new AnimationState();
     public final AnimationState attackAnimationState = new AnimationState();
     public final AnimationState chargeAnimationState = new AnimationState();
-    public final AnimationState sitStartAnimationState = new AnimationState();
-    public final AnimationState sitAnimationState = new AnimationState();
-    public final AnimationState sitEndAnimationState = new AnimationState();
+    public final SmoothAnimationState sitStartAnimationState = new SmoothAnimationState();
+    public final SmoothAnimationState sitAnimationState = new SmoothAnimationState();
+    public final SmoothAnimationState sitEndAnimationState = new SmoothAnimationState();
 
     private boolean sitStateInitialized;
     private boolean lastOrderedToSit;
@@ -155,8 +156,7 @@ public class Triceratops extends PrehistoricMob {
             boolean idle = this.getDeltaMovement().horizontalDistanceSqr() < 1.0E-6D
                     && !this.isInWater() && !this.isSitting() && !this.isOrderedToSit()
                     && this.getAttackState() == 0;
-            if (idle) this.idleAnimationState.startIfStopped(this.tickCount);
-            else this.idleAnimationState.stop();
+            this.idleAnimationState.animateWhen(idle, this.tickCount);
             this.updateSittingAnimationStates();
         }
     }
@@ -221,9 +221,9 @@ public class Triceratops extends PrehistoricMob {
         boolean transitioning = this.sitTransitionTicks > 0;
         if (transitioning) this.sitTransitionTicks--;
 
-        updateAnimation(this.sitStartAnimationState, transitioning && this.lastOrderedToSit, this.tickCount);
-        updateAnimation(this.sitAnimationState, this.lastOrderedToSit && !transitioning, this.tickCount);
-        updateAnimation(this.sitEndAnimationState, transitioning && !this.lastOrderedToSit, this.tickCount);
+        this.sitStartAnimationState.animateWhen(transitioning && this.lastOrderedToSit, this.tickCount);
+        this.sitAnimationState.animateWhen(this.lastOrderedToSit && !transitioning, this.tickCount);
+        this.sitEndAnimationState.animateWhen(transitioning && !this.lastOrderedToSit, this.tickCount);
     }
 
     public boolean isSitStarting() {

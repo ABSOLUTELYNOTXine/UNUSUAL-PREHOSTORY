@@ -124,6 +124,7 @@ public class TriceratopsModel extends UP2Model<Triceratops> {
 	@Override
 	public void setupAnim(@NotNull Triceratops entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.root().getAllParts().forEach(ModelPart::resetPose);
+        float partialTicks = ageInTicks - entity.tickCount;
 
         int attackState = entity.getAttackState();
 
@@ -143,14 +144,14 @@ public class TriceratopsModel extends UP2Model<Triceratops> {
             this.applyStatic(TriceratopsAnimations.BABY_TRANSFORM);
         }
 
-        this.animateIdle(entity.idleAnimationState, TriceratopsAnimations.IDLE, ageInTicks, 1, limbSwingAmount * 4);
+        this.animateIdleSmooth(entity.idleAnimationState, TriceratopsAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount, 4.0F);
         if (entity.isGrazing()) this.animate(entity.grazeAnimationState, TriceratopsAnimations.GRAZE_BLEND, ageInTicks);
         if (entity.isHeadShaking()) this.animate(entity.headShakeAnimationState, TriceratopsAnimations.SHAKE_BLEND, ageInTicks);
         if (entity.isChattering()) this.animate(entity.chatterAnimationState, TriceratopsAnimations.CHATTER_BLEND, ageInTicks);
 
-        if (entity.isSitStarting()) this.animate(entity.sitStartAnimationState, TriceratopsAnimations.SIT_START, ageInTicks);
-        if (entity.isSittingAnimation()) this.animate(entity.sitAnimationState, TriceratopsAnimations.SIT, ageInTicks);
-        if (entity.isSitEnding()) this.animate(entity.sitEndAnimationState, TriceratopsAnimations.SIT_END, ageInTicks);
+        this.animateSmoothWithPartialTicks(entity.sitStartAnimationState, TriceratopsAnimations.SIT_START, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.sitAnimationState, TriceratopsAnimations.SIT, ageInTicks, partialTicks);
+        this.animateSmoothWithPartialTicks(entity.sitEndAnimationState, TriceratopsAnimations.SIT_END, ageInTicks, partialTicks);
 
         if (attackState == 21) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_LEFT_BLEND, ageInTicks, Triceratops.SWIPE_ANIMATION_SPEED);
         if (attackState == 22) this.animate(entity.attackAnimationState, TriceratopsAttackAnimations.SWIPE_RIGHT_BLEND, ageInTicks, Triceratops.SWIPE_ANIMATION_SPEED);

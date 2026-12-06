@@ -105,3 +105,18 @@ The three AP animation definition classes (24 definitions total), Tyrannosaurus 
 - The Rex model now applies the existing three-segment UP2 model pattern used by Megalania and Mosasaurus. It blends each segment toward the interpolated tail yaw with `0.2F` smoothing and decreasing influence from base to tip: `0.35F`, `0.30F`, `0.25F`.
 - The physics is applied after the existing animation poses, preserving the attack and idle animation definitions. Passenger behavior follows the shared base method, which returns zero tail yaw while mounted.
 - Windows CI and in-game rendering/turning verification remain separate; the build does not prove the visual result in-game.
+
+## Dromaeosaurus source reset (6 Dec 2026)
+
+- Restored the full model from `original-mods` branch, `Unusual-Prehistory-2-old-future-stuff`, donor snapshot `0ab62883e51efbc4ed2438dbae7b395903bb338e`. Its original 64x64 UV layout and left/right eye parts are kept intact.
+- Restored the matching donor animation definitions so the model's eye bones and all named body parts have their matching animation tracks. Only package paths, Forge distmarker imports and UP3 smooth-animation helper names are adapted.
+- The renderer uses the donor's single `textures/entity/mob/dromaeosaurus/yellow.png` atlas. The previous `dromaeosaurus.png`, `dromaeosaurus_eepy.png`, red/green/yellow 128x128 atlases and red/green/yellow variant entries are removed. A single default variant maps to the original donor texture. The sleep pose closes the eye parts through the paired donor animation rather than swapping to a second recolored atlas.
+- Dromaeosaurus entity AI, attributes, sounds, registration, spawn conditions and interaction logic remain the active UP3 implementation. Saved entities carrying legacy variant identifiers use the yellow donor atlas as the fallback.
+- In-game checks remain required for standing, walking, running, sleeping and adult/baby model rendering.
+
+## Triceratops sitting animation crossfade (6 Dec 2026)
+
+- The three sitting states now use `SmoothAnimationState` with partial-tick blending. The sit loop fades out as sit-end fades in; the sit-start and sit loop crossfade as the 20-tick transition completes.
+- The inherited idle state now uses `animateWhen` and the model's `animateIdleSmooth` method, allowing it to fade in/out instead of starting/stopping instantly.
+- Sit animation definitions, 20-tick transition window, attack/charge AnimationState timing, combat logic and sound cues are unchanged. Attack and charge states were intentionally left on their original timing path so the swipe impact frame and charge window are not retimed.
+- Confirm visually in-game: sit to idle, sit to walk/run, sit to attack, and return to sit.
