@@ -1,3 +1,23 @@
+# Current feature-branch acceptance — 2026-12-06
+
+Working branch: `port/tyrannosaurus-ap`  
+Accepted build: [#166](https://github.com/ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY/actions/runs/47679299307)  
+Source commit: `fea25f47c93043781fbb68aceee8d77712b2627e`  
+Target: Minecraft 1.20.1 / Forge / Java 17
+
+The developer tested the exact Build #166 JAR in-game and confirmed that the current change set works. This supersedes the older pending client/runtime acceptance notes for Tyrannosaurus and Triceratops further below, on this feature branch only.
+
+- **Dromaeosaurus:** accepted with the sole original yellow donor texture; red/green recolors and variant files removed.
+- **Tyrannosaurus:** accepted in-game, including player control/turning, combat and death behavior.
+- **Triceratops:** accepted in-game, including charge/warning sequence, hit sounds and removal of saddle/riding support.
+- **Footprint Fossil:** accepted with the user-supplied 16x16 icon; item/model, creative-tab placement, fossil tag and Hesperornis Transmogrifier recipe work.
+- **Cotylorhynchus and Henodus:** additionally confirmed ready and working in-game by the developer on 2026-12-06; preserve their donor-backed content boundaries in the species audit.
+- CI passed all DataGen, validation, Forge build, packaged resource verification and artifact upload steps.
+
+Do not reopen these checks without a reported regression. Do not treat this feature-branch acceptance as proof that the same changes have been merged into `main`.
+
+---
+
 ## Confirmed UP1 repository reference — 2026-12-04
 
 The developer explicitly highlighted and reconfirmed this upstream repository:
@@ -53,7 +73,7 @@ The separately approved Mosasaurus replaces excluded Prognathodon, bringing the 
 
 ## Cotylorhynchus and Henodus
 
-Both are source-integrated. Their donor-acquisition correction passed Build #393. Client model bake, dedicated-server startup and in-game acceptance remain pending. No plushie feature is permitted.
+Both are source-integrated and **developer-confirmed ready and working in-game on 2026-12-06**. This supersedes the earlier pending in-game/runtime acceptance note for these species on the active feature branch. Preserve the audited content boundaries: Cotylorhynchus keeps its approved fossil/Grog/hatchable egg content; Henodus remains donor-limited to its Spawn Egg and has no added fossil/egg/bucket extension. Dedicated-server-only smoke is separate from this in-game acceptance. No plushie feature is permitted.
 
 ## Lorrainosaurus
 
@@ -76,8 +96,8 @@ Lorrainosaurus is already integrated in main. Its land-pursuit quality changes a
 
 Authorized AP scope:
 - Mosasaurus is already integrated as the replacement for Prognathodon.
-- Next AP ports: Triceratops, then Tyrannosaurus, using only commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda.
-- No other AP species, systems, effects or general AP merge are authorized.
+- Tyrannosaurus is the active AP port from pinned commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda, following the developer's latest instruction. Triceratops remains separately authorized and follows after Rex.
+- The Tyrannosaurus-scoped AP gameplay support (Tyrant Rampage, Tyrant Blade, fossil, egg and their required sound/loot/recipe data) is included; no unrelated AP species or general AP merge is authorized.
 
 All 40 Triceratops/Tyrannosaurus animation definitions are retained. Preview them in the separate Animation Lab before deciding how to connect them. See docs/UP3_ANIMATION_LAB_SPEC.md.
 
@@ -86,3 +106,13 @@ Archaeology remains a later migration task and is limited to loot tables for exi
 ## Build policy
 
 GitHub Actions must run on GitHub-hosted windows-2022 only, using Java 17. A build verifies only steps that actually ran. Dedicated-server smoke, client model bake, visual inspection and in-world behavior are separate acceptance gates. When a fresh build publishes, report the direct JAR asset URL.
+
+
+## Active port — Tyrannosaurus (AP)
+
+- Source pin: `ABSOLUTELYNOTXine/UNUSUAL-PREHOSTORY@original-mods`, tree snapshot `34c67daacb9e93ccbd1aaceec12a53b13e608fda`, path `Average-Prehistory-main/`.
+- Working branch: `port/tyrannosaurus-ap`.
+- Imported scope: Rex entity and its two AI goals, model, renderer and rider/held-mob/eyes layers; all three animation-definition classes; normal/eepy/enraged body and eyes textures; nine original OGG files; AP registry IDs under `average_prehistory`; egg block/item, spawn egg, Tyrant Fossil, Crown and Blade; scoped Rampage/Blade effects, recipes, pickup tags and knockout loot.
+- `tyrant_blade` and `tyrant_crown` are adjacent immediately after `DIRT_ON_A_STICK` in the existing UP3 creative tab.
+- Render recursion guards now restore in `finally`.
+- Static JSON parsing passed for every imported Rex blockstate/model/recipe/tag/loot JSON inspected. Java compilation and client/server runtime acceptance remain pending.

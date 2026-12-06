@@ -203,6 +203,9 @@ public class UP2ItemTags {
     public static final TagKey<Item> SWEET_COTYLORHYNCHUS_FOOD = modItemTag("sweet_cotylorhynchus_food");
     public static final TagKey<Item> FOUL_COTYLORHYNCHUS_FOOD = modItemTag("foul_cotylorhynchus_food");
 
+    public static final TagKey<Item> TRICERATOPS_FOOD = modItemTag("triceratops_food");
+    public static final TagKey<Item> TRICERATOPS_TAMES = modItemTag("triceratops_tames");
+
     private static TagKey<Item> modItemTag(String name) {
         return itemTag(UnusualPrehistory2.MOD_ID, name);
     }

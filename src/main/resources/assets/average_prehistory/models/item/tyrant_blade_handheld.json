@@ -1,0 +1,6 @@
+{
+  "parent": "average_prehistory:item/handheld_large",
+  "textures": {
+    "layer0": "average_prehistory:item/tyrant_blade_huge"
+  }
+}

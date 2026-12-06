@@ -2118,5 +2118,43 @@
       "unusual_prehistory:entity/velociraptor/velociraptor_search"
     ],
     "subtitle": "sound.subtitle.velociraptor_search"
+  },
+  "triceratops_idle": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/triceratops/triceratops_idle_0",
+      "unusual_prehistory:entity/mob/triceratops/triceratops_idle_1",
+      "unusual_prehistory:entity/mob/triceratops/triceratops_idle_2"
+    ],
+    "subtitle": "sound.subtitle.triceratops_idle"
+  },
+  "triceratops_hurt": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/triceratops/triceratops_hurt_0",
+      "unusual_prehistory:entity/mob/triceratops/triceratops_hurt_1"
+    ],
+    "subtitle": "sound.subtitle.triceratops_hurt"
+  },
+  "triceratops_death": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/triceratops/triceratops_death_0",
+      "unusual_prehistory:entity/mob/triceratops/triceratops_death_1"
+    ],
+    "subtitle": "sound.subtitle.triceratops_death"
+  },
+  "triceratops_chatter": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/triceratops/triceratops_chatter_0",
+      "unusual_prehistory:entity/mob/triceratops/triceratops_chatter_1",
+      "unusual_prehistory:entity/mob/triceratops/triceratops_chatter_2"
+    ],
+    "subtitle": "sound.subtitle.triceratops_chatter"
+  },
+  "triceratops_warn": {
+    "sounds": [
+      "unusual_prehistory:entity/mob/triceratops/triceratops_warn_0",
+      "unusual_prehistory:entity/mob/triceratops/triceratops_warn_1",
+      "unusual_prehistory:entity/mob/triceratops/triceratops_warn_2"
+    ],
+    "subtitle": "sound.subtitle.triceratops_warn"
   }
 }

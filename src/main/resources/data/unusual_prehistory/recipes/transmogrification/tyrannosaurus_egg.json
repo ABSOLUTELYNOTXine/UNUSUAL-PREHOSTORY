@@ -1,0 +1,10 @@
+{
+  "type": "unusual_prehistory:transmogrification",
+  "input": {
+    "item": "average_prehistory:tyrant_fossil"
+  },
+  "output": {
+    "item": "average_prehistory:tyrannosaurus_egg"
+  },
+  "processing_time": 2400
+}

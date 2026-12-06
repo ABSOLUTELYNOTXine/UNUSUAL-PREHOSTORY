@@ -1,3 +1,9 @@
+**ADDITIONAL DEVELOPER-CONFIRMED IN-GAME ACCEPTANCE — COTYLORHYNCHUS + HENODUS (2026-12-06):** The developer has now confirmed that Cotylorhynchus and Henodus are also ready and working in-game. This supersedes the earlier pending runtime-acceptance notes for these two species. Keep their content scope exactly as documented in `UP3_COTYLORHYNCHUS_HENODUS_PORT_AUDIT.md`: Cotylorhynchus has its approved Rotund Fossil, Grog content and hatchable egg; Henodus remains limited to the donor Spawn Egg, with no invented fossil, egg, archaeology drop or bucket feature. Do not reopen these species unless a regression is reported.
+
+**FEATURE-BRANCH STATUS OVERRIDE — 2026-12-06:** On `port/tyrannosaurus-ap`, Build #166 at commit `fea25f47c93043781fbb68aceee8d77712b2627e` passed CI and was tested in-game by the developer. Dromaeosaurus (yellow-only), Tyrannosaurus, Triceratops and the supplied Footprint Fossil icon/links are accepted. The developer has additionally confirmed Cotylorhynchus and Henodus ready and working in-game; their runtime acceptance is now closed too. Do not follow older main-branch queue entries below as pending work for these accepted species, and do not repeat their tests unless a regression is reported. The acceptance record is in `AI_START_HERE.md`, `UP3_PORT_STATUS.md`, `UP3_RUNTIME_AUDIT_TASKS.md` and `UP3_COTYLORHYNCHUS_HENODUS_PORT_AUDIT.md`. No next port is started automatically; follow the developer's next explicit task.
+
+**CURRENT DEVELOPER OVERRIDE — 2026-12-05:** The active request is Tyrannosaurus from the pinned AP snapshot, ahead of the older Animation Lab → Triceratops order. The scoped port is on `port/tyrannosaurus-ap`, draft PR #4. This does not authorize any other AP species or systems; Triceratops remains separately authorized after Rex.
+
 # UP3 current work order
 
 Last reconciled: 2026-12-03  
@@ -21,14 +27,14 @@ Build #393 validates source/resources/package at its tested commit. Client model
 
 ## Scoped immediate port exception
 
-**Velociraptor** is the developer-authorized one-species exception from UP1 `main-final` commit `c49f49a5075fa66bb58668344c2c46e25ec68238`. It takes priority for the current requested port only. Its source provenance, no-GeckoLib conversion, acquisition path and runtime checks are tracked in `UP3_VELOCIRAPTOR_PORT_AUDIT.md`. After this scoped port is built and checked, return to the existing AP Animation Lab → Triceratops → Tyrannosaurus order. This does not authorize additional UP1 content.
+**Velociraptor** is the developer-authorized one-species exception from UP1 `main-final` commit `c49f49a5075fa66bb58668344c2c46e25ec68238`. It takes priority for the current requested port only. Its source provenance, no-GeckoLib conversion, acquisition path and runtime checks are tracked in `UP3_VELOCIRAPTOR_PORT_AUDIT.md`. After this scoped port is built and checked, resume the separate AP Animation Lab / Triceratops work. This does not authorize additional UP1 content.
 
 ## Current work order
 
 1. **Standalone animation preview project.** Prepare a separate Forge 1.20.1 debug repository for the Triceratops and Tyrannosaurus donor models. Requirements: docs/UP3_ANIMATION_LAB_SPEC.md. Preview every authored clip and let the developer decide its intended use. Do not put debug viewer code in UP3 main.
 2. **Triceratops port.** First authorized new AP species. Use only AP commit 34c67daacb9e93ccbd1aaceec12a53b13e608fda. Preserve all 16 definitions and use the Animation Lab to decide how they should be wired.
 3. **Tyrannosaurus port.** Second authorized new AP species. Use the same pinned AP commit. Preserve all 24 definitions, including HOLD and SHAKE clips not currently referenced by the active model.
-4. **Cotylorhynchus and Henodus runtime acceptance.** Their donor-acquisition correction passed Build #393. Finish client/server/in-world checks without reintroducing plushies.
+4. **Cotylorhynchus and Henodus — accepted.** The developer confirmed both ready and working in-game on 2026-12-06. Do not repeat those checks unless a regression is reported. Preserve their audited donor-backed content limits and the no-plushies rule.
 
 ## Animation policy
 
@@ -51,7 +57,7 @@ Remaining inventory: Gastric Brooding Frog, King Lingcod, Lingcod, Shringasaurus
 
 ## Status and exclusions
 
-- Cotylorhynchus and Henodus: source-integrated; donor-acquisition correction passed Build #393; runtime acceptance pending.
+- Cotylorhynchus and Henodus: source-integrated and developer-confirmed ready/working in-game on 2026-12-06; runtime acceptance closed on the active feature branch.
 - Lorrainosaurus: already source-integrated. Land-pursuit changes are committed. Original atlas/model/renderer parity passed run #32 on the Build #383 source HEAD. Old Lorrainosaurus P1 notes are parked QA, not a new port.
 - Ichthyosaurus, Mosasaurus and Woolly Mammoth: developer-confirmed in-game accepted.
 - Brontoscorpio, Rhizodus and Thylacine: developer-confirmed in-game accepted.

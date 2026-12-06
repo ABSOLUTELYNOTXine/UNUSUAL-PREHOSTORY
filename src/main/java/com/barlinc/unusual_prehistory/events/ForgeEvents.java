@@ -1,5 +1,12 @@
 package com.barlinc.unusual_prehistory.events;
 
+import com.barlinc.unusual_prehistory.registry.AP2Items;
+import com.barlinc.unusual_prehistory.registry.AP2MobEffects;
+import com.barlinc.unusual_prehistory.registry.AP2SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.entity.ai.goals.PrehistoricAvoidEntityGoal;
 import com.barlinc.unusual_prehistory.entity.ai.goals.WololoSpellGoal;
@@ -92,6 +99,15 @@ public class ForgeEvents {
         if (entity instanceof Guardian && damageSource.getEntity() instanceof Dunkleosteus) {
             event.setAmount(event.getAmount() * 2);
         }
+
+        if (damageSource.getEntity() instanceof LivingEntity attacker
+                && attacker.getItemInHand(InteractionHand.MAIN_HAND).getItem() == AP2Items.TYRANT_BLADE.get()
+                && entity.getRandom().nextFloat() < 0.25F) {
+            attacker.level().playSound(null, attacker.blockPosition(), AP2SoundEvents.TYRANNOSAURUS_BITE.get(),
+                    SoundSource.PLAYERS, 1.0F,
+                    1.0F / (attacker.level().getRandom().nextFloat() * 0.4F + 0.8F));
+            event.setAmount(event.getAmount() * 2.0F);
+        }
         if (entity.getMobType() == MobType.ARTHROPOD && damageSource.getEntity() instanceof Leptictidium) {
             event.setAmount(event.getAmount() * 2);
         }
@@ -110,6 +126,11 @@ public class ForgeEvents {
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
         LivingEntity entity = event.getEntity();
+
+        if (event.getSource().getEntity() instanceof LivingEntity attacker
+                && attacker.getItemInHand(InteractionHand.MAIN_HAND).getItem() == AP2Items.TYRANT_BLADE.get()) {
+            attacker.addEffect(new MobEffectInstance(AP2MobEffects.TYRANT_RAMPAGE.get(), 200));
+        }
         if (event.getSource().is(UP2DamageTypes.EXECUTE) && !entity.level().isClientSide) {
             if (entity instanceof Player player) {
                 ItemStack itemstack = new ItemStack(Items.PLAYER_HEAD);

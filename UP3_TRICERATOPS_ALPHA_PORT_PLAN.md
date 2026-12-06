@@ -1,7 +1,7 @@
 # UP3 Triceratops (Trike) — Alpha AI Port Plan
 
 Date: 2026-12-05
-Status: plan only; no Triceratops code has been changed by this document.
+Status: implementation in progress; this document remains the fidelity plan and does not itself implement code. Triceratops source is now present on the shared `port/tyrannosaurus-ap` branch, but full Alpha parity is not yet accepted.
 
 ## Goal
 
@@ -28,7 +28,7 @@ That audit records 16 AP Triceratops animation definitions:
 - `TriceratopsAnimations.java`: 11 definitions.
 - `TriceratopsAttackAnimations.java`: 5 definitions.
 - The audited AP entity registers Float, FollowParent, WaterAvoidingRandomStroll, LookAtPlayer, RandomLookAround and HurtByTarget. It does not register a melee/attack goal.
-- The currently active AP model references only `BABY_TRANSFORM`, `IDLE`, `WALK` and `SWIM`. Twelve authored clips are retained but not wired: `SHAKE_BLEND`, `GRAZE_BLEND`, `CHATTER_BLEND`, `SIT_START`, `SIT`, `SIT_END`, `RUN`, `ATTACK_STOMP`, `WARN_BLEND`, `CHARGE`, `SWIPE_LEFT_BLEND`, `SWIPE_RIGHT_BLEND`.
+- The current UP3 `TriceratopsModel.setupAnim` wires 15 of the 16 retained definitions: `BABY_TRANSFORM`, `IDLE`, `WALK`, `SWIM`, `SHAKE_BLEND`, `GRAZE_BLEND`, `CHATTER_BLEND`, `SIT_START`, `SIT`, `SIT_END`, `RUN`, `WARN_BLEND`, `CHARGE`, `SWIPE_LEFT_BLEND` and `SWIPE_RIGHT_BLEND`. `ATTACK_STOMP` is the one authored definition not wired to a model state or attack-goal trigger; leave it preserved and untriggered until its intended gameplay use is specified.
 
 Keep this inventory as a useful visual/reference audit only. It does not override the instruction to take the gameplay AI from Alpha. Preserve authored animation definitions; do not delete clips because they are not currently called. Before wiring unused clips, preview them in the Animation Lab and have the developer choose their purpose and trigger. Do not invent an attack merely because an animation name looks like an attack.
 
@@ -79,7 +79,7 @@ Keep this inventory as a useful visual/reference audit only. It does not overrid
 1. Keep all existing authored animation definitions unless the developer explicitly requests deletion.
 2. Confirm the current model's animation calls and the Alpha entity's state lifecycle before wiring triggers.
 3. Map each real Alpha state to the matching animation only after previewing the clip. Do not infer timing or looping from the clip name.
-4. Preserve the intended idle/walk/swim/baby behavior where those clips exist in the active model. Connect run, warning, graze, chatter, sit, charge, stomp or swipe clips only after the developer has reviewed them and approved the exact trigger.
+4. Preserve the intended idle/walk/swim/baby behavior. The current UP3 model now wires run, warning, graze, chatter, sit, charge and both swipe clips to their existing states. `ATTACK_STOMP` remains intentionally untriggered because no corresponding approved AI state is defined.
 5. Test state entry and exit, blends, interruption, locomotion transitions and client synchronization. An animation must stop when its gameplay state ends; no stale animation flags.
 
 ### 6. Items, fossil/egg and creative inventory
@@ -125,6 +125,20 @@ The port is ready to hand over only when:
 - No unrequested gameplay mechanics or unrelated refactors were added.
 - Strict resource validation and the distributable-JAR checks pass on `windows-2022`.
 - The in-game checklist has been run, with any remaining unverified behavior clearly listed.
+
+## Current implementation note — 2026-12-05
+
+The Triceratops entity, model, renderer and combat adaptation remain on the shared `port/tyrannosaurus-ap` branch with Tyrannosaurus. Current combat/control behavior after the latest corrections:
+
+- **Tame commands:** use the shared base cycle `0 → 1 → 2 → 0`. Command 0 is Wandering, command 1 is Staying/Sitting, command 2 is Following. The old Triceratops-specific `interactTameCommands` override was removed because it inverted the base command semantics. `isFollowingOwner()` and `TriceratopsFollowOwnerGoal` both use command 2. The shared base command implementation sets `orderedToSit` only for command 1, activating `SitWhenOrderedToGoal`. The custom `TriceratopsWanderGoal` is available for untamed mobs and tamed command 0 only, preventing random stroll from taking the movement slot while the owner has selected Staying or Following. The follow goal is registered at priority 3 and wander at priority 4. This fix is currently Triceratops-only; mirror the same verified semantics to Tyrannosaurus during the later shared-control work.
+- **Left/right swipes:** both AP clips are 1.0 second long and play at `1.6x` (the previous `1.8x` speed reduced by `0.2x`). The `0.45`-second animation-time impact point resolves at server tick 6; the swipe state clears after 13 ticks. At attack start the Triceratops calls the same `PACHYRHINOSAURUS_ATTACK` event as Pachyrhinosaurus; after a successful hit it calls `PACHYRHINOSAURUS_HEADBUTT`, matching the donor's hitbox sound condition.
+- **Ram warning:** entering attack state 23 sets `CHARGE_WINDUP=true` and stops navigation/horizontal motion. `TriceratopsAttackGoal.requiresUpdateEveryTick()` makes its warning timer advance once per actual server tick, so `WARN_BLEND` plays at `1.0x` for exactly 80 game ticks (4.0 seconds), not 80 goal-selector updates across 8 seconds. The original living target is retained through the warning even if the target selector temporarily clears the entity's current target. At warning tick 80, the goal compares the target's distance with the existing `FOLLOW_RANGE` attribute (32 blocks). If the target is farther away, it clears the target and attack state, cancels the ram and returns to wandering. If the target remains within range, it restores that target, locks the charge direction and starts `CHARGE`. The model's synced attack animation state is active for the entire warning.
+- **Ram start and movement:** on tick 80 the goal clears the warning flag, sets running, faces and locks the current target direction, and begins `CHARGE`, movement and the first ram hitbox check in that same goal update. The charge now commands MoveControl toward a point ahead at a nonzero speed and sets forward movement input; it no longer sends a zero-speed movement target at the Triceratops's current position. The active ram window is ticks 80 through 95 and ends on tick 96. Its 0.5-second looping `CHARGE` clip at `1.25x` completes two cycles across the 16-tick ram. Warning vocal cues remain at ticks 3 and 26; the stomp/step cues remain at ticks 10 and 33.
+- The Triceratops swipe hitbox remains expanded by an additional 0.5 block on each AABB axis. Ram movement now uses a forward MoveControl target at 2.6x the running movement attribute and maintains forward input through the 16-tick ram. It no longer sets a zero-speed target at the entity's current position. Its hitbox is checked every active ram tick. There is no per-target cooldown, so a target inside the ram hitbox can still be damaged repeatedly; compare that behavior with the exact Alpha donor before changing it. The Pachyrhinosaurus headbutt impact sound plays on the first successful ram hit in each charge, avoiding sound spam from repeated contact ticks.
+- The Triceratops ambient sound `TRICERATOPS_IDLE` randomly selects among `triceratops_idle_0`, `triceratops_idle_1` and `triceratops_idle_2`. The separate `TRICERATOPS_CHATTER` event also has three random variants and is triggered by the roaming idle-state goal. Hurt and death events each have two variants; the warning event has three.
+- `ATTACK_STOMP` remains an authored but unwired clip. Do not add a gameplay trigger without the developer specifying its intended use.
+- The Triceratops-specific move control still suppresses path-driven body yaw changes during attack states 21–23. The body rotation control aligns client body/head yaw with the synced entity yaw in combat. The base running-speed behavior remains 0.34 while `isRunning()` and 0.15 otherwise.
+- This does not establish complete Alpha parity. Goal/target-goal priorities, target filtering, helper dependencies, complete sound behavior, animation start synchronization, repeated ram hits and the live-world sequence still require verification. CI validates compilation and resource integrity, not in-game behavior.
 
 ## Known source-state note
 

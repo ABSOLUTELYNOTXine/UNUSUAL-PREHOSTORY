@@ -63,11 +63,11 @@
     "ap_scoped_future_ports_authorized": {
       "source_commit": "34c67daacb9e93ccbd1aaceec12a53b13e608fda",
       "ordered_species": [
-        "Triceratops",
-        "Tyrannosaurus"
+        "Tyrannosaurus",
+        "Triceratops"
       ],
       "user_authorized": true,
-      "scope": "Only these two named AP species, in this order, after Cotylorhynchus and Henodus. No blanket authorization for other AP species or systems."
+      "scope": "Only these two named AP species, in the latest developer-directed order (Tyrannosaurus, then Triceratops). No blanket authorization for other AP species or systems."
     }
   },
   "supplemental_visual_asset_reference": {

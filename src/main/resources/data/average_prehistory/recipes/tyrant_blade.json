@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": {
+      "tag": "forge:gems/diamond"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "R": {
+      "tag": "forge:rods/wooden"
+    },
+    "T": {
+      "item": "average_prehistory:tyrant_crown"
+    }
+  },
+  "pattern": [
+    " OD",
+    "ODT",
+    "RT "
+  ],
+  "result": {
+    "item": "average_prehistory:tyrant_blade"
+  },
+  "show_notification": true
+}

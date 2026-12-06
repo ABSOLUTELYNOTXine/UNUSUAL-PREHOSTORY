@@ -1,6 +1,8 @@
 package com.barlinc.unusual_prehistory.entity.ai.goals;
 
 import com.barlinc.unusual_prehistory.entity.mob.base.PrehistoricMob;
+import com.barlinc.unusual_prehistory.entity.mob.average_prehistory.Tyrannosaurus;
+import com.barlinc.unusual_prehistory.entity.utils.UP3Poses;
 import com.barlinc.unusual_prehistory.entity.utils.GrabbingMob;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
@@ -37,7 +39,13 @@ public class AttackGoal extends Goal {
 
     @Override
     public void stop() {
-        this.mob.setPose(Pose.STANDING);
+        boolean preserveKnockoutPose = this.mob instanceof Tyrannosaurus tyrannosaurus
+                && (tyrannosaurus.isKnockedOut()
+                || tyrannosaurus.getPose() == UP3Poses.KNOCKOUT.get()
+                || tyrannosaurus.getPose() == UP3Poses.REVIVE.get());
+        if (!preserveKnockoutPose) {
+            this.mob.setPose(Pose.STANDING);
+        }
         this.mob.setTarget(null);
         this.mob.setAttackState(0);
         this.mob.setAggressive(false);

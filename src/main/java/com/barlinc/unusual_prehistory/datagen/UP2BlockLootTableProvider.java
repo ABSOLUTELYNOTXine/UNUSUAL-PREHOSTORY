@@ -3,6 +3,7 @@ package com.barlinc.unusual_prehistory.datagen;
 import com.barlinc.unusual_prehistory.blocks.egg.TallEggBlock;
 import com.barlinc.unusual_prehistory.blocks.plant.ThreeTallPlantBlock;
 import com.barlinc.unusual_prehistory.registry.UP2Items;
+import com.barlinc.unusual_prehistory.registry.AP2Blocks;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -153,6 +154,8 @@ public class UP2BlockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(GIANT_CAMPANILE_EGGS.get());
         this.dropSelf(CONCAVENATOR_EGG.get());
         this.dropSelf(COTYLORHYNCHUS_EGG.get());
+        this.dropSelf(AP2Blocks.TYRANNOSAURUS_EGG.get());
+        this.dropSelf(AP2Blocks.TRICERATOPS_EGG.get());
         this.dropSelf(LEEDSICHTHYS_ROE.get());
         this.dropSelf(THERIZINOSAURUS_EGG.get());
         this.dropSelf(LEEDSICHTHYS_SLICE_BLOCK.get());
