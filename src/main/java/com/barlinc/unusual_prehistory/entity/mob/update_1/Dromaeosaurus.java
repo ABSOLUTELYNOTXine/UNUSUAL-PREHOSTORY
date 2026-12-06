@@ -140,7 +140,11 @@ public class Dromaeosaurus extends PrehistoricMob {
 
     @Override
     public @Nullable AgeableMob getBreedOffspring(@NotNull ServerLevel level, @NotNull AgeableMob mob) {
-        return UP2Entities.DROMAEOSAURUS.get().create(level);
+        Dromaeosaurus baby = UP2Entities.DROMAEOSAURUS.get().create(level);
+        if (baby != null) {
+            baby.setVariantRawId(this.inheritVariantFrom(mob, this.getRandom()));
+        }
+        return baby;
     }
 
     @Override

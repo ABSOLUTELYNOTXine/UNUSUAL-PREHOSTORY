@@ -190,20 +190,26 @@ jobs:
               if "average_prehistory:triceratops" in tag_data.get("values", []):
                   missing.append("stale unregistered Triceratops entry remains in Tyrannosaurus pickup tag")
 
-              dromaeosaurus_texture = "assets/unusual_prehistory/textures/entity/mob/dromaeosaurus/yellow.png"
-              if dromaeosaurus_texture not in names:
-                  missing.append(f"missing old-future-stuff Dromaeosaurus texture: {dromaeosaurus_texture}")
-              else:
-                  texture_bytes = archive.read(dromaeosaurus_texture)
+              dromaeosaurus_variants = {
+                  "yellow": "yellow.png",
+                  "red": "dromaeosaurus_red.png",
+                  "green": "dromaeosaurus_green.png",
+              }
+              for variant, filename in dromaeosaurus_variants.items():
+                  texture_path = f"assets/unusual_prehistory/textures/entity/mob/dromaeosaurus/{filename}"
+                  if texture_path not in names:
+                      missing.append(f"missing Dromaeosaurus {variant} variant texture: {texture_path}")
+                      continue
+                  texture_bytes = archive.read(texture_path)
                   if texture_bytes[:8] != b"\x89PNG\r\n\x1a\n":
-                      missing.append(f"invalid Dromaeosaurus PNG signature: {dromaeosaurus_texture}")
+                      missing.append(f"invalid Dromaeosaurus PNG signature: {texture_path}")
                   elif len(texture_bytes) < 24 or struct.unpack(">II", texture_bytes[16:24]) != (64, 64):
-                      missing.append(f"Dromaeosaurus donor texture must be 64x64: {dromaeosaurus_texture}")
+                      missing.append(f"Dromaeosaurus {variant} variant atlas must be 64x64: {texture_path}")
 
           if missing:
               print("\n".join(missing))
               raise SystemExit(f"Resource verification failed: {len(missing)} issue(s).")
-          print(f"Verified {len(expected_item_models)} previously missing item models and names, AP translations, all mod-owned model texture references, and the single 64x64 old-future-stuff Dromaeosaurus texture.")
+          print(f"Verified {len(expected_item_models)} previously missing item models and names, AP translations, all mod-owned model texture references, and all three 64x64 Dromaeosaurus variant textures.")
           PY
 
       - name: Upload Forge JAR

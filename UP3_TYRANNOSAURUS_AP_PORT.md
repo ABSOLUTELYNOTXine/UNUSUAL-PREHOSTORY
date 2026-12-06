@@ -1,3 +1,7 @@
+**DROMAEOSAURUS COLOR VARIANTS RESTORED — 2026-12-06:** The complete 64x64 model and yellow texture remain from the approved `old-future-stuff` donor. That donor contains no red or green maps, so red and green atlases were derived from its exact yellow UV map by hue-shifting the yellow/gold body pixels while preserving alpha, pixel layout and shading. The variant registry now has yellow/default, red and green entries at equal weight; the renderer uses `entity.getVariantTexture()` and offspring inherit a parent's variant. No model UVs, animations, AI or sounds were changed.
+
+**TYRANNOSAURUS SHAKE-OFF REVISION — 2026-12-06:** The ambient shake no longer reuses the generic `IDLE_STATE`; it has its own synchronized `SHAKING_OFF` flag. The goal claims MOVE and LOOK, starts only while standing and stationary, and does not re-check navigation/running state during the clip. It allows 105 ticks for the 4.5-second client animation plus a synchronization margin; only a real interruption such as combat, knockout, sitting, water or mounting can stop it early. The existing authored `SHAKE_BLEND` timeline and CATMULLROM interpolation are retained, while the overly large jaw/neck/head/body/dewlap movement is reduced to make the shake less exaggerated and less crooked.
+
 # UP3 Tyrannosaurus AP Port
 
 Status: integrated on a dedicated branch; Windows Forge build verified. In-game behavior still needs a client test.

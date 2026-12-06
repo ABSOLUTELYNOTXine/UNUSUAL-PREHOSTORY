@@ -237,7 +237,7 @@ public class TyrannosaurusModel extends UP2Model<Tyrannosaurus> {
 
         this.animate(entity.tackleAnimationState, TyrannosaurusAttackAnimations.TACKLE_STANDALONE, ageInTicks);
 
-        if (!entity.isKnockedOut() && entity.getIdleState() != 1) {
+        if (!entity.isKnockedOut() && !entity.isShakingOff()) {
             this.neck.xRot += headPitch * ((float) Math.PI / 180F) / 2;
             this.neck.yRot += netHeadYaw * ((float) Math.PI / 180F) - (netHeadYaw * ((float) Math.PI / 180F)) / 2;
         }

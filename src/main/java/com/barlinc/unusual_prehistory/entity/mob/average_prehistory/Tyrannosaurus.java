@@ -72,6 +72,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
     private static final EntityDataAccessor<Integer> HELD_MOB_ID = SynchedEntityData.defineId(Tyrannosaurus.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> ANGRY = SynchedEntityData.defineId(Tyrannosaurus.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> MAUL_CHARGING = SynchedEntityData.defineId(Tyrannosaurus.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> SHAKING_OFF = SynchedEntityData.defineId(Tyrannosaurus.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> MAUL_COOLDOWN = SynchedEntityData.defineId(Tyrannosaurus.class, EntityDataSerializers.INT);
 
     public final AnimationState bite1AnimationState = new AnimationState();
@@ -151,7 +152,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
                 return super.canUse() && !Tyrannosaurus.this.isKnockedOut();
             }
         });
-        this.goalSelector.addGoal(8, new TyrannosaurusIdleShakeGoal(this));
+        this.goalSelector.addGoal(6, new TyrannosaurusIdleShakeGoal(this));
         this.targetSelector.addGoal(0, new HurtByTargetGoal(this) {
             public boolean canUse() {
                 return super.canUse() && !Tyrannosaurus.this.isKnockedOut();
@@ -516,7 +517,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
         if (this.tackleTicks == 0 && this.tackleAnimationState.isStarted()) this.tackleAnimationState.stop();
 
         this.idleAnimationState.animateWhen(this.canPlayIdleAnimation(), this.tickCount);
-        this.shakeAnimationState.animateWhen(this.getIdleState() == 1, this.tickCount);
+        this.shakeAnimationState.animateWhen(this.isShakingOff(), this.tickCount);
         this.knockedOutAnimationState.animateWhen(this.isKnockedOut(), this.tickCount);
         this.swimAnimationState.animateWhen(!this.isKnockedOut() && this.getPose() != UP3Poses.STOMPING.get() && this.getPose() != UP3Poses.MAUL_START.get() && this.getPose() != UP3Poses.MAULING.get() && this.getPose() != UP3Poses.MAUL_FAIL.get() && this.getPose() != UP3Poses.TACKLING.get() && this.isInWaterOrBubble(), this.tickCount);
 
@@ -543,7 +544,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
     }
 
     private boolean canPlayIdleAnimation() {
-        return this.getIdleState() != 1 && !this.isKnockedOut() && this.getPose() != UP3Poses.STOMPING.get() && this.getPose() != UP3Poses.MAUL_START.get() && this.getPose() != UP3Poses.MAULING.get() && this.getPose() != UP3Poses.MAUL_FAIL.get() && this.getPose() != UP3Poses.TACKLING.get();
+        return !this.isShakingOff() && !this.isKnockedOut() && this.getPose() != UP3Poses.STOMPING.get() && this.getPose() != UP3Poses.MAUL_START.get() && this.getPose() != UP3Poses.MAULING.get() && this.getPose() != UP3Poses.MAUL_FAIL.get() && this.getPose() != UP3Poses.TACKLING.get();
     }
 
     @Override
@@ -636,6 +637,7 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
         this.entityData.define(HELD_MOB_ID, -1);
         this.entityData.define(ANGRY, false);
         this.entityData.define(MAUL_CHARGING, false);
+        this.entityData.define(SHAKING_OFF, false);
         this.entityData.define(MAUL_COOLDOWN, 200);
     }
 
@@ -690,6 +692,14 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
 
     public boolean isMaulCharging() {
         return this.entityData.get(MAUL_CHARGING);
+    }
+
+    public boolean isShakingOff() {
+        return this.entityData.get(SHAKING_OFF);
+    }
+
+    public void setShakingOff(boolean shakingOff) {
+        this.entityData.set(SHAKING_OFF, shakingOff);
     }
 
     public void setMaulCooldown(int cooldown) {
@@ -860,28 +870,28 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
 
         private TyrannosaurusIdleShakeGoal(Tyrannosaurus tyrannosaurus) {
             this.tyrannosaurus = tyrannosaurus;
-            this.setFlags(EnumSet.of(Flag.MOVE));
+            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
             this.nextShakeTick = tyrannosaurus.tickCount + 200 + tyrannosaurus.getRandom().nextInt(200);
         }
 
         @Override
         public boolean canUse() {
             return this.tyrannosaurus.tickCount >= this.nextShakeTick
-                    && this.canShake()
+                    && this.canStartShaking()
                     && this.tyrannosaurus.getRandom().nextInt(80) == 0;
         }
 
         @Override
         public void start() {
-            this.duration = 90;
+            this.duration = 105;
             this.nextShakeTick = this.tyrannosaurus.tickCount + 400 + this.tyrannosaurus.getRandom().nextInt(400);
-            this.tyrannosaurus.setIdleState(1);
+            this.tyrannosaurus.setShakingOff(true);
             this.tyrannosaurus.getNavigation().stop();
         }
 
         @Override
         public boolean canContinueToUse() {
-            return this.duration > 0 && this.canShake() && this.tyrannosaurus.getIdleState() == 1;
+            return this.duration > 0 && this.tyrannosaurus.isShakingOff() && this.canContinueShaking();
         }
 
         @Override
@@ -892,12 +902,18 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
 
         @Override
         public void stop() {
-            if (this.tyrannosaurus.getIdleState() == 1) {
-                this.tyrannosaurus.setIdleState(0);
-            }
+            this.tyrannosaurus.setShakingOff(false);
         }
 
-        private boolean canShake() {
+        private boolean canStartShaking() {
+            return this.canContinueShaking()
+                    && !this.tyrannosaurus.isRunning()
+                    && !this.tyrannosaurus.isSprinting()
+                    && this.tyrannosaurus.getNavigation().isDone()
+                    && !this.tyrannosaurus.isShakingOff();
+        }
+
+        private boolean canContinueShaking() {
             return this.tyrannosaurus.isAlive()
                     && !this.tyrannosaurus.isBaby()
                     && !this.tyrannosaurus.isKnockedOut()
@@ -905,14 +921,12 @@ public class Tyrannosaurus extends PrehistoricMob implements KeybindUsingMount {
                     && this.tyrannosaurus.getTarget() == null
                     && this.tyrannosaurus.getAttackState() == 0
                     && !this.tyrannosaurus.isMaulCharging()
-                    && !this.tyrannosaurus.isRunning()
                     && !this.tyrannosaurus.isSitting()
                     && !this.tyrannosaurus.isOrderedToSit()
                     && !this.tyrannosaurus.isEepy()
                     && !this.tyrannosaurus.isInWaterOrBubble()
                     && !this.tyrannosaurus.isVehicle()
-                    && !this.tyrannosaurus.isPassenger()
-                    && this.tyrannosaurus.getNavigation().isDone();
+                    && !this.tyrannosaurus.isPassenger();
         }
     }
 
