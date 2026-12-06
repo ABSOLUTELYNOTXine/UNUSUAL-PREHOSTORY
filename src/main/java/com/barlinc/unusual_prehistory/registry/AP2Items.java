@@ -14,6 +14,8 @@ public final class AP2Items {
             () -> new ForgeSpawnEggItem(AP2Entities.TYRANNOSAURUS, 0x421f2a, 0xd94e00, new Item.Properties()));
     public static final RegistryObject<Item> TYRANT_FOSSIL = ITEMS.register("tyrant_fossil",
             () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> TRI_HORNED_FOSSIL = ITEMS.register("tri_horned_fossil",
+            () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> TYRANT_CROWN = ITEMS.register("tyrant_crown",
             () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> TYRANT_BLADE = ITEMS.register("tyrant_blade",

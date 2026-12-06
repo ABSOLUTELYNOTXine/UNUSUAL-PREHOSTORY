@@ -190,6 +190,7 @@ public class UnusualPrehistory2Tab {
 
                         output.accept(BRISTLE_FOSSIL.get()); // brachiosaurus
                         output.accept(AP2Items.TYRANT_FOSSIL.get()); // tyrannosaurus
+                        output.accept(AP2Items.TRI_HORNED_FOSSIL.get()); // triceratops
                         output.accept(ARM_FOSSIL.get()); // brachiosaurus
                         output.accept(FURY_FOSSIL.get()); // carnotaurus
                         output.accept(GLUTTONOUS_FOSSIL.get()); // coelacanthus
@@ -270,7 +271,7 @@ public class UnusualPrehistory2Tab {
                         output.accept(UP2Blocks.ARTHROPLEURA_EGGS.get());
                         output.accept(UP2Blocks.CONCAVENATOR_EGG.get());
                         output.accept(UP2Blocks.THERIZINOSAURUS_EGG.get());
-                        output.accept(TRICERATOPS_EGG.get());
+                        output.accept(AP2Blocks.TRICERATOPS_EGG.get());
                         output.accept(AP2Blocks.TYRANNOSAURUS_EGG.get());
                         output.accept(UP2Blocks.COTYLORHYNCHUS_EGG.get());
                         output.accept(UP2Blocks.LEEDSICHTHYS_ROE.get());

@@ -158,7 +158,6 @@ public class UP2Entities {
     public static final RegistryObject<EntityType<Cotylorhynchus>> COTYLORHYNCHUS = registerLivingEntity("cotylorhynchus", Cotylorhynchus::new, MobCategory.CREATURE, builder -> builder.sized(2.1F, 1.7F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Henodus>> HENODUS = registerLivingEntity("henodus", Henodus::new, MobCategory.CREATURE, builder -> builder.sized(2.25F, 0.4F).setTrackingRange(10));
     public static final RegistryObject<EntityType<Triceratops>> TRICERATOPS = registerLivingEntity("triceratops", Triceratops::new, MobCategory.CREATURE, builder -> builder.sized(3.0F, 3.75F).setTrackingRange(10));
-    public static final RegistryObject<EntityType<ThrowableEgg>> TRICERATOPS_EGG = registerEntity("triceratops_egg", (entityType, level) -> new ThrowableEgg(entityType, level, UP2Items.TRICERATOPS_EGG, UP2Entities.TRICERATOPS::get), MobCategory.MISC, 0.25F, 0.25F);
 
     // Future
 //    public static final RegistryObject<EntityType<Barinasuchus>> BARINASUCHUS = registerLivingEntity("barinasuchus", Barinasuchus::new, MobCategory.CREATURE, 1.5F, 2.1F);

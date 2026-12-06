@@ -242,7 +242,6 @@ public class UP2Items {
 
     public static final RegistryObject<Item> PSILOPTERUS_EGG = registerEggItem("psilopterus", UP2Entities.PSILOPTERUS_EGG);
     public static final RegistryObject<Item> VELOCIRAPTOR_EGG = registerEggItem("velociraptor", UP2Entities.VELOCIRAPTOR_EGG);
-    public static final RegistryObject<Item> TRICERATOPS_EGG = registerEggItem("triceratops", UP2Entities.TRICERATOPS_EGG);
 
     public static final RegistryObject<Item> BABY_AEGIROCASSIS_BUCKET = registerItemNoLang("baby_aegirocassis_bucket", () -> new UP2MobBucketItem(UP2Entities.AEGIROCASSIS, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)));
 
