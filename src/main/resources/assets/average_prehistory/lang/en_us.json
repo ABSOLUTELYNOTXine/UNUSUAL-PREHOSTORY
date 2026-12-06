@@ -1,8 +1,10 @@
 {
+  "block.average_prehistory.triceratops_egg": "Triceratops Egg",
   "block.average_prehistory.tyrannosaurus_egg": "Tyrannosaurus Egg",
   "effect.average_prehistory.tyrant_rampage": "Tyrant Rampage",
   "effect.average_prehistory.tyrant_rampage.description": "Gain increased armor and damage as your health gets lower",
   "entity.average_prehistory.tyrannosaurus": "Tyrannosaurus",
+  "item.average_prehistory.tri_horned_fossil": "Tri-horned Fossil",
   "item.average_prehistory.tyrannosaurus_spawn_egg": "Tyrannosaurus Spawn Egg",
   "item.average_prehistory.tyrant_blade": "Tyrant Blade",
   "item.average_prehistory.tyrant_crown": "Tyrant Crown",

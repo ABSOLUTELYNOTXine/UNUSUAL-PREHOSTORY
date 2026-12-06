@@ -2,6 +2,8 @@ package com.barlinc.unusual_prehistory.datagen;
 
 import com.barlinc.unusual_prehistory.UnusualPrehistory2;
 import com.barlinc.unusual_prehistory.registry.UP2Blocks;
+import com.barlinc.unusual_prehistory.registry.AP2Blocks;
+import com.barlinc.unusual_prehistory.registry.AP2Items;
 import com.barlinc.unusual_prehistory.registry.UP2Items;
 import com.barlinc.unusual_prehistory.registry.tags.UP2BlockTags;
 import com.barlinc.unusual_prehistory.registry.tags.UP2ItemTags;
@@ -335,7 +337,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 UP2Items.CONCAVE_FOSSIL.get(),
                 UP2Items.GARGANTUAN_FOSSIL.get(),
                 UP2Items.SCYTHE_FOSSIL.get(),
-                UP2Items.PETRIFIED_EGG.get()
+                UP2Items.PETRIFIED_EGG.get(),
+                AP2Items.TRI_HORNED_FOSSIL.get()
         );
         this.tag(UP2ItemTags.CENOZOIC_FOSSILS).add(
                 TRUNK_MOUSE_FOSSIL.get(),
@@ -423,7 +426,8 @@ public class UP2ItemTagProvider extends ItemTagsProvider {
                 UP2Blocks.CONCAVENATOR_EGG.get().asItem(),
                 UP2Blocks.LEEDSICHTHYS_ROE.get().asItem(),
                 UP2Blocks.THERIZINOSAURUS_EGG.get().asItem(),
-                UP2Items.VELOCIRAPTOR_EGG.get()
+                UP2Items.VELOCIRAPTOR_EGG.get(),
+                AP2Blocks.TRICERATOPS_EGG.get().asItem()
         );
         this.tag(UP2ItemTags.CENOZOIC_EGGS).add(
                 LEPTICTIDIUM_EMBRYO.get(),
